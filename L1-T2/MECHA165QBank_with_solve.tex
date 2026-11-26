@@ -63,13 +63,24 @@
 %% ── Image folder ──────────────────────────────────────────────────────
 \graphicspath{{images/}}
 
+
+%% ── Uniform figure sizing for A3 (edit the three boxes here only) ─────
+%% \qpic{file}      normal  : fits inside 0.50\textwidth x 0.20\textheight
+%% \qpic[S]{file}   small   : fits inside 0.38\textwidth x 0.15\textheight
+%% \qpic[L]{file}   wide    : fits inside 0.62\textwidth x 0.24\textheight
+%% Aspect ratio is always kept; nothing is stretched.
+\newcommand{\qpic}[2][M]{%
+  \ifx S#1\includegraphics[width=0.38\textwidth,height=0.15\textheight,keepaspectratio]{#2}\else
+  \ifx L#1\includegraphics[width=0.62\textwidth,height=0.24\textheight,keepaspectratio]{#2}\else
+  \includegraphics[width=0.50\textwidth,height=0.20\textheight,keepaspectratio]{#2}\fi\fi}
+
 %% ── Inline image below a question ────────────────────────────────────
 %% Normal image:    \qimg{fig_001}      (upload images/fig_001.png to Overleaf)
 %% Full-page image: \qimgfull{fig_045}  (renders on its own page)
 \newcommand{\qimg}[1]{%
   \par\vspace{4pt}%
   \begin{center}%
-    \includegraphics[width=0.82\textwidth,keepaspectratio]{#1}%
+    \qpic{#1}%
   \end{center}%
   \vspace{2pt}%
 }
@@ -77,7 +88,7 @@
   \par\newpage\thispagestyle{fancy}%
   \vspace*{\fill}%
   \begin{center}%
-    \includegraphics[width=\textwidth,height=0.3\textheight,keepaspectratio]{#1}%
+    \qpic[L]{#1}%
   \end{center}%
   \vspace*{\fill}%
   \newpage%
@@ -174,6 +185,8 @@ mark=at position 0.52 with {\arrow[>=stealth,line width=1.5pt]{>};
 \newcommand{\qbTotal}{\ifcsname qb@total\endcsname\qb@total\else ?\fi}
 \makeatother
 
+\input{NewStyle}
+
 \begin{document}
 
 %% ── COVER ─────────────────────────────────────────────────────────────
@@ -263,7 +276,7 @@ mark=at position 0.52 with {\arrow[>=stealth,line width=1.5pt]{>};
 
 \begin{enumerate}
 \item \label{qlabel:A1-Q1}
-With a neat sketch, briefly describe the working principle of a hydroelectric power plant. \mk{15}
+With a neat sketch, briefly describe the working principle of a hydroelectric power plant. \mk{15}\\
 Write short notes on any \textbf{three}: (i) OTEC, (ii) Solar Photovoltaics, (iii) Fissionable and Fissile Nuclei, (iv) Geothermal Energy. \mk{15}
 \yr{2023--24, 2021--22}
 
@@ -300,7 +313,7 @@ where $\eta$ = efficiency, $\rho$ = density of water (1000\,kg/m³), $g$ = 9.81\
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.9\textwidth,keepaspectratio]{/A1.png}
+  \qpic[L]{/A1.png}
 \end{center}
 
 \textbf{Note:} The Kaptai Hydroelectric Plant (230\,MW) on the Karnaphuli River is Bangladesh's only hydro plant. The Three Gorges Dam (China) is the world's largest at 22,500\,MW.
@@ -532,7 +545,7 @@ With suitable diagrams or flowcharts, write short notes on: (i) Ocean Thermal En
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/A5.png}
+  \qpic{/A5.png}
 \end{center}
 
 \begin{center}
@@ -819,9 +832,9 @@ Define renewable energy and give examples. With suitable diagrams or flowcharts,
 
 
 \begin{center}
-  \includegraphics[width=0.3\textwidth,keepaspectratio]{/A14a.png}
-  \includegraphics[height=0.3\textheight,width=0.3\textwidth,keepaspectratio]{/A14b.png}
-  \includegraphics[height=0.3\textheight,width=0.3\textwidth,keepaspectratio]{/A14c.png}
+  \qpic[S]{/A14a.png}
+  \qpic[S]{/A14b.png}
+  \qpic[S]{/A14c.png}
 \end{center}
 
 \end{tcolorbox}
@@ -1278,7 +1291,7 @@ Sun generates energy via thermonuclear fusion; surface temperature $\sim$6000\,�
 \textbf{Neat sketch — Closed-Cycle OTEC:}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/A5.png}
+  \qpic{/A5.png}
 \end{center}
 
 
@@ -1459,7 +1472,7 @@ in \textbf{four piston strokes} (two crankshaft revolutions $= 720^{\circ}$).
 \textbf{Sketch:}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.9\textwidth,keepaspectratio]{/A2.png}
+  \qpic[L]{/A2.png}
 \end{center}
 
 \hrulefill
@@ -1531,14 +1544,14 @@ Typical applications    & Diesel engines, turbocharged cars  & Racing, performan
 \end{center}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/turbocharger.png}
+  \qpic{/turbocharger.png}
 \end{center}
 \begin{center}
   \textbf{Figure : Turbocharger}
 \end{center}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/supercharger.png}
+  \qpic{/supercharger.png}
 \end{center}
 \begin{center}
   \textbf{Figure : Supercharger}
@@ -1549,7 +1562,7 @@ Typical applications    & Diesel engines, turbocharged cars  & Racing, performan
 \textbf{Part (b): Valve Timing Diagram — 4-Stroke SI Engine}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/A21.png}
+  \qpic{/A21.png}
 \end{center}
 
 \textbf{Valve Overlap:} The brief period (~20--30\textdegree{} crank angle) when
@@ -1751,7 +1764,7 @@ Charge homogeneity      & Homogeneous mixture                  & Air only; fuel 
 \textbf{Part (b): Valve Timing Diagram — 4-Stroke SI Engine}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/A21.png}
+  \qpic{/A21.png}
 \end{center}
 
 \textbf{Key timings:}
@@ -1955,7 +1968,7 @@ in four piston strokes and two crankshaft revolutions (720\textdegree\ total).
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.9\textwidth,keepaspectratio]{/A2.png}
+  \qpic[L]{/A2.png}
 \end{center}
 
 \textbf{Key features of the SI cycle:}
@@ -2410,7 +2423,7 @@ Mean piston speed:
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/camvalve.png}
+  \qpic{/camvalve.png}
 \end{center}
 
 
@@ -2553,7 +2566,7 @@ Lubrication, Cooling, Starting.
 \textbf{Carburettor schematic:}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/carburettor2.png}
+  \qpic{/carburettor2.png}
 \end{center}
 
 Air accelerates through the venturi, creating low pressure that draws fuel from
@@ -2642,7 +2655,7 @@ to the cut-off ratio factor $> 1$.
 \textbf{Part (b): Actual Indicator (P-V) Diagram — 4-Stroke SI Engine}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/actualPetrolcycle.png}
+  \qpic{/actualPetrolcycle.png}
 \end{center}
 
 \hrulefill
@@ -2884,7 +2897,7 @@ The SI engine follows the \textbf{ideal Otto cycle}. Below are the mathematicall
 no valve overlap; instantaneous transitions.
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/idealvalve.png}
+  \qpic{/idealvalve.png}
 \end{center}
 
 \textbf{Actual (medium-performance) engine:}
@@ -2893,7 +2906,7 @@ EVO 25--55\textdegree\ bBDC;\; EVC 10--30\textdegree\ aTDC;\;
 Valve overlap $\approx$20--50\textdegree.
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/A21.png}
+  \qpic{/A21.png}
 \end{center}
 
 \end{tcolorbox}
@@ -2953,7 +2966,7 @@ $r$. \textit{Note: the problem values appear theoretical/pedagogical.}
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/actualPetrolcycle.png}
+  \qpic{/actualPetrolcycle.png}
 \end{center}
 
 \begin{center}
@@ -3338,7 +3351,7 @@ aluminium pistons).
 \textbf{Part (b): Water Cooling System}
 
 \begin{center}
-  \includegraphics{Parts-of-Water-Cooling-System.png}
+  \qpic{Parts-of-Water-Cooling-System.png}
 \end{center}
 
 \textbf{Components:}
@@ -3351,7 +3364,7 @@ radiator; expansion tank accommodates coolant volume changes with temperature.
 \textbf{Part (c): Fuel Supply System — SI Engine}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/fuel.png}
+  \qpic{/fuel.png}
 \end{center}
 \textbf{Description:}
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
@@ -3388,7 +3401,7 @@ radiator; expansion tank accommodates coolant volume changes with temperature.
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{images/sparkIgnitionSystem.jpeg}
+  \qpic{images/sparkIgnitionSystem.jpeg}
 \end{center}
 
 The ignition coil steps up 12\,V to $\sim$20--24\,kV. The distributor
@@ -3531,7 +3544,7 @@ The diesel valve timing is similar to SI but with \emph{no ignition timing
 mark} (no spark plug). Compression ratio is higher.
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/A21.png}
+  \qpic{/A21.png}
 \end{center}
 Typical diesel timings: IVO 20\textdegree\ bTDC; IVC 50\textdegree\ aBDC;
 EVO 50\textdegree\ bBDC; EVC 20\textdegree\ aTDC; Fuel injection (FI)
@@ -3573,7 +3586,7 @@ load and RPM.
 \textbf{Part (a): Functions of the Lubrication System}
 
 \begin{center}
-  \includegraphics{lubrication-system-in-ic-engine.png}
+  \qpic{lubrication-system-in-ic-engine.png}
 \end{center}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
@@ -3627,7 +3640,7 @@ the cylinders deliver their power strokes (fire). It is chosen to:
 
 \textbf{Part (b):}
 \begin{center}
-  \includegraphics{valve-timing-diagram-of-4-stroke-diesel-engine.png}
+  \qpic{valve-timing-diagram-of-4-stroke-diesel-engine.png}
 \end{center}
 
 \textbf{Part (c):} \variant{A2-Q20(b) — actual P-V indicator diagram given there}
@@ -3832,7 +3845,7 @@ engines for the following reasons:
 (c) Draw a neat sketch of a split-type AC and mention its advantages and disadvantages. \mk{15}
 \yr{2023--24}
 \begin{center}
-  \includegraphics[height=0.3\textheight, width=0.75\textwidth,keepaspectratio]{/123.jpeg}
+  \qpic{/123.jpeg}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
@@ -3851,7 +3864,7 @@ These two units are connected by insulated copper tubing (refrigerant lines) and
 \vspace{1em}
 \begin{center}
   % Placeholder for your neat sketch
-  \includegraphics[height=0.3\textheight, width=0.75\textwidth,keepaspectratio]{/split.png}
+  \qpic{/split.png}
 \end{center}
 \vspace{1em}
 
@@ -4205,7 +4218,7 @@ Sat. & 0.016715 & 253.81 & 273.87 & 0.9130 & 0.014107 & 256.37 & 276.12 & 0.9105
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cC]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 
  \textbf{Part (a):} 
@@ -4339,8 +4352,8 @@ and distributes it throughout a building via ductwork.
 \end{itemize}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/centralAir.png}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/conventionalHVAC.png}
+  \qpic{/centralAir.png}
+  \qpic{/conventionalHVAC.png}
 \end{center}
 
 
@@ -4675,11 +4688,11 @@ Sat. & 0.016715 & 253.81 & 273.87 & 0.9130 & 0.014107 & 256.37 & 276.12 & 0.9105
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cC]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cC]
 \textbf{(ii):}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.35\textwidth,keepaspectratio]{/T-s.png}
+  \qpic[S]{/T-s.png}
 \end{center}
 
 \textbf{Given:} R-134a,\;
@@ -4814,7 +4827,7 @@ spaces.
 \textbf{Major components and flow:}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/conventionalHVAC.png}
+  \qpic{/conventionalHVAC.png}
 \end{center}
 
 \textbf{Working sequence:}
@@ -4962,7 +4975,7 @@ $P$ kPa & $T_{\text{sat}}$ $^\circ\text{C}$ & $v_f$ & $v_g$ & $u_f$ & $u_{fg}$ &
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cC]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Given:} R-134a,\;
 $P_\text{low} = 0.10$\,MPa,\;
@@ -5010,7 +5023,7 @@ Interpolating between 1000\,kPa and 1200\,kPa (Table A-12):
 Air at 35\textdegree C DBT and 60\% RH flowing at 2\,kg/s is adiabatically mixed with air at 4\,kg/s, 20\textdegree C WBT and 30\textdegree C DBT. Determine for the final mixture: (i) Enthalpy, (ii) Absolute humidity, (iii) Relative humidity, (iv) DBT and WBT, (v) Dew point. \mk{20}
 \yr{2021--22}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.85\textwidth,keepaspectratio]{/149.png}
+  \qpic[L]{/149.png}
 \end{center}
 
 \item \label{qlabel:A3-Q9}
@@ -5091,7 +5104,7 @@ $P$ kPa & $T_{\text{sat}}$ $^\circ\text{C}$ & $v_f$ & $v_g$ & $u_f$ & $u_{fg}$ &
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cC]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Given:} R-134a,\;
 $\dot{m} = 0.22$\,kg/s,\;
@@ -5554,7 +5567,7 @@ Sat. & 0.016715 & 253.81 & 273.87 & 0.9130 & 0.014107 & 256.37 & 276.12 & 0.9105
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cC]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Given:} R-134a,\;
 $P_\text{low} = 0.14$\,MPa,\;
@@ -5613,7 +5626,7 @@ Interpolation between sat.\ vapour and $40^\circ$C (Table A-13):
 \yr{2019--20}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/129.png}
+  \qpic{/129.png}
 \end{center}
 
 \item \label{qlabel:A3-Q16}
@@ -5846,7 +5859,7 @@ Sat. & 0.016715 & 253.81 & 273.87 & 0.9130 & 0.014107 & 256.37 & 276.12 & 0.9105
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cC]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 
   \textbf{Part (a): COP and Vapour Absorption Refrigeration System}
@@ -5865,7 +5878,7 @@ For a heat pump: $\text{COP}_\text{HP} = \text{COP}_\text{R} + 1$.
 \textbf{Schematic of Vapour Absorption Refrigeration System (VARS):}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/vaporAbsorption.png}
+  \qpic{/vaporAbsorption.png}
 \end{center}
 
 
@@ -5975,7 +5988,7 @@ Interpolating between sat.\ vapour and $40^\circ$C (Table A-13):
 \yr{2018--19} \variant{A3-Q12 same numerical}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=\textwidth,height=0.3\textheight,keepaspectratio]{/150.png}
+  \qpic[L]{/150.png}
 \end{center}
 
 \item \label{qlabel:A3-Q15}
@@ -5986,7 +5999,7 @@ Interpolating between sat.\ vapour and $40^\circ$C (Table A-13):
 \yr{2017--18}
 \newpage
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=\textwidth,height=0.3\textheight,keepaspectratio]{/j.png}
+  \qpic[L]{/j.png}
 \end{center}
 
 
@@ -6065,7 +6078,7 @@ R-11   & Trichlorofluoromethane   & CCl$_3$F            & 1.0   & 4600 \\
 An air-conditioning system takes in outdoor air at 10\textdegree C and 30\% RH at 45\,m$^3$/min. It conditions the air to 25\textdegree C and 60\% RH. Outdoor air is first heated to 22\textdegree C then humidified by injecting steam. At 100\,kPa, determine the heat supply in the heating stage. \mk{12}
 \yr{2017--18}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=\textwidth,height=0.3\textheight,keepaspectratio]{/k.png}
+  \qpic[L]{/k.png}
 \end{center}
 
 \item \label{qlabel:A3-Q13}
@@ -6076,7 +6089,7 @@ An air-conditioning system takes in outdoor air at 10\textdegree C and 30\% RH a
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=\textwidth,height=0.3\textheight,keepaspectratio]{/r.png}
+  \qpic[L]{/r.png}
 \end{center}
 
 
@@ -6123,7 +6136,7 @@ the ambient air even when air temperatures are high.
 \textbf{Part (c): Key Components of a Refrigeration System}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/keyComponent.png}
+  \qpic{/keyComponent.png}
 \end{center}
 
 
@@ -6149,7 +6162,7 @@ the ambient air even when air temperatures are high.
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=\textwidth,height=0.3\textheight,keepaspectratio]{/s.png}
+  \qpic[L]{/s.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
@@ -6377,7 +6390,7 @@ Sat. & 0.01405 & 253.74 & 273.40 & 0.9003 & & Sat. & 0.01208 & 256.00 & 275.33 &
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cC]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 
 \textbf{Part (a): Refrigeration, Ton of Refrigeration, and T-s Diagrams}
@@ -6419,7 +6432,7 @@ $1\,\text{TR} \approx 3.517\,\text{kW}$.
   \end{scope}
 
 \end{tikzpicture}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/T-s.png}
+  \qpic{/T-s.png}
 
 \end{center}
 
@@ -6530,7 +6543,7 @@ Air at 35\textdegree C DBT and 60\% RH at 2\,kg/s mixed with air at 4\,kg/s, 20\
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.85\textwidth,height=0.3\textheight,keepaspectratio]{/29.png}
+  \qpic[L]{/29.png}
 \end{center}
 
 \item \label{qlabel:A3-Q25}
@@ -6547,7 +6560,7 @@ Air at 35\textdegree C DBT and 60\% RH at 2\,kg/s mixed with air at 4\,kg/s, 20\
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.85\textwidth,height=0.3\textheight,keepaspectratio]{/100.png}
+  \qpic[L]{/100.png}
 \end{center}
 
 \item \label{qlabel:A3-Q23}
@@ -6820,7 +6833,7 @@ K & kJ/kg & $P_r$ & kJ/kg & $v_r$ & kJ/kg$\cdot$K & K & kJ/kg & $P_r$ & kJ/kg & 
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cC]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Part (a): Desirable Properties of a Refrigerant}
 
@@ -6926,7 +6939,7 @@ Interpolating between $40^\circ$C and $50^\circ$C (Table A-13):
 \yr{2013--14}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.85\textwidth,height=0.3\textheight,keepaspectratio]{/76.png}
+  \qpic[L]{/76.png}
 \end{center}
 
 \item \label{qlabel:A3-Q21}
@@ -6992,8 +7005,8 @@ HVAC = Heating, Ventilation and Air Conditioning.
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/T-s.png}
-    \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/p-h.png}
+  \qpic{/T-s.png}
+    \qpic{/p-h.png}
 
 \end{center}
 
@@ -7030,7 +7043,7 @@ v   & Dichlorodifluoromethane          & CCl$_2$F$_2$       & R-12     & Freon 1
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.85\textwidth,height=0.3\textheight,keepaspectratio]{/10.png}
+  \qpic[L]{/10.png}
 \end{center}
 
 
@@ -7153,7 +7166,7 @@ $\text{COP}_R = Q_L / W_c = (h_1 - h_4)/(h_2 - h_1)$.
 \yr{2008--09}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.85\textwidth,height=0.3\textheight,keepaspectratio]{/39.png}
+  \qpic[L]{/39.png}
 \end{center}
 
 
@@ -7204,7 +7217,7 @@ are:
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/winterAC.png}
+  \qpic{/winterAC.png}
 \end{center}
 
 \end{tcolorbox}
@@ -7299,7 +7312,7 @@ maintains this pressure differential between the two sides.
 In a \textbf{summer AC system}, the goal is to \emph{cool and dehumidify}
 the supply air.
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/summerAC.png}
+  \qpic{/summerAC.png}
 \end{center}
 
 Process: Hot, humid outside air → filter → cooling coil (cooled below
@@ -7354,7 +7367,7 @@ $3\to4$ isenthalpic throttling; $4\to1$ const-P evaporation.
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/windowAC.png}
+  \qpic{/windowAC.png}
 \end{center}
 \end{tcolorbox}
 
@@ -7366,7 +7379,7 @@ $3\to4$ isenthalpic throttling; $4\to1$ const-P evaporation.
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=\textwidth,height=0.3\textheight,keepaspectratio]{/47.png}
+  \qpic[L]{/47.png}
 \end{center}
 
 
@@ -7465,14 +7478,14 @@ R-40  & Chloromethane (Methyl chloride)          & CH$_3$Cl             & HC    
 \textbf{Part (c): Two-Stage System with Intercooler — Schematic and P-h}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/tworef.png}
+  \qpic{/tworef.png}
 \end{center}
 \textbf{P-h diagram (two-stage):}
 
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/twop-h.png}
+  \qpic{/twop-h.png}
 \end{center}
 
 
@@ -7500,16 +7513,16 @@ Three cables tether a balloon. Tension in cable AD\,$= 481$\,N. Determine the ve
 \yr{2023--24 , 2020--21,  2018--19}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/113.jpeg}
+  \qpic{/113.jpeg}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/113a.jpeg}
+  \qpic{/113a.jpeg}
 \end{center}
 
 The forces applied at $A$ are: $\mathbf{T}_{AB}$, $\mathbf{T}_{AC}$,
@@ -7589,24 +7602,24 @@ set of equations gives
 A 500-lb cylindrical tank, 8\,ft in diameter, is to be raised over a 2-ft obstruction. A cable is wrapped around the tank and pulled horizontally. Find the required tension in the cable and the reaction at A. \mk{15}
 \yr{2023--24}
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/115.png}
+  \qpic[S]{/115.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textit{Free-Body Diagram:}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/115a.png}
+  \qpic[S]{/115a.png}
 \end{center}
 
 \underline{Force triangle}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.4\textwidth,keepaspectratio]{/115b.png}
+  \qpic[S]{/115b.png}
 \end{center}
 
 \[
@@ -7628,12 +7641,12 @@ A 500-lb cylindrical tank, 8\,ft in diameter, is to be raised over a 2-ft obstru
 T-shaped bracket supports a 300-N load. Determine reactions at A and C when $\alpha = 60$\textdegree. \mk{15}
 \yr{2023--24} \variant{B1-Q20 same bracket, $\alpha = 45$\textdegree}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/103.png}
+  \qpic{/103.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Resolve External Force at $B$}\\[4pt]
@@ -7711,11 +7724,11 @@ Transmission tower held by three guy wires at A anchored at B, C, D. Tension in 
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/116.jpeg}
+  \qpic{/116.jpeg}
 \end{center}
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Coordinates \& Position Vectors}
@@ -7817,12 +7830,12 @@ In trying to move across an icy surface, a 180-lb man uses two ropes AB and AC. 
 \yr{2021--22}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/141.png}
+  \qpic{/141.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Position Vectors and Unit Vectors}\\[4pt]
@@ -7910,17 +7923,17 @@ A uniform rod AB of length 2R and weight W rests inside a hemispherical bowl of 
 \yr{2021--22}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/142.png}
+  \qpic[S]{/142.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
   
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/142a.png}
+  \qpic[S]{/142a.png}
 \end{center}
 
 Based on the F.B.D., the uniform rod $AB$ is a three-force body. Point $E$ is the point of intersection of the three forces. Since force $A$ passes through $O$, the center of the circle, and since force $C$ is perpendicular to the rod, triangle $ACE$ is a right triangle inscribed in the circle. Thus, $E$ is a point on the circle.
@@ -7971,13 +7984,13 @@ Triangular plate ABC supported by ball-and-socket joints at B and D, held by cab
 \yr{2021--22}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/o.png}
+  \qpic{/o.png}
 \end{center}
 
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Coordinate Definition}\\[4pt]
@@ -8087,17 +8100,17 @@ Why is equilibrium of particles different from equilibrium of rigid bodies? Expl
 Two links AB and DE connected by a bell crank. Tension in link AB\,$= 720$\,N. Determine: (i) tension in link DE, (ii) reaction at C. \mk{14}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/b.png}
+  \qpic{/b.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
   
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/ba.png}
+  \qpic[S]{/ba.png}
 \end{center}
 
 \[
@@ -8118,7 +8131,7 @@ Two links AB and DE connected by a bell crank. Tension in link AB\,$= 720$\,N. D
 
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/bb.png}
+  \qpic[S]{/bb.png}
 \end{center}
 \[
   \xrightarrow{+}\Sigma F_x = 0\colon \quad -\frac{3}{5}(720\ \text{N}) + C_x = 0
@@ -8146,7 +8159,7 @@ Two links AB and DE are connected by a bell crank. Tension in link AB\,$= P$\,N 
 \yr{2019--20}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/135.png}
+  \qpic{/135.png}
 \end{center}
 
 
@@ -8155,18 +8168,18 @@ Four forces applied to machine component ABDE. Replace these forces with an equi
 \yr{2016--17, 2018--19}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/u.png}
+  \qpic{/u.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
   
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/ua.png}
+  \qpic{/ua.png}
 \end{center}
 
 \[
@@ -8229,18 +8242,18 @@ A 2.4-m boom held by ball-and-socket joint at C and by cables AD and AE. Determi
 \yr{2016--17, 2018--19}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/w.png}
+  \qpic{/w.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textit{Free-Body Diagram:} Five unknowns and six equations of equilibrium, but equilibrium is maintained ($\Sigma M_{AC} = 0$).
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/wa.png}
+  \qpic{/wa.png}
 \end{center}
 \[
   \mathbf{r}_B = 1.2\mathbf{k} \qquad \mathbf{r}_A = 2.4\mathbf{k}
@@ -8320,12 +8333,12 @@ From Eq.\ (2):
 A continuous cable of total length 4\,m is wrapped around pulleys at A, B, C, D. Each spring is stretched 300\,mm. Springs unstretched when $d = 2$\,m. Determine mass of each block. \mk{20}
 \yr{2017--18}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/l.png}
+  \qpic{/l.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Spring Force ($F_s$)}\\[4pt]
@@ -8386,17 +8399,17 @@ For frictionless pulleys the tension is uniform throughout the cable, so:
 Light bar AB supports a 15-kg block at midpoint C. Rollers at A and B rest against frictionless surfaces; horizontal cable AD attached at A. Determine: (a) tension in cable AD, (b) reactions at A and B. \mk{15}
 \yr{2017--18}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/m.jpeg}
+  \qpic{/m.jpeg}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
   
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/ma.png}
+  \qpic[S]{/ma.png}
 \end{center}
 
 \[
@@ -8434,12 +8447,12 @@ Light bar AB supports a 15-kg block at midpoint C. Rollers at A and B rest again
 Boom supported by ball-and-socket joint at A and guy wire at B. Two 5-kN loads lie in a plane parallel to x-y plane. Determine x, y, z components of reaction at A and tension in cable. \mk{17}
 \yr{2017--18}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/n.png}
+  \qpic{/n.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Coordinates and Position Vectors}\\[4pt]
@@ -8530,12 +8543,12 @@ A cable system maintains a cylinder in equilibrium. Tension in cable AB\,$= 1000
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/t.png}
+  \qpic{/t.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
   \textbf{Position Vectors \& Magnitudes:}
@@ -8631,17 +8644,17 @@ Neglecting friction and radius of pulley, determine: (i) tension in cable ADB, (
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/v.png}
+  \qpic{/v.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
   
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/va.png}
+  \qpic[S]{/va.png}
 \end{center}
 
 \textbf{Geometry:}
@@ -8698,12 +8711,12 @@ Three cables connected at A where force P is applied. Find value of P for which 
 \yr{2015--16}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/31.jpeg}
+  \qpic{/31.jpeg}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \[
@@ -8774,12 +8787,12 @@ Wire AE stretched between corners A and E of a bent plate. Tension\,$= 435$\,N. 
 \yr{2015--16}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/32.png}
+  \qpic{/32.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \[
@@ -8845,12 +8858,12 @@ Determine tension in cables to support the 100-kg crate in equilibrium. \mk{15}
 \yr{2014--15}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/101.png}
+  \qpic[S]{/101.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
   \textbf{Position Vectors \& Magnitudes:}
@@ -8933,17 +8946,17 @@ Three control rods attached to lever ABC exert forces shown. (a) Replace with eq
 \yr{2014--15}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/102.png}
+  \qpic[S]{/102.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
   
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/102a.png}
+  \qpic[S]{/102a.png}
 \end{center}
 
 \textbf{(a)} First note that the two 20-lb forces form a couple at $A$. Then
@@ -8993,12 +9006,12 @@ T-shaped bracket supports a 300-N load. Determine reactions at A and C when $\al
 \yr{2014--15} \variant{B1-Q21 same bracket, $\alpha = 60$\textdegree}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/103.png}
+  \qpic{/103.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Resolve External Force at $B$}\\[4pt]
@@ -9075,12 +9088,12 @@ Hydraulic cylinder BC exerts force P on member AB along line BC. P must have a 6
 \yr{2013--14}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/77a.jpeg}
+  \qpic{/77a.jpeg}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \[
@@ -9091,7 +9104,7 @@ Hydraulic cylinder BC exerts force P on member AB along line BC. P must have a 6
 \]
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/77b.jpeg}
+  \qpic[S]{/77b.jpeg}
 \end{center}
 
 \textbf{(a)}
@@ -9120,12 +9133,12 @@ Single force P acts at C perpendicular to handle BC of the crank. $M_x = +20$\,N
 \yr{2013--14}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/78.png}
+  \qpic{/78.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD] 
 
 \textbf{1. Position Vector of Point C} \\
@@ -9210,17 +9223,17 @@ Three wires connected at point D, 18\,in.\ below T-shaped support ABC. A 180-lb 
 \yr{2012--13}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/6.jpeg}
+  \qpic{/6.jpeg}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
   
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/6a.jpeg}
+  \qpic{/6a.jpeg}
 \end{center}
 
 The forces applied at $D$ are:
@@ -9287,7 +9300,7 @@ A tree surgeon exerts a 400-N pull on a line looped around branch at A. Determin
 \yr{2012--13}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/7.png}
+  \qpic{/7.png}
 \end{center}
 
 \item \label{qlabel:B1-Q34}
@@ -9295,7 +9308,7 @@ Rectangular sign: mass 100\,kg, centre of mass at centre. Ball-and-socket at C, 
 \yr{2012--13}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/8.png}
+  \qpic{/8.png}
 \end{center}
 
 \item \label{qlabel:B1-Q29}
@@ -9303,12 +9316,12 @@ Beam OA carries load P, supported by cables AB and AC. Tension in cable AB\,$= 7
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/11.png}
+  \qpic{/11.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Coordinates and Force Vectors}\\[4pt]
@@ -9389,12 +9402,12 @@ Substituting $T_{AC} = 520\ \text{N}$:
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight, width=0.75\textwidth,keepaspectratio]{/12.png}
+  \qpic{/12.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Coordinates of Points}\\[4pt]
@@ -9471,12 +9484,12 @@ Lever AB hinged at C, attached to control cable at A. A 1.5-kN horizontal force 
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/13.png}
+  \qpic{/13.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Geometry of Points} \quad (Origin at $C$)\\[4pt]
@@ -9553,12 +9566,12 @@ Angle bracket: $\alpha = 50$\textdegree. Replace the 600-N force by: (i) equival
 \yr{2010--11}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/66.png}
+  \qpic{/66.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Force Components and Moment at $B$}\\[4pt]
@@ -9629,16 +9642,15 @@ determine the magnitude of P. \mk{20}
 \yr{2010--11}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/67.png}
+  \qpic{/67.png}
 \end{center}
 
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
-  \textbf{SOLUTION}
 
 \medskip
 The (vector) force in each cable can be written as the product of the
@@ -9756,12 +9768,12 @@ equivalent to the couple obtained in part a\mk{15}
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/40.png}
+  \qpic{/40.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{(a)}
@@ -9788,12 +9800,12 @@ Hoist trolley subjected to three forces. Determine: (i) value of $\alpha$ for wh
 \yr{2008--09}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth, keepaspectratio]{/41.png}
+  \qpic[S]{/41.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{(i) Value of $\alpha$ for a Vertical Resultant}\\[4pt]
@@ -9858,19 +9870,19 @@ One end of rod AB rests in corner A; other end attached to cord BD. Rod supports
 \yr{2008--09}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/42.png}
+  \qpic{/42.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textit{Free-Body Diagram: (Three-force body) Dimensions in mm}
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/42a.png}
+  \qpic{/42a.png}
 \end{center}
 
 The line of action of reaction at $A$ must pass through $E$, where $\mathbf{T}$ and the 150-N load intersect.
@@ -9883,7 +9895,7 @@ The line of action of reaction at $A$ must pass through $E$, where $\mathbf{T}$ 
 \]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/42b.png}
+  \qpic{/42b.png}
 \end{center}
 
 \[
@@ -9901,12 +9913,12 @@ The 15-lb collar A may slide on a frictionless vertical rod and is connected to 
 \yr{2008--09}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/43.png}
+  \qpic{/43.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 The vertical component of the tension ($T = 17\ \text{lb}$) must balance the weight of the collar ($W_A = 15\ \text{lb}$):
@@ -9948,12 +9960,12 @@ Three forces and a couple applied to an angle bracket. (i) Find the resultant. (
 \yr{2006--07}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/93a.png}
+  \qpic{/93a.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{(i) Resultant Force}
@@ -10034,12 +10046,12 @@ A 600-N force applied at A. Determine: (a) moment of 600-N force about D, (b) sm
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/18.png}
+  \qpic{/18.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{(a) Moment of the $600\ \text{N}$ Force about $D$}\\[4pt]
@@ -10108,12 +10120,12 @@ Rod AB held by cord AC. Tension in cord\,$= 2000$\,N. Determine moment about B o
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/19.png}
+  \qpic{/19.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
   \textbf{Geometry:}
@@ -10185,7 +10197,7 @@ Internal spring AC has constant $K$, unstretched at $\theta = 50$\textdegree. (a
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/20.png}
+  \qpic{/20.png}
 \end{center}
 
 \item \label{qlabel:B1-Q46}
@@ -10193,12 +10205,12 @@ A 200-kg cylinder hung by cables AB and AC attached to top of vertical wall. Hor
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/56.png}
+  \qpic{/56.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Coordinate System}\\[4pt]
@@ -10292,12 +10304,12 @@ Collars A and B connected by a 250-mm wire; may slide on frictionless rods. Dete
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/48a.png}
+  \qpic{/48a.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Geometry and Coordinate System}\\[4pt]
@@ -10380,12 +10392,12 @@ A and B weigh 40\,kg and 30\,kg, resting on smooth planes, connected by a cord o
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/50.png}
+  \qpic{/50.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{Equilibrium Conditions}\\[4pt]
@@ -10448,12 +10460,12 @@ Tension in cable AB\,$= 570$\,N. Determine moment about each coordinate axis of 
 \yr{2003--04}
 
 \begin{center}
-  \includegraphics[height=0.25\textheight,width=0.75\textwidth, keepaspectratio]{/57.png}
+  \qpic{/57.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Coordinate System}\\[4pt]
@@ -10522,12 +10534,12 @@ Container of weight $W = 400$\,N supported by cables AB and AC at ring A. With $
 \yr{2003--04}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/58.png}
+  \qpic{/58.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD]
 
 \textbf{1. Coordinate System}\\[4pt]
@@ -10613,12 +10625,12 @@ Rod AB supported by pin and bracket at A, rests against frictionless peg at C. A
 \yr{2003--04}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/59.png}
+  \qpic{/59.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cD] 
 
 \textbf{1. Geometric Properties} \\
@@ -10754,13 +10766,13 @@ Determine the components of the reactions at A and B: (i) if the 100-lb load is 
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 \textbf{Free body: Entire frame}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/114a.jpeg}
+  \qpic[S]{/114a.jpeg}
 \end{center}
 
 \medskip
@@ -10786,7 +10798,7 @@ Analysis is valid for either part (a) or (b), since position of the
 
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/114b.jpeg}
+  \qpic[S]{/114b.jpeg}
 \end{center}
 
 \medskip
@@ -10815,7 +10827,7 @@ Thus,
 
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/114c.jpeg}
+  \qpic[S]{/114c.jpeg}
 \end{center}
 
 \medskip
@@ -10847,12 +10859,12 @@ A 3-ft-diameter pipe supported every 16\,ft by a frame. Combined weight of pipe 
 \yr{2023--24}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/115.jpeg}
+  \qpic{/115.jpeg}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 \textbf{Free body: 16-ft length of pipe:}
@@ -10862,8 +10874,8 @@ A 3-ft-diameter pipe supported every 16\,ft by a frame. Combined weight of pipe 
 \]
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.45\textwidth, keepaspectratio]{/115a.jpeg}
-  \includegraphics[height=0.2\textheight,width=0.45\textwidth, keepaspectratio]{/115b.jpeg}
+  \qpic[S]{/115a.jpeg}
+  \qpic[S]{/115b.jpeg}
 \end{center}
 \[
   \frac{B}{3} = \frac{D}{5} = \frac{8 \text{ kips}}{4}
@@ -10876,7 +10888,7 @@ A 3-ft-diameter pipe supported every 16\,ft by a frame. Combined weight of pipe 
 \textbf{\underline{Determination of $CB = CD$.}}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth, keepaspectratio]{/115c.jpeg}
+  \qpic[S]{/115c.jpeg}
 \end{center}
 
 We note that horizontal projection of $\overrightarrow{BO} + \overrightarrow{OD}$ =
@@ -10894,7 +10906,7 @@ Thus,
 \textbf{Free body: Member $ABC$:}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth, keepaspectratio]{/115d.jpeg}
+  \qpic[S]{/115d.jpeg}
 \end{center}
 \[
   (+)\;\sum M_A = 0\colon\quad C_x h - (6 \text{ kips})(h-3) = 0
@@ -10912,7 +10924,7 @@ For $h = 9$ ft,
 \textbf{Free body: Member $CDE$:}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth, keepaspectratio]{/115e.jpeg}
+  \qpic[S]{/115e.jpeg}
 \end{center}
 From above, we have
 \[
@@ -10947,18 +10959,18 @@ A stadium roof truss is loaded as shown. Determine the force in members AE, EF, 
 \yr{2023--24}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/118.png}
+  \qpic{/118.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 We pass a section through members $AE$, $EF$, and $FJ$, and use the free body shown.
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/118a.png}
+  \qpic[S]{/118a.png}
 \end{center}
 
 \[
@@ -11010,13 +11022,13 @@ A stadium roof truss is loaded as shown. Determine the force in members AB, AG, 
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 We pass a section through members $AB$, $AG$, and $FG$, and use the free body shown.
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/118b.png}
+  \qpic{/118b.png}
 \end{center}
 
 \[
@@ -11057,16 +11069,16 @@ Determine the force in members CE, EF, and FH for the truss. Also determine reac
 \yr{2021--22 , 2017--18}
 
 \begin{center}
-  \includegraphics[height=0.25\textheight,width=0.75\textwidth,keepaspectratio]{/34.png}
+  \qpic{/34.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
   \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/34b.png}
+  \qpic{/34b.png}
 \end{center}
 
 \textbf{Support Reactions}\\[4pt]
@@ -11199,12 +11211,12 @@ For the frame and loading, determine the components of all forces acting on memb
 \yr{2021--22}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/148a.png}
+  \qpic{/148a.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{External Reactions} (pin at $A$, roller at $E$):
 
@@ -11267,17 +11279,17 @@ Moment about $A$ ($\circlearrowleft\sum M_A = 0$):
 A pitched flat roof truss. Determine force in members EG, GH, and HJ. \mk{17}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/c.png}
+  \qpic{/c.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.4\textwidth,keepaspectratio]{/ca.png}
-    \includegraphics[height=0.2\textheight,width=0.4\textwidth,keepaspectratio]{/cb.png}
+  \qpic[S]{/ca.png}
+    \qpic[S]{/cb.png}
 \end{center}
  $A_y = 4\ \text{kN}\ (\uparrow)$,\quad
 $I_y = 4\ \text{kN}\ (\uparrow)$, \quad $A_x = 0$.
@@ -11370,18 +11382,18 @@ The negative sign indicates Compression:
 For the frame and loading, determine the components of forces acting on member DABC at B and D. \mk{18}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/d.jpeg}
+  \qpic{/d.jpeg}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 \textbf{Free body: Entire frame}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/d1.jpeg}
+  \qpic[S]{/d1.jpeg}
 \end{center}
 
 \[
@@ -11395,7 +11407,7 @@ For the frame and loading, determine the components of forces acting on member D
 \textbf{Free body: Member $BEH$}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/d2.jpeg}
+  \qpic[S]{/d2.jpeg}
 \end{center}
 
 \[
@@ -11409,7 +11421,7 @@ For the frame and loading, determine the components of forces acting on member D
 \textbf{Free body: Member $DABC$}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/d3.jpeg}
+  \qpic[S]{/d3.jpeg}
 \end{center}
 
 From above: \quad $B_x = 10.0\text{ kN}\rightarrow$
@@ -11440,7 +11452,7 @@ For the frame and loading, determine the components of all forces acting on memb
 \yr{2019--20}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/136.png}
+  \qpic[S]{/136.png}
 \end{center}
 
 \item \label{qlabel:B2-Q10}
@@ -11448,12 +11460,12 @@ Determine force in members CD, CJ, and GJ. State tension or compression. \mk{17}
 \yr{2018--19}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/85.png}
+  \qpic{/85.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{External Reactions} (roller at $A$, pin at $E$):
 
@@ -11532,12 +11544,12 @@ $GJ$ & $17.58$\,kN & Compression \\
 The frame supports a 400-kg load. Radius of pulley F\,$= 0.5$\,m. Neglect member weights. Compute all forces on each member. \mk{15}
 \yr{2016--17}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/x.png}
+  \qpic{/x.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Corrected Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Given:} $W = 400\times 9.81 = 3924$\,N. Radius of pulley $F = 0.5$\,m.
 
@@ -11615,12 +11627,12 @@ For the frame and loading, determine the components of all forces acting on memb
 \yr{2015--16}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/38.png}
+  \qpic{/38.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{External Reactions} (pin at $A$, roller at $E$):
 
@@ -11686,16 +11698,16 @@ Determine force in members CD and DF by method of sections. State tension or com
 
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/34.png}
+  \qpic[S]{/34.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/34a.png}
+  \qpic[S]{/34a.png}
 \end{center}
 
 \[
@@ -11736,12 +11748,12 @@ For the frame and loading, determine the reactions at C and D. \mk{15}
 \yr{2015--16}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/33.png}
+  \qpic{/33.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 Since $BD$ is a two-force member, the reaction at $D$ must pass through
@@ -11752,7 +11764,7 @@ points $B$ and $D$.
 
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/33a.png}
+  \qpic[S]{/33a.png}
 \end{center}
 
 \medskip
@@ -11774,7 +11786,7 @@ $150\text{-N}$ load intersect.
 \textbf{Force Triangle}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/33b.png}
+  \qpic[S]{/33b.png}
 \end{center}
 
 \medskip
@@ -11807,12 +11819,12 @@ Determine forces in members CF, CD, and GF of the truss. State tension or compre
 \yr{2014--15}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/104.png}
+  \qpic[S]{/104.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Corrected Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{External Reactions} (pin at $A$, roller at $E$, span $= 16$\,m):
 
@@ -11890,18 +11902,18 @@ Determine components of all forces acting on member ABD. \mk{20}
 \yr{2014--15, 2008--09}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/45.png}
+  \qpic{/45.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 \textit{Free body: Entire frame:}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/45a.png}
+  \qpic{/45a.png}
 \end{center}
 
 \[
@@ -11928,7 +11940,7 @@ Determine components of all forces acting on member ABD. \mk{20}
 We note that $BC$ is a two-force member and that $\mathbf{B}$ is directed along $BC$.
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/45b.png}
+  \qpic{/45b.png}
 \end{center}
 
 \[
@@ -11958,12 +11970,12 @@ Member ABC supported by pin bracket at B and inextensible cord over frictionless
 \yr{2013--14}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/79.png}
+  \qpic{/79.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Verified Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Given:} Load $= 75$\,N at $A$; frictionless pulley at $D$;
 pin support at $B$.
@@ -12007,18 +12019,18 @@ Using method of joints, determine force in each member of the truss. State tensi
 \yr{2013--14, 2008--09}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/44.jpeg}
+  \qpic{/44.jpeg}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 \textbf{Free body: Entire truss:}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/44a.jpeg}
+  \qpic{/44a.jpeg}
 \end{center}
 
 \[
@@ -12041,7 +12053,7 @@ Using method of joints, determine force in each member of the truss. State tensi
 \textbf{Free body: Joint $B$:}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/44b.jpeg}
+  \qpic{/44b.jpeg}
 \end{center}
 
 \[
@@ -12055,7 +12067,7 @@ Using method of joints, determine force in each member of the truss. State tensi
 \textbf{Free body: Joint $C$:}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/44c.jpeg}
+  \qpic{/44c.jpeg}
 \end{center}
 
 \[
@@ -12075,12 +12087,12 @@ Determine force in member BD and component of reaction at C. \mk{15}
 \yr{2013--14}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/81.png}
+  \qpic{/81.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Member BD} is a two-force member.
 Geometry: horizontal $= 240$\,mm, vertical $= 450$\,mm,
@@ -12137,18 +12149,18 @@ Determine force in members DE and DC for the inverted Howe roof truss. State ten
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/9.png}
+  \qpic{/9.png}
 \end{center}
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 \textbf{Free Body: Truss}\\[4pt]
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight, width=0.75\textwidth, keepaspectratio]{/9a.png}
+  \qpic{/9a.png}
 \end{center}
 
 $\sum F_x = 0$:
@@ -12178,7 +12190,7 @@ $\circlearrowleft\,\sum M_H = 0$:
 \textbf{Free Body: Joint $A$}\\[4pt]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight, width=0.75\textwidth, keepaspectratio]{/9b.png}
+  \qpic{/9b.png}
 \end{center}
 
 Using the Law of Sines at joint $A$ (with the 1200 lb resultant and angles $57.48^\circ$, $106.26^\circ$, $16.26^\circ$):
@@ -12200,7 +12212,7 @@ Using the Law of Sines at joint $A$ (with the 1200 lb resultant and angles $57.4
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight, width=0.75\textwidth, keepaspectratio]{/9c.png}
+  \qpic{/9c.png}
 \end{center}
 
 $\nearrow\,\sum F_y = 0$:
@@ -12226,7 +12238,7 @@ $\searrow\,\sum F_x = 0$:
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight, width=0.75\textwidth, keepaspectratio]{/9d.png}
+  \qpic{/9d.png}
 \end{center}
 
 $\uparrow\,\sum F_y = 0$:
@@ -12254,7 +12266,7 @@ $\leftarrow\,\sum F_x = 0$:
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight, width=0.75\textwidth, keepaspectratio]{/9e.png}
+  \qpic{/9e.png}
 \end{center}
 
 Using the Law of Sines at joint $E$ (angles $32.52^\circ$ and $73.74^\circ$):
@@ -12293,7 +12305,7 @@ For the frame and loading, determine components of all forces acting on member G
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/5.png}
+  \qpic{/5.png}
 \end{center}
 
 \item \label{qlabel:B2-Q21}
@@ -12301,12 +12313,12 @@ Find forces in members CD and DB by method of sections. State tension or compres
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/14.png}
+  \qpic{/14.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{External Reactions} (pin at $A$, roller at $H$):
 
@@ -12355,12 +12367,12 @@ Members ACE and BCD connected by pin at C and link DE. Determine force in link D
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/15.png}
+  \qpic{/15.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 \textit{Free body: Entire frame.}
@@ -12421,7 +12433,7 @@ A parallel chord Pratt truss is loaded. Determine force in members CE, DE, and D
 \yr{2010--11}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/68.png}
+  \qpic{/68.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
@@ -12513,18 +12525,18 @@ The pulley has radius 50\,mm. Determine components of reactions at B and E. \mk{
 \yr{2010--11}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/69.png}
+  \qpic{/69.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cE]
 
 \textit{Free body: Entire assembly:}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/69a.png}
+  \qpic{/69a.png}
 \end{center}
 
 \[
@@ -12548,7 +12560,7 @@ The pulley has radius 50\,mm. Determine components of reactions at B and E. \mk{
 \textit{Free body: Member ACE:}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/69b.png}
+  \qpic{/69b.png}
 \end{center}
 
 \[
@@ -12582,12 +12594,12 @@ A roof truss. Determine force in members FH, GH, and GI. \mk{25}
 \yr{2006--07}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/94.png}
+  \qpic{/94.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{External Reactions} (pin at $A$, roller at $L$, span $= 30$\,m):
 
@@ -12669,11 +12681,11 @@ Simplified model of winch and mast-crutch frame. Calculate forces at points A, B
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/95.png}
+  \qpic{/95.png}
 \end{center}
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Corrected Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Load at C:}
 \[
@@ -12760,12 +12772,12 @@ Determine force in members DG and FH of the truss. \mk{17}
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/21.png}
+  \qpic{/21.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{External Reactions} (pin at $A$, roller at $N$, span $= 30$\,m):
 
@@ -12829,12 +12841,12 @@ The cable is hoisting a 2000-kg mass W. Determine forces in AC and BD assuming c
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/49.png}
+  \qpic{/49.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Expanded Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Given:}
 Mass $W = 2000$\,kg $\implies$ Weight $W = 2000 \times 9.81 = 19620$\,N $= 19.62$\,kN.\\
@@ -12893,12 +12905,12 @@ Determine force in members AC and BE of the truss. \mk{18}
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/60.png}
+  \qpic{/60.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},colbacktitle=cE]
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{External Reaction at A:}
 
@@ -12967,12 +12979,12 @@ At the bottom of a loop in the vertical plane, an airplane has horizontal veloci
 \yr{2023--24}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/119.png}
+  \qpic{/119.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 \underline{Geometry.} The polar coordinates are
@@ -12986,7 +12998,7 @@ At the bottom of a loop in the vertical plane, an airplane has horizontal veloci
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/119a.png}
+  \qpic{/119a.png}
 \end{center}
 \[
   v = 315\ \text{mi/h} = 462\ \text{ft/s} \rightarrow
@@ -13008,7 +13020,7 @@ At the bottom of a loop in the vertical plane, an airplane has horizontal veloci
 \]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/119b.png}
+  \qpic{/119b.png}
 \end{center}
 
 \underline{Acceleration Analysis.}
@@ -13054,12 +13066,12 @@ Collar A starts from rest and moves upward with constant acceleration. After 8\,
 \yr{2023--24}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/120.png}
+  \qpic{/120.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 \textbf{1. Constraint Equation}
@@ -13125,16 +13137,16 @@ Position change of $B$ at $t=6$\,s & $18\text{ in.}\ \downarrow$ \\
 Coal discharged from tailgate A of dump truck with initial velocity $v_A = 2$\,m/s at 50\textdegree. Determine radius of curvature of trajectory: (i) at A, (ii) at 1\,m below A. \mk{15}
 \yr{2023--24}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/121.png}
+  \qpic{/121.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/121a.png}
+  \qpic{/121a.png}
 \end{center}
 
 \textbf{(a)} At Point $A$. \quad $a_A = g\downarrow = 9.81\ \text{m/s}^2\downarrow$
@@ -13150,7 +13162,7 @@ Sketch tangential and normal components of acceleration at $A$.
 \]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/121b.png}
+  \qpic{/121b.png}
 \end{center}
 
 \textbf{(b)} At Point $B$, 1 meter below Point $A$.
@@ -13196,12 +13208,12 @@ Collar A starts from rest at $t=0$, moves downward at 7\,in./s$^2$. Collar B mov
 \yr{2021--22}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/144.png}
+  \qpic{/144.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 From the diagram
@@ -13220,7 +13232,7 @@ and
 \end{equation}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.4\textwidth,keepaspectratio]{/144a.png}
+  \qpic[S]{/144a.png}
 \end{center}
 
 Given:
@@ -13306,16 +13318,16 @@ At $t = \dfrac{2}{3}$ s:
 Slider block B moves with constant acceleration; speed\,$= 150$\,mm/s. After block A moves 240\,mm right, velocity\,$= 60$\,mm/s. Determine: (i) accelerations of A and B, (ii) acceleration of cable portion D, (iii) velocity and position of B after 4\,s. \mk{17}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/e.png}
+  \qpic{/e.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/ea.png}
+  \qpic{/ea.png}
 \end{center}
 
 From the diagram
@@ -13396,12 +13408,12 @@ or
 Cars A and B travel at 40\,m/s and 30\,m/s. B increasing speed at 2\,m/s$^2$; A constant speed. Radius of curvature at B: $\rho = 200$\,m. Determine velocity and acceleration of B w.r.t.\ A. \mk{18}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/f.png}
+  \qpic{/f.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 \textbf{1. Relative Velocity ($\vec{v}_{B/A}$)}\\[4pt]
@@ -13492,7 +13504,7 @@ Car B travels along curved road at $x$\,m/s decelerating at $y$\,m/s$^2$. Car C 
 \yr{2019--20}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/137.png}
+  \qpic{/137.png}
 \end{center}
 
 
@@ -13507,16 +13519,16 @@ change in position of block A after 5 s.\mk{17}
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/86.png}
+  \qpic{/86.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/86a.png}
+  \qpic{/86a.png}
 \end{center}
 
 From the diagram
@@ -13587,12 +13599,12 @@ for the positions shown, (a) the velocity of B relative to A,
 \yr{2017--18}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/p.png}
+  \qpic{/p.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 First note $\quad v_A = 450\ \text{km/h} \quad v_B = 540\ \text{km/h} = 150\ \text{m/s}$
@@ -13605,7 +13617,7 @@ First note $\quad v_A = 450\ \text{km/h} \quad v_B = 540\ \text{km/h} = 150\ \te
 The graphical representation of this equation is then as shown.
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/pa.png}
+  \qpic{/pa.png}
 \end{center}
 
 We have
@@ -13671,16 +13683,16 @@ change in position of block D after 5 s.\mk{20}
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/y.png}
+  \qpic{/y.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/ya.png}
+  \qpic{/ya.png}
 \end{center}
 
 From the diagram
@@ -13754,18 +13766,18 @@ A 1-kg collar slides on a horizontal rod free to rotate about a vertical shaft. 
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/z.png}
+  \qpic{/z.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 First note \hfill $F_{sp} = k(r - r_A)$
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.50\textwidth,keepaspectratio]{/ZA.png}
+  \qpic{/ZA.png}
 \end{center}
 
 \textbf{(a)} \quad $F_\theta = 0$ and at $A$, \hfill $F_r = -F_{sp} = 0$
@@ -13815,12 +13827,12 @@ A golfer hits a ball at 50\,m/s at 25\textdegree\ above horizontal. Fairway slop
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/36.png}
+  \qpic{/36.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 \textbf{1. Motion Equations of the Ball}\\[4pt]
@@ -13888,16 +13900,16 @@ Block B starts from rest and moves downward with constant acceleration. After sl
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/106.png}
+  \qpic{/106.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
   \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/106a.png}
+  \qpic{/106a.png}
 \end{center}
 
 \textbf{1. Constraint Equation}\\[4pt]
@@ -13977,7 +13989,7 @@ Rod OA rotates about O in a horizontal plane. Motion of 0.5-lb collar B: $r = 10
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight ,width=0.75\textwidth,keepaspectratio]{/108.png}
+  \qpic{/108.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
@@ -14042,18 +14054,18 @@ Elevator moves downward at constant velocity 4\,m/s. Determine: (i) velocity of 
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/82.png}
+  \qpic{/82.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 Choose the positive direction downward.
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/82a.png}
+  \qpic{/82a.png}
 \end{center}
 
 \textbf{(a)} Velocity of cable $C$.
@@ -14104,12 +14116,12 @@ Airplane A flies horizontally with speed increasing at 6\,m/s$^2$. Airplane B ro
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/2.png}
+  \qpic{/2.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 \textbf{1. Relative Velocity ($\vec{v}_{B/A}$)}\\[4pt]
@@ -14208,12 +14220,12 @@ At $t=0$, wedge A starts moving right at 100\,mm/s$^2$ and block B starts moving
 \yr{2006--07}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/96.png}
+  \qpic{/96.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 \textbf{1. Kinematic Analysis}\\[4pt]
@@ -14300,12 +14312,12 @@ The 0.9-m arm OA rotates as $\theta = 0.15t^2$. Collar B slides along arm so tha
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/23.png}
+  \qpic{/23.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 \textbf{Modeling and Analysis:} Model the collar as a particle.
@@ -14375,12 +14387,12 @@ Assembly A has velocity 225\,mm/s and acceleration 375\,mm/s$^2$, both downward.
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/51.png}
+  \qpic{/51.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cF]
 
 \textbf{1. Constraint Equation}\\[4pt]
@@ -14482,18 +14494,18 @@ The roller-coaster track is in a vertical plane. Track between A and B is straig
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,,width=0.75\textwidth,keepaspectratio]{/145.png}
+  \qpic{/145.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 
   
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.55\textwidth,keepaspectratio]{/145a.png}
+  \qpic{/145a.png}
 \end{center}
 \textbf{(a)} \quad $+\uparrow\ \Sigma F_n = ma_n$: \quad $N - mg = m\dfrac{v^2}{\rho}$
 
@@ -14522,7 +14534,7 @@ Given data: \quad $\mu_k = 0.20$, $v = 72\ \text{km/h} = 20\ \text{m/s}$
 \medskip
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.55\textwidth,keepaspectratio]{/145b.png}
+  \qpic{/145b.png}
 \end{center}
 \textbf{(b)} \quad $a_n = 0$ \quad $+\uparrow\ \Sigma F_n = ma_n = 0$: \quad $N - mg = 0$
 
@@ -14542,7 +14554,7 @@ $\underleftarrow{+}\ \Sigma F_t = ma_t$: \quad $F = ma_t$
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.55\textwidth,keepaspectratio]{/145c.png}
+  \qpic{/145c.png}
 \end{center}
 \textbf{(c)} \quad $+\downarrow\ \Sigma F_n = ma_n$: \quad $mg - N = m\dfrac{v^2}{\rho}$
 
@@ -14573,18 +14585,18 @@ $\underleftarrow{+}\ \Sigma F_t = ma_t$: \quad $F = ma_t$
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/146.png}
+  \qpic{/146.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
   
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.4\textwidth,keepaspectratio]{/146a.png}
-  \includegraphics[height=0.3\textheight,width=0.4\textwidth,keepaspectratio]{/146b.png}
+  \qpic[S]{/146a.png}
+  \qpic[S]{/146b.png}
 \end{center}
 
 \textbf{1. Kinetic Data \& Equilibrium Check}\\[4pt]
@@ -14675,16 +14687,16 @@ From the vertical equation for block $B$:
 Block B of mass 10\,kg rests on upper surface of 22-kg wedge A. System released from rest. Neglecting friction, determine acceleration of B. \mk{18}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/g.png}
+  \qpic{/g.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/ga.png}
+  \qpic{/ga.png}
 \end{center}
 
 \textbf{(a)} \quad $+\nearrow\ \Sigma F_x = m_A a_A$: \quad $W_A\sin 30° + N_{AB}\cos 40° = m_A a_A$
@@ -14697,7 +14709,7 @@ or
 Now we note: $\mathbf{a}_B = \mathbf{a}_A + \mathbf{a}_{B/A}$, where $\mathbf{a}_{B/A}$ is directed along the top surface of $A$.
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/gb.png}
+  \qpic{/gb.png}
 \end{center}
 
 $B$: \quad $+\nearrow\ \Sigma F_y = m_B a_y$: \quad $N_{AB} - W_B\cos 20° = -m_B a_A\sin 50°$
@@ -14753,12 +14765,12 @@ or \hfill $\alpha = 74.4°$
 Arm rotating at $\dot{\theta} = 4$\,rad/s when $\ddot{\theta} = 3$\,rad/s$^2$ and $\theta = 180$\textdegree. Determine force arm must exert on 0.5-kg smooth cylinder confined to a slotted path in a horizontal plane. \mk{17}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/h.png}
+  \qpic{/h.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 \textbf{1. Kinematic Analysis} \quad Path: $r = \dfrac{2}{\theta}$\\[4pt]
@@ -14833,7 +14845,7 @@ Determine constant force F applied to cord to cause block A ($x$\,kg) to have sp
 \yr{2019--20}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/138.png}
+  \qpic{/138.png}
 \end{center}
 
 \item \label{qlabel:B4-Q8}
@@ -14842,12 +14854,12 @@ Two wires AC and BC tied at C to a sphere revolving at constant speed $v$ in a h
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/87.png}
+  \qpic{/87.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 From the solution of Problem 12.39, we find that both wires remain taut for
@@ -14918,12 +14930,12 @@ Combining the results obtained, we conclude that the range of allowable value is
 \yr{2017--18}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/q.png}
+  \qpic{/q.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 \textbf{1. System Parameters}\\[4pt]
@@ -15009,16 +15021,16 @@ Block A ($m = 40$\,kg), block B ($m = 8$\,kg), $\mu_s = 0.2$, $\mu_k = 0.15$. Wi
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/1.png}
+  \qpic{/1.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/1a.png}
+  \qpic{/1a.png}
 \end{center}
 
 \textbf{Kinematics Constraint} \\
@@ -15044,7 +15056,7 @@ Since $\mathbf{a}_B = \mathbf{a}_A + \mathbf{a}_{B/A}$, we can substitute $a_{B/
 First, we determine if the blocks will move for the given value of $P = 40\ \text{N}$. We seek the value of $P$ for impending motion of block A down the incline.
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/1b.png}
+  \qpic{/1b.png}
 \end{center}
 
 \textit{For Block B:}
@@ -15058,7 +15070,7 @@ At impending motion, the friction is:
 \]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/1c.png}
+  \qpic{/1c.png}
 \end{center}
 
 \begin{align*}
@@ -15091,7 +15103,7 @@ Since $P = 40\ \text{N} > -19.04\ \text{N}$, the blocks will indeed move.
 \textbf{Motion Analysis}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/1d.png}
+  \qpic{/1d.png}
 \end{center}
 
 \textbf{(a) Acceleration of Block B} \\
@@ -15109,7 +15121,7 @@ Solving for $T$:
 \end{align*}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/1e.png}
+  \qpic{/1e.png}
 \end{center}
 
 \textit{For Block A (Sliding):}
@@ -15154,12 +15166,12 @@ $m_A = 5$\,kg, $m_B = 10$\,kg, $m_C = 10$\,kg, $\mu_s = 0.24$, $\mu_k = 0.20$. D
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/37.png}
+  \qpic{/37.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 \textbf{1. System Parameters and Constraint}\\[4pt]
@@ -15241,12 +15253,12 @@ Two blocks initially at rest. Neglecting pulley masses and friction, determine: 
 \yr{2012--13, 2005--06}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{4.png}
+  \qpic{4.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 \textbf{1. Kinematic Constraint}\\[4pt]
@@ -15345,18 +15357,18 @@ Using the corrected direction for Block $A$ (moving up):
 \yr{2010--11}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/72.png}
+  \qpic{/72.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.4\textwidth,keepaspectratio]{/72a.png}
-    \includegraphics[height=0.3\textheight,width=0.4\textwidth,keepaspectratio]{/72b.png}
+  \qpic[S]{/72a.png}
+    \qpic[S]{/72b.png}
 \end{center}
 
 \textbf{1. Kinematics}\\[4pt]
@@ -15431,12 +15443,12 @@ Two blocks originally at rest. $m_A = 50$\,kg, $m_B = 100$\,kg, $\mu_s = 0.25$, 
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/97.png}
+  \qpic{/97.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 \textbf{1. Constraint Equation}\\[4pt]
@@ -15531,12 +15543,12 @@ Single wire ACB passes through ring at C attached to sphere revolving at constan
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/98.png}
+  \qpic{/98.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 \textbf{1. System Parameters}\\[4pt]
@@ -15584,13 +15596,13 @@ Block A ($m = 25$\,kg), block B ($m = 15$\,kg), $\mu_s = 0.20$, $\mu_k = 0.15$, 
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/52.png}
+  \qpic{/52.png}
 \end{center}
 
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 \textbf{Kinematics Constraint} \\
@@ -15689,12 +15701,12 @@ Substitute the calculated value of $a$ back into Eq. (2):
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/64.png}
+  \qpic{/64.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cG]
 
 \textbf{1. Kinematic Constraints}\\[4pt]
@@ -15763,13 +15775,13 @@ Collar B moves downward to the left at constant velocity 1.6\,m/s. At $\theta = 
 \yr{2023--24}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/122.png}
+  \qpic{/122.png}
 \end{center}
 
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cH]
 
 \textbf{Given:} $L_{AB} = 0.5$\,m,\quad $\theta = 40\textdegree$ (rod with vertical),\quad
@@ -15853,7 +15865,7 @@ Collar B moves downward to the left at constant velocity 1.6\,m/s. At $\theta = 
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cH]
 
 \textbf{Given:} $L_{AB} = 0.5$\,m,\quad $\theta = 25\textdegree$ (rod with vertical),\quad
@@ -15937,13 +15949,13 @@ Crank AB clockwise at 1000\,rpm, $l = 160$\,mm, $b = 60$\,mm. At $\theta = 60$\t
 \yr{2018--19}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/88.png}
+  \qpic{/88.png}
 \end{center}
 
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cH]
 
 \[
@@ -15960,7 +15972,7 @@ Crank AB clockwise at 1000\,rpm, $l = 160$\,mm, $b = 60$\,mm. At $\theta = 60$\t
 \textit{Geometry.}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/88a.png}
+  \qpic{/88a.png}
 \end{center}
 \[
   l\sin\beta = r\sin\theta
@@ -15980,7 +15992,7 @@ Crank AB clockwise at 1000\,rpm, $l = 160$\,mm, $b = 60$\,mm. At $\theta = 60$\t
 \]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/88b.png}
+  \qpic{/88b.png}
 \end{center}
 
 \underline{Law of sines.}
@@ -16008,12 +16020,12 @@ A plastic film moves over two drums. During 4\,s, film speed increases uniformly
 \yr{2015--16}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/35.png}
+  \qpic{/35.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cH]
 
 \textbf{1. Linear Acceleration of the Film}\\[4pt]
@@ -16064,12 +16076,12 @@ Double gear rolls on stationary left rack R. Right rack has constant velocity 2\
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/107.png}
+  \qpic{/107.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cH]
 
 Since the rack $R$ is stationary, Point $C$ is the instantaneous center of the double gear.
@@ -16079,7 +16091,7 @@ Given: $\quad v_B = 2\ \text{ft/s}\uparrow = 24\ \text{in./s}\uparrow$
 Make a diagram showing the locations of Points $A$, $B$, $C$, and $D$ on the double gear.
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/107a.png}
+  \qpic{/107a.png}
 \end{center}
 
 \[
@@ -16124,16 +16136,16 @@ Crank AB rotates at 900\,rpm clockwise about Point $A$. Determine acceleration o
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/83.png}
+  \qpic{/83.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cH]
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/83a.png}
+  \qpic{/83a.png}
 \end{center}
 
 \underline{Law of sines.}
@@ -16212,7 +16224,7 @@ In an engine system, crank AB rotates clockwise at 2000\,rpm. Determine: (i) ang
 \yr{2012--13}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/3.png}
+  \qpic{/3.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
@@ -16221,7 +16233,7 @@ In an engine system, crank AB rotates clockwise at 2000\,rpm. Determine: (i) ang
 
 
   \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/3a.png}
+  \qpic{/3a.png}
 \end{center}
 
 \textbf{Step 1 --- Angular velocity of crank $AB$:}
@@ -16252,7 +16264,7 @@ In an engine system, crank AB rotates clockwise at 2000\,rpm. Determine: (i) ang
 \textbf{Step 4 --- Velocity equation for general plane motion of $BD$:}
 
   \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/3b.png}
+  \qpic{/3b.png}
 \end{center}
 \[
   \mathbf{v}_D = \mathbf{v}_B + \mathbf{v}_{D/B}
@@ -16264,7 +16276,7 @@ $\mathbf{v}_{D/B} \perp BD$, i.e.\ at $76.05^\circ$ from horizontal.
 \textbf{Step 5 --- Vector triangle} (sine rule):
 
   \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/3c.png}
+  \qpic{/3c.png}
 \end{center}
 \[
   \frac{v_D}{\sin 53.95^\circ}
@@ -16294,7 +16306,7 @@ Bar AB has constant angular velocity 5\,rad/s counter-clockwise. Determine angul
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/17.png}
+  \qpic{/17.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
@@ -16361,7 +16373,7 @@ Bar AB has angular velocity 4\,rad/s clockwise. Determine angular velocities of 
 \yr{2010--11} \variant{B5-Q7 same linkage, different $\omega$}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/73.png}
+  \qpic{/73.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
@@ -16370,7 +16382,7 @@ Bar AB has angular velocity 4\,rad/s clockwise. Determine angular velocities of 
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/73a.png}
+  \qpic{/73a.png}
 \end{center}
 
 \textbf{Given:}
@@ -16441,12 +16453,12 @@ A pulley starts from rest at $t=0$, accelerated at 2.4\,rad/s$^2$ clockwise. At 
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/70.png}
+  \qpic{/70.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cH]
 
 \textbf{1. Pulley Angular Motion}\\[4pt]
@@ -16506,7 +16518,7 @@ Find angular velocity of arm DC if limb AB rotates at 2000\,rpm counter-clockwis
 \yr{2008--09}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/46.png}
+  \qpic{/46.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
@@ -16568,7 +16580,7 @@ Crank AB at 200\,rpm counter-clockwise. Determine angular velocity of rod BD and
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/99.png}
+  \qpic{/99.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
@@ -16635,7 +16647,7 @@ Engine: $l = 200$\,mm, $b = 50$\,mm, crank AB at 2000\,rpm clockwise. At $\theta
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/24.png}
+  \qpic{/24.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
@@ -16706,7 +16718,7 @@ Link AB rotates at 3\,rad/s clockwise. Determine angular velocities of links BC 
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/25.png}
+  \qpic{/25.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
@@ -16781,7 +16793,7 @@ Collar A moves right at constant velocity 900\,mm/s. At $\theta = 30$\textdegree
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight ,width=0.75\textwidth, keepaspectratio]{/53.png}
+  \qpic{/53.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
@@ -16845,7 +16857,7 @@ Derive expression for angular acceleration of rod AB in terms of $v_A$, $\theta$
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/54.png}
+  \qpic{/54.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
@@ -16909,12 +16921,12 @@ Double pulley and two loads connected by inextensible cords. Load A: constant ac
 \yr{2003--04}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/62.png}
+  \qpic{/62.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cH]
 
 \textbf{1. Pulley Angular Motion}\\[4pt]
@@ -16982,12 +16994,12 @@ Velocity of collar D is 1.8\,m/s upward. Determine velocity of point A. \mk{17}
 \yr{2003--04}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/63.png}
+  \qpic{/63.png}
 \end{center}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cH]
 
 \textbf{1. Kinematic Analysis of Link BE}\\[4pt]
@@ -17237,7 +17249,7 @@ Grippers are end-effectors that allow the robot to grasp and manipulate objects.
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/gripper.png}
+  \qpic{/gripper.png}
 \end{center}
 
 \hrulefill
@@ -17476,7 +17488,7 @@ Anthropomorphic, SCARA.
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/scara.png}
+  \qpic{/scara.png}
 \end{center}
 
 
@@ -17844,7 +17856,7 @@ rotary joint (T — rotation about vertical axis) and two prismatic joints
 \emph{hollow cylinder} (annular cylinder) shape.
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/crobot.png}
+  \qpic{/crobot.png}
 \end{center}
 
 The cylindrical robot can rotate 360° about the vertical axis, extend the arm
@@ -18490,7 +18502,7 @@ n-axis, then 90\textdegree\ about y-axis.\\
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cB!4,colframe=cB,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Solution}},fonttitle=\bfseries\color{white},
+  title={\textbf{Answer}},fonttitle=\bfseries\color{white},
   colbacktitle=cB]
 
 \textbf{(i) Equation of Motion}
@@ -20039,7 +20051,7 @@ The robotic manipulator is a spherical robot (two revolute + one prismatic joint
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/26.png}
+  \qpic{/26.png}
 \end{center}
 
 % [Answer involves workspace sketch — see diagram in question paper]
@@ -20155,7 +20167,7 @@ Link 4: $0 \leq$ Rotation about O$''$Z$'' \leq 45$\textdegree. \mk{18}
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/55.png}
+  \qpic{/55.png}
 \end{center}
 % [Answer involves workspace sketch — see diagram in question paper]
 
@@ -20758,7 +20770,7 @@ with the given link restrictions. \mk{11}
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/65.png}
+  \qpic{/65.png}
 \end{center}
 
 % [Answer involves workspace sketch — see diagram in question paper]

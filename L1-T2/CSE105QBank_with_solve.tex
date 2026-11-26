@@ -259,6 +259,9 @@ rulecolor=\color{gray!60},
 \newcommand{\qbTotal}{\ifcsname qb@total\endcsname\qb@total\else ?\fi}
 \makeatother
 
+\input{NewStyle}
+\input{tikz-trees.tex}
+
 \begin{document}
 
 %% -- COVER -------------------------------------------------------------
@@ -5204,6 +5207,7 @@ pops from this chain in $O(1)$ instead of calling the OS allocator.
 \markboth{T5 --- Trees \& Tree Traversals}{}
 \section{T5 --- Trees \& Tree Traversals}
 \qbStart\label{sec:T5}
+\colorlet{treeacc}{cE}
 
 \begin{enumerate}
 \item Analyze the maximum and minimum number of nodes in a binary tree of height $h$. \mk{10}
@@ -5243,7 +5247,7 @@ nodes, giving
 
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=11mm,
   level 1/.style={sibling distance=22mm},
   level 2/.style={sibling distance=11mm}
@@ -5254,7 +5258,7 @@ nodes, giving
 \end{tikzpicture}
 \hspace{2cm}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=11mm,
   level 1/.style={sibling distance=14mm}
 ]
@@ -5458,7 +5462,7 @@ Working through the tour step by step to build the tree:
 
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=40mm},
   level 2/.style={sibling distance=22mm},
@@ -5503,7 +5507,7 @@ Working through the tour step by step to build the tree:
 \yr{CSE 203 | 2015--16}
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle, draw, minimum size=8mm, font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=13mm,
   level 1/.style={sibling distance=47mm},
   level 2/.style={sibling distance=22mm},
@@ -5704,7 +5708,7 @@ exactly 2 children (no node has exactly 1 child).
 \textbf{Tree:}
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=36mm},
   level 2/.style={sibling distance=20mm},
@@ -5751,7 +5755,7 @@ tree is a \textbf{right-skewed chain}.
 
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=14mm}
 ]
@@ -5906,7 +5910,7 @@ Step & Root & Left inorder / Right inorder \\
 
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=52mm},
   level 2/.style={sibling distance=26mm},
@@ -5942,36 +5946,30 @@ Step & Root & Left inorder / Right inorder \\
 
 \begin{center}
 \small
-\begin{tikzpicture}[
-  node/.style={draw,minimum width=2.2cm,minimum height=0.6cm,font=\ttfamily\small},
-  ptr/.style={->,>=latex,thick},
-  null/.style={font=\ttfamily\small,color=gray}
-]
-% Root
-\node[node] (c) at (5,0) {left | \textbf{c} | right};
-% Level 1
-\node[node] (f) at (1,-1.5) {left | \textbf{f} | right};
-\node[node] (a) at (9,-1.5) {NULL | \textbf{a} | right};
-% Level 2
-\node[node] (i) at (-1,-3) {NULL|\textbf{i}|NULL};
-\node[node] (d) at (3,-3) {NULL|\textbf{d}|right};
-\node[node] (b) at (9,-3) {NULL|\textbf{b}|right};
-% Level 3
-\node[node] (g) at (3,-4.5) {left|\textbf{g}|NULL};
-\node[node] (e) at (9,-4.5) {left|\textbf{e}|NULL};
-% Level 4
-\node[node] (j) at (3,-6) {NULL|\textbf{j}|NULL};
-\node[node] (h) at (9,-6) {left|\textbf{h}|right};
-% Level 5
-\node[node] (k) at (7.5,-7.5) {NULL|\textbf{k}|NULL};
-\node[node] (m) at (10.5,-7.5) {NULL|\textbf{m}|NULL};
-
-\draw[ptr] (c) -- (f); \draw[ptr] (c) -- (a);
-\draw[ptr] (f) -- (i); \draw[ptr] (f) -- (d);
-\draw[ptr] (a) -- (b);
-\draw[ptr] (d) -- (g); \draw[ptr] (g) -- (j);
-\draw[ptr] (b) -- (e); \draw[ptr] (e) -- (h);
-\draw[ptr] (h) -- (k); \draw[ptr] (h) -- (m);
+\begin{tikzpicture}[x=0.88cm]
+\node[rec] (c) at (5,0)      {left\nodepart{second}c\nodepart{third}right};
+\node[rec] (f) at (1,-1.5)   {left\nodepart{second}f\nodepart{third}right};
+\node[rec] (a) at (9,-1.5)   {$\emptyset$\nodepart{second}a\nodepart{third}right};
+\node[rec] (i) at (-1,-3)    {$\emptyset$\nodepart{second}i\nodepart{third}$\emptyset$};
+\node[rec] (d) at (3,-3)     {$\emptyset$\nodepart{second}d\nodepart{third}right};
+\node[rec] (b) at (9,-3)     {$\emptyset$\nodepart{second}b\nodepart{third}right};
+\node[rec] (g) at (3,-4.5)   {left\nodepart{second}g\nodepart{third}$\emptyset$};
+\node[rec] (e) at (9,-4.5)   {left\nodepart{second}e\nodepart{third}$\emptyset$};
+\node[rec] (j) at (3,-6)     {$\emptyset$\nodepart{second}j\nodepart{third}$\emptyset$};
+\node[rec] (h) at (9,-6)     {left\nodepart{second}h\nodepart{third}right};
+\node[rec] (k) at (7.5,-7.5) {$\emptyset$\nodepart{second}k\nodepart{third}$\emptyset$};
+\node[rec] (m) at (10.5,-7.5){$\emptyset$\nodepart{second}m\nodepart{third}$\emptyset$};
+\draw[ptr] ([xshift=-8.5mm]c.south) -- (f.north);
+\draw[ptr] ([xshift= 8.5mm]c.south) -- (a.north);
+\draw[ptr] ([xshift=-8.5mm]f.south) -- (i.north);
+\draw[ptr] ([xshift= 8.5mm]f.south) -- (d.north);
+\draw[ptr] ([xshift= 8.5mm]a.south) to[out=-90,in=90] ([xshift=3mm]b.north);
+\draw[ptr] ([xshift= 8.5mm]d.south) to[out=-90,in=90] ([xshift=3mm]g.north);
+\draw[ptr] ([xshift=-8.5mm]g.south) to[out=-90,in=90] ([xshift=-3mm]j.north);
+\draw[ptr] ([xshift= 8.5mm]b.south) to[out=-90,in=90] ([xshift=3mm]e.north);
+\draw[ptr] ([xshift=-8.5mm]e.south) to[out=-90,in=90] ([xshift=-3mm]h.north);
+\draw[ptr] ([xshift=-8.5mm]h.south) -- (k.north);
+\draw[ptr] ([xshift= 8.5mm]h.south) -- (m.north);
 \end{tikzpicture}
 \end{center}
 
@@ -5992,6 +5990,7 @@ NULL pointers not drawn as arrows (indicated by NULL in node).
 \markboth{T6 --- Heaps \& Binary Search Trees}{}
 \section{T6 --- Heaps \& Binary Search Trees}
 \qbStart\label{sec:T6}
+\colorlet{treeacc}{cF}
 
 \begin{enumerate}
 \item Show the binary search tree (BST) that results from inserting the values 15, 20, 25, 18, 16, 5, and 7 (in that order). Write the enumerations of the tree that result from pre-order, in-order, and post-order traversal of the tree. Write a recursive algorithm that takes as input the pointer to the root of a BST and a value $X$, and returns \texttt{true} if the value $X$ appears in the tree and \texttt{false} otherwise. Modify the algorithm if the tree is a generalized binary tree. In both cases, analyze the time complexity of your algorithms. \mk{25}
@@ -6013,7 +6012,7 @@ Insert $15$: root. Insert $20$: $20>15$, goes right of 15. Insert $25$: $25>15$,
 
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=8mm,font=\small\bfseries},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=40mm},
   level 2/.style={sibling distance=20mm},
@@ -6291,14 +6290,10 @@ array-represented heaps.
 
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={
-    circle, draw, minimum size=1cm,
-    font=\bfseries, inner sep=2pt
-  },
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level 1/.style={sibling distance=5cm},
   level 2/.style={sibling distance=2.5cm},
-  level 3/.style={sibling distance=1.4cm},
-  edge from parent/.style={draw, -}
+  level 3/.style={sibling distance=1.4cm}
 ]
 
 \node {3}
@@ -6449,7 +6444,7 @@ Root is 15. The longest path is $15 \rightarrow 5 \rightarrow 8 \rightarrow 7$ (
 Height $= 3$.
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=8mm,inner sep=0pt,font=\small\bfseries},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=30mm},
   level 2/.style={sibling distance=20mm},
@@ -6475,7 +6470,7 @@ Root is 12. The longest path reaches level 2 (e.g., $12 \rightarrow 7 \rightarro
 Height $= 2$. \checkmark
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=8mm,inner sep=0pt,font=\small\bfseries},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=30mm},
   level 2/.style={sibling distance=15mm}]
@@ -6500,7 +6495,7 @@ Root is 8. The longest path is $8 \rightarrow 27 \rightarrow 15 \rightarrow 12$.
 Height $= 3$.
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=8mm,inner sep=0pt,font=\small\bfseries},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=30mm},
   level 2/.style={sibling distance=15mm},
@@ -6529,7 +6524,7 @@ Root is 7. The longest path is $7 \rightarrow 12 \rightarrow 15 \rightarrow 27$.
 Height $= 3$.
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=8mm,inner sep=0pt,font=\small\bfseries},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=30mm},
   level 2/.style={sibling distance=20mm},
@@ -6694,7 +6689,7 @@ The in-order successor $S$ is the \emph{smallest} value greater than $N$. Replac
 
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=8mm,font=\small\bfseries},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=35mm},
   level 2/.style={sibling distance=18mm}]
@@ -6718,7 +6713,7 @@ The in-order successor $S$ is the \emph{smallest} value greater than $N$. Replac
 
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=8mm,font=\small\bfseries},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=35mm},
   level 2/.style={sibling distance=18mm}]
@@ -6956,7 +6951,7 @@ $O(m) + O(n) + O(m+n) + O(m+n) = O(m+n)$ \checkmark
 
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle, draw, minimum size=8mm, font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=13mm,
   level 1/.style={sibling distance=50mm},
   level 2/.style={sibling distance=25mm},
@@ -7004,7 +6999,7 @@ Array: \texttt{[8,10,11,12,18,19,25,21,17]}.
 
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=44mm},
   level 2/.style={sibling distance=22mm},
@@ -7387,7 +7382,7 @@ Extra Space: $O(n)$ for the temporary vector. \textbf{Total Time: $O(n \log n)$}
 
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle, draw, minimum size=8mm, font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=13mm,
   level 1/.style={sibling distance=50mm},
   level 2/.style={sibling distance=25mm},
@@ -7455,7 +7450,7 @@ Letter values for comparison: S=$19$, O=$15$, Q=$17$, R=$18$, X=$24$.
 \textbf{Final Max-Heap Tree:}
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle, draw, minimum size=7.5mm, inner sep=0pt, font=\small\bfseries},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=11mm,
   level 1/.style={sibling distance=56mm},
   level 2/.style={sibling distance=28mm},
@@ -7463,7 +7458,7 @@ Letter values for comparison: S=$19$, O=$15$, Q=$17$, R=$18$, X=$24$.
   level 4/.style={sibling distance=8mm}
 ]
 \node {X}
-  child { node[fill=green!20] {S}
+  child { node[hl] {S}
     child { node {R}
       child { node {Q}
         child { node {O} }
@@ -7785,7 +7780,7 @@ void inorder(treeNode* root){
 \textbf{BST for 43,34,48,59,65,73,88,81,92,79} (height = 7):
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=11mm,
   level 1/.style={sibling distance=44mm},
   level 2/.style={sibling distance=24mm},
@@ -7812,7 +7807,7 @@ void inorder(treeNode* root){
 \textbf{BST of height 3} (insert order: 65, 48, 81, 34, 59, 73, 88, 43, 79, 92):
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=50mm},
   level 2/.style={sibling distance=26mm},
@@ -8046,7 +8041,7 @@ void maxHeapInsert(int A[], int &n, int key) {      // O(log n)
 \textbf{BST after inserting 15, 8, 24, 12, 40, 18, 20, 23:}
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=36mm},
   level 2/.style={sibling distance=18mm},
@@ -8075,7 +8070,7 @@ After full LR rotation at 24: 20 becomes subroot; 18 is 20's left; 24 is 20's ri
 \textbf{Final AVL tree:}
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=12mm,
   level 1/.style={sibling distance=40mm},
   level 2/.style={sibling distance=20mm},
@@ -8114,7 +8109,7 @@ All balance factors $\in\{-1,0,+1\}$. \checkmark{}
 \textbf{(a) Original BST:}
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,inner sep=0pt,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=11mm,
   level 1/.style={sibling distance=48mm},
   level 2/.style={sibling distance=26mm},
@@ -8147,7 +8142,7 @@ All balance factors $\in\{-1,0,+1\}$. \checkmark{}
 \textit{1. Delete 47} (Case 1: Leaf node). Simply remove node 47.
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,inner sep=0pt,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=10mm,
   level 1/.style={sibling distance=40mm},
   level 2/.style={sibling distance=20mm},
@@ -8173,7 +8168,7 @@ All balance factors $\in\{-1,0,+1\}$. \checkmark{}
 \textit{2. Delete 110} (Case 2: Node with one child). Replace 110 with its left child 64.
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,inner sep=0pt,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=10mm,
   level 1/.style={sibling distance=40mm},
   level 2/.style={sibling distance=20mm},
@@ -8197,7 +8192,7 @@ All balance factors $\in\{-1,0,+1\}$. \checkmark{}
 \textit{3. Delete 50} (Case 3: Node with two children). Replace 50 with its inorder successor (which is 55). Then delete the original node 55. The right child of the new root 55 becomes 110.
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,inner sep=0pt,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=10mm,
   level 1/.style={sibling distance=40mm},
   level 2/.style={sibling distance=20mm},
@@ -8222,7 +8217,7 @@ All balance factors $\in\{-1,0,+1\}$. \checkmark{}
 \item Give the idea of a data structure that can be used to implement a general tree where nodes can have more than two children. Re-draw the following binary search tree using your proposed data structure:
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle, draw, minimum size=8mm, font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=13mm,
   level 1/.style={sibling distance=30mm},
   level 2/.style={sibling distance=18mm},
@@ -8273,7 +8268,7 @@ Treating the given binary search tree as a general tree, we apply the LCRS rules
 \vspace{1em}
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle, draw, minimum size=8mm, font=\small, thick},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   lc/.style={->, >=latex, solid, thick},
   rs/.style={->, >=latex, dashed, thick}
 ]
@@ -8293,8 +8288,8 @@ Treating the given binary search tree as a general tree, we apply the LCRS rules
 \draw[lc] (3)  -- node[left, font=\footnotesize] {lc} (4);
 
 % Legend
-\node[draw=none, rectangle, right, font=\small] at (4, -1.8) {Solid \quad \!\! = \texttt{leftChild}};
-\node[draw=none, rectangle, right, font=\small] at (4, -2.4) {Dashed = \texttt{rightSibling}};
+\node[draw=none, fill=none, rectangle, right, font=\small, text=black] at (4, -1.8) {Solid \quad \!\! = \texttt{leftChild}};
+\node[draw=none, fill=none, rectangle, right, font=\small, text=black] at (4, -2.4) {Dashed = \texttt{rightSibling}};
 \end{tikzpicture}
 \end{center}
 \end{tcolorbox}
@@ -8345,7 +8340,7 @@ idx 0 (14) & $14 < 26$. Swap $14 \leftrightarrow 26$. & [\textbf{26}, \textbf{14
 \textbf{Max-Heap Tree after Step (a):}
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=6mm,inner sep=1pt,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=10mm,
   level 1/.style={sibling distance=55mm},
   level 2/.style={sibling distance=26mm},
@@ -8380,7 +8375,7 @@ We insert $36$ at the very end of the array (index 14) and "bubble-up" to restor
 \textbf{Max-Heap Tree after Step (b):}
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=6mm,inner sep=1pt,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=10mm,
   level 1/.style={sibling distance=55mm},
   level 2/.style={sibling distance=26mm},
@@ -8633,7 +8628,7 @@ insert at the first \texttt{NULL} position.
 \textit{Example}: insert $\{5,3,7,1,4\}$:
 \begin{center}
 \begin{tikzpicture}[
-  every node/.style={circle,draw,minimum size=7mm,font=\small},
+  every node/.style={tn}, edge from parent/.style={tree edge},
   level distance=11mm,
   level 1/.style={sibling distance=24mm},
   level 2/.style={sibling distance=13mm}]

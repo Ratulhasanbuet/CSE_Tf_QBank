@@ -1,0 +1,24 @@
+%% ============ PROPOSED ANSWER / QUESTION STYLE (preamble-only, drop-in) ============
+% --- section colour: every \subtopic{cX}{..} sets \curcol, used by badges and headings ---
+\gdef\curcol{pblue}
+\let\qbOldSubtopic\subtopic
+\newcommand{\subtopic}[2]{\gdef\curcol{#1}\qbOldSubtopic{#1}{#2}}
+\linespread{1.07}
+\setlength{\parskip}{3pt}
+% --- question numbering: colored badge instead of bold "Q1." ---
+\setlist[enumerate,1]{label=\protect\qbadge{\arabic*},leftmargin=3.2em,itemsep=26pt,parsep=3pt,topsep=6pt}
+\newcommand{\qbadge}[1]{\tikz[baseline=(b.base)]\node[fill=\curcol,text=white,rounded corners=3pt,inner xsep=5pt,inner ysep=2.5pt,font=\small\bfseries](b){Q#1};}
+% --- meta line: marks pill (left) + exam tags (right), on its own line ---
+\renewcommand{\mk}[1]{\par\nopagebreak\vspace{5pt}\noindent%
+  \tikz[baseline=(c.base)]\node[fill=orange!14,draw=orange!70!black,line width=0.4pt,rounded corners=2pt,inner xsep=4pt,inner ysep=1.5pt,font=\footnotesize\bfseries,text=orange!55!black](c){#1 marks};}
+\renewcommand{\yr}[1]{\hfill{\footnotesize\color{dgray}\itshape #1}\par\vspace{7pt}}
+% --- answer box: tab-style title, left accent, soft shadow ---
+\tcbset{ansbox/.style={enlarge left by=-\leftmargin, width=\linewidth+\leftmargin,
+  attach boxed title to top left={xshift=12pt,yshift=-2.2mm},
+  boxed title style={arc=3pt,boxrule=0pt,top=1.5pt,bottom=1.5pt,left=7pt,right=7pt},
+  title after break={\textbf{Answer} \textit{(continued)}},
+  left=12pt,right=12pt,top=11pt,bottom=9pt,before skip=4pt,after skip=10pt,
+  drop fuzzy shadow=black!18}}
+% --- headings inside answers ---
+\titleformat{\subsection}[block]{\needspace{5\baselineskip}\normalsize\bfseries\color{black}}{}{0em}{\textcolor{\curcol}{\rule[-1.5pt]{3pt}{1.15em}}\;}[\vspace{-3pt}{\color{\curcol!25}\titlerule}]
+\titlespacing*{\subsection}{0pt}{16pt plus 3pt}{6pt}

@@ -1,0 +1,839 @@
+%% ═══════════════════════════════════════════════════════════════════════
+%%  diagrams.tex  —  figure library for the CHEM question bank
+%%  \input{diagrams} in the PREAMBLE (after xcolor / tcolorbox).
+%%  Every figure is a macro:  \figXxx   (place inside \begin{center}…)
+%%  All figures auto-shrink to \linewidth (adjustbox), so they are safe
+%%  on A3 or any other paper size.
+%% ═══════════════════════════════════════════════════════════════════════
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepackage{adjustbox}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,positioning,
+                shapes.geometric,backgrounds,patterns}
+
+%% ── palette ────────────────────────────────────────────────────────────
+\definecolor{dBlue}{RGB}{31,78,168}
+\definecolor{dGreen}{RGB}{20,128,74}
+\definecolor{dRed}{RGB}{192,40,40}
+\definecolor{dOrange}{RGB}{217,119,6}
+\definecolor{dPurple}{RGB}{109,40,217}
+\definecolor{dGray}{RGB}{90,98,110}
+\definecolor{wv400}{RGB}{130,0,190}
+\definecolor{wv440}{RGB}{40,50,255}
+\definecolor{wv490}{RGB}{0,200,230}
+\definecolor{wv530}{RGB}{50,200,50}
+\definecolor{wv580}{RGB}{245,230,0}
+\definecolor{wv620}{RGB}{255,130,0}
+\definecolor{wv700}{RGB}{210,0,0}
+\colorlet{PTs}{blue!20}
+\colorlet{PTp}{green!22}
+\colorlet{PTd}{orange!28}
+\colorlet{PTf}{violet!22}
+\colorlet{PTg}{gray!28}
+\colorlet{PTh}{cyan!18}
+
+%% ── shared pgfplots style ──────────────────────────────────────────────
+\pgfplotsset{qb/.style={
+  width=15cm,height=8.5cm,
+  axis lines=left,axis line style={thick,-{Stealth[length=2.4mm]}},
+  tick align=outside,tick style={thin,black},
+  tick label style={font=\footnotesize},label style={font=\small},
+  title style={font=\small\bfseries},
+  grid=major,grid style={gray!18,thin},
+  clip=false,every axis plot/.append style={thick},
+  legend style={draw=gray!50,fill=white,fill opacity=0.92,text opacity=1,
+                font=\footnotesize,rounded corners=2pt,cells={anchor=west}},
+  samples=400}}
+
+\tikzset{note/.style={font=\footnotesize,align=left,text=black!80},
+         arr/.style={-{Stealth[length=2.2mm]},thick}}
+
+%% ═══════════════════════════════════════════════════════════════════════
+%%  1.  RADIAL DISTRIBUTION FUNCTIONS  (hydrogenic, exact)
+%% ═══════════════════════════════════════════════════════════════════════
+%% 1s,2s,2p  +  zoom on penetration
+\newcommand{\figRDFthree}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+\begin{axis}[qb,name=A,xmin=0,xmax=20,domain=0:20,ymin=0,ymax=0.62,
+  xlabel={$r/a_0$},ylabel={$P(r)=r^{2}R_{nl}^{2}\;\;[a_0^{-1}]$},
+  title={Radial distribution functions},legend pos=north east]
+ \addplot[dBlue]{4*x^2*exp(-2*x)};                 \addlegendentry{$1s$ \; (0 radial nodes)}
+ \addplot[dGreen]{x^2*(2-x)^2*exp(-x)/8};          \addlegendentry{$2s$ \; (1 radial node)}
+ \addplot[dRed,dashed]{x^4*exp(-x)/24};            \addlegendentry{$2p$ \; (0 radial nodes)}
+ \addplot[only marks,mark=*,mark size=2.6pt,dGreen,fill=white,thick] coordinates{(2,0)};
+ \draw[arr,gray!70!black] (axis cs:7,0.36)
+   node[right,note]{radial node of $2s$\\ at $r=2a_0$} -- (axis cs:2.1,0.015);
+ \draw[densely dotted,dBlue] (axis cs:1,0) -- (axis cs:1,0.541)
+   node[above,font=\footnotesize,text=dBlue]{$r=a_0$};
+\end{axis}
+\begin{axis}[qb,at={(A.east)},anchor=west,xshift=2.6cm,
+  xmin=0,xmax=8,domain=0:8,ymin=0,ymax=0.22,
+  xlabel={$r/a_0$},ylabel={$P(r)\;\;[a_0^{-1}]$},
+  title={Zoom: $2s$ penetrates, $2p$ does not},legend pos=north east]
+ \addplot[draw=none,fill=dGreen!25,domain=0:2]{x^2*(2-x)^2*exp(-x)/8} \closedcycle;
+ \addplot[dGreen]{x^2*(2-x)^2*exp(-x)/8};          \addlegendentry{$2s$}
+ \addplot[dRed,dashed]{x^4*exp(-x)/24};            \addlegendentry{$2p$}
+ \addplot[only marks,mark=*,mark size=2.6pt,dGreen,fill=white,thick] coordinates{(2,0)};
+ \draw[arr,gray!70!black] (axis cs:0.3,0.205)
+   node[right,note]{inner lobe of $2s$ (penetration)} -- (axis cs:0.8,0.06);
+ \draw[arr,dRed!80!black] (axis cs:1.6,0.1) node[above,note]{$2p\to0$ at the\\ nucleus ($l=1$)} -- (axis cs:0.35,0.003);
+\end{axis}
+\end{tikzpicture}
+\end{adjustbox}}
+
+%% 2s (solid) vs 2p (dashed) – as asked by the exam question
+\newcommand{\figRDFtwo}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+\begin{axis}[qb,name=A,xmin=0,xmax=20,domain=0:20,ymin=0,ymax=0.25,
+  xlabel={$r/a_0$},ylabel={$P(r)=r^{2}R_{nl}^{2}\;\;[a_0^{-1}]$},
+  title={Radial probability: $2s$ (solid) vs $2p$ (dashed)},legend pos=north east]
+ \addplot[dBlue,very thick]{x^2*(2-x)^2*exp(-x)/8};      \addlegendentry{$2s$ (solid)}
+ \addplot[dRed,very thick,dashed]{x^4*exp(-x)/24};       \addlegendentry{$2p$ (dashed)}
+ \addplot[only marks,mark=*,mark size=2.8pt,fill=white,dBlue,thick] coordinates{(2,0)};
+ \draw[arr,black!70] (axis cs:6.5,0.215)
+   node[right,note]{radial node of $2s$ at $r=2a_0$} -- (axis cs:2.1,0.012);
+ \node[note,text=dRed!80!black] at (axis cs:12.5,0.12){$2p$: no radial node\\ (only an angular node)};
+\end{axis}
+\begin{axis}[qb,at={(A.east)},anchor=west,xshift=2.6cm,
+  xmin=0,xmax=4,domain=0:4,ymin=0,ymax=0.12,
+  xlabel={$r/a_0$},ylabel={$P(r)\;\;[a_0^{-1}]$},
+  title={Near the nucleus ($r<4a_0$)},legend pos=north west]
+ \addplot[draw=none,fill=dBlue!20,domain=0:2]{x^2*(2-x)^2*exp(-x)/8} \closedcycle;
+ \addplot[dBlue,very thick]{x^2*(2-x)^2*exp(-x)/8};      \addlegendentry{$2s$}
+ \addplot[dRed,very thick,dashed]{x^4*exp(-x)/24};       \addlegendentry{$2p$}
+ \addplot[only marks,mark=*,mark size=2.8pt,fill=white,dBlue,thick] coordinates{(2,0)};
+ \draw[arr,black!70] (axis cs:2.4,0.095) node[right,note]{radial node\\ $r=2a_0$} -- (axis cs:2.03,0.01);
+ \node[note,text=dBlue,align=center] at (axis cs:1,0.085){shaded: inner\\ lobe of $2s$};
+\end{axis}
+\end{tikzpicture}
+\end{adjustbox}}
+
+%% 3s, 3p, 4s : R(r) on top, P(r) below
+\newcommand{\figRDFwave}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+\begin{axis}[qb,name=T,height=7.6cm,width=19cm,xmin=0,xmax=36,domain=0:36,ymin=-0.08,ymax=0.42,
+  xticklabels={},ylabel={$R_{nl}(r)\;\;[a_0^{-3/2}]$},
+  title={Radial wave functions $R_{nl}(r)$ (sign changes at the radial nodes)},
+  legend pos=north east,legend columns=3]
+ \addplot[gray,thin,forget plot]{0};
+ \addplot[dBlue]{0.014256*(27-18*x+2*x^2)*exp(-x/3)};            \addlegendentry{$3s$ (2 nodes)}
+ \addplot[dRed,dashed]{0.12096*x*(1-x/6)*exp(-x/3)};             \addlegendentry{$3p$ (1 node)}
+ \addplot[dGreen,densely dotted,very thick]{0.25*(1-0.75*x+x^2/8-x^3/192)*exp(-x/4)};
+ \addlegendentry{$4s$ (3 nodes)}
+ \addplot[only marks,mark=*,mark size=2.4pt,fill=white,dBlue,forget plot]
+   coordinates{(1.90,0)(7.10,0)};
+ \addplot[only marks,mark=square*,mark size=2.4pt,fill=white,dRed,forget plot]
+   coordinates{(6,0)};
+ \addplot[only marks,mark=triangle*,mark size=3pt,fill=white,dGreen,forget plot]
+   coordinates{(1.87,0)(6.61,0)(15.52,0)};
+\end{axis}
+\begin{axis}[qb,name=B,at={(T.south west)},anchor=north west,yshift=-1.4cm,
+  height=7.6cm,width=19cm,xmin=0,xmax=36,domain=0:36,ymin=0,
+  xlabel={$r/a_0$},ylabel={$P(r)=r^{2}R_{nl}^{2}\;\;[a_0^{-1}]$},
+  title={Radial distribution functions $r^{2}R_{nl}^{2}$ ($n-l$ peaks each)}]
+ \addplot[dBlue]{x^2*(0.014256*(27-18*x+2*x^2))^2*exp(-2*x/3)};
+ \addplot[dRed,dashed]{x^2*(0.12096*x*(1-x/6))^2*exp(-2*x/3)};
+ \addplot[dGreen,densely dotted,very thick]{x^2*(0.25*(1-0.75*x+x^2/8-x^3/192))^2*exp(-x/2)};
+ \addplot[only marks,mark=*,mark size=2.4pt,fill=white,dBlue]
+   coordinates{(1.90,0)(7.10,0)};
+ \addplot[only marks,mark=square*,mark size=2.4pt,fill=white,dRed]
+   coordinates{(6,0)};
+ \addplot[only marks,mark=triangle*,mark size=3pt,fill=white,dGreen]
+   coordinates{(1.87,0)(6.61,0)(15.52,0)};
+ \node[note,align=right] at (axis cs:31,0.085)
+   {nodes ($r/a_0$):\\ $3s$: 1.90, 7.10\\ $3p$: 6.00\\ $4s$: 1.87, 6.61, 15.52};
+\end{axis}
+\end{tikzpicture}
+\end{adjustbox}}
+
+%% ═══════════════════════════════════════════════════════════════════════
+%%  2.  PHOTOELECTRIC EFFECT
+%% ═══════════════════════════════════════════════════════════════════════
+%% KE vs frequency (two metals – same slope h)
+\newcommand{\figPEgraph}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+\begin{axis}[qb,width=15cm,height=9.5cm,xmin=0,xmax=11,domain=0:11,ymin=-4.2,ymax=6.2,
+  axis x line=middle,axis y line=left,
+  xlabel={frequency $\nu$ (arbitrary units)},ylabel={$\mathrm{KE}_{\max}$ of ejected electrons},
+  xlabel style={at={(axis description cs:0.5,-0.04)},anchor=north},
+  xtick={3.5,5.5},xticklabels={$\nu_0$,$\nu_0'$},ytick={-3.15},yticklabels={$-\phi$},
+  title={Photoelectric effect: $\mathrm{KE}_{\max}=h\nu-\phi$}]
+ \fill[red!7] (axis cs:0,-4.2) rectangle (axis cs:3.5,6.2);
+ \node[note,text=dRed!80!black,align=center] at (axis cs:1.75,4.6){no emission\\ $\nu<\nu_0$};
+ \node[note,text=dGreen!70!black,align=center] at (axis cs:7.5,-2.2){emission\\ $\nu>\nu_0$};
+ \addplot[dGray,dashed,domain=0:3.5,thin]{0.9*(x-3.5)};
+ \addplot[dGreen,very thick,domain=3.5:10.2]{0.9*(x-3.5)};
+ \addplot[dBlue,very thick,domain=5.5:10.2]{0.9*(x-5.5)};
+ \addplot[dBlue,dashed,thin,domain=0:5.5]{0.9*(x-5.5)};
+ \addplot[only marks,mark=*,mark size=2.8pt,fill=dGreen,dGreen] coordinates{(3.5,0)};
+ \addplot[only marks,mark=*,mark size=2.8pt,fill=dBlue,dBlue] coordinates{(5.5,0)};
+ \addplot[only marks,mark=*,mark size=2.8pt,fill=dOrange,dOrange] coordinates{(0,-3.15)};
+ \draw[densely dotted,dOrange] (axis cs:0,-3.15)--(axis cs:3.5,-3.15);
+ %% slope triangle
+ \draw[gray!70!black,thick] (axis cs:4.5,0.9)--(axis cs:4.5,2.7)--(axis cs:6.5,2.7);
+ \node[note,anchor=south] at (axis cs:5.5,2.75){$\Delta\nu$};
+ \node[note,anchor=east] at (axis cs:4.45,1.8){$\Delta\mathrm{KE}$};
+ \node[note,fill=white,draw=gray!50,rounded corners=2pt,align=left,inner sep=4pt]
+   at (axis cs:1.9,1.5){slope $=\Delta\mathrm{KE}/\Delta\nu=h$\\[1pt]
+     $x$-intercept $=\nu_0=\phi/h$\\[1pt] $y$-intercept $=-\phi$};
+ \node[font=\footnotesize,text=dGreen!70!black,anchor=south east] at (axis cs:8.5,5.0){metal A};
+ \node[font=\footnotesize,text=dBlue,anchor=north east,align=right] at (axis cs:10.9,3.3){metal B\\ ($\phi_B>\phi_A$)};
+\end{axis}
+\end{tikzpicture}
+\end{adjustbox}}
+
+%% sub-threshold source
+\newcommand{\figPEsub}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+\begin{axis}[qb,width=15cm,height=8cm,xmin=0,xmax=11,domain=0:11,ymin=-0.8,ymax=5.5,
+  axis x line=middle,axis y line=left,
+  xlabel={frequency $\nu$},ylabel={$\mathrm{KE}_{\max}$},
+  xlabel style={at={(axis description cs:0.5,-0.03)},anchor=north},
+  xtick={3.5},xticklabels={$\nu_0$},ytick=\empty,
+  title={Light source below threshold ($\nu<\nu_0$)}]
+ \fill[red!7] (axis cs:0,-0.8) rectangle (axis cs:3.5,5.5);
+ \addplot[dGreen,dashed,thick,domain=3.5:10.3]{0.9*(x-3.5)};
+ \node[note,text=dGreen!70!black,anchor=west] at (axis cs:6.8,1.2){original graph\\ (reference)};
+ \addplot[dRed,line width=2.4pt,domain=0:3.5]{0};
+ \addplot[only marks,mark=*,mark size=2.8pt,fill=white,dGreen,thick] coordinates{(3.5,0)};
+ \draw[arr,dRed] (axis cs:1.3,2.2)--(axis cs:1.3,0.12);
+ \node[note,text=dRed!80!black,anchor=south,align=center] at (axis cs:1.3,2.3)
+   {source: $\nu_s<\nu_0$\\ $h\nu_s<\phi$};
+ \node[note,text=dRed!80!black,anchor=north,align=center] at (axis cs:1.5,-0.15)
+   {$\mathrm{KE}=0$: no electrons\\ ejected at any intensity};
+\end{axis}
+\end{tikzpicture}
+\end{adjustbox}}
+
+%% apparatus + energy diagram
+\newcommand{\figPEapparatus}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}[>=Stealth]
+ %% ---- left: physical picture
+ \fill[gray!25] (0,-1.4) rectangle (7,0);
+ \draw[thick] (0,0)--(7,0);
+ \foreach \i in {0.5,1.5,...,6.5}{\foreach \j in {-0.35,-0.95}{\fill[gray!55] (\i,\j) circle (0.12);}}
+ \node[font=\small] at (3.5,-1.7){metal surface};
+ \draw[dOrange,very thick,->,decorate,decoration={snake,amplitude=2.5pt,segment length=9pt,post length=2mm}]
+   (0.8,3.3)--(2.9,0.1);
+ \node[dOrange,font=\small,anchor=south] at (1.2,3.35){photon, $E=h\nu$};
+ \draw[dBlue,very thick,->] (3.0,0.1)--(5.4,2.8);
+ \node[dBlue,font=\small,anchor=west] at (5.5,2.8){$e^-$ ejected, $\mathrm{KE}=\tfrac12mv^2$};
+ \fill[dBlue] (3,0.1) circle (2.5pt);
+ %% ---- right: energy diagram
+ \begin{scope}[xshift=10.5cm]
+  \fill[gray!25] (0,-1.4) rectangle (4.5,1.2);
+  \node[font=\small] at (2.25,-0.1){filled electron levels};
+  \draw[thick] (0,1.2)--(4.5,1.2) node[right,font=\small]{Fermi level};
+  \draw[thick] (0,3.4)--(4.5,3.4) node[right,font=\small]{vacuum level};
+  \draw[<->,thick,dRed] (4.9,1.2)--(4.9,3.4) node[midway,right,font=\small]{$\phi=h\nu_0$};
+  \draw[->,thick,dOrange] (1.6,1.2)--(1.6,5.4); \node[dOrange,font=\small,anchor=west] at (1.7,4.6){$h\nu$};
+  \draw[<->,thick,dBlue] (3.2,3.4)--(3.2,5.4) node[midway,right,font=\small]{$\mathrm{KE}=h\nu-\phi$};
+  \draw[dashed,gray] (1.6,5.4)--(3.2,5.4);
+  \draw[->,thick] (-0.5,-1.4)--(-0.5,5.9) node[above,font=\small]{Energy};
+ \end{scope}
+ \node[font=\bfseries\small] at (3.5,4.3){Physical picture};
+ \node[font=\bfseries\small] at (13.0,5.9){Energy picture};
+\end{tikzpicture}
+\end{adjustbox}}
+
+%% ═══════════════════════════════════════════════════════════════════════
+%%  3.  BLACK-BODY  (Rayleigh–Jeans vs Planck, x = h\nu/kT)
+%% ═══════════════════════════════════════════════════════════════════════
+\newcommand{\figUVcat}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+\begin{axis}[qb,width=14cm,height=8.5cm,xmin=0,xmax=7,domain=0:7,ymin=0,ymax=2.2,
+  xlabel={frequency $\nu$\; (in units of $k_BT/h$)},
+  ylabel={spectral energy density $u(\nu,T)$ (scaled)},
+  xtick=\empty,ytick=\empty,
+  title={Black-body radiation: classical failure and Planck's solution},
+  legend pos=north east,legend style={font=\footnotesize}]
+ \addplot[dRed,dashed,domain=0:1.52]{x^2};
+ \addplot[dRed,dashed,domain=1.52:1.56,forget plot]{x^2};
+ \addlegendentry{Rayleigh--Jeans: $u\propto\nu^{2}$}
+ \addplot[dGreen,very thick,domain=0.001:7]{x^3/(exp(x)-1)};
+ \addlegendentry{Planck (= experiment)}
+ \draw[arr,dRed] (axis cs:1.5,2.05)--(axis cs:1.68,2.28);
+ \node[note,text=dRed!80!black,anchor=west] at (axis cs:1.75,2.1){$\to\infty$: ultraviolet catastrophe};
+ \draw[densely dotted,gray] (axis cs:2.82,0)--(axis cs:2.82,1.42);
+ \node[note,anchor=south] at (axis cs:2.82,1.44){$\nu_{\max}$};
+ \node[note,align=center,fill=white,draw=gray!50,rounded corners=2pt] at (axis cs:5.4,1.45)
+   {$h\nu\ll k_BT$: Planck $\to$ R--J\\ $h\nu\gg k_BT$: $u\to0$ (oscillators ``frozen out'')};
+\end{axis}
+\end{tikzpicture}
+\end{adjustbox}}
+
+%% ═══════════════════════════════════════════════════════════════════════
+%%  4.  ELECTROMAGNETIC SPECTRUM STRIP (log wavelength) with a marker
+%% ═══════════════════════════════════════════════════════════════════════
+\newcommand{\lgE}[2]{\pgfmathsetmacro{#2}{(ln(#1)/2.302585-2)*8.5}}
+\newcommand{\figEMmark}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+ \lgE{100}{\xa}\lgE{400}{\xb}\lgE{440}{\xc}\lgE{490}{\xd}\lgE{530}{\xe}
+ \lgE{580}{\xf}\lgE{620}{\xg}\lgE{700}{\xh}\lgE{2500}{\xi}\lgE{10000}{\xj}\lgE{2168}{\xk}
+ \fill[violet!10] (\xa,0) rectangle (\xb,1);
+ \shade[left color=wv400,right color=wv440] (\xb,0) rectangle (\xc,1);
+ \shade[left color=wv440,right color=wv490] (\xc,0) rectangle (\xd,1);
+ \shade[left color=wv490,right color=wv530] (\xd,0) rectangle (\xe,1);
+ \shade[left color=wv530,right color=wv580] (\xe,0) rectangle (\xf,1);
+ \shade[left color=wv580,right color=wv620] (\xf,0) rectangle (\xg,1);
+ \shade[left color=wv620,right color=wv700] (\xg,0) rectangle (\xh,1);
+ \fill[red!8] (\xh,0) rectangle (\xi,1);
+ \fill[red!16] (\xi,0) rectangle (\xj,1);
+ \draw[thick] (\xa,0) rectangle (\xj,1);
+ \foreach \p/\q in {\xb/\xh,\xh/\xi}{\draw[thick] (\p,0)--(\p,1);}
+ \draw[thick] (\xi,0)--(\xi,1);
+ \node[font=\small\bfseries] at ({(\xa+\xb)/2},0.5){UV};
+ \node[font=\small\bfseries,text=white] at ({(\xb+\xh)/2},0.5){visible};
+ \node[font=\small\bfseries] at ({(\xh+\xi)/2},0.5){near infrared};
+ \node[font=\small\bfseries] at ({(\xi+\xj)/2},0.5){mid infrared};
+ %% axis
+ \draw[thick,-{Stealth}] (\xa,0)--(\xj+0.6,0) node[right,font=\small]{$\lambda$};
+ \foreach \w/\l in {100/100,200/200,400/400,700/700,1000/1000,2000/2000,5000/5000,10000/10000}{
+   \lgE{\w}{\xx}\draw (\xx,0)--(\xx,-0.12) node[below,font=\scriptsize]{\l};}
+ \node[font=\scriptsize,anchor=north] at ({(\xa+\xj)/2},-0.75){wavelength (nm, logarithmic scale)};
+ %% marker
+ \draw[arr,dBlue,line width=1.3pt] (\xk,-1.9)--(\xk,-0.05);
+ \node[dBlue,font=\small,align=center,anchor=north] at (\xk,-1.9)
+   {$\lambda=2168$ nm ($2.17\;\mu$m)\\ \textbf{near-infrared}\\ (Brackett series, $4\leftrightarrow7$)};
+\end{tikzpicture}
+\end{adjustbox}}
+
+%% ═══════════════════════════════════════════════════════════════════════
+%%  5.  HYDROGEN: emission spectrum (true wavelengths) + energy levels
+%% ═══════════════════════════════════════════════════════════════════════
+\newcommand{\lgH}[2]{\pgfmathsetmacro{#2}{(ln(#1)/2.302585-1.9)*13}}
+\newcommand{\figHspectrum}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+ \definecolor{c656}{RGB}{225,30,30}\definecolor{c486}{RGB}{0,170,205}
+ \definecolor{c434}{RGB}{50,60,235}\definecolor{c410}{RGB}{130,30,200}
+ \lgH{85}{\xz}\lgH{400}{\xb}\lgH{440}{\xc}\lgH{490}{\xd}\lgH{530}{\xe}
+ \lgH{580}{\xf}\lgH{620}{\xg}\lgH{700}{\xh}\lgH{2000}{\xj}
+ \fill[violet!8] (\xz,0) rectangle (\xb,1.7);
+ \shade[left color=wv400,right color=wv440] (\xb,0) rectangle (\xc,1.7);
+ \shade[left color=wv440,right color=wv490] (\xc,0) rectangle (\xd,1.7);
+ \shade[left color=wv490,right color=wv530] (\xd,0) rectangle (\xe,1.7);
+ \shade[left color=wv530,right color=wv580] (\xe,0) rectangle (\xf,1.7);
+ \shade[left color=wv580,right color=wv620] (\xf,0) rectangle (\xg,1.7);
+ \shade[left color=wv620,right color=wv700] (\xg,0) rectangle (\xh,1.7);
+ \fill[red!8] (\xh,0) rectangle (\xj,1.7);
+ \fill[white,opacity=0.55] (\xb,0) rectangle (\xh,1.7);
+ \draw[thick] (\xz,0) rectangle (\xj,1.7);
+ %% lines
+ \foreach \w/\c in {121.6/violet!60!black,102.6/violet!60!black,97.3/violet!60!black,
+     95.0/violet!60!black,93.8/violet!60!black,91.2/violet!60!black,
+     656.3/c656,486.1/c486,434.0/c434,410.2/c410,
+     1875/red!45!black,1282/red!45!black,1094/red!45!black,1005/red!45!black}{
+   \lgH{\w}{\xx}\draw[\c,line width=1.6pt] (\xx,0)--(\xx,1.7);}
+ \foreach \w in {364.6,820}{\lgH{\w}{\xx}\draw[densely dashed,gray!70!black,thick] (\xx,-0.05)--(\xx,1.75);}
+ %% labels
+ \foreach \w/\t in {121.6/{121.6 (Ly$\alpha$)},102.6/{102.6 (Ly$\beta$)},91.2/{91.2 (limit)},
+     410.2/{410.2 (H$\delta$)},434.0/{434.0 (H$\gamma$)},486.1/{486.1 (H$\beta$)},656.3/{656.3 (H$\alpha$)},
+     1875/{1875 (Pa$\alpha$)},1282/{1282 (Pa$\beta$)},1094/{1094 (Pa$\gamma$)}}{
+   \lgH{\w}{\xx}\node[rotate=90,anchor=west,font=\scriptsize] at (\xx,1.85){\t};}
+ %% series brackets
+ \lgH{91.2}{\sa}\lgH{121.6}{\sb}\lgH{364.6}{\sc}\lgH{656.3}{\sd}\lgH{820}{\se}\lgH{1875}{\sf}
+ \draw[thick,decorate,decoration={brace,amplitude=4pt,mirror}] (\sa,-0.25)--(\sb,-0.25)
+   node[midway,below=5pt,font=\small\bfseries,text=violet!60!black]{Lyman (UV)};
+ \draw[thick,decorate,decoration={brace,amplitude=4pt,mirror}] (\sc,-0.25)--(\sd,-0.25)
+   node[midway,below=5pt,font=\small\bfseries,text=c656]{Balmer (visible)};
+ \draw[thick,decorate,decoration={brace,amplitude=4pt,mirror}] (\se,-0.25)--(\sf,-0.25)
+   node[midway,below=5pt,font=\small\bfseries,text=red!45!black]{Paschen (IR)};
+ \node[font=\scriptsize,anchor=north east] at (\xj,-1.65){wavelength in nm (logarithmic scale); dashed = series limits};
+\end{tikzpicture}
+\end{adjustbox}}
+
+\newcommand{\figHlevels}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}[yscale=0.9]
+ \foreach \n/\sh in {1/0,2/0,3/-0.15,4/-0.35,5/0,6/0.35}{
+   \pgfmathsetmacro{\E}{-13.6/(\n*\n)}
+   \draw[thick] (0,\E) -- (13,\E);
+   \draw[gray,thin] (0,\E)--(-0.2,{\E+\sh});
+   \node[left,font=\small,inner sep=1pt] at (-0.2,{\E+\sh}){$n=\n$};
+   \draw[gray,thin] (13,\E)--(13.2,{\E+\sh});
+   \node[right,font=\scriptsize,inner sep=1pt] at (13.2,{\E+\sh}){$\pgfmathprintnumber[fixed,precision=2]{\E}$ eV};}
+ \draw[thick,dashed] (0,0)--(13,0);
+ \draw[gray,thin] (0,0)--(-0.2,0.75); \node[left,font=\small,inner sep=1pt] at (-0.2,0.75){$n=\infty$};
+ \draw[gray,thin] (13,0)--(13.2,0.75); \node[right,font=\scriptsize,inner sep=1pt] at (13.2,0.75){$0$ eV};
+ \draw[->,thick] (-1.8,-13.6)--(-1.8,0.8) node[above,font=\small]{$E$};
+ %% Lyman
+ \foreach \n/\x in {2/1.0,3/1.8,4/2.6,5/3.4,6/4.2}{
+   \pgfmathsetmacro{\E}{-13.6/(\n*\n)}\draw[-{Stealth},thick,violet!60!black] (\x,\E)--(\x,-13.5);}
+ %% Balmer
+ \foreach \n/\x in {3/6.3,4/7.1,5/7.9,6/8.7}{
+   \pgfmathsetmacro{\E}{-13.6/(\n*\n)}\draw[-{Stealth},thick,dRed] (\x,\E)--(\x,-3.32);}
+ %% Paschen
+ \foreach \n/\x in {4/10.5,5/11.3,6/12.1}{
+   \pgfmathsetmacro{\E}{-13.6/(\n*\n)}\draw[-{Stealth},thick,dOrange!80!black] (\x,\E)--(\x,-1.45);}
+ \node[font=\small\bfseries,text=violet!60!black,align=center] at (2.6,-14.6){Lyman\\ UV ($n\to1$)};
+ \node[font=\small\bfseries,text=dRed,align=center] at (7.5,-4.6){Balmer\\ visible ($n\to2$)};
+ \node[font=\small\bfseries,text=dOrange!80!black,align=center] at (11.3,-2.7){Paschen\\ IR ($n\to3$)};
+\end{tikzpicture}
+\end{adjustbox}}
+
+%% ═══════════════════════════════════════════════════════════════════════
+%%  6.  PERIODIC TABLE  (real layout, all 118 symbols)
+%% ═══════════════════════════════════════════════════════════════════════
+\tikzset{PTcell/.style={draw=white,line width=0.6pt,minimum size=1cm,inner sep=0pt}}
+\newcommand{\PTc}[5]{%
+ \node[PTcell,fill=PT#5] at (#1,#2){};
+ \node[font=\bfseries\small,inner sep=0pt] at (#1,{#2-0.08}){#4};
+ \node[font=\fontsize{5}{5}\selectfont,anchor=north west,inner sep=1.2pt,text=black!60] at (#1-0.5,#2+0.5){#3};}
+\newcommand{\PTdraw}{%
+\PTc{0}{0}{1}{H}{h}
+\PTc{17}{0}{2}{He}{g}
+\PTc{0}{-1}{3}{Li}{s}
+\PTc{1}{-1}{4}{Be}{s}
+\PTc{12}{-1}{5}{B}{p}
+\PTc{13}{-1}{6}{C}{p}
+\PTc{14}{-1}{7}{N}{p}
+\PTc{15}{-1}{8}{O}{p}
+\PTc{16}{-1}{9}{F}{p}
+\PTc{17}{-1}{10}{Ne}{g}
+\PTc{0}{-2}{11}{Na}{s}
+\PTc{1}{-2}{12}{Mg}{s}
+\PTc{12}{-2}{13}{Al}{p}
+\PTc{13}{-2}{14}{Si}{p}
+\PTc{14}{-2}{15}{P}{p}
+\PTc{15}{-2}{16}{S}{p}
+\PTc{16}{-2}{17}{Cl}{p}
+\PTc{17}{-2}{18}{Ar}{g}
+\PTc{0}{-3}{19}{K}{s}
+\PTc{1}{-3}{20}{Ca}{s}
+\PTc{2}{-3}{21}{Sc}{d}
+\PTc{3}{-3}{22}{Ti}{d}
+\PTc{4}{-3}{23}{V}{d}
+\PTc{5}{-3}{24}{Cr}{d}
+\PTc{6}{-3}{25}{Mn}{d}
+\PTc{7}{-3}{26}{Fe}{d}
+\PTc{8}{-3}{27}{Co}{d}
+\PTc{9}{-3}{28}{Ni}{d}
+\PTc{10}{-3}{29}{Cu}{d}
+\PTc{11}{-3}{30}{Zn}{d}
+\PTc{12}{-3}{31}{Ga}{p}
+\PTc{13}{-3}{32}{Ge}{p}
+\PTc{14}{-3}{33}{As}{p}
+\PTc{15}{-3}{34}{Se}{p}
+\PTc{16}{-3}{35}{Br}{p}
+\PTc{17}{-3}{36}{Kr}{g}
+\PTc{0}{-4}{37}{Rb}{s}
+\PTc{1}{-4}{38}{Sr}{s}
+\PTc{2}{-4}{39}{Y}{d}
+\PTc{3}{-4}{40}{Zr}{d}
+\PTc{4}{-4}{41}{Nb}{d}
+\PTc{5}{-4}{42}{Mo}{d}
+\PTc{6}{-4}{43}{Tc}{d}
+\PTc{7}{-4}{44}{Ru}{d}
+\PTc{8}{-4}{45}{Rh}{d}
+\PTc{9}{-4}{46}{Pd}{d}
+\PTc{10}{-4}{47}{Ag}{d}
+\PTc{11}{-4}{48}{Cd}{d}
+\PTc{12}{-4}{49}{In}{p}
+\PTc{13}{-4}{50}{Sn}{p}
+\PTc{14}{-4}{51}{Sb}{p}
+\PTc{15}{-4}{52}{Te}{p}
+\PTc{16}{-4}{53}{I}{p}
+\PTc{17}{-4}{54}{Xe}{g}
+\PTc{0}{-5}{55}{Cs}{s}
+\PTc{1}{-5}{56}{Ba}{s}
+\PTc{2}{-5}{57}{La}{d}
+\PTc{3}{-5}{72}{Hf}{d}
+\PTc{4}{-5}{73}{Ta}{d}
+\PTc{5}{-5}{74}{W}{d}
+\PTc{6}{-5}{75}{Re}{d}
+\PTc{7}{-5}{76}{Os}{d}
+\PTc{8}{-5}{77}{Ir}{d}
+\PTc{9}{-5}{78}{Pt}{d}
+\PTc{10}{-5}{79}{Au}{d}
+\PTc{11}{-5}{80}{Hg}{d}
+\PTc{12}{-5}{81}{Tl}{p}
+\PTc{13}{-5}{82}{Pb}{p}
+\PTc{14}{-5}{83}{Bi}{p}
+\PTc{15}{-5}{84}{Po}{p}
+\PTc{16}{-5}{85}{At}{p}
+\PTc{17}{-5}{86}{Rn}{g}
+\PTc{0}{-6}{87}{Fr}{s}
+\PTc{1}{-6}{88}{Ra}{s}
+\PTc{2}{-6}{89}{Ac}{d}
+\PTc{3}{-6}{104}{Rf}{d}
+\PTc{4}{-6}{105}{Db}{d}
+\PTc{5}{-6}{106}{Sg}{d}
+\PTc{6}{-6}{107}{Bh}{d}
+\PTc{7}{-6}{108}{Hs}{d}
+\PTc{8}{-6}{109}{Mt}{d}
+\PTc{9}{-6}{110}{Ds}{d}
+\PTc{10}{-6}{111}{Rg}{d}
+\PTc{11}{-6}{112}{Cn}{d}
+\PTc{12}{-6}{113}{Nh}{p}
+\PTc{13}{-6}{114}{Fl}{p}
+\PTc{14}{-6}{115}{Mc}{p}
+\PTc{15}{-6}{116}{Lv}{p}
+\PTc{16}{-6}{117}{Ts}{p}
+\PTc{17}{-6}{118}{Og}{g}
+\PTc{3}{-7.4}{58}{Ce}{f}
+\PTc{4}{-7.4}{59}{Pr}{f}
+\PTc{5}{-7.4}{60}{Nd}{f}
+\PTc{6}{-7.4}{61}{Pm}{f}
+\PTc{7}{-7.4}{62}{Sm}{f}
+\PTc{8}{-7.4}{63}{Eu}{f}
+\PTc{9}{-7.4}{64}{Gd}{f}
+\PTc{10}{-7.4}{65}{Tb}{f}
+\PTc{11}{-7.4}{66}{Dy}{f}
+\PTc{12}{-7.4}{67}{Ho}{f}
+\PTc{13}{-7.4}{68}{Er}{f}
+\PTc{14}{-7.4}{69}{Tm}{f}
+\PTc{15}{-7.4}{70}{Yb}{f}
+\PTc{16}{-7.4}{71}{Lu}{f}
+\PTc{3}{-8.4}{90}{Th}{f}
+\PTc{4}{-8.4}{91}{Pa}{f}
+\PTc{5}{-8.4}{92}{U}{f}
+\PTc{6}{-8.4}{93}{Np}{f}
+\PTc{7}{-8.4}{94}{Pu}{f}
+\PTc{8}{-8.4}{95}{Am}{f}
+\PTc{9}{-8.4}{96}{Cm}{f}
+\PTc{10}{-8.4}{97}{Bk}{f}
+\PTc{11}{-8.4}{98}{Cf}{f}
+\PTc{12}{-8.4}{99}{Es}{f}
+\PTc{13}{-8.4}{100}{Fm}{f}
+\PTc{14}{-8.4}{101}{Md}{f}
+\PTc{15}{-8.4}{102}{No}{f}
+\PTc{16}{-8.4}{103}{Lr}{f}
+ \node[font=\scriptsize,text=black!60] at (2,-5){$\ast$};
+ \node[font=\scriptsize,text=black!60] at (2,-6){$\ast\ast$};
+ \node[font=\scriptsize,text=black!60,anchor=east] at (2.45,-7.4){$\ast$\ \,lanthanides};
+ \node[font=\scriptsize,text=black!60,anchor=east] at (2.45,-8.4){$\ast\ast$\ \,actinides};
+ \foreach \g in {1,...,18}{\node[font=\scriptsize,text=black!65] at ({\g-1},0.8){\g};}
+ \foreach \p in {1,...,7}{\node[font=\scriptsize,text=black!65] at (-0.95,{-(\p-1)}){\p};}
+ \node[font=\scriptsize\bfseries,text=black!65] at (-0.95,0.8){Gp};
+ \node[font=\scriptsize\bfseries,text=black!65,rotate=90] at (-1.5,-3){Period};
+}
+\newcommand{\PTlegend}[1]{%
+ \foreach \c/\t [count=\i from 0] in {PTs/{$s$-block},PTp/{$p$-block},PTd/{$d$-block},PTf/{$f$-block},PTg/{noble gases}}{
+   \fill[\c] ({#1+2.5*\i},0) rectangle ++(0.5,0.35);
+   \node[font=\scriptsize,anchor=west] at ({#1+2.5*\i+0.6},0.17){\t};}}
+
+%% groups: alkali metals, chalcogens, halogens
+\newcommand{\figPTgroups}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+ \PTdraw
+ %% highlight columns
+ \draw[dOrange,line width=2pt,fill=dOrange,fill opacity=0.18] (-0.5,-0.5) rectangle (0.5,-6.5);
+ \draw[dBlue,line width=2pt,fill=dBlue,fill opacity=0.18] (14.5,-0.5) rectangle (15.5,-6.5);
+ \draw[dGreen,line width=2pt,fill=dGreen,fill opacity=0.18] (15.5,-0.5) rectangle (16.5,-6.5);
+ \foreach \x/\c/\t in {0/dOrange/{alkali metals\\ (Group 1)},15/dBlue/{chalcogens\\ (Group 16)},16/dGreen/{halogens\\ (Group 17)}}{
+   \draw[\c,thick] (\x,1.25)--(\x,0.55);}
+ \node[dOrange,font=\small\bfseries,align=center,anchor=south] at (0,1.3){alkali metals\\ (Gp 1)};
+ \node[dBlue,font=\small\bfseries,align=center,anchor=south] at (14.4,1.3){chalcogens\\ (Gp 16)};
+ \node[dGreen,font=\small\bfseries,align=center,anchor=south] at (16.6,1.3){halogens\\ (Gp 17)};
+ \draw[dBlue,thick] (15,1.25)--(14.7,1.35); \draw[dGreen,thick] (16,1.25)--(16.3,1.35);
+ \node[font=\scriptsize,anchor=west,text=black!70] at (0.7,-0.4){(H is placed in Group 1 but is not an alkali metal)};
+ %% examples table
+ \node[draw=gray!60,rounded corners=3pt,fill=white,inner sep=5pt,font=\footnotesize,anchor=north west]
+   at (3.2,-0.7){\renewcommand{\arraystretch}{1.25}%
+   \begin{tabular}{@{}lll@{}}
+   \textcolor{dOrange}{\textbf{Alkali metals}} & Group 1 & Sodium (Na) \\
+   \textcolor{dBlue}{\textbf{Chalcogens}}      & Group 16 & Oxygen (O) \\
+   \textcolor{dGreen}{\textbf{Halogens}}       & Group 17 & Chlorine (Cl)
+   \end{tabular}};
+ \PTlegend{3}
+\end{tikzpicture}
+\end{adjustbox}}
+
+%% trends: \figPTtrends  (4 properties)  |  \figPTtrendsFive (adds oxide acidity)
+\newcommand{\PTtrends}[1]{%
+ \PTdraw
+ %% across period (horizontal)
+ \draw[arr,dBlue,line width=1.6pt] (-0.4,1.9)--(17.4,1.9)
+   node[midway,fill=white,font=\small\bfseries,inner sep=2pt]{Ionization energy increases};
+ \draw[arr,dGreen,line width=1.6pt] (-0.4,2.6)--(17.4,2.6)
+   node[midway,fill=white,font=\small\bfseries,inner sep=2pt]{Electron affinity (more negative) increases};
+ \ifnum#1=5
+ \draw[arr,dPurple,line width=1.6pt] (-0.4,3.3)--(17.4,3.3)
+   node[midway,fill=white,font=\small\bfseries,inner sep=2pt]{Acidity of oxides increases};
+ \fi
+ \draw[arr,dRed,line width=1.6pt] (17.4,-9.6)--(-0.4,-9.6)
+   node[midway,fill=white,font=\small\bfseries,inner sep=2pt]{Atomic size increases};
+ \draw[arr,dOrange,line width=1.6pt] (17.4,-10.3)--(-0.4,-10.3)
+   node[midway,fill=white,font=\small\bfseries,inner sep=2pt]{Metallic character increases};
+ %% down / up a group (vertical)
+ \draw[arr,dBlue,line width=1.6pt] (18.2,-6.4)--(18.2,0.4)
+   node[midway,fill=white,font=\small\bfseries,inner sep=2pt,rotate=90]{Ionization energy increases};
+ \draw[arr,dGreen,line width=1.6pt] (18.9,-6.4)--(18.9,0.4)
+   node[midway,fill=white,font=\small\bfseries,inner sep=2pt,rotate=90]{Electron affinity increases};
+ \ifnum#1=5
+ \draw[arr,dPurple,line width=1.6pt] (19.6,-6.4)--(19.6,0.4)
+   node[midway,fill=white,font=\small\bfseries,inner sep=2pt,rotate=90]{Acidity of oxides increases};
+ \fi
+ \draw[arr,dRed,line width=1.6pt] (-2.1,0.4)--(-2.1,-6.4)
+   node[midway,fill=white,font=\small\bfseries,inner sep=2pt,rotate=90]{Atomic size increases};
+ \draw[arr,dOrange,line width=1.6pt] (-2.9,0.4)--(-2.9,-6.4)
+   node[midway,fill=white,font=\small\bfseries,inner sep=2pt,rotate=90]{Metallic character increases};
+ %% corner summaries in the empty gap of the table
+ \node[draw=dBlue!60,fill=white,rounded corners=3pt,font=\footnotesize,align=left,inner sep=4pt,anchor=north west,text width=4.3cm]
+   at (2.0,-0.3){\textbf{Top right} (F, He):\\ smallest size, \emph{highest}\\ IE \& EA; non-metallic%
+   \ifnum#1=5\\ acidic oxides\fi};
+ \node[draw=dOrange!70,fill=white,rounded corners=3pt,font=\footnotesize,align=left,inner sep=4pt,anchor=north west,text width=4.3cm]
+   at (7.2,-0.3){\textbf{Bottom left} (Fr, Cs):\\ largest size, \emph{lowest} IE;\\ most metallic%
+   \ifnum#1=5\\ basic oxides\fi};
+ \PTlegend{3.5}
+}
+\newcommand{\figPTtrends}{%
+\begin{adjustbox}{max width=\linewidth,center}\begin{tikzpicture}\PTtrends{4}\end{tikzpicture}\end{adjustbox}}
+\newcommand{\figPTtrendsFive}{%
+\begin{adjustbox}{max width=\linewidth,center}\begin{tikzpicture}\PTtrends{5}\end{tikzpicture}\end{adjustbox}}
+
+%% ═══════════════════════════════════════════════════════════════════════
+%%  7.  QUANTUM NUMBERS, AUFBAU, PAULI, HUND, CARBON
+%% ═══════════════════════════════════════════════════════════════════════
+\newcommand{\figQNs}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+ \tikzset{qn/.style={draw=##1!60!black,fill=##1!8,rounded corners=5pt,thick,text width=5.4cm,
+          align=center,inner sep=7pt,minimum height=3.2cm}}
+ \node[qn=dOrange] (n) at (0,0){{\Large $\boldsymbol{n}$}\\[2pt]\textbf{principal}\\[2pt]
+   $1,2,3,\dots$\\[2pt]\small shell: \emph{energy and size}};
+ \node[qn=dGreen] (l) at (6.2,0){{\Large $\boldsymbol{l}$}\\[2pt]\textbf{azimuthal}\\[2pt]
+   $0,1,\dots,n-1$\\[2pt]\small subshell: \emph{shape}\\ {\footnotesize $0{=}s,\,1{=}p,\,2{=}d,\,3{=}f$}};
+ \node[qn=dRed] (m) at (12.4,0){{\Large $\boldsymbol{m_l}$}\\[2pt]\textbf{magnetic}\\[2pt]
+   $-l,\dots,0,\dots,+l$\\[2pt]\small orbital: \emph{orientation}\\ {\footnotesize $(2l+1)$ orbitals}};
+ \node[qn=dPurple] (s) at (18.6,0){{\Large $\boldsymbol{m_s}$}\\[2pt]\textbf{spin}\\[2pt]
+   $+\tfrac12,\;-\tfrac12$\\[2pt]\small electron: \emph{spin direction}};
+ \node[draw=dBlue!70!black,fill=dBlue!8,rounded corners=5pt,thick,text width=20cm,align=center,inner sep=7pt]
+   (u) at (9.3,-3.6){\textbf{Each electron has a unique set $(n,\,l,\,m_l,\,m_s)$}\quad
+   --- Pauli exclusion principle};
+ \foreach \b in {n,l,m,s}{\draw[arr,gray!70!black] (\b.south)--(\b |- u.north);}
+ \draw[arr,gray!60,dashed] (n.east)--(l.west); \draw[arr,gray!60,dashed] (l.east)--(m.west);
+ \draw[arr,gray!60,dashed] (m.east)--(s.west);
+\end{tikzpicture}
+\end{adjustbox}}
+
+\newcommand{\obox}[4]{% x, y, up?, down?
+ \draw[thick,fill=white] (#1,#2) rectangle ++(1,1);
+ \ifnum#3=1\draw[-{Stealth[length=2.2mm]},thick,dBlue] (#1+0.3,#2+0.15)--(#1+0.3,#2+0.85);\fi
+ \ifnum#4=1\draw[-{Stealth[length=2.2mm]},thick,dRed] (#1+0.7,#2+0.85)--(#1+0.7,#2+0.15);\fi}
+
+\newcommand{\figMadelung}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+ \tikzset{sub/.style={draw=black!70,fill=white,rounded corners=3pt,thick,minimum width=1.3cm,minimum height=0.8cm,font=\bfseries}}
+ \foreach \n/\l/\lab in {1/0/1s,2/0/2s,3/0/3s,4/0/4s,5/0/5s,6/0/6s,7/0/7s,
+     2/1/2p,3/1/3p,4/1/4p,5/1/5p,6/1/6p,7/1/7p,
+     3/2/3d,4/2/4d,5/2/5d,6/2/6d, 4/3/4f,5/3/5f}{
+   \node[sub] (\lab) at ({\l*2.6},{-(\n-1)*1.4}){$\lab$};}
+ \foreach \l/\t in {0/s,1/p,2/d,3/f}{\node[font=\large\bfseries,text=dGray] at ({\l*2.6},1.0){\t};}
+ \foreach \n in {1,...,7}{\node[font=\small,text=dGray] at (-1.6,{-(\n-1)*1.4}){$n=\n$};}
+ \foreach \a/\b/\c in {2p/3s/dBlue,3p/4s/dGreen,3d/4p/dOrange,4p/5s/dOrange,
+     4d/5p/dRed,5p/6s/dRed,4f/5d/dPurple,5d/6p/dPurple,6p/7s/dPurple,
+     5f/6d/dGray,6d/7p/dGray}{\draw[-{Stealth[length=2.4mm]},very thick,\c] (\a)--(\b);}
+ \foreach \lab/\k in {1s/1,2s/2,2p/3,3s/4,3p/5,4s/6,3d/7,4p/8,5s/9,4d/10,5p/11,6s/12,4f/13,5d/14,6p/15,7s/16,5f/17,6d/18,7p/19}{
+   \node[circle,fill=dOrange!85!black,text=white,font=\fontsize{6}{6}\selectfont\bfseries,inner sep=1.2pt,
+         anchor=center] at ([shift={(0.62,0.4)}]\lab.center){\k};}
+ \node[draw=gray!60,rounded corners=3pt,fill=white,text width=7.3cm,inner sep=6pt,font=\small,anchor=north west]
+   at (8.6,0.4){\textbf{Madelung ($n+l$) rule.}\\[2pt]
+   Fill in order of increasing $n+l$; for equal $n+l$, the lower $n$ first.\\[3pt]
+   {\footnotesize $1s\to2s\to2p\to3s\to3p\to4s\to3d\to4p\to5s\to4d\to5p\to6s\to4f\to5d\to6p\to7s\to5f\to6d\to7p$}\\[3pt]
+   Arrows join subshells of equal $n+l$; the orange number is the filling order.};
+\end{tikzpicture}
+\end{adjustbox}}
+
+\newcommand{\figPauli}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+ \draw[rounded corners=5pt,draw=dGreen,fill=dGreen!7,thick] (0,0) rectangle (6,3.2);
+ \node[font=\bfseries,text=dGreen!70!black] at (3,2.8){Allowed};
+ \obox{2.5}{0.9}{1}{1}
+ \node[font=\small] at (3,0.45){$m_s=+\tfrac12$ and $-\tfrac12$};
+ \draw[rounded corners=5pt,draw=dRed,fill=dRed!7,thick] (7,0) rectangle (13,3.2);
+ \node[font=\bfseries,text=dRed!80!black] at (10,2.8){Not allowed};
+ \obox{8.4}{0.9}{1}{0}
+ \draw[-{Stealth[length=2.2mm]},thick,dBlue] (9.0,1.05)--(9.0,1.75);
+ \node[font=\small] at (10,0.45){same $m_s=+\tfrac12$ for both};
+ \draw[dRed,line width=2.4pt] (11.1,1.1)--(11.8,1.8)(11.1,1.8)--(11.8,1.1);
+\end{tikzpicture}
+\end{adjustbox}}
+
+\newcommand{\figHund}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+ \draw[rounded corners=5pt,draw=dGreen,fill=dGreen!7,thick] (0,0) rectangle (7,3.2);
+ \node[font=\bfseries,text=dGreen!70!black] at (3.5,2.8){Correct (Hund's rule): $2p^{3}$};
+ \obox{1.0}{0.9}{1}{0}\obox{2.7}{0.9}{1}{0}\obox{4.4}{0.9}{1}{0}
+ \node[font=\small] at (3.5,0.45){three half-filled orbitals, parallel spins};
+ \draw[rounded corners=5pt,draw=dRed,fill=dRed!7,thick] (8,0) rectangle (15,3.2);
+ \node[font=\bfseries,text=dRed!80!black] at (11.5,2.8){Incorrect: $2p^{3}$};
+ \obox{9.0}{0.9}{1}{1}\obox{10.7}{0.9}{1}{0}\obox{12.4}{0.9}{0}{0}
+ \node[font=\small] at (11.5,0.45){electrons paired while an orbital is empty};
+ \draw[dRed,line width=2.4pt] (14.0,1.0)--(14.6,1.6)(14.0,1.6)--(14.6,1.0);
+\end{tikzpicture}
+\end{adjustbox}}
+
+\newcommand{\figCarbon}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+ \draw[->,thick] (-1.4,-0.5)--(-1.4,5.6) node[above,font=\small]{Energy};
+ %% 1s
+ \obox{3.0}{0}{1}{1}\node[font=\small] at (2.4,0.5){$1s$};\node[font=\scriptsize,text=dGray] at (3.5,-0.35){$n{=}1,\,l{=}0,\,m_l{=}0$};
+ %% 2s
+ \obox{3.0}{2.2}{1}{1}\node[font=\small] at (2.4,2.7){$2s$};\node[font=\scriptsize,text=dGray] at (3.5,1.85){$n{=}2,\,l{=}0,\,m_l{=}0$};
+ %% 2p
+ \obox{1.5}{3.8}{1}{0}\obox{3.0}{3.8}{1}{0}\obox{4.5}{3.8}{0}{0}
+ \node[font=\small] at (0.9,4.3){$2p$};
+ \node[font=\scriptsize,text=dGray] at (2.0,3.45){$m_l{=}-1$}; \node[font=\scriptsize,text=dGray] at (3.5,3.45){$m_l{=}0$};
+ \node[font=\scriptsize,text=dGray] at (5.0,3.45){$m_l{=}+1$};
+ \node[font=\scriptsize,text=dGray] at (6.8,4.3){$n{=}2,\;l{=}1$};
+ \node[font=\bfseries,text=dBlue,anchor=west] at (7.3,2.4){C\,($Z=6$):\ $1s^{2}\,2s^{2}\,2p^{2}$};
+ \node[font=\small,anchor=west,align=left] at (7.3,1.3){two $2p$ electrons occupy\\ \emph{different} orbitals with\\ parallel spins (Hund)};
+\end{tikzpicture}
+\end{adjustbox}}
+
+%% ═══════════════════════════════════════════════════════════════════════
+%%  8.  ATOMIC RADII (to scale), WAVES, CLOUDS, ORBITALS, ORBITS
+%% ═══════════════════════════════════════════════════════════════════════
+\newcommand{\figRadii}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+ \tikzset{atom/.style={draw=##1!60!black,thick,inner color=##1!5,outer color=##1!45}}
+ \node[font=\small\bfseries,anchor=west] at (-1.4,1.75){Across Period 3: radius decreases (to scale)};
+ \foreach \s/\r/\x in {Na/186/0,Mg/160/3.1,Al/143/6.0,Si/117/8.7,P/110/11.2,Cl/99/13.6}{
+   \pgfmathsetmacro{\rr}{\r/200}
+   \draw[atom=dBlue] (\x,0) circle (\rr);\node[font=\bfseries] at (\x,0){\s};
+   \node[font=\footnotesize] at (\x,-1.3){\r\ pm};}
+ \draw[arr,dGray] (-0.5,-1.9)--(14.2,-1.9) node[midway,below,font=\small]{increasing $Z$, same shell $\Rightarrow$ stronger pull, smaller atom};
+ \begin{scope}[yshift=-6cm]
+ \node[font=\small\bfseries,anchor=west] at (-1.4,1.9){Down Group 1: radius increases (to scale)};
+ \foreach \s/\r/\x in {Li/152/0,Na/186/3.0,K/227/6.4,Rb/248/10.2,Cs/265/14.2}{
+   \pgfmathsetmacro{\rr}{\r/200}
+   \draw[atom=dOrange] (\x,0) circle (\rr);\node[font=\bfseries] at (\x,0){\s};
+   \node[font=\footnotesize] at (\x,-1.55){\r\ pm};}
+ \draw[arr,dGray] (-0.5,-2.1)--(16.2,-2.1) node[midway,below,font=\small]{new shell added each period, more shielding $\Rightarrow$ larger atom};
+ \end{scope}
+\end{tikzpicture}
+\end{adjustbox}}
+
+\newcommand{\figStandingWave}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+ \def\R{1.9}
+ \begin{scope}
+  \draw[gray!50,dashed] (0,0) circle (\R);
+  \draw[dBlue,very thick,smooth,samples=361,domain=0:360]
+    plot ({(\R+0.3*cos(3*\x))*cos(\x)},{(\R+0.3*cos(3*\x))*sin(\x)});
+  \fill[dRed] (0,0) circle (2.5pt) node[below right,font=\scriptsize]{nucleus};
+  \node[font=\small\bfseries,text=dGreen!70!black,align=center] at (0,-2.9){$2\pi r=3\lambda$ \ (integer $n=3$)\\ \normalfont\footnotesize waves close on themselves: stable orbit \checkmark};
+ \end{scope}
+ \begin{scope}[xshift=7cm]
+  \draw[gray!50,dashed] (0,0) circle (\R);
+  \draw[dBlue,very thick,smooth,samples=361,domain=0:360]
+    plot ({(\R+0.3*cos(3.5*\x))*cos(\x)},{(\R+0.3*cos(3.5*\x))*sin(\x)});
+  \draw[dRed,very thick] (\R+0.3,0) circle (0.16);\draw[dRed,very thick] (\R-0.3,0) circle (0.16);
+  \fill[dRed] (0,0) circle (2.5pt);
+  \node[font=\small\bfseries,text=dRed!80!black,align=center] at (0,-2.9){$2\pi r=3.5\lambda$ \ (non-integer)\\ \normalfont\footnotesize mismatch: destructive interference $\times$};
+ \end{scope}
+\end{tikzpicture}
+\end{adjustbox}}
+
+\newcommand{\figElectronCloud}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+ \foreach \dx/\dy in {-0.91/-1.55,-0.83/-2.20,1.68/2.03,-0.83/0.16,0.95/-0.72,-1.24/-1.18,0.48/-0.94,-1.18/-0.55,0.04/0.47,-0.15/0.32,0.79/0.82,-1.74/1.21,-0.75/0.16,-0.27/-0.03,0.14/1.86,-0.40/-1.31,2.06/1.90,-0.67/-1.09,-0.06/0.35,0.25/0.97,-2.07/-0.07,-3.57/-1.06,-0.25/0.13,0.34/1.29,1.93/0.58,2.86/-1.02,-0.66/-0.66,-0.28/1.69,-0.25/-0.90,-1.29/2.74,3.19/0.18,0.47/-0.26,0.09/-0.20,0.07/0.12,1.21/-0.37,2.89/1.25,-0.13/0.42,-1.39/-1.43,0.16/0.16,0.00/0.88,0.42/-0.47,-0.07/0.88,0.61/2.43,-0.63/0.35,-0.72/3.40,0.25/0.60,-1.60/-1.13,-0.78/1.83,0.64/-0.12,-0.26/-0.99,-2.92/-2.57,-1.00/0.04,-0.23/-0.81,0.58/0.41,-0.37/0.03,-0.17/1.00,0.75/0.10,2.00/-0.26,1.53/1.32,0.71/-0.98,-0.82/-0.17,-1.04/-0.15,1.80/0.90,-1.91/-0.96,1.45/1.04,-0.38/2.00,-0.07/1.00,1.04/0.54,1.03/-1.83,1.06/1.18,0.94/0.11,1.38/-1.10,-1.06/-1.27,-0.51/-0.75,-4.22/2.34,0.34/-1.02,-0.88/-0.19,-0.15/0.51,0.39/-1.13,1.44/-1.53,0.02/-0.16,-0.17/-0.22,0.30/-0.18,-4.56/-1.12,-0.02/-1.55,-0.34/-3.26,-0.66/0.69,0.69/-0.26,0.29/-1.28,0.23/0.29,0.29/0.48,0.06/0.21,1.07/-2.70,-0.74/0.29,-3.19/0.02,1.40/-0.89,1.47/0.81,0.12/0.46,-0.03/-1.29,0.22/-1.05,-0.26/0.38,0.58/-0.88,-0.23/-0.86,0.12/-0.25,-0.78/-0.81,0.90/0.02,1.00/-0.03,2.18/-1.48,0.00/-1.25,0.92/0.53,-0.10/1.66,0.57/-1.50,-0.07/-0.39,0.53/1.59,-0.18/0.35,0.03/-0.19,0.90/2.11,1.38/0.76,-1.22/0.18,-1.59/2.21,0.54/-0.08,0.11/-2.20,-0.79/0.53,1.15/-0.43,-1.22/0.01,-1.09/-0.79,0.35/0.40,-1.74/-0.11,2.36/3.30,-1.37/-1.32,0.04/0.12,0.22/1.37,-0.01/-0.67,-0.80/-1.35,1.53/0.32,0.75/0.31,-0.21/1.74,-2.46/1.04,0.79/-0.53,0.28/-0.74,-0.17/1.27,-0.40/0.87,-0.92/-0.70,0.28/-0.27,-0.97/-2.28,0.03/0.28,1.28/0.74,0.57/-0.42,1.26/3.91,0.46/0.89,2.04/-0.61,-0.42/-1.36,0.65/-1.80,-0.29/0.73,-0.18/-0.46,3.13/2.15,-1.86/-1.18,-0.43/-0.27,-0.07/0.79,-0.20/-0.17,0.03/-1.21,-1.80/0.42,0.06/-0.04,0.17/-0.19,0.46/0.45,-1.18/-0.58,0.04/-0.77,-1.00/-0.46,-0.51/0.70,0.66/1.02,0.57/-1.81,0.22/-0.09,0.45/1.12,0.81/-0.35,0.50/0.55,-0.93/-1.98,0.50/-1.11,0.31/-0.85,1.17/-0.51,0.94/-0.24,0.35/0.63,-2.04/2.05,-0.33/-1.38,-1.04/0.38,1.81/0.09,0.19/1.54,1.07/-0.04,0.26/0.14,1.05/-0.36,-1.74/-0.36,1.67/1.05,0.43/-1.96,-0.57/0.43,-1.06/0.38,0.25/-0.06,-0.52/-0.44,-1.45/-2.20,-0.13/-1.90,-1.45/0.02,-0.02/1.15,0.94/-0.02,0.52/0.96,-0.16/1.32,0.21/1.25,0.26/-1.54,0.36/0.95,-0.98/0.43,0.34/0.51,-0.05/0.44,-0.66/0.44,-0.05/1.70,-0.19/0.17,-5.40/1.42,-0.71/-0.80,-2.18/-4.46,-0.77/-0.80,0.75/-0.76,-1.04/0.87,-1.91/0.41,0.01/0.32,0.15/-0.38,3.64/0.40,-1.34/0.03,1.43/-0.66,0.03/-0.36,0.11/-0.07,-0.01/-1.20,-0.38/-0.21,-0.50/-0.42,-0.01/-0.86,-0.38/0.46,-0.55/1.14,0.22/-0.03,-0.57/0.32,0.76/-1.42,-1.18/3.51,-2.80/1.76,-1.14/0.32,0.09/-0.23,0.77/-0.74,0.86/0.53,0.06/-1.69,-0.02/-1.80,1.24/-0.49,-0.21/-0.65,-1.00/0.46,0.79/1.37,1.32/4.27,-0.67/-0.55,-0.13/1.21,-0.56/-1.06,-0.93/0.94,0.81/1.18,2.02/-1.34,-0.77/-0.50,-0.35/0.18,-0.08/0.54,1.04/0.24,-0.31/-0.75,0.01/-0.86,0.66/-0.65,0.42/1.28,-0.51/0.29,-1.40/-1.33,-2.20/0.92,-1.35/0.35,-0.00/0.10,0.14/1.06,-0.44/0.13,0.41/-0.33,-1.09/-0.18,0.19/0.80,0.84/-0.02,2.30/1.69,-0.37/0.15,-0.58/0.03,0.08/-0.22,-0.12/-1.47,-1.01/-0.51,1.65/0.98,0.29/-0.27,-1.25/0.35,-0.68/-0.32,-0.53/-0.25,-0.13/1.21,1.31/-1.06,-1.43/-0.62,0.78/-0.25,0.21/1.37,0.33/-1.33,0.37/-0.78,0.86/-1.01,0.21/0.24,0.09/0.27,0.50/-0.08,-1.22/-1.28,-2.91/-0.05,-2.18/2.07,-0.51/-0.15,1.53/0.44,0.46/-0.17,-0.06/-0.74,-0.85/-0.24,-1.13/-0.17,-0.66/0.69,-0.25/1.33,-1.02/-0.52,1.39/0.92,0.15/-2.49,0.36/0.30,-0.57/0.30,0.10/-0.10,2.75/2.10,-0.64/0.49,-1.51/-0.65,1.72/0.24,-0.78/1.27,1.44/2.63,0.46/0.59,4.01/2.20,0.91/-1.01,0.80/-0.68,0.30/0.18,-0.01/0.72,-0.36/-2.47,0.92/0.94,-1.66/-0.51,-0.87/0.98,0.20/-0.21,0.38/-0.19,-0.22/-0.10,-0.31/-0.14,0.60/0.16,-3.21/-1.96,0.09/-0.41,0.25/-0.22,0.29/-0.11,1.00/0.64,0.33/-0.09,0.84/-0.08,0.80/0.16,0.29/0.14,-1.72/-0.54,0.75/-1.66,0.88/1.11,0.33/-1.13,-0.03/0.06,0.22/0.32,0.83/-1.47,-2.06/2.35,-1.19/0.30,-1.16/0.24,0.39/-0.07,-0.01/-0.75,0.46/0.44,0.12/0.52,-0.34/0.42,-0.07/-0.56,1.28/-1.26,2.07/-1.63,0.45/0.64,0.76/2.30,-0.93/0.79,-0.22/-1.82,-1.05/-0.65,0.82/-0.58,0.65/-0.79,-1.43/-1.03,2.12/-0.60,0.91/-0.53,0.66/2.21,0.07/-1.70,0.19/1.37,-0.45/1.21,-3.38/0.75,0.61/0.73,-1.89/1.19,0.93/-0.59,-1.49/2.16,-0.83/1.09,-0.24/-1.73,0.69/0.81,0.01/-0.20,-1.56/-0.02,0.16/2.52,2.14/1.79,-0.49/-2.19,0.34/-0.65,-2.90/-0.04,-1.30/-1.63,0.61/0.68,0.33/-0.10,-0.38/0.47,0.16/1.69,-0.11/-0.22,-0.52/-0.12,-2.24/-0.30,2.37/1.71,0.26/0.32,-0.97/-0.51,-0.93/0.04,0.91/0.38,-0.56/-0.30,-0.44/-1.79,-1.01/-1.54,0.19/0.19,-0.86/0.20,-1.60/0.05,0.16/2.28,-0.08/1.31,-1.57/1.87,1.63/1.12,-0.36/-0.67,0.31/0.71,-0.56/0.34,0.16/-0.26,3.19/-0.01,-0.46/0.66,-0.32/0.60,0.28/-0.46,-0.23/-0.55,0.79/-1.31,0.09/0.71,-1.12/-2.61,0.54/0.04,-0.54/-0.20,-0.79/0.30,-1.96/0.27,-0.33/-0.06,0.33/0.57,0.55/0.02,0.05/0.35,-2.08/0.05,-1.19/0.42,0.44/-0.34,1.88/-1.46,-1.27/-0.01,-0.12/1.25,1.71/1.32,-1.43/1.60,-1.44/2.10,1.19/-0.77,-0.67/-0.09,-0.68/1.72,0.81/2.26,-0.57/-0.30,-0.28/-0.21,-1.04/1.19,0.66/-0.51,-0.60/-0.74,0.73/-1.81,0.16/-0.93,-0.50/-1.75,-1.27/-1.51,-0.19/-0.34,-0.59/1.23,-0.14/0.93,-0.58/-0.44,-1.91/0.05,-1.14/0.42,1.08/-1.55,-1.26/0.25,0.33/-0.92,1.59/-0.37,-0.03/-0.20,-1.85/-0.67,-0.49/0.79,-0.13/1.88,0.84/-2.40,-1.69/-1.07,-0.03/0.56,0.04/-1.19,-1.35/1.73,0.70/2.04,-1.07/0.58,0.50/-0.75,0.29/0.33,-1.81/0.87,1.21/0.77,0.98/0.09,-0.38/-1.13,-0.35/-1.40,-1.61/0.05,0.49/0.94,0.06/0.10,0.14/-0.11,0.49/-0.53,-2.59/1.21,1.01/-0.58,2.81/1.89,-0.30/-0.38,0.26/-1.60,-0.00/0.16,1.63/2.01,1.14/1.22,-0.47/0.56,-1.45/-0.42,-0.50/-1.26,0.29/0.43,-1.36/-0.68,2.41/-0.28,-0.45/-2.10,-2.38/1.87,-0.64/-0.19,0.23/0.60,0.44/-0.42,0.64/2.16,0.04/0.03,-1.60/-0.79,-0.32/-0.26,-2.49/1.01,-1.73/0.33,0.30/-0.86,-0.02/1.10,-2.16/-0.05,-1.88/0.06,2.06/-0.38,0.40/-0.49,0.68/-0.32,0.05/-0.33,-0.56/-2.69,1.23/-0.24,0.24/0.52,-0.59/0.87,1.43/0.82,-1.19/-1.67,-0.04/0.46,1.03/0.22,-2.42/-2.08,0.67/-0.96,0.28/0.57,0.40/1.43,-2.01/0.99,0.99/-0.31,1.42/-1.25,-2.68/-0.79,-0.18/-1.32,0.67/2.94,-1.70/-0.86,0.54/1.22,0.22/1.65,0.26/-0.44,0.02/-0.12,-0.68/-0.22,2.35/-0.89,-0.82/-0.88,-3.48/-0.35,-0.29/-1.61,-0.29/0.96,-1.11/-1.06,0.46/-0.10,-0.08/-0.83,0.65/1.48,-0.65/1.16,0.89/0.21,0.19/-0.54,0.08/0.53,-0.41/-0.18,-0.74/-2.30,-1.03/-0.59,0.54/2.53,0.33/-0.82,-1.67/1.52,-0.70/0.29,0.11/0.61,-0.25/0.84,0.70/-0.77,0.72/-0.21,0.48/-2.06,1.54/-1.37,1.89/1.16,2.51/-1.52,-0.90/0.70,1.47/0.85,-0.34/-0.69,0.09/0.14,0.46/-1.00,0.03/1.00,-0.10/0.99,-0.86/-0.31,-1.14/0.24,-0.48/0.90,0.75/0.80,1.18/3.54,0.35/-0.97,-0.23/1.70,0.41/-0.99,-1.74/-1.22,2.18/-1.19,1.08/-0.36,1.04/0.00,0.20/-0.29,0.10/-0.11,-3.14/0.07,-1.71/1.21,0.15/0.80,1.22/-0.20,1.03/-1.05,-2.04/-1.50,0.75/-1.62,-0.73/0.68,0.38/1.08,0.58/0.11,-0.27/-0.28,-0.44/0.38,-0.12/0.30,-0.61/0.03,-1.83/0.11,0.39/-0.78,0.31/0.58,1.24/1.43,0.91/-0.83,1.99/-0.42,0.04/0.60,0.13/0.07,0.13/-1.54,-0.37/1.18,-0.54/-1.17,-0.82/0.80,-0.58/-0.69,-0.63/0.83,0.64/-0.51,0.77/-0.31,0.81/-0.01,-2.27/-0.18,-0.55/0.74,-0.05/0.28,0.28/0.25,0.45/-1.74,2.45/0.34,-0.13/-0.68,0.40/0.47,0.30/-1.91,1.10/-0.98,-0.17/-1.00,0.07/-0.13,-2.38/-0.17,0.65/-0.56,-2.08/0.16,-0.33/0.93,0.52/-0.05,-1.26/-0.26,1.27/0.59,-0.21/-0.00,0.75/1.13,0.26/-1.68,0.51/-0.34,2.39/1.05,-0.62/0.25,0.68/-0.47,1.07/-0.24,1.27/0.14,0.71/0.36,0.14/1.23,-1.33/0.77,-0.93/1.21,1.83/-1.20,-0.26/-0.85,0.55/0.19,0.65/0.84,1.77/0.26,0.69/-0.05,-1.08/-1.33,0.46/-0.86,-0.46/0.52,-1.48/-1.77,-1.34/-1.24,0.49/-0.33,1.47/0.01,-1.92/1.52,-0.07/-0.78,1.87/-1.11,0.49/0.45,2.31/0.47,-0.90/1.33,0.11/-0.55,-0.19/-1.13,0.39/-1.26,0.04/1.38,0.00/0.72,0.22/0.92,1.42/-1.34,0.98/0.93,-0.20/0.18,-0.14/0.49,0.24/-0.29,0.26/-0.50,-0.35/1.26,-0.26/0.47,-0.20/-0.50,0.18/0.63,1.29/-4.18,0.24/-0.37,0.69/-0.37,0.43/0.42,0.92/1.93,0.80/-0.68,0.78/-0.00,0.49/0.82,-2.37/4.83,-0.79/-1.11,0.38/0.81,1.74/-0.20,-0.95/-0.25,0.59/-0.17,-1.69/0.21,0.32/0.19,0.63/1.30,-0.04/-0.47,-0.91/-0.44,-0.24/0.42,-0.11/0.27,-0.63/0.79,-0.08/-0.98,-2.09/-1.25,0.80/-0.35,-0.08/-1.47,0.25/-0.47,0.10/0.15,-1.62/-0.10,0.87/-0.28,0.14/-0.59,1.84/-0.61,0.07/0.28,-0.17/-0.61,0.07/0.19,-0.50/-0.21,-1.02/1.15,-0.22/-0.45,-0.79/1.59,0.53/-0.48,0.03/0.41,0.18/0.23,-0.36/0.56,1.03/0.49,-0.60/-1.85,0.55/0.27,2.28/0.95,0.91/0.28,-1.69/-1.63,0.32/-0.81,1.00/0.08,2.15/-0.36,-0.68/-0.14,0.05/1.12,-0.31/-0.52,-1.46/0.70,0.59/-0.83,-0.21/-0.57,1.67/0.75,-0.04/0.10,-0.55/3.32,-0.74/-1.00,-1.06/-1.47,0.28/-0.46,0.25/1.48,0.32/-0.46,1.27/-0.73,-0.07/0.25,0.38/0.53,3.27/-0.82,0.20/-0.57,1.68/0.58,1.03/-0.74,0.40/-1.47,-0.79/0.39,-2.52/-0.18,-0.39/0.34,1.33/0.29,0.35/-0.33,0.16/-0.46,0.05/-1.66,-0.34/0.90,0.02/-1.67,0.38/-0.87,1.56/1.43,1.43/0.37,0.63/0.53,2.44/-0.51,-1.67/1.38,1.64/-0.31,-0.06/-0.71,-0.43/-0.36,0.05/1.35,-3.84/1.97,-0.71/0.27,0.10/0.27,-1.43/1.54,-0.27/-0.12,1.48/-0.67,0.03/0.57,0.00/-0.11,1.82/2.52,0.15/0.67,-1.05/-0.60,-0.63/-0.59,0.49/-0.11,-0.28/-0.85,2.71/1.30,-0.04/0.59,-0.19/-1.50,-1.25/0.44,0.58/-0.27,2.21/-2.99,0.06/-0.26,-1.00/-0.50,-0.50/1.58,1.04/-1.11,0.07/-0.98,-0.65/0.22,-0.61/3.03,0.64/-1.14,-0.19/-0.32,-1.80/-0.51,-1.32/-0.86,-1.10/-1.00,0.74/0.85,-0.33/-1.01,0.74/-1.40,1.52/-0.25,-1.08/2.05,1.58/0.29,-0.57/1.12,1.24/-1.01,0.91/0.53,-1.12/0.60,1.15/-0.96,-0.15/-0.15,-0.83/0.31,0.63/0.56,-1.01/-0.81,-0.75/-2.01,1.88/0.34,0.14/2.67,0.77/-0.01,0.92/-0.68,-0.94/-0.43,1.40/-0.69,-4.16/-2.40,0.95/-0.79,-1.80/0.09,-1.49/-1.55,0.57/0.31,0.69/-0.14,-0.74/-1.41,0.32/0.03,0.02/-0.53,0.36/0.49,0.94/0.32,-1.59/-0.45,-1.65/0.43,-1.21/-0.14,0.12/1.20,-0.84/-0.72,-0.47/0.40,0.26/-0.80,-3.01/-0.66,-1.01/0.25,1.52/-0.06,0.07/1.56,0.50/0.23,0.62/-0.79,0.13/0.08,2.18/-1.23,0.06/-3.89,0.18/-0.85,-0.98/-0.35,1.19/-0.70,-1.12/0.87,-0.94/-0.31,0.31/-1.09,0.21/-0.47,-0.34/-1.01,-0.30/-0.82,1.69/0.36,-1.64/-0.26,-0.46/-1.21,0.11/0.55,0.17/-1.05,0.05/0.38,-0.49/-1.24,2.09/-2.23,-0.86/-1.01,0.17/0.06,-0.05/-0.10,-0.38/-0.07,0.51/0.92,-0.32/0.51,-1.17/-1.32,0.26/1.15,1.26/-1.80,1.26/-1.72,0.97/1.78,1.02/-0.49,-0.10/-0.91,-0.16/0.46,0.75/0.58,-0.85/1.29,0.21/1.81,-0.76/0.78,-0.88/1.05,1.61/2.24,-0.46/-0.36,0.14/-1.23,0.02/0.58,-0.02/0.88,-0.68/0.30,0.60/-0.48,0.31/0.56,0.36/0.12,0.16/-0.26,0.00/-0.32,0.43/2.20,-2.30/-1.79,-0.39/-0.24,-0.17/0.24,0.72/0.27,-0.39/0.90,-0.25/1.73,-2.60/0.53,0.80/0.09,0.41/0.71,-0.63/-0.12,-0.46/-0.42,-0.67/0.00,0.29/0.13,0.73/0.65,-0.42/-1.34,0.12/0.00,-1.10/0.95,-1.62/-0.26,-0.85/-1.39,0.73/0.05,-0.21/0.20,0.24/-0.23,1.38/-0.19,-1.16/-1.23,0.02/0.43,-0.72/0.54,-0.97/-1.87,1.60/-0.20,-0.54/-0.49,2.97/1.34,-0.51/-0.44,1.54/0.23,0.67/0.21,-0.81/0.17,0.69/-0.32,0.54/-0.19,0.86/-1.30,-2.61/-0.11,1.03/0.07,-0.91/-0.27,-0.86/-0.30,0.43/-0.35,2.33/-1.94,-0.08/-1.68,-0.16/0.34,0.47/-0.18,0.30/-0.60,0.16/-0.40,2.41/0.85,1.95/0.73,-0.02/-0.21,0.32/0.32,2.00/1.16,0.58/-0.28,-0.39/0.16,-0.31/0.49,2.26/0.93,0.03/-0.58,-0.72/0.44,-0.03/0.02,0.24/0.73,0.01/-0.11,-1.34/1.38,0.05/1.74,-0.71/1.17,1.17/0.98,-0.28/-0.22,-0.66/-0.89,-0.74/-0.53,-0.07/-0.01,-0.37/0.49,0.82/0.77,-0.11/0.14,0.62/-0.91,1.93/2.43,-0.30/1.12,0.40/-1.08,1.15/-0.77,0.41/-0.28,0.05/1.04,0.53/-0.07,0.04/0.18,0.15/0.45,0.48/-0.65,-1.33/-0.39,-0.59/1.06,1.03/0.17,0.13/-1.34,1.88/0.25,-0.70/0.20,-0.25/0.17,0.38/-0.67,0.50/-1.14,-0.03/0.44,4.93/-0.75,2.73/-0.57,0.92/-1.58,0.86/-0.62,-0.31/-0.18,-0.02/-1.19,2.01/0.72,0.13/0.08,-0.02/0.82,0.93/0.53,-1.37/0.20,0.33/-0.62,0.71/-0.51,0.21/0.77,0.64/0.00,-0.69/-2.14,-1.80/-0.75,-0.73/-0.68,0.48/-0.45,-0.73/-0.97,-0.07/-1.93,-1.26/0.50,0.03/-1.52,2.42/0.98,-1.00/-0.82,-0.80/-1.39,-1.25/0.01,-0.29/0.89,-0.37/-0.38,1.44/0.23,-0.53/-1.48,-0.64/-0.60,-0.37/1.32,-1.96/3.19,-0.57/-0.94,3.25/-1.41,0.35/0.37,-0.21/0.47,-1.05/-0.51,-1.27/-0.63,-0.79/-0.65,-0.82/0.56,-0.27/-0.28,-0.09/-0.03,-1.03/-0.68,0.21/-0.61,-0.09/0.26,-1.44/3.52,-0.15/-0.19,-0.98/-0.04,0.44/0.98,0.88/-0.36,0.81/2.13,0.25/-0.11,-0.97/1.42,-0.32/-1.41,-1.44/1.77,-0.17/-1.27,1.03/1.24,1.22/-0.48,0.78/0.02,1.48/-0.52,0.05/1.35,0.75/1.49,0.26/1.18,0.70/0.85,-0.04/-0.74,-0.33/-0.48,-2.07/-4.32,-1.32/0.58,-0.90/-0.02,-0.47/-0.28,0.65/-1.01,-0.88/0.12,1.18/-0.21,-0.95/0.64,-1.31/0.96,0.05/-0.73,-0.42/-0.00,-0.10/0.78,-1.15/-1.01,-1.47/-0.07,-1.39/0.17,0.58/-0.14,0.95/-0.10,1.43/0.34,0.11/-0.10,0.26/-1.31,0.47/0.05,-0.24/-1.39,1.07/-2.32,0.55/1.10,0.45/-0.24}{\fill[dBlue!75!black] (\dx,\dy) circle (0.45pt);}
+ \draw[densely dashed,dRed,thick] (0,0) circle (2.79);
+ \fill[dRed] (0,0) circle (1.8pt);
+ \draw[arr,dRed!80!black] (4.3,3.8) node[right,font=\footnotesize,align=left]{90\,\% contour\\ ($r\approx2.66\,a_0$)}--(1.95,2.0);
+ \draw[arr,gray!70!black] (-3.2,-3.9) node[left,font=\footnotesize,align=right]{dense near the nucleus,\\ no sharp edge}--(-0.15,-0.15);
+ \node[font=\small\bfseries] at (0,-6.0){Electron cloud of the hydrogen $1s$ orbital ($|\psi|^2$)};
+ %% density plots
+ \begin{axis}[qb,at={(8.8cm,-1.7cm)},anchor=west,width=11cm,height=8cm,xmin=0,xmax=6,domain=0:6,ymin=0,
+   xlabel={$r/a_0$},ylabel={density (scaled)},title={$|\psi_{1s}|^{2}$ and radial probability},
+   legend pos=north east,yticklabels={},ytick=\empty,every axis plot/.append style={thick}]
+  \addplot[dGray,domain=0:6]{4*exp(-2*x)/4};  \addlegendentry{$|\psi|^{2}$ (max at nucleus)}
+  \addplot[dBlue,domain=0:6]{4*x^2*exp(-2*x)/4};  \addlegendentry{$4\pi r^{2}|\psi|^{2}$ (max at $a_0$)}
+  \draw[densely dotted,gray] (axis cs:1,0)--(axis cs:1,0.541*0.25*4);
+  \node[font=\footnotesize,anchor=north] at (axis cs:1,-0.02){};
+ \end{axis}
+\end{tikzpicture}
+\end{adjustbox}}
+
+\newcommand{\plobe}[3]{\begin{scope}[rotate=#1]
+ \path[fill=#2!35,draw=#2!70!black,thick] (0,0) .. controls (0.8,0.5) and (0.8,1.6) .. (0,1.7)
+   .. controls (-0.8,1.6) and (-0.8,0.5) .. (0,0);\end{scope}}
+\newcommand{\figSorbital}{%
+\begin{adjustbox}{max width=0.5\linewidth,center}
+\begin{tikzpicture}
+ \shade[inner color=dBlue!55,outer color=dBlue!5] (0,0) circle (1.5);
+ \draw[dBlue!70!black,thick] (0,0) circle (1.5);
+ \fill[dRed] (0,0) circle (2pt);
+ \node[font=\small] at (0,-2.0){$s$ orbital: spherical, $|\psi|^2$ same in all directions};
+\end{tikzpicture}
+\end{adjustbox}}
+\newcommand{\figPorbital}{%
+\begin{adjustbox}{max width=0.8\linewidth,center}
+\begin{tikzpicture}
+ \foreach \x/\t/\a in {0/p_z/0,5/p_x/-90,10/p_y/-38}{
+  \begin{scope}[xshift=\x cm]
+   \plobe{\a}{dBlue}{}\plobe{\a+180}{dRed}{}
+   \fill (0,0) circle (1.8pt);
+   \node[font=\scriptsize,text=dBlue] at ({1.0*sin(-\a)+0},{1.0*cos(\a)}){$+$};
+   \node[font=\scriptsize,text=dRed] at ({-1.0*sin(-\a)},{-1.0*cos(\a)}){$-$};
+   \node[font=\small\bfseries] at (0,-2.2){$\t$};
+  \end{scope}}
+ \node[font=\scriptsize,text=dGray,align=center] at (5,-2.9){two lobes of opposite sign; a nodal plane through the nucleus ($l=1$)};
+\end{tikzpicture}
+\end{adjustbox}}
+
+\newcommand{\figDavisson}{%
+\begin{adjustbox}{max width=\linewidth,center}
+\begin{tikzpicture}
+ \def\d{1.7}\def\ph{50}\def\L{4.6}
+ \fill[gray!45] (-6.6,-0.35) rectangle (-5.6,0.35);\draw[thick] (-6.6,-0.35) rectangle (-5.6,0.35);
+ \node[font=\small,align=center] at (-6.1,-1.0){electron\\ gun};
+ \draw[arr,dBlue,line width=1.3pt] (-5.6,0)--(-0.2,0);
+ \node[font=\small,dBlue,above] at (-3,0.1){$e^-$ beam ($54$ V)};
+ \fill[brown!25] (0,-1.8) rectangle (1.6,3.4);\draw[thick] (0,-1.8) rectangle (1.6,3.4);
+ \foreach \y in {0,1,2}{\fill[brown!70!black] (0,{\y*\d}) circle (0.17);}
+ \node[font=\small] at (0.8,-2.2){Ni crystal};
+ \foreach \y in {1,2}{\draw[arr,dBlue,thin] (-2.6,{\y*\d})--(-0.2,{\y*\d});}
+ \pgfmathsetmacro{\dx}{\L*cos(\ph)}\pgfmathsetmacro{\dy}{\L*sin(\ph)}
+ \foreach \y in {1,2}{\draw[arr,dRed!70,thin] (0,{\y*\d})--(\dx,{\y*\d+\dy});}
+ \draw[arr,dRed,line width=1.3pt] (0,0)--(\dx,\dy);
+ \node[font=\small,dRed,anchor=west] at ({0.75*\dx+0.35},{0.75*\dy-0.35}){scattered beam};
+ \draw[dashed,gray] (-0.1,0)--(2.9,0);
+ \draw[dGray,thick] (1.0,0) arc (0:\ph:1.0);
+ \node[font=\small] at (1.2,0.55){$\varphi$};
+ \pgfmathsetmacro{\fx}{\d*sin(\ph)*cos(\ph)}\pgfmathsetmacro{\fy}{\d*sin(\ph)*sin(\ph)}
+ \draw[dashed,dGray] (0,\d)--(\fx,\fy);
+ \draw[very thick,dOrange] (0,0)--(\fx,\fy);
+ \node[font=\small,dOrange,anchor=north west] at (1.7,-0.2){$d\sin\varphi$};
+ \draw[arr,dOrange,thin] (1.7,-0.35)--(0.5,0.5);
+ \draw[<->,dGray] (-0.55,0)--(-0.55,\d) node[midway,left,font=\small]{$d$};
+ \draw[thick,fill=gray!30] ({(\L+0.4)*cos(\ph)},{(\L+0.4)*sin(\ph)}) circle (0.28);
+ \node[font=\small,anchor=west] at ({(\L+0.4)*cos(\ph)+0.4},{(\L+0.4)*sin(\ph)}){detector};
+ \node[draw=gray!60,rounded corners=3pt,fill=white,font=\small,align=left,inner sep=5pt,anchor=north west] at (4.2,-1.0)
+  {Intensity maximum when\\ $n\lambda=d\sin\varphi$\\[2pt] ($d=2.15$ \AA,\ $\varphi=50^\circ$ \,$\Rightarrow\ \lambda=1.65$ \AA\\ $=h/p$ for $54$ eV electrons)};
+\end{tikzpicture}
+\end{adjustbox}}
+
+\newcommand{\figSommerfeld}{%
+\begin{adjustbox}{max width=0.8\linewidth,center}
+\begin{tikzpicture}
+ \def\a{3.0}
+ \foreach \l/\c in {3/dBlue,2/dGreen,1/dOrange}{
+   \pgfmathsetmacro{\b}{\a*\l/3}\pgfmathsetmacro{\cc}{sqrt(\a*\a-\b*\b)}
+   \draw[\c,very thick] (-\cc,0) ellipse ({\a} and {\b});}
+ \fill[dRed] (0,0) circle (3pt) node[below left,font=\small]{nucleus};
+ \draw[dBlue,very thick] (3.6,2.3)--++(0.6,0); \node[font=\small,anchor=west] at (4.3,2.3){$l=3$: circle ($b/a=1$)};
+ \draw[dGreen,very thick] (3.6,1.6)--++(0.6,0); \node[font=\small,anchor=west] at (4.3,1.6){$l=2$: $b/a=2/3$};
+ \draw[dOrange,very thick] (3.6,0.9)--++(0.6,0); \node[font=\small,anchor=west] at (4.3,0.9){$l=1$: $b/a=1/3$};
+ \node[font=\small\bfseries] at (0.5,-3.7){Sommerfeld orbits for $n=3$ (nucleus at a focus; $b/a=l/n$)};
+\end{tikzpicture}
+\end{adjustbox}}

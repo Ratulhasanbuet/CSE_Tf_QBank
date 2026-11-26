@@ -1,0 +1,79 @@
+%% ═══════════════════════════════════════════════════════════════════
+%%  PGFPLOTS STYLE FOR THE PDE FIGURES  (shared by every plot below)
+%%  Needs: pgfplots + xcolor.  You can cut this block into the preamble.
+%%  \pdedrafttrue  -> very coarse, fast plots while you are editing.
+%% ═══════════════════════════════════════════════════════════════════
+\ifdefined\ifpdedraft\else\newif\ifpdedraft\fi
+\pdedraftfalse
+\providecommand{\pdeS}[1]{\ifpdedraft 12\else #1\fi}% sample count helper
+
+\definecolor{pdeInk}{HTML}{2B2D33}
+\definecolor{pdeGrid}{HTML}{CBD0D8}
+\definecolor{pdeMark}{HTML}{111827}
+
+\pgfplotsset{
+  % signed fields:  cool blue  ->  white (zero)  ->  warm red
+  colormap={pdediv}{
+    rgb255=(33,64,128)   rgb255=(86,140,200)  rgb255=(172,205,232)
+    rgb255=(234,232,226)
+    rgb255=(244,193,150) rgb255=(220,112,84)  rgb255=(150,30,50)},
+  % positive fields:  light amber -> orange -> crimson -> plum
+  colormap={pdeseq}{
+    rgb255=(247,230,182) rgb255=(246,190,112) rgb255=(232,120,70)
+    rgb255=(180,50,70)   rgb255=(90,25,80)},
+  %
+  pde surface/.style={
+    width=0.80\linewidth, height=0.60\linewidth,
+    trig format plots=rad,            % write sin(pi*x), no degree conversion
+    scaled ticks=false,
+    colormap name=pdediv,
+    view={-38}{26},
+    grid=major,
+    grid style={pdeGrid, line width=0.3pt},
+    axis line style={pdeInk!55, line width=0.5pt},
+    tick style={pdeInk!55, line width=0.5pt},
+    tick align=outside,
+    tick label style={font=\scriptsize, text=pdeInk},
+    label style={font=\small, text=pdeInk},
+    xlabel style={sloped like x axis},
+    ylabel style={sloped like y axis},
+    title style={font=\small\bfseries, text=pdeInk, yshift=2pt},
+    colorbar,
+    colorbar style={
+      width=3mm,
+      tick label style={font=\scriptsize},
+      ylabel style={font=\small},
+      axis line style={pdeInk!55, line width=0.4pt},
+      tick style={pdeInk!55, line width=0.4pt}},
+    legend style={
+      at={(0.02,0.98)}, anchor=north west,
+      font=\scriptsize, draw=none,
+      fill=white, fill opacity=0.85, text opacity=1,
+      inner sep=2.5pt},
+    legend cell align=left,
+  },
+  pde heat/.style={pde surface, view={-45}{34}},   % steeper view: the time axis stays readable
+  pde sheet/.style={surf, shader=interp, forget plot},
+  pde initial/.style={
+    pdeMark, line width=1.2pt, samples y=0,
+    legend image code/.code={\draw[pdeMark, line width=1.2pt] (0cm,0cm)--(0.5cm,0cm);}},
+  pde final/.style={
+    pdeMark, dashed, line width=1pt, samples y=0,
+    legend image code/.code={\draw[pdeMark, dashed, line width=1pt] (0cm,0cm)--(0.5cm,0cm);}},
+  pde floor/.style={
+    surf, shader=flat, draw=none, opacity=0.45,
+    colormap={floor}{rgb255=(205,211,220) rgb255=(205,211,220)}, point meta=0,
+    legend image code/.code={\fill[pdeGrid] (0cm,-0.07cm) rectangle (0.5cm,0.07cm);}},
+  pde member/.style={
+    surf, shader=flat, opacity=0.30, draw=pdeMark!60, line width=0.3pt,
+    colormap={member}{rgb255=(60,70,90) rgb255=(60,70,90)}, point meta=0,
+    legend image code/.code={\draw[pdeMark!60,fill=pdeMark!30] (0cm,-0.07cm) rectangle (0.5cm,0.07cm);}},
+  pde point/.style={only marks, mark=*, mark size=1.8pt, pdeMark, mark options={fill=white, line width=0.9pt}},
+}
+%% ═══════════════════════════════════════════════════════════════════
+
+
+\pgfplotsset{pde chars/.style={width=0.82\linewidth,height=0.62\linewidth,trig format plots=deg,
+  grid=major,grid style={draw=pdeGrid,line width=0.3pt},axis line style={pdeInk},tick label style={font=\scriptsize,pdeInk},
+  label style={font=\small,pdeInk},title style={font=\bfseries\small,pdeInk,align=center},scaled ticks=false,
+  legend style={fill=white,fill opacity=0.9,draw=pdeGrid}}}

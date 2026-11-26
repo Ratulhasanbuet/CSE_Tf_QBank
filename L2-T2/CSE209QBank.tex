@@ -1,0 +1,2402 @@
+\documentclass[12pt]{article}
+
+%% ── Packages ──────────────────────────────────────────────────────────
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black]{hyperref}
+\usepackage{bookmark}
+\bookmarksetup{open=true,depth=2}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage[strings]{underscore}
+\usepackage{array,booktabs}
+\usepackage{tikz}
+\usepackage{multirow}
+\usepackage{graphicx}
+
+\usetikzlibrary{automata,positioning,calc,arrows.meta}
+\tikzset{every picture/.append style={thick}}
+
+\tcbuselibrary{skins,breakable}
+\geometry{a3paper,margin=2.5cm,headheight=20pt,top=3cm,bottom=3cm}
+
+\hbadness=10000
+\hfuzz=40pt
+
+%% ── Colors ────────────────────────────────────────────────────────────
+\definecolor{pblue}{RGB}{13,71,161}
+\definecolor{dgray}{RGB}{66,66,66}
+\definecolor{cA}{RGB}{183,28,28}
+\definecolor{cB}{RGB}{1,87,155}
+\definecolor{cC}{RGB}{27,94,32}
+\definecolor{cD}{RGB}{106,27,154}
+
+%% ── Section headings ──────────────────────────────────────────────────
+\titleformat{\section}{\large\bfseries\color{pblue}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+
+%% ── Header / Footer ───────────────────────────────────────────────────
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{\small\textcolor{pblue}{\textbf{BUET $|$ CSE 209 Question Bank}}}
+\fancyhead[R]{\small\textcolor{dgray}{\textit{\nouppercase{\leftmark}}}}
+\fancyfoot[C]{\small\thepage}
+
+%% ── Utility macros ────────────────────────────────────────────────────
+\newcommand{\yr}[1]{\hfill\textcolor{gray}{\small\textbf{[#1]}}}
+\newcommand{\mk}[1]{\textcolor{orange!70!black}{\small\textbf{(#1 marks)}}}
+\newcommand{\variant}[1]{\par\vspace{1pt}\textcolor{blue!50!black}%
+  {\footnotesize\textit{$\hookrightarrow$ Similar: #1}}}
+\newcommand{\figmissing}[1]{%
+  \begin{center}\begin{tcolorbox}[colback=yellow!10,colframe=orange!80!black,
+    boxrule=0.8pt,width=0.7\linewidth,sharp corners]
+    \centering\small\textbf{[Figure to be inserted]}\\ #1
+  \end{tcolorbox}\end{center}}
+\newcommand{\circled}[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=1.5pt] (char) {#1};}}
+
+%% ── AUTOMATIC QUESTION COUNTER (shown in the Table of Contents) ───────
+%%  a question = a top-level \item of a level-1 enumerate; recompile (2 runs)
+%%  after adding/removing questions. A NEW subtopic needs one \tocsub line.
+\makeatletter
+\newcounter{subtopicbm}
+\newcount\qb@n
+\def\qb@cursub{0}\def\qb@cursec{0}
+\newif\ifqb@changed
+\def\qb@countitem{\if@nmbrlist\ifnum\@enumdepth=\@ne\global\advance\qb@n\@ne\fi\fi}
+\AtBeginDocument{\let\qb@origitem\@item\def\@item{\qb@countitem\qb@origitem}}
+\def\qb@setcnt#1#2#3{%
+  \global\@namedef{qb@c@#1}{#2}%
+  \ifcsname qb@s@#3\endcsname
+    \expandafter\xdef\csname qb@s@#3\endcsname{\the\numexpr\csname qb@s@#3\endcsname+#2\relax}%
+  \else
+    \global\@namedef{qb@s@#3}{#2}%
+  \fi
+  \ifcsname qb@total\endcsname
+    \xdef\qb@total{\the\numexpr\qb@total+#2\relax}%
+  \else
+    \xdef\qb@total{#2}%
+  \fi}
+\def\qb@flush{%
+  \ifnum\qb@cursub>\z@
+    \ifcsname qb@c@\qb@cursub\endcsname
+      \ifnum\csname qb@c@\qb@cursub\endcsname=\qb@n\else\global\qb@changedtrue\fi
+    \else
+      \global\qb@changedtrue
+    \fi
+    \immediate\write\@auxout{\string\qb@setcnt{\qb@cursub}{\the\qb@n}{\qb@cursec}}%
+  \fi}
+\def\qbStart{%
+  \qb@flush
+  \refstepcounter{subtopicbm}%
+  \xdef\qb@cursub{\thesubtopicbm}\xdef\qb@cursec{\thesection}%
+  \global\qb@n\z@}
+\AtEndDocument{\qb@flush
+  \ifqb@changed
+    \@latex@warning@no@line{Label(s) may have changed. Rerun to get cross-references right.}%
+  \fi}
+\def\qb@subkey#1{\ifcsname r@#1\endcsname
+  \expandafter\ifx\csname r@#1\endcsname\relax 0\else
+    \expandafter\expandafter\expandafter\@car\csname r@#1\endcsname\@nil
+  \fi
+\else 0\fi}
+\def\qb@one{1}
+\newcommand{\qb@show}[2]{%
+  \edef\qb@val{\ifcsname qb@#1@#2\endcsname\csname qb@#1@#2\endcsname\else ?\fi}%
+  {\color{gray!70}\dotfill}\ \textbf{\qb@val}\,\ifx\qb@val\qb@one Q\else Qs\fi}
+\newcommand{\tocsub}[2]{\hyperref[#1]{#2}\qb@show{c}{\qb@subkey{#1}}}
+\newcommand{\tocsec}[2]{\hyperref[#1]{#2}\qb@show{s}{\qb@subkey{#1}}}
+\newcommand{\qbTotal}{\ifcsname qb@total\endcsname\qb@total\else ?\fi}
+\makeatother
+
+%% ── Subtopic heading macro ────────────────────────────────────────────
+\newcommand{\subtopic}[2]{%
+  \qbStart%
+  \pdfbookmark[2]{#2}{subtopicbmk.\thesubtopicbm}%
+  \vspace{10pt}
+  \noindent\begin{tcolorbox}[colback=#1!8,colframe=#1,boxrule=0.6pt,arc=4pt,
+    left=6pt,right=6pt,top=4pt,bottom=4pt]
+    \small\bfseries\textcolor{#1}{#2}
+  \end{tcolorbox}
+  \vspace{2pt}
+}
+
+%% ── Section divider page ──────────────────────────────────────────────
+\newcommand{\secdivider}[4]{%
+  \newpage\thispagestyle{empty}%
+  \vspace*{\fill}%
+  \begin{tcolorbox}[enhanced,colback=#4!7,colframe=#3,boxrule=1.5pt,arc=8pt,
+    left=20pt,right=20pt,top=22pt,bottom=22pt,
+    shadow={3pt}{-3pt}{0pt}{black!15}]
+    \centering
+    {\large\textcolor{gray}{\textbf{BUET $\cdot$ CSE 209 $\cdot$ Computer Architecture}}}\\[8pt]
+    {\fontsize{26}{32}\selectfont\bfseries\textcolor{#3}{Computer Architecture}}\\[6pt]
+    {\fontsize{15}{19}\selectfont\textcolor{dgray}{#1}}\\[12pt]
+    \textcolor{#3!60}{\rule{0.5\textwidth}{0.5pt}}\\[6pt]
+    {\small\textcolor{gray}{#2}}
+  \end{tcolorbox}%
+  \vspace*{\fill}\newpage%
+}
+
+%% ── List styles ───────────────────────────────────────────────────────
+\setlist[enumerate,1]{label=\textbf{Q\arabic*.},leftmargin=*,itemsep=14pt,parsep=2pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=3pt}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.5em,itemsep=2pt}
+
+\IfFileExists{NewStyle.tex}{\input{NewStyle}}{}
+
+\begin{document}
+
+\thispagestyle{empty}
+\begin{tcolorbox}[enhanced,colback=pblue!5,colframe=pblue,boxrule=1.5pt,arc=6pt,
+  top=28pt,bottom=28pt,left=22pt,right=22pt,
+  shadow={4pt}{-4pt}{0pt}{black!20}]
+  \centering
+
+  \includegraphics[height=2.5cm]{images/buet_logo.png}\\[8pt]
+
+  {\Large\bfseries\textcolor{pblue}{Bangladesh University of Engineering and Technology}}\\[4pt]
+  {\normalsize\textcolor{dgray}{Department of Computer Science \& Engineering}}\\[18pt]
+  \textcolor{pblue}{\rule{\textwidth}{1pt}}\\[14pt]
+
+  {\fontsize{22}{28}\selectfont\bfseries\textcolor{pblue}{Computer Architecture Question Bank}}\\[8pt]
+  {\fontsize{14}{18}\selectfont\textcolor{dgray}{CSE 209 $\cdot$ Computer Architecture}}\\[4pt]
+  \textcolor{pblue}{\rule{\textwidth}{0.5pt}}\\[14pt]
+
+  {\small\textcolor{dgray}{Year Coverage:\;2006--07 to 2021--22 (except 2008--09, 2010--11), 2022--23, 2023--24 \; (work in progress)\\Topics:\;Performance, ISA (MIPS), Computer Arithmetic, Processor Design, Hazards, ILP,\\
+  Memory Organization, Parallel Architectures, Out-of-Syllabus Topics}}\\[16pt]
+
+  {\small\bfseries\textcolor{dgray}{Authors \& Contributors}}\\[6pt]
+  \begin{tabular}{rl}
+    \textcolor{dgray}{\textbf{Md Ratul Hasan}} \textcolor{dgray}{\small(2405009)} & --- Question Curation \& Organisation\\
+    & --- \LaTeX\ Typesetting\\[3pt]
+    \textbf{NotebookLM} & --- Research \& Extraction\\[3pt]
+    \textbf{Claude AI} & --- \LaTeX\ Typesetting\\[3pt]
+    \textbf{Gemini} & --- Diagram Generation\\[3pt]
+  \end{tabular}
+
+\end{tcolorbox}
+\newpage
+
+\thispagestyle{fancy}\markboth{Table of Contents}{}
+\begin{center}
+  {\LARGE\bfseries\textcolor{pblue}{Table of Contents}}\\[6pt]
+  \textcolor{pblue}{\rule{0.6\textwidth}{0.8pt}}\\[4pt]
+  {\small\textcolor{dgray}{\textbf{\qbTotal} questions in total}}
+\end{center}
+\vspace{6pt}
+
+\begin{tcolorbox}[breakable,colback=cA!5,colframe=cA,boxrule=1pt,arc=5pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,before skip=4pt]
+  {\large\bfseries\textcolor{cA}{Part I --- Information Representation, Performance, ISA \& Computer Arithmetic}}\\[5pt]
+  \textcolor{cA!40}{\rule{\textwidth}{0.4pt}}\\[3pt]
+  \small\begin{itemize}[leftmargin=1.2em,itemsep=1pt,label={\textcolor{cA}{$\triangleright$}}]
+    \item \tocsec{sec:S1}{\textbf{S1.} Information Representation \& Computer Performance}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cA}{$\cdot$}}]
+        \item \tocsub{sub:s1-info}{Information Representation \& Computer Organization}
+        \item \tocsub{sub:s1-perf}{Measuring Computer Performance}
+      \end{itemize}
+    \item \tocsec{sec:S2}{\textbf{S2.} Instruction Set Architecture (MIPS / ARM)}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cA}{$\cdot$}}]
+        \item \tocsub{sub:s2-ops}{Operations \& Operands of Computer Hardware}
+        \item \tocsub{sub:s2-mips}{MIPS Assembly Programming}
+        \item \tocsub{sub:s2-enc}{Representing Instructions \& Addressing Modes}
+      \end{itemize}
+    \item \tocsec{sec:S3}{\textbf{S3.} Computer Arithmetic}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cA}{$\cdot$}}]
+        \item \tocsub{sub:s3-int}{Integer Operations (ALU, Multiplication, Division, Overflow)}
+        \item \tocsub{sub:s3-fp}{Floating Point Operations}
+      \end{itemize}
+  \end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[breakable,colback=cB!5,colframe=cB,boxrule=1pt,arc=5pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,before skip=4pt]
+  {\large\bfseries\textcolor{cB}{Part II --- Processor Design \& Instruction-Level Parallelism}}\\[5pt]
+  \textcolor{cB!40}{\rule{\textwidth}{0.4pt}}\\[3pt]
+  \small\begin{itemize}[leftmargin=1.2em,itemsep=1pt,label={\textcolor{cB}{$\triangleright$}}]
+    \item \tocsec{sec:S4}{\textbf{S4.} Processor Design}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cB}{$\cdot$}}]
+        \item \tocsub{sub:s4-single}{Single-Cycle \& Multi-Cycle Datapath and Control}
+        \item \tocsub{sub:s4-pipe}{Pipelined Datapath \& Control}
+        \item \tocsub{sub:s4-haz}{Hazards}
+        \item \tocsub{sub:s4-exc}{Exceptions}
+      \end{itemize}
+    \item \tocsec{sec:S5}{\textbf{S5.} Instruction-Level Parallelism}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cB}{$\cdot$}}]
+        \item \tocsub{sub:s5-multi}{Multiple Issue, Static Scheduling \& Multithreading}
+        \item \tocsub{sub:s5-ooo}{Superscalar, Out-of-Order Execution \& Register Renaming}
+      \end{itemize}
+  \end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[breakable,colback=cC!5,colframe=cC,boxrule=1pt,arc=5pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,before skip=4pt]
+  {\large\bfseries\textcolor{cC}{Part III --- Memory Organization \& Parallel Architectures}}\\[5pt]
+  \textcolor{cC!40}{\rule{\textwidth}{0.4pt}}\\[3pt]
+  \small\begin{itemize}[leftmargin=1.2em,itemsep=1pt,label={\textcolor{cC}{$\triangleright$}}]
+    \item \tocsec{sec:S6}{\textbf{S6.} Memory Organization}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cC}{$\cdot$}}]
+        \item \tocsub{sub:s6-cache}{Cache Memory (Organization \& Mapping)}
+        \item \tocsub{sub:s6-perf}{Cache Performance \& Optimization Techniques}
+        \item \tocsub{sub:s6-vm}{Virtual Memory \& TLB}
+        \item \tocsub{sub:s6-disk}{Disk Storage, RAID \& Flash Memory}
+      \end{itemize}
+    \item \tocsec{sec:S7}{\textbf{S7.} Multiprocessors \& Parallel Architectures}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cC}{$\cdot$}}]
+        \item \tocsub{sub:s7-taxonomy}{Multiprocessor Taxonomy (SISD, SIMD, MIMD, SPMD), Shared Memory \& Message Passing}
+        \item \tocsub{sub:s7-net}{Interconnection Networks}
+        \item \tocsub{sub:s7-coh}{Cache Coherence}
+        \item \tocsub{sub:s7-gpu}{GPU Architecture}
+        \item \tocsub{sub:s7-perf}{Parallel Performance}
+      \end{itemize}
+  \end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[breakable,colback=cD!5,colframe=cD,boxrule=1pt,arc=5pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,before skip=4pt]
+  {\large\bfseries\textcolor{cD}{Part IV --- Out-of-Syllabus Topics (Control Unit Design, Buses \& I/O)}}\\[5pt]
+  \textcolor{cD!40}{\rule{\textwidth}{0.4pt}}\\[3pt]
+  \small\begin{itemize}[leftmargin=1.2em,itemsep=1pt,label={\textcolor{cD}{$\triangleright$}}]
+    \item \tocsec{sec:S8}{\textbf{S8.} Out-of-Syllabus Topics}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cD}{$\cdot$}}]
+        \item \tocsub{sub:s8-micro}{Control Unit Design, Microprogramming \& Datapath Organization}
+        \item \tocsub{sub:s8-bus}{Buses, I/O Interface \& Interrupts}
+      \end{itemize}
+  \end{itemize}
+\end{tcolorbox}
+
+\newpage
+
+% ══════════════ SECTION S1 ══════════════
+\secdivider{Information Representation \& Computer Performance}{Functional Organization, Performance Measurement, Amdahl's Law}{cA}{cA}
+
+\markboth{S1: Information Representation \& Computer Performance}{S1: Information Representation \& Computer Performance}
+\titleformat{\section}{\large\bfseries\color{cA}}{}{0em}{}[\titlerule]
+\section{S1 \quad Information Representation \& Computer Performance}
+\label{sec:S1}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Information Representation \& Computer Organization}
+\label{sub:s1-info}
+
+\begin{enumerate}
+
+\item What are the main functional parts of a computer? Explain each part briefly.
+\mk{7\,1/2/10} \yr{CSE 209 | L-3/T-1 | 2011--12, 2006--07}
+\variant{2011--12: what are the components of a computer? Mention the task of each of these components}
+
+\item What does the bit pattern \texttt{1010 1101 0001 0000 0000 0000 0000 0010} represent in decimal assuming that it is (i) a two's complement integer, (ii) an unsigned integer, (iii) a single precision floating-point number?
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2009--10}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Measuring Computer Performance}
+\label{sub:s1-perf}
+
+\begin{enumerate}
+
+\item Our favorite program runs in 10 seconds on computer A, which has a 4 GHz clock. We are trying to help a computer designer build a computer, B, which will run this program in 6 seconds. The designer has determined that a substantial increase in the clock rate is possible, but this increase will affect the rest of the CPU design, causing computer B to require 1.2 times as many clock cycles as computer A for this program. What clock rate should we tell the designer to target?
+\mk{13} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item How does Just-In-Time (JIT) compilation improve the performance of a Java application?
+\mk{5} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Consider the following figures, which compare Quicksort and Radix Sort in terms of instructions and clock cycles. As expected, for large arrays, Radix Sort has an algorithmic advantage over Quicksort regarding the number of operations (Figure 12.1). Figure 12.2 shows clock cycles taken instead of instructions executed. The lines start on the same trajectory as in Figure 12.1, but then the Radix Sort line diverges as the data to sort increases. Explain briefly why Figure 12.2 does not follow Figure 12.1.
+\figmissing{Figure 12.1 (instructions per item) and Figure 12.2 (clock cycles per item) comparing Quicksort and Radix Sort, 2022--23 Q12(d). Image pathaou, ami TikZ-e redraw korbo.}
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Suppose you are using Floating Point Operations Per Second (FLOPS) as a performance metric for comparing processors. Your research partner believes that FLOPS might be a misleading metric for measuring the general performance of a processor, but it could still be a useful performance measure for a specific part of the processor or a specific type of processor. Do you agree or disagree with your research partner's statements? Provide a detailed explanation to support your position.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item Consider two different implementations (P1 and P2) of the same instruction set architecture with three classes of instructions A, B and C. A program has 200,000 instructions divided into classes as 25\% class A, 60\% class B and 15\% class C.
+\begin{center}\small\begin{tabular}{lcccc}
+\toprule
+Implementation & Clock rate & CPI of A & CPI of B & CPI of C\\
+\midrule
+P1 & 2.7 GHz & 3 & 3 & 2\\
+P2 & 3.5 GHz & 2 & 4 & 1\\
+\bottomrule
+\end{tabular}\end{center}
+\begin{enumerate}[label=(\roman*)]
+  \item Find the total clock cycles required in both implementations.
+  \item Calculate the execution time for both implementations and determine which is faster.
+  \item How much must we improve the CPI of class C instructions if we want the program to run two times faster in the better implementation?
+\end{enumerate}
+\mk{11} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item You have surely learnt about the eight big ideas of computer architecture: Design for Moore's Law; Use abstraction to simplify design; Make the common case fast; Performance via parallelism; Performance via pipelining; Performance via prediction; Hierarchy of memories; Dependability via redundancy. Identify which of the above ideas each statement below best relates to (each statement relates to a single idea). Elaborate the justification behind your answer.
+\begin{enumerate}[label=(\alph*)]
+  \item Code reordering is done to avoid the use of a load result in the next instruction.
+  \item Different caches for data and memory can effectively increase bandwidth.
+  \item As CPUs have hit their physical performance barrier due to power limit issues, GPUs have started gaining increased popularity among the programming community.
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item What is your most favorite topic learnt from processor, memory hierarchy, and multiprocessors? Describe briefly.
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Briefly explain the eight great ideas in Computer Architecture.
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Suppose a hypothetical performance benchmark SPECBM101 runs on a computing system and the following data is obtained:
+\begin{center}\small\begin{tabular}{lrr}
+\toprule
+Description & Execution time (s) & Reference time (s)\\
+\midrule
+Program 1 & ? & 9770\\
+Program 2 & 527 & 10490\\
+Program 3 & 586 & 12100\\
+Program 4 & 109 & 20720\\
+Program 5 & 470 & 7020\\
+Program 6 & 275 & 6900\\
+\bottomrule
+\end{tabular}\end{center}
+If the geometric mean of the benchmark is $28.74$, what is the execution time of Program 1?
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item The data for two programs A and B are given below:
+\begin{center}\small\begin{tabular}{lccc}
+\toprule
+Instruction type & CPI & Count in A & Count in B\\
+\midrule
+Multiplication & 3 & 2 & 3\\
+Addition & 1 & 1 & 2\\
+Subtraction & 2 & 4 & 3\\
+Division & 4 & 2 & 2\\
+\bottomrule
+\end{tabular}\end{center}
+Which program has the higher average clock cycles per instruction?
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Assume a processor with a 2 GHz clock rate is executing a program that requires the following instructions.
+\begin{center}\small\begin{tabular}{lcccc}
+\toprule
+Instructions & FP & INT & LIS & BRANCH\\
+\midrule
+Instruction count ($\times 10^6$) & 160 & 110 & 10 & 16\\
+CPI & 2 & 1 & 5 & 2\\
+\bottomrule
+\end{tabular}\end{center}
+\begin{enumerate}[label=(\roman*)]
+  \item Calculate the execution time of the program.
+  \item By how much must we improve the CPI of FP instructions if we want the program to run two times faster?
+  \item By how much must we improve the CPI of LIS instructions if we want the program to run two times faster?
+\end{enumerate}
+\mk{20/15/15} \yr{CSE 209 | L-3/T-1 | 2018--19, 2016--17, 2014--15}
+\variant{2016--17: 3 GHz processor; counts ($	imes10^6$) FP 40, INT 80, L/S 90, BRANCH 15; CPI 1, 1, 3, 2; (iii) by how much is the execution time changed if the CPI of INT and FP is increased by 20\% and the CPI of L/S and Branch is reduced by 10\%?}
+\variant{2018--19: 4 GHz; (ii) improve CPI of FP for 2$	imes$ speedup; (iii) improve CPI of L/S for 2$	imes$ speedup; (iv) execution-time change if CPI of INT and BRANCH increases by 15\% and CPI of FP and L/S decreases by 20\%}
+
+\item Suppose there are three classes of instructions A, B and C in a particular instruction set architecture with CPIs 1.2, 2 and 2.5, respectively. The number of instructions from each class in two separate programs P1 and P2 are as follows:
+\begin{center}\small\begin{tabular}{lccc}
+\toprule
+Program & Class A & Class B & Class C\\
+\midrule
+P1 & 40 & 10 & 16\\
+P2 & 12 & 13 & 40\\
+\bottomrule
+\end{tabular}\end{center}
+\begin{enumerate}[label=(\roman*)]
+  \item Which program will execute faster and by how much?
+  \item By how much should we improve the CPI of instruction class B to make P1 execute two times faster? Explain your finding.
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2017--18}
+
+\item ``Computer architects have invented several great ideas in the last 60 years of computer design. These ideas are so powerful that they have lasted long after the first computer that used them, with newer architects demonstrating their admiration by imitating their predecessors.'' These ideas include: (1) Design for Moore's Law, (2) Use abstraction to simplify design, (3) Make the common case faster, (4) Performance via parallelism, (5) Performance via pipelining, (6) Performance via prediction, (7) Hierarchy of memories, (8) Dependability via redundancy.
+
+You are given several design features of MIPS and other modern computing systems. Identify which of the above great ideas are behind these design decisions.
+\begin{enumerate}[label=(\arabic*)]
+  \item In the MIPS datapath, there is an adder which computes the value of (PC+4). For branch addressing the MIPS address is actually relative to this (PC+4) rather than (PC). This form of branch addressing is called PC-relative addressing.
+  \item In the past, most PCs and server systems used separate SRAM chips for either their primary, secondary, or even tertiary caches. Today, all levels of caches are integrated onto the processor chip, so the market for separate SRAM chips has nearly evaporated.
+  \item A fast multiplication hardware ``unrolls the loop'' by using 31 adders rather than using a single 32-bit adder 31 times.
+  \item Procedures or functions allow programmers to concentrate on just one portion of the task at a time; parameters act as an interface between the procedure and the rest of the program and data, since they can pass values and return results.
+  \item Modern computers use a technique called prefetching. In prefetching, a block of data is brought into the cache before it is actually referenced. Many microprocessors use hardware prefetching to access the block needed in the future that may be difficult for software to notice.
+\end{enumerate}
+\mk{10/20} \yr{CSE 209 | L-3/T-1 | 2016--17, 2014--15}
+\variant{2016--17 asked only two features: (i) implementing all instructions as single-cycle instructions is possible, but modern designers do not use it as it is inefficient (the clock cycle must have the same length for every instruction and the longest instruction determines it); (ii) prefetching}
+
+\item A Lenovo x3650 M5 server containing 32 cores (Intel Xeon E5-2699v4) obtained the following results in the SPEC test. Find the SPEC ratio for the computer.
+\begin{center}\small\begin{tabular}{lrrr}
+\toprule
+Program & Execution time & Reference time & SPEC ratio\\
+\midrule
+perlbench & 236 & 9770 & \\
+bzip2 & 375 & 9650 & \\
+gcc & 208 & 8050 & \\
+mcf & 133 & 9120 & \\
+gobmk & 337 & 10490 & \\
+hmmer & 105 & 9330 & \\
+sjeng & 340 & 12100 & \\
+libquantum & 2 & 20720 & \\
+h264ref & 379 & 22130 & \\
+omnetpp & 119 & 6250 & \\
+astar & 195 & 7020 & \\
+xalancbmk & 86 & 6900 & \\
+SPEC ratio (SPECint2006) & -- & -- & \\
+\bottomrule
+\end{tabular}\end{center}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2016--17}
+
+\item Consider the following information for two different computers:
+\begin{center}\small\begin{tabular}{lccc}
+\toprule
+Computer & Number of instructions & Clock rate & CPI\\
+\midrule
+Computer A & 10 Billion & 4 GHz & 1.0\\
+Computer B & 8 Billion & 4 GHz & 1.1\\
+\bottomrule
+\end{tabular}\end{center}
+(i) Which one has the highest MIPS rating? (ii) Which one is faster?
+\mk{6/6} \yr{CSE 209 | L-3/T-1 | 2015--16, 2013--14}
+\variant{2015--16: computers A and B (10 and 8 billion instructions, 4 GHz, CPI 1 and 1.1): which has the highest MIPS rating? Which is faster?}
+
+\item Consider three different processors P1, P2 and P3 executing the same instruction set. P1 has a 3 GHz clock rate and a CPI of 1.5. P2 has a 2.5 GHz clock rate and a CPI of 1.0. P3 has a 4.0 GHz clock rate and a CPI of 2.2.
+\begin{enumerate}[label=(\roman*)]
+  \item Which processor has the highest performance expressed in instructions per second?
+  \item If the processors each execute a program in 10 seconds, find the number of cycles and the number of instructions.
+  \item We are trying to reduce the execution time by 30\% but this leads to an increase of 20\% in the CPI. What clock rate should we have to get this time reduction?
+\end{enumerate}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2015--16}
+
+\item The following table shows the numbers of instructions for a program, and the number of cycles taken by each instruction class.
+\begin{center}\small\begin{tabular}{lcccc}
+\toprule
+ & Arithmetic & Store & Load & Branch\\
+\midrule
+Instruction count & 500 & 50 & 100 & 50\\
+Cycles per instruction & 1 & 5 & 5 & 2\\
+\bottomrule
+\end{tabular}\end{center}
+\begin{enumerate}[label=(\roman*)]
+  \item What is the execution time of the program on a 4 GHz processor?
+  \item What is the CPI of the program?
+  \item If the number of load instructions can be reduced by half, what is the speed-up and CPI?
+\end{enumerate}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2015--16}
+
+\item Assume for arithmetic, load/store, and branch instructions, a processor has CPIs of 1, 12, and 5, respectively. Also assume that on a single processor a program requires the execution of 2.56 billion arithmetic instructions, 1.28 billion load/store instructions, and 256 million branch instructions. Assume that each processor has a 2 GHz clock frequency. Assume that, as the program is parallelized to run over multiple cores, the number of arithmetic and load/store instructions per processor is divided by $0.7 \times p$ (where $p$ is the number of processors) but the number of branch instructions per processor remains the same. (1 billion $= 10^9$, 1 million $= 10^6$.)
+\begin{enumerate}[label=(\roman*)]
+  \item Find the total execution time for this program on 1, 2, and 4 processors, and show the relative speedup of the 2 and 4 processors compared to the single processor.
+  \item If the CPI of the arithmetic instructions was doubled, what would the impact be on the execution time of the program on 1, 2, and 4 processors?
+  \item How much should the CPI of load/store instructions be reduced for a single processor to match the performance of 4 processors using the original CPI values?
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2015--16}
+
+\item State Amdahl's law. Suppose a program runs in 100 seconds on a computer with division operations responsible for 80 seconds of this time. (i) Prove that there is no amount by which division operations can be enhanced to achieve a fivefold increase in performance. (ii) How much improvement in the division operation's performance can give a 4x overall improvement?
+\mk{8/10} \yr{CSE 209 | L-3/T-1 | 2013--14, 2009--10}
+\variant{2013--14: part (ii), 4x overall improvement; 2009--10: part (i), prove fivefold is impossible}
+
+\item What is Moore's Law? What do you mean by response time and throughput?
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item Consider two different implementations of the same instruction set architecture. There are four classes of instructions: A, B, C and D. The clock rate and CPI of each implementation are given in the following table:
+\begin{center}\small\begin{tabular}{lccccc}
+\toprule
+Implementation & Clock rate & CPI A & CPI B & CPI C & CPI D\\
+\midrule
+Implementation A & 3 GHz & 1 & 2 & 3 & 4\\
+Implementation B & 2 GHz & 1 & 2 & 2 & 2\\
+\bottomrule
+\end{tabular}\end{center}
+Given a program with 200 instructions divided into classes as follows: 10\% class A, 20\% class B, 50\% class C and 20\% class D:
+\begin{enumerate}[label=(\arabic*)]
+  \item Find the clock cycles required in both cases.
+  \item Which implementation is faster?
+  \item What is the global CPI for each implementation?
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item Consider a computer running a program with CPU times shown in the following table:
+\begin{center}\small\begin{tabular}{ccccc}
+\toprule
+FP instr. & INT instr. & Load/Store instr. & Branch instr. & Total time\\
+\midrule
+50 sec & 80 sec & 50 sec & 30 sec & 210 sec\\
+\bottomrule
+\end{tabular}\end{center}
+\begin{enumerate}[label=(\roman*)]
+  \item By how much (in \%) is the total time reduced if the time for FP operations is reduced by 20\%?
+  \item Assume that the time for INT operations is improved. By how much (in \%) is the time for INT operations reduced if the total time is reduced by 20\%?
+  \item Can the total time be reduced by 20\% by reducing only the time for branch instructions?
+\end{enumerate}
+\mk{9} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item Suppose we have two implementations of the same instruction set architecture. Computer A has a clock cycle time of 250 ps and a CPI of 2.0 for some program, and computer B has a clock cycle time of 500 ps and a CPI of 1.2 for the same program. Which computer is faster for this program and by how much? (Show all steps of calculations.)
+\mk{7/8} \yr{CSE 209 | L-3/T-1 | 2011--12, 2009--10}
+
+\item Suppose a program runs in 10 seconds and the program spends 50\% of its time executing floating point instructions. We improve the floating point unit by a factor of five. How big is the speedup?
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item What are the problems with measuring performance in terms of MIPS (million instructions per second)?
+\mk{4\,1/2} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Consider a computer with three instruction classes (A, B and C). Their CPI values are 1, 2 and 3 respectively. The code sequence for a particular program is composed of instructions from all these classes. The following table shows the instruction counts for each instruction class for a program generated by two different compilers:
+\begin{center}\small\begin{tabular}{lccc}
+\toprule
+Code sequence from & Count A & Count B & Count C\\
+\midrule
+Compiler 1 & 5 & 1 & 4\\
+Compiler 2 & 7 & 1 & 3\\
+\bottomrule
+\end{tabular}\end{center}
+Assume that the computer's clock rate is 4 GHz.
+\begin{enumerate}[label=(\roman*)]
+  \item Which code sequence will execute faster according to (a) execution time, (b) MIPS?
+  \item What is the CPI for each sequence?
+\end{enumerate}
+\mk{17} \yr{CSE 209 | L-3/T-1 | 2009--10}
+
+\item A program repeatedly performs a three-step process: Step 1: reads a 4 KB block of data from the disk; Step 2: does some processing on the data; Step 3: writes the processed data on the same 4 KB block in the disk. The disk drive rotates at 10,000 RPM, has an average seek time of 8 ms and has a transfer rate of 50 MB/sec. The controller overhead is 2 ms. The processing step (Step 2) takes 20 million clock cycles and the clock rate is 5 GHz. The program runs Steps 1, 2 and 3 for 1 million times. Assume that there are no other programs running in the system.
+\begin{enumerate}[label=(\roman*)]
+  \item Calculate the total time spent by the program.
+  \item Calculate the total time spent by the program assuming that, in Step 3, the processed data is written in a different block in the disk.
+\end{enumerate}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item Consider two implementations of a machine, one with and one without special floating point hardware. Consider a program, P, with the following mix of operations: floating-point multiply 10\%, floating-point add 15\%, floating-point divide 5\%, integer instructions 70\%.
+
+Machine MFP (with floating point hardware) implements the floating point operations directly and requires the following clock cycles per instruction class: FP multiply 6, FP add 4, FP divide 20, integer 2. Machine MNFP (no floating point hardware) must emulate the floating-point operations using integer instructions, each taking 2 clock cycles. The number of integer instructions needed to implement each floating point operation is: FP multiply 30, FP add 20, FP divide 50. Both machines have a clock rate of 1000 MHz.
+\begin{enumerate}[label=(\roman*)]
+  \item Find the native MIPS ratings for both machines.
+  \item If the machine MFP needs 300 million instructions for this program, how many integer instructions does MNFP require for the same problem?
+  \item What is the execution time (in seconds) for the program, running on MFP and MNFP, assuming the instruction counts obtained in (ii)?
+\end{enumerate}
+\mk{20} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item Consider two different implementations, P1 and P2, for the same instruction set. The average number of cycles for each instruction class for P1 and P2 is as follows:
+\begin{center}\small\begin{tabular}{lcc}
+\toprule
+Class & CPI on P1 & CPI on P2\\
+\midrule
+A & 1 & 2\\
+B & 2 & 2\\
+C & 3 & 2\\
+D & 4 & 4\\
+E & 3 & 4\\
+\bottomrule
+\end{tabular}\end{center}
+P1 has a clock rate of 4 GHz, P2 has a clock rate of 6 GHz. If the number of instructions executed in a certain program is divided equally among the classes of instructions except for class A, which occurs twice as often as each of the others, how much faster is P2 than P1?
+\mk{14} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item An application written in Java runs for 15 seconds on a desktop processor. A new compiler is released that requires only 0.6 as many instructions as the old compiler, but it increases the CPI 1.1 times. How much time does it take to run the application using the new compiler?
+\mk{7} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item Define CPI, performance and throughput.
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item Consider two different machines M1 and M2 and three classes of instructions (A, B and C) in the instruction set. M1 has a clock rate of 6 GHz and M2 has a clock rate of 3 GHz. The average number of cycles for each instruction class is given in the following table.
+\begin{center}\small\begin{tabular}{lcccc}
+\toprule
+Class & CPI on M1 & CPI on M2 & C1 usage & C2 usage\\
+\midrule
+A & 2 & 1 & 40\% & 40\%\\
+B & 3 & 2 & 40\% & 20\%\\
+C & 5 & 2 & 20\% & 40\%\\
+\bottomrule
+\end{tabular}\end{center}
+Here C1 and C2 are two compilers that can run on both M1 and M2. Assume that each compiler uses the same number of instructions for a given program. Find the combination of a machine and a compiler which will have the highest MIPS rating.
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\item Write down Amdahl's law. What are the problems of using MIPS as a performance measure?
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\item Consider the following parameters of a computer system: clock rate = 500 MHz; primary cache miss penalty = 20 cycles; 20\% instructions access the data; primary cache data hit rate = 90\% and instruction hit rate = 80\%; 4 stage pipelining with branch folding facility; 10\% instructions are branch instructions of which only 20\% get benefited from branch folding; branch penalty = 2 cycles. Determine the throughput of the processor: (i) without pipelining, (ii) with pipelining.
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\end{enumerate}
+
+% ══════════════ SECTION S2 ══════════════
+\secdivider{Instruction Set Architecture (MIPS / ARM)}{Operations \& Operands, Assembly Programming, Instruction Encoding \& Addressing Modes}{cA}{cA}
+
+\markboth{S2: Instruction Set Architecture (MIPS / ARM)}{S2: Instruction Set Architecture (MIPS / ARM)}
+\titleformat{\section}{\large\bfseries\color{cA}}{}{0em}{}[\titlerule]
+\section{S2 \quad Instruction Set Architecture (MIPS / ARM)}
+\label{sec:S2}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Operations \& Operands of Computer Hardware}
+\label{sub:s2-ops}
+
+\begin{enumerate}
+
+\item Given the following branch instruction where the register \texttt{\$s0} value equals the register \texttt{\$s1} value and label \texttt{L1} indicates an out-of-range branching distance: \texttt{beq \$s0, \$s1, L1}. Replace the \texttt{beq} instruction by a pair of instructions that offers a much greater branching distance and resolves the out-of-range branching issue.
+\mk{5/5/10/3/7/3\,1/2} \yr{CSE 209 | L-2/T-2 | 2023--24, 2018--19, 2014--15, 2013--14, 2012--13, 2011--12}
+\variant{2013--14, 2011--12: if the branch target is too far to encode with a 16-bit offset, how does the assembler rewrite 	exttt{BEQ \$s0, \$s1, L1}? 2012--13: explain why the assembler might have problems directly implementing the branch instruction in 	exttt{Here: beq \$s0, \$s2, there ... there: add \$s0, \$s0, \$s0}, and how this can be fixed}
+\variant{2014--15: what is the problem in the following code? 	exttt{005000  beq \$s0, \$s1, 30500}. How can you solve this problem?}
+
+\item How does the \texttt{jal} instruction differ from an unconditional jump instruction? How is the NOT operation performed in MIPS assembly language?
+\mk{8} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item What is the main difference between static linking and dynamic linking? What are the advantages of using dynamic linking?
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Describe the basic hardware design principles.
+\mk{15/15/8/8/8} \yr{CSE 209 | L-3/T-1 | 2021--22, 2016--17, 2013--14, 2011--12, 2006--07}
+\variant{2013--14: what are the four design principles used for MIPS instruction set design? What are the steps for starting a Java application? 2011--12: what are the MIPS design principles? Mention one use of each of these design principles in the MIPS ISA}
+\variant{2016--17: identify which of the four principles (simplicity favors regularity; smaller is faster; good design demands good compromise; make the common case faster) is behind each of: (i) keeping instruction immediate value in a range of 16 bits, (ii) always requiring three register operands in arithmetic instructions, (iii) using PC-relative addressing for conditional branching, (iv) keeping 32 registers rather than many more, (v) keeping the register fields in the same place in each instruction format}
+\variant{2021--22: (i) conditional branch offset in 16 bits, (ii) 32 registers rather than many more, (iii) consistent format, always three registers for R-type, (iv) multiple instruction formats for flexibility, (v) reduced instruction set, pseudo-instructions like 	exttt{bgt}, 	exttt{bge}, 	exttt{mov} translated to basic instructions}
+
+\item Provide an illustrative example showing how the MIPS architecture follows the design principle: ``Good design demands good compromises.''
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item What are the main differences between x86 architecture and MIPS architecture?
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Briefly describe the two instructions used for synchronization in MIPS. Write down the MIPS code to do the following atomically: \texttt{A = X}. Consider the base address of A is in \texttt{\$s1} and X is in \texttt{\$s2}.
+\mk{10/8/5/8} \yr{CSE 209 | L-3/T-1 | 2016--17, 2015--16, 2014--15, 2013--14}
+\variant{2016--17, 2014--15: what support does the MIPS ISA provide for synchronization? (explain with an example); 2015--16: what is a data race? What instructions are available in MIPS to address this issue? How do these instructions work?}
+
+\item Compare the characteristics of typical CISC and RISC architectures.
+\mk{6/8} \yr{CSE 209 | L-3/T-1 | 2016--17, 2014--15}
+
+\item What do you understand by pseudo-instructions? Give two examples of pseudo-instructions that the MIPS assembler accepts.
+\mk{4} \yr{CSE 209 | L-3/T-1 | 2015--16}
+
+\item MIPS instruction set architecture supports \texttt{beq} and \texttt{bne} instructions; however, it does not support other branching instructions like \texttt{blt}, \texttt{bge}, etc. What is the reason behind this design decision? How could you program these instructions (\texttt{blt}, \texttt{bge}, etc.) using MIPS instructions?
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2014--15}
+
+\item Briefly describe ISA classes with examples and block diagrams.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Which instructions and registers are used in procedure calls in MIPS hardware? What are the purposes of using these registers and instructions?
+\mk{7\,1/2} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Give three examples of the complexity of IA-32.
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item What is alignment restriction?
+\mk{3} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{MIPS Assembly Programming}
+\label{sub:s2-mips}
+
+\begin{enumerate}
+
+\item Write down the MIPS assembly code for the following program:
+{\footnotesize\begin{verbatim}
+int main() {
+    int a = 5, b = 10, c = 2; // $t0 = a, $t1 = b, $t2 = c
+    int N = 30; // $t3 = N
+    do {
+        if ((a << 2) > b) {
+            a += 2;
+            b += a;
+        }
+        else {
+            a += c;
+            b += c;
+        }
+    } while (a < N);
+    return 0;
+}
+\end{verbatim}
+}
+\mk{13} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item Convert the code snippet below to MIPS assembly code.
+{\footnotesize\begin{verbatim}
+int fun(int a, int b){
+    if (b == 0) return 0;
+    else if (b / 2 == 0) return fun(a * 4, b / 8);
+    return fun(a + a, b / 4) + a;
+}
+\end{verbatim}
+}
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Write the MIPS assembly code for the C code shown below:
+{\footnotesize\begin{verbatim}
+int fib(int n) {
+    if (n == 0) return 0;
+    else if (n == 1) return 1;
+    else return fib(n - 1) + fib(n - 2);
+}
+\end{verbatim}
+}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item Write the equivalent efficient sequence of MIPS instructions for the following C code fragment. Assume \texttt{\$s1} and \texttt{\$s2} carry the values of \texttt{i} and \texttt{result}, respectively.
+{\footnotesize\begin{verbatim}
+int testFunc (int a, int b, int c)
+{
+    int i=0, result=0;
+    do
+    {
+        if (i > b)
+            result += c;
+        i++;
+    } while (i < a);
+    return result;
+}
+\end{verbatim}
+}
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Write the equivalent efficient sequence of MIPS instructions for the following C code fragment. Assume appropriate registers for each of the variables.
+{\footnotesize\begin{verbatim}
+float a, b, c;
+double w, x, y, z;
+if (a + b > c)
+    x = (y * z) / w;
+\end{verbatim}
+}
+\mk{7} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Consider the following C code which calculates $a^b$. Write down the equivalent MIPS assembly code for it. Use a minimal number of MIPS instructions.
+{\footnotesize\begin{verbatim}
+int fun (int a, int b)
+{
+    if (b == 0)
+        return 0;
+    else if (b % 2 == 0)
+        return fun (a * a, b / 2);
+    return fun (a * a, b / 2) * a;
+}
+\end{verbatim}
+}
+\mk{20} \yr{CSE 209 | L-3/T-1 | 2018--19}
+
+\item The following C code segment can sort an array of integers in ascending order. Write down the equivalent MIPS assembly code for it. Assume appropriate registers for the variables.
+{\footnotesize\begin{verbatim}
+void swap(int v[], int k)
+{
+    int temp;
+    temp = v[k];
+    v[k] = v[k+1];
+    v[k+1] = temp;
+}
+
+void sort(int v[], int n)
+{
+    int i, j;
+    for (i = 0; i < n; i += 1) {
+        for (j = i - 1; j >= 0 && v[j] > v[j + 1]; j -= 1) {
+            swap(v, j);
+        }
+    }
+}
+\end{verbatim}
+}
+\mk{25} \yr{CSE 209 | L-3/T-1 | 2017--18}
+
+\item Write down the equivalent MIPS assembly code for the following function written in C. Assume appropriate registers for the variables.
+{\footnotesize\begin{verbatim}
+float convert(float cels)
+{
+    float ferh = (9.0 * cels) / 5.0;
+    ferh = ferh + 32.0;
+    return ferh;
+}
+\end{verbatim}
+}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2017--18}
+
+\item Produce the compiled MIPS code for the following C function. Assume that the addresses of \texttt{dest} and \texttt{source} are in \texttt{\$a0} and \texttt{\$a1}. Use a minimal number of MIPS assembly instructions.
+{\footnotesize\begin{verbatim}
+void rstrcopy (char *dest, char *source)
+{
+    if (*source)
+    {
+        *dest++=*source++;
+        rcopy (dest, source);
+    }
+    else
+        *dest='\0';
+}
+\end{verbatim}
+}
+\mk{25} \yr{CSE 209 | L-3/T-1 | 2015--16}
+
+\item The following C function and its corresponding MIPS assembly code are given. The latter is not complete; complete it with appropriate expressions.
+{\footnotesize\begin{verbatim}
+int recurseSum(int n){
+    if(n < 1) return 0;
+    else return n + recurseSum(n - 1);
+}
+
+recurseSum:
+  slti $t0, $a0, 1
+  beq  $t0, $zero, Recurse
+  add  $v0, $zero, $zero
+  jr   $ra
+
+Recurse:
+  addi $sp, $sp, [   ]
+  sw   $ra, [   ]($sp)
+  sw   [   ], 0($sp)
+  addi $a0, $a0, -1
+  jal  recurseSum
+  lw   [   ], 0($sp)
+  lw   $ra, [   ]($sp)
+  addi $sp, $sp, [   ]
+  add  [   ], $a0, $v0
+  jr   $ra
+\end{verbatim}
+}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2014--15}
+
+\item Write down the MIPS code for the following C procedure:
+{\footnotesize\begin{verbatim}
+int sum (int n)
+{
+    if (n <= 0) return 0;
+    else return n + sum (n - 1);
+}
+\end{verbatim}
+}
+Consider \texttt{n} in \texttt{\$a0} and the result in \texttt{\$v0}.
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item Now consider the conditional instruction \texttt{CCOPN R1, R2, R3}, which can be used for code like ``\texttt{if (x < 0) a = x; else b = x;}'' where R1 = x, R2 = a and R3 = b. This conditional ``copy'' instruction could potentially replace MIPS code like:
+{\footnotesize\begin{verbatim}
+SLTI  R4, R1, #0     // is x < 0?
+BNEZ  R4, storea     // if so, branch
+DADDI R3, R1, #0     // else let R3 = R1 (b = x)
+J     out
+storea: DADDI R2, R1, #0   // let R2 = R1 (a = x)
+out:                       // continue
+\end{verbatim}
+}
+\begin{enumerate}[label=(\roman*)]
+  \item What hardware changes (if any) are necessary to accommodate this new conditional instruction?
+  \item Assuming that this new conditional instruction can execute in the same amount of time as the other conditional instructions in MIPS, compare the performance of CCOPN against the equivalent MIPS code above as executed on the 5-stage MIPS pipeline where branches are completed in the ID stage.
+\end{enumerate}
+\mk{20} \yr{CSE 209 | L-3/T-1 | 2009--10}
+
+\item Write down MIPS assembly code for the following:
+{\footnotesize\begin{verbatim}
+clear (int *array, int size)
+{
+    int *p;
+    for (p = &array; p < &array[size]; p = p + 1)
+        *p = 0;
+}
+\end{verbatim}
+}
+Assume that the base address for \texttt{array} and \texttt{size} are found in \texttt{\$a0} and \texttt{\$a1}.
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item Why doesn't MIPS have a subtract immediate instruction?
+\mk{3/4} \yr{CSE 209 | L-3/T-1 | 2007--08, 2006--07}
+
+\item Write down MIPS assembly code for the following routine:
+{\footnotesize\begin{verbatim}
+int strcmp (char x[ ], char y[ ])
+{
+    int i;
+    i=0;
+    while ((x[i]==y[i]&&(x[i]!='\0'))
+        i++;
+    return x [i] - y[i];
+}
+\end{verbatim}
+}
+Assume that the base addresses for arrays \texttt{x} and \texttt{y} are found in \texttt{\$a0} and \texttt{\$a1}, while \texttt{i} is in \texttt{\$s0}.
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Representing Instructions \& Addressing Modes}
+\label{sub:s2-enc}
+
+\begin{enumerate}
+
+\item Explain the MIPS addressing modes (PC-relative, immediate, base, etc.) with proper illustration, figures and examples.
+\mk{9/10/10/15/20/15/15/4/10/10/15/7} \yr{CSE 209 | L-2/T-2 | 2023--24, 2022--23, 2021--22, 2018--19, 2016--17, 2015--16, 2014--15, 2013--14, 2011--12, 2009--10, 2007--08, 2006--07}
+\variant{2023--24: explain PC-relative, immediate and base addressing modes with examples; 2022--23: what are the different addressing modes of MIPS? Illustrate the calculation process for each; 2007--08: discuss different MIPS addressing modes with proper illustration; 2006--07: explain base addressing and PC-relative addressing with figures and examples}
+\variant{2013--14, 2011--12: describe MIPS addressing modes; 2009--10: illustrate how operands are identified for each addressing mode of MIPS}
+\variant{2016--17, 2014--15: draw the illustrations of the five MIPS addressing modes (2016--17: also give an example instruction for each); 2015--16: what are the different addressing modes of MIPS? Describe and illustrate the calculation process for each}
+\variant{2018--19: describe and illustrate the calculation process for each mode; 2021--22: illustrate the calculation process for each mode}
+
+\item The current implementation of MIPS hardware doesn't support memory values as operands for R-type instructions. You can perform R-type instructions only if both of the operand values are stored in registers. Now you want to add a new instruction type (M-type instruction). In M-type instructions you should perform only addition and subtraction, where one of the operand values is stored in memory (memory operand).
+
+Design the M-type instruction format (which bits will represent which value) and the conversion protocol for transforming MIPS assembly to machine code for the M-type instruction. You have full freedom to design the new format and set any rules you wish; you can add new control signal(s) if needed. Explain your designed instruction format with proper justification. While designing your new protocol you mustn't hamper the working of the three original instruction formats. Also, there will be major change(s) needed in hardware for the M-type instruction. Identify the change(s) and explain them with proper justification.
+\mk{15} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Consider the following parts:
+\begin{enumerate}[label=(\roman*)]
+  \item Write the MIPS assembly code that creates the 32-bit constant \texttt{0010 0000 0000 0001 0100 1001 0010 0100}$_2$ and stores that value to register \texttt{\$t1}.
+  \item If the current value of the PC is \texttt{0x00000000}, can you use a single jump instruction to go to the address equal to the constant shown in (i)?
+  \item If the current value of the PC is \texttt{0x1FFFF000}, can you use a single branch instruction to go to the address equal to the constant shown in (i)?
+\end{enumerate}
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Suppose you are required to jump to the instruction at address $(4000\ 0001)_{hex}$. Write down the MIPS assembly code for this task.
+\mk{10/10} \yr{CSE 209 | L-3/T-1 | 2021--22, 2017--18}
+\variant{2021--22: PC is 	exttt{0x2000 0000}; (i) can 	exttt{j} set the PC to 	exttt{0x4000 0000}? (ii) can a single 	exttt{beq/bne} set the PC to the same address?}
+
+\item Consider the following MIPS code. The opcodes of \texttt{j}, \texttt{bne} and \texttt{addi} are 2, 5 and 8, registers \texttt{\$t0} and \texttt{\$t1} are 8 and 9, and the addresses are L1 = 1000, L2 = 1004, L3 = 1008, LX = 131072. Write down the instruction format name and the instruction values for each instruction.
+{\footnotesize\begin{verbatim}
+L1: bne  $t0, $t1, L3
+L2: j    LX
+L3: addi $t0, $t1, 1
+\end{verbatim}
+}
+Example: \texttt{add \$s1, \$s2, \$s3} is R-format: Address 0400 $|$ 0 $|$ 18 $|$ 19 $|$ 17 $|$ 0 $|$ 0.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item How is address calculation performed in PC-relative addressing?
+\mk{7} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Describe the different fields in MIPS instructions.
+\mk{5/10/7} \yr{CSE 209 | L-3/T-1 | 2018--19, 2017--18, 2007--08}
+\variant{2017--18: how many instruction formats are there in MIPS? Write down the name of each instruction format along with the length of each field in it}
+\variant{2018--19: name of each instruction format along with the length of each field}
+
+\item Consider the following MIPS assembly code, assuming the fragment is loaded at memory location 60000. Write down the MIPS machine code with appropriate decimal values.
+{\footnotesize\begin{verbatim}
+Loop: sll  $t1, $s2, 2
+      add  $t1, $t1, $s6
+      lw   $t0, 0($t1)
+      beq  $t0, $s5, Lpl
+      j    Exit
+Lpl:  addi $s2, $s2, 1
+      j    Loop
+Exit:
+\end{verbatim}
+}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2018--19}
+
+\item A simple MIPS assembly code snippet and its corresponding MIPS machine code are given below. The former is not complete; complete it with appropriate MIPS assembly code.
+\begin{center}\small\begin{tabular}{lrrrrrrr}
+\toprule
+Assembly & Address & Opcode & rs & rt & rd & shamt & funct/immediate\\
+\midrule
+sll & 1000 & 0 & 00000 & 10000 & 01111 & 00010 & 000000\\
+add & 1004 & 0 & 01111 & 10001 & 01111 & 00000 & 100000\\
+lw & 1008 & 35 & 01111 & 01000 & 00000 & 00000 & 000000\\
+bne & 1012 & 5 & 01000 & 10111 & 00000 & 00000 & 000001\\
+addi & 1016 & 8 & 10000 & 10000 & 00000 & 00000 & 000001\\
+j & 1020 & 2 & 00000 & 00000 & 00000 & 00011 & 111010\\
+\bottomrule
+\end{tabular}\end{center}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2016--17}
+
+\item What is the MIPS assembly code to load the following 32-bit constant into register \texttt{\$s0}? \texttt{0000 0000 0011 1101 0000 1001 0000 0000}
+\mk{6/5/4} \yr{CSE 209 | L-3/T-1 | 2015--16, 2012--13, 2006--07}
+\variant{2012--13: how can you create a 32-bit constant in MIPS assembly language?}
+\variant{2015--16: constant 	exttt{0001 0000 0011 1101 0000 1001 0000 0000} into 	exttt{\$s0}}
+
+\item A simple MIPS assembly code snippet and its corresponding MIPS machine code are given below. The latter is not complete; complete it with appropriate decimal values.
+{\footnotesize\begin{verbatim}
+sll $t1, $s2, 2       6000   0 0 18 9 0
+Loop:
+add $t1, $t1, $s6     6004   0 0 32
+lw  $t0, 0($t1)       6008   35 0
+beq $t0, $s5, L1      6012   4 8 21
+j   Exit              6016
+L1: addi $s2, $s2, 1  6020   8 18 18 1
+j   Loop              6024
+Exit:                 6028
+\end{verbatim}
+}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2014--15}
+
+\item Write down the MIPS code and the corresponding machine code for the following C code: \texttt{A = A - A;} Consider the base address of A is in \texttt{\$s0}. The opcode for load word is 35, and for store word is 43. The (opcode, function code) for addition is (0, 32), and for subtraction is (0, 34). Registers \texttt{\$t0} to \texttt{\$t7} are numbered from 8 to 15, and \texttt{\$s0} to \texttt{\$s7} are numbered from 16 to 23.
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item What is a jump address table? Discuss with an appropriate example how Case/Switch statements can be implemented with a jump address table.
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item Consider the following MIPS assembly language code and assume that the code fragment is loaded at location 80000 in memory. What should be the values of the immediate fields of the \texttt{bne} instruction and the \texttt{j} instruction?
+{\footnotesize\begin{verbatim}
+Loop: sll  $t1, $s3, 2
+      add  $t1, $t2, $s6
+      lw   $t0, 0($t1)
+      bne  $t0, $s5, Exit
+      addi $s3, $s3, 1
+      j    Loop
+Exit:
+\end{verbatim}
+}
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item Consider the following program fragment in C:
+{\footnotesize\begin{verbatim}
+while (save[i] == k)
+    i += 1;
+load[j] = k;
+\end{verbatim}
+}
+Assume that \texttt{i}, \texttt{j}, \texttt{k} correspond to registers \texttt{\$s3}, \texttt{\$s4}, \texttt{\$s5} respectively and the bases of the arrays \texttt{save} and \texttt{load} are in \texttt{\$s6} and \texttt{\$s7} respectively.
+\begin{enumerate}[label=(\roman*)]
+  \item What is the MIPS assembly code corresponding to this program fragment?
+  \item Add appropriate comments to each instruction of the assembly code.
+  \item Write down the corresponding machine code in MIPS. (Assume that the loop starts at location 100. The formats of MIPS instructions, their opcodes and the numerical values of the registers are given in the figure.)
+\end{enumerate}
+\figmissing{MIPS instruction formats, opcodes and register numbers table (Figure 5, 2009--10). Image pathaou, ami TikZ-e redraw korbo.}
+\mk{25} \yr{CSE 209 | L-3/T-1 | 2009--10}
+
+\item What is the motivation behind using different instruction formats? Discuss R-format and I-format with examples.
+\mk{7} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\end{enumerate}
+
+% ══════════════ SECTION S3 ══════════════
+\secdivider{Computer Arithmetic}{Integer Operations, ALU Design, Floating Point}{cA}{cA}
+
+\markboth{S3: Computer Arithmetic}{S3: Computer Arithmetic}
+\titleformat{\section}{\large\bfseries\color{cA}}{}{0em}{}[\titlerule]
+\section{S3 \quad Computer Arithmetic}
+\label{sec:S3}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Integer Operations (ALU, Multiplication, Division, Overflow)}
+\label{sub:s3-int}
+
+\begin{enumerate}
+
+\item Suppose you want to design a 4-bit ALU where the inputs to the ALU are $A$ ($A_3A_2A_1A_0$) and $B$ ($B_3B_2B_1B_0$), and the selection variables are $S_2$, $S_1$ and $S_0$. Also consider $X_i$, $Y_i$ and $Z_i$ as the inputs to the $i$-th parallel adder of the ALU. The ALU must satisfy the following functional specification, realized through the parallel adders:
+\begin{center}\small\begin{tabular}{ccc|l}
+\toprule
+$S_2$ & $S_1$ & $S_0$ & Required function\\
+\midrule
+0 & 0 & 0 & $F = A - B - 1$\\
+0 & 0 & 1 & $F = A + B + 1$\\
+0 & 1 & 0 & $F$ = Transfer $A$\\
+0 & 1 & 1 & $F$ = Decrement $A$\\
+1 & 0 & x & $F = A \lor B$\\
+1 & 1 & x & $F = A'$\\
+\bottomrule
+\end{tabular}\end{center}
+Devise the input equations ($X_i$, $Y_i$, $Z_i$) for the parallel adders of the ALU.
+\mk{15} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item Draw the diagram of the integer multiplication hardware following (i) the long multiplication approach, and (ii) the parallel add/shift approach, assuming a 32-bit multiplier and 32-bit multiplicand. For each approach, also simulate the steps of the multiplication with an example for two 4-bit integer numbers: 1000 (multiplicand), 1011 (multiplier).
+\mk{20} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item Design a 4-bit Arithmetic Logic Unit (ALU) with three selection variables $S_0$, $S_1$ and $S_2$. These selecting variables control the ALU to perform various operations on two 4-bit inputs $A$ and $B$. Derive the input equations ($X_i$, $Y_i$ and $Z_i$) for the parallel adders used in the ALU that satisfy the following functional design specifications (x means don't care).
+\begin{center}\small\begin{tabular}{ccc|l}
+\toprule
+$S_2$ & $S_1$ & $S_0$ & Required operation\\
+\midrule
+0 & 0 & 0 & $-A - B - 2$\\
+0 & 0 & 1 & Add 1's complement of $A$ to $B$\\
+0 & 1 & 0 & $A + B$\\
+0 & 1 & 1 & $A - B$\\
+1 & 0 & x & $A$ AND $B$\\
+1 & 1 & x & $A$ XOR $B$\\
+\bottomrule
+\end{tabular}\end{center}
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Draw the hardware block diagram and the flowchart of the sequential (first) version of the multiplication algorithm, and of the refined/final optimized version of the algorithm, for two binary numbers.
+\mk{15/12/13/15/15/12} \yr{CSE 209 | L-2/T-2 | 2022--23, 2018--19, 2014--15, 2013--14, 2011--12, 2006--07}
+\variant{2022--23: sequential version and refined version; 2006--07: flowchart and block diagram of the final optimized version only}
+\variant{2013--14: block diagram and flowchart for the multiplication of two 32-bit unsigned integers where there is no separate multiplier register; 2011--12: draw diagrams of the first and refined versions of the multiplication hardware and discuss the improvement of the refined version over the first version}
+\variant{2014--15: a (non register-optimized) multiplication hardware is given; draw the flowchart of the sequential multiplication algorithm for it and draw a register-optimized refined version of the hardware}
+\variant{2018--19: sequential version hardware block diagram and flowchart; also the flowchart of the refined version}
+
+\item Suppose you have a 6-bit ALU and you are required to perform a division operation, where the dividend is \texttt{1011 1100 1111} and the divisor is \texttt{110101}. Determine the result of the division process; show the step-by-step calculation along with the value of each relevant register at each step.
+\mk{10/15/15} \yr{CSE 209 | L-2/T-2 | 2022--23, 2018--19, 2017--18}
+\variant{2017--18: 4-bit ALU, dividend 	exttt{11010101}, divisor 	exttt{1011}; show the division process step by step along with the value of each relevant register}
+\variant{2018--19: 4-bit ALU, dividend 	exttt{11001001}, divisor 	exttt{1011}}
+
+\item Why is the overflow bit ($V$) computed by XOR-ing the last two carry bits in binary arithmetic operations? Discuss the overflow conditions for addition and subtraction.
+\mk{7/6} \yr{CSE 209 | L-2/T-2 | 2022--23, 2007--08}
+\variant{2022--23: why is the overflow bit computed by XOR-ing the last two carry bits; 2007--08: discuss the overflow conditions for addition and subtraction}
+
+\item Draw the block diagram of a 32-bit combined multiplication and division hardware which uses a 32-bit ALU, and briefly mention the functions of the different components of this hardware.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item Suppose you want to design a 4-bit ALU with inputs $A$ ($A_3A_2A_1A_0$), $B$ ($B_3B_2B_1B_0$) and selection variables $S_3, S_2, S_1, S_0$. Consider $X_i$, $Y_i$ and $Z_i$ as the inputs to the $i$-th parallel adder of the ALU. The ALU must satisfy the functional specification below, realized through the parallel adders. Derive the input equations ($X_i$, $Y_i$, $Z_i$) using the least possible number of gates.
+\begin{center}\small\begin{tabular}{cccc|l}
+\toprule
+$S_3$ & $S_2$ & $S_1$ & $S_0$ & Function\\
+\midrule
+0&0&0&0 & $F=A$\\
+0&0&0&1 & $F=A-1$\\
+0&0&1&0 & $F=A+B+1$\\
+0&0&1&1 & $F=A+\bar B$\\
+0&1&0&0 & $F=A-B$\\
+0&1&0&1 & $F=A-B-1$\\
+0&1&1&0 & $F=A+1$\\
+0&1&1&1 & $F=A$\\
+1&0&0&X & $F=\bar A$\\
+1&0&1&X & $F=A\bar B$\\
+1&1&0&X & $F=A\odot B$ (XNOR)\\
+1&1&1&X & $F=A\lor B$\\
+\bottomrule
+\end{tabular}\end{center}
+\mk{18} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Briefly describe how to perform a signed multiplication operation.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item A module takes two 4-bit inputs and shows only the four status bits ($V$: overflow, $Z$: zero, $S$: sign, $C$: carry) for the subtraction of the second input from the first. If the first input is $A$ and the second is $B$, draw the diagram of the complete circuit that can determine whether $A>B$, $A=B$ or $A<B$.
+\figmissing{Status-bit module figure, 2020--21 Q12(d). Image pathaou, ami TikZ-e redraw korbo.}
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Design an ALU with three selection variables $S_2$, $S_1$ and $S_0$ that performs the following operations on two 4-bit inputs ($A$ and $B$):
+\begin{center}\small\begin{tabular}{ccc|l}
+\toprule
+$S_2$ & $S_1$ & $S_0$ & Operation\\
+\midrule
+0 & 0 & 0 & Addition\\
+0 & 0 & 1 & Transfer $A$\\
+0 & 1 & 0 & Decrement $A$\\
+0 & 1 & 1 & Add 1's complement of $B$ to $A$\\
+1 & 0 & 0 & XOR\\
+1 & 0 & 1 & AND\\
+1 & 1 & 0 & NOT\\
+1 & 1 & 1 & OR\\
+\bottomrule
+\end{tabular}\end{center}
+\begin{enumerate}[label=(\alph*)]
+  \item Draw the logic diagram of one typical stage of your designed ALU. \hfill [25]
+  \item For each arithmetic operation listed above, find out the conditions under which the output carry will be equal to 1. \hfill [10]
+\end{enumerate}
+\mk{10/35} \yr{CSE 209 | L-3/T-1 | 2018--19, 2017--18}
+\variant{2018--19: operations (S2S1S0): 000 Addition, 001 Transfer A, 010 Add 1's complement of B to A, 011 Increment A, 100 XOR, 101 NOT, 110 AND, 111 OR; draw the logic diagram of one typical stage only}
+
+\item The following table illustrates the various combinations of two operands for binary addition-subtraction. Identify the overflow conditions in that table. Then formulate the overflow Boolean variable as a logical function of the various input variables (you don't need to simplify the function).
+\begin{center}\small\begin{tabular}{cccc|c}
+\toprule
+O & SA & SB & SR & V\\
+\midrule
+0 & 0 & 0 & 0 & \\
+0 & 0 & 0 & 1 & \\
+0 & 0 & 1 & 0 & \\
+\multicolumn{5}{c}{$\vdots$ (all 16 combinations)}\\
+\bottomrule
+\end{tabular}\end{center}
+Here, operation $O = 0$ ($A+B$), $1$ ($A-B$); sign bit of operand $A$: $SA = 0$ ($A \ge 0$), $1$ ($A<0$); sign bit of operand $B$: $SB = 0$ ($B \ge 0$), $1$ ($B<0$); sign bit of the result $R$: $SR = 0$ ($R \ge 0$), $1$ ($R<0$); overflow $V = 1$ (overflow occurred), $0$ (no overflow possible).
+\mk{10/12} \yr{CSE 209 | L-3/T-1 | 2016--17, 2014--15}
+\variant{2014--15 defines $V = 0$ as ``overflow occurred and $V = 1$ as ``no overflow possible (reversed relative to 2016--17)}
+
+\item Consider the following multiplication hardware. Using the given hardware, simulate the unsigned multiplication algorithm by filling up the tables for multiplicand $0110$ and multiplier $0110$.
+\figmissing{Multiplication hardware and the empty simulation table, 2016--17 Q8(c). Image pathaou, ami TikZ-e redraw korbo.}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2016--17}
+
+\item Draw the flowchart and block diagram of the necessary hardware for any division algorithm for two binary numbers. Assume a 64-bit register for the dividend and a 32-bit register for the divisor.
+\mk{12/15} \yr{CSE 209 | L-3/T-1 | 2012--13, 2007--08}
+\variant{2012--13: draw the flowchart showing the execution steps of the division operation for the given division hardware organization (64-bit remainder register with shift left, 64-bit ... see source figure)}
+
+\item Design a multiplication hardware that multiplies two 4-bit unsigned binary numbers. You only have a single 4-bit ALU to use.
+\begin{enumerate}[label=(\roman*)]
+  \item Design the hardware. \hfill [10]
+  \item Devise a multiplication algorithm for the designed hardware. \hfill [10]
+  \item Execute $(0101)_2 \times (0010)_2$ using the algorithm. (Show the value of each register for each step of your algorithm.) \hfill [15]
+\end{enumerate}
+\mk{35} \yr{CSE 209 | L-3/T-1 | 2009--10}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Floating Point Operations}
+\label{sub:s3-fp}
+
+\begin{enumerate}
+
+\item What is the purpose of using a positive BIAS value in IEEE 754 floating point representation? Devise the smallest and largest values that can be expressed in (i) single precision (32 bit), and (ii) double precision (64 bit) using IEEE 754 floating point representation.
+\mk{15/5/10/5} \yr{CSE 209 | L-2/T-2 | 2023--24, 2018--19, 2015--16, 2012--13}
+\variant{2012--13: what is the purpose of using biased notation for representing exponents of floating point numbers?}
+\variant{2015--16: what is the use of bias in floating point representation? Give the encoding of floating point infinity}
+
+\item Express the steps of floating-point addition using a flow chart. Also write down the conditions of overflow, underflow, NaN and infinity during a floating-point addition.
+\mk{10/10/12/10/10/10/14} \yr{CSE 209 | L-2/T-2 | 2022--23, 2018--19, 2015--16, 2013--14, 2011--12, 2009--10, 2006--07}
+\variant{2006--07: describe the steps of the floating point addition algorithm and show these steps for adding $0.5_{10}$ and $-0.4375_{10}$ in binary}
+\variant{2013--14, 2009--10: write down the algorithm/steps for the addition of two binary floating point numbers; 2011--12: draw the flow diagram of floating point addition and write down the conditions of overflow or underflow}
+\variant{2015--16: what are the steps of floating point addition? Describe with an example}
+\variant{2018--19: also write the conditions of overflow and underflow during floating point addition}
+
+\item Consider representing the set of consecutive positive integers $\{1, 2, 3, 4, \ldots, n\}$ using IEEE single precision floating point (8-bit exponent and 23-bit mantissa). Find the largest $n$ such that every number in the set can be represented.
+\mk{14} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item Briefly explain the importance of guard digit, round digit and sticky bit during rounding of an intermediate floating point number.
+\mk{9} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Consider a 32-bit system where 24 bits are reserved for the fraction, one bit for the sign, and the rest for the exponent.
+\begin{enumerate}[label=(\roman*)]
+  \item Why is bias used during floating point representation?
+  \item What should be the value of the bias for this system? Why?
+  \item What are the smallest and the largest absolute values that can be stored in this system?
+  \item What is the smallest denormalized number that can be stored using this system?
+\end{enumerate}
+\mk{16} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Consider a half precision floating point representation system where each floating point number is represented by 16 bits in which the exponent is 4 bits long. Convert the two floating point numbers $(0.75)_{10}$ and $(1.25)_{10}$ into the mentioned representation system and then demonstrate the addition of them step by step along with the values of the exponent and fraction fields at every step.
+\mk{8/15} \yr{CSE 209 | L-3/T-1 | 2018--19, 2017--18}
+\variant{2018--19: 16-bit system, 4-bit exponent; represent $(-1.25)_{10}$ and $(0.375)_{10}$ using appropriate bias (no addition)}
+
+\item Determine the decimal value of the floating point number represented by the hexadecimal value $(7F80\ 0005)_{hex}$ according to the IEEE 754 single precision floating point format.
+\mk{5/5} \yr{CSE 209 | L-3/T-1 | 2018--19, 2017--18}
+\variant{2018--19: $(\text{DF80 7500})_{16}$ in IEEE 754 single precision}
+
+\item Consider the following block diagram of a floating point addition hardware. Using the given hardware, simulate the floating point addition algorithm by filling up the following table. The two numbers for addition are $-(0.25)_{10}$ and $(0.625)_{10}$.
+\begin{center}\small\begin{tabular}{l|c|c}
+\toprule
+ & $-(0.25)_{10}$ & $(0.625)_{10}$\\
+\midrule
+Binary & & \\
+Step 1: exponent matching & & \\
+Step 2: significand addition & \multicolumn{2}{c}{}\\
+Step 3: normalization & \multicolumn{2}{c}{}\\
+Step 4: rounding & \multicolumn{2}{c}{}\\
+\bottomrule
+\end{tabular}\end{center}
+\figmissing{Floating point addition hardware block diagram, 2016--17 Q7(b). Image pathaou, ami TikZ-e redraw korbo.}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2016--17}
+
+\item Show the IEEE 754 binary representation of the number $-0.75_{10}$ in single and double precision.
+\mk{10/8} \yr{CSE 209 | L-3/T-1 | 2013--14, 2006--07}
+\variant{2013--14: single precision only}
+
+\item What is underflow for a floating point number?
+\mk{1} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\end{enumerate}
+
+% ══════════════ SECTION S4 ══════════════
+\secdivider{Processor Design}{Single-Cycle \& Multi-Cycle Datapath, Pipelining, Hazards, Exceptions}{cB}{cB}
+
+\markboth{S4: Processor Design}{S4: Processor Design}
+\titleformat{\section}{\large\bfseries\color{cB}}{}{0em}{}[\titlerule]
+\section{S4 \quad Processor Design}
+\label{sec:S4}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{Single-Cycle \& Multi-Cycle Datapath and Control}
+\label{sub:s4-single}
+
+\begin{enumerate}
+
+\item Consider a modified MIPS instruction set, called MIPS-v22, where each instruction is represented in 32 bits. The formats of the R-type and I-type instructions of MIPS-v22 are:
+\begin{center}\small\begin{tabular}{l|cccccc}
+\toprule
+R-type & opcode (6) & rt (5) & rd (5) & rs (5) & shamt (5) & funct (6)\\
+bits & 31--26 & 25--21 & 20--16 & 15--11 & 10--6 & 5--0\\
+\midrule
+I-type & opcode (6) & rt (5) & rs (5) & \multicolumn{3}{c}{constant or address (16)}\\
+bits & 31--26 & 25--21 & 20--16 & \multicolumn{3}{c}{15--0}\\
+\bottomrule
+\end{tabular}\end{center}
+(Here \texttt{rs} is the first source register, \texttt{rt} the second source register for R-type and destination or source for I-type, and \texttt{rd} the destination register.)
+\begin{enumerate}[label=(\roman*)]
+  \item Develop a block diagram of the partial single-cycle datapath for R-type and I-type instructions of MIPS-v22 containing only an Instruction Memory, a Register file, and one or more MUXs (as required). The output of the Instruction Memory is a 32-bit MIPS-v22 instruction. Devise only the connections from the Instruction Memory to the following 3 inputs of the Register File: Read register 1 number, Read register 2 number, Write register number. Clearly show the bit size of the connections.
+  \item Consider the numbers of registers \texttt{\$t0}, \texttt{\$t1} and \texttt{\$t2} are 2, 3, 4 in decimal respectively. Translate the following 3 instructions into binary following the MIPS-v22 instruction format. Assume shamt $= 0_{10}$ and funct $= 0_{10}$.
+  \begin{itemize}[itemsep=0pt]
+    \item \texttt{add \$t0, \$t1, \$t2} (\texttt{\$t0}: destination, \texttt{\$t1}: source 1, \texttt{\$t2}: source 2, opcode $= 0_{10}$)
+    \item \texttt{addi \$t2, \$t0, 1} (\texttt{\$t2}: destination, \texttt{\$t0}: source 1, opcode $= 6_{10}$)
+    \item \texttt{lw \$t1, 4(\$t0)} (\texttt{\$t1}: destination, \texttt{\$t0}: base address, opcode $= 5_{10}$)
+  \end{itemize}
+\end{enumerate}
+\mk{20} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item A single-cycle datapath implementation of a subset of the 32-bit MIPS instruction set has been shown in the figure for this question. Answer the following:
+\figmissing{Single-cycle MIPS datapath, Figure for Question 8(a), 2023--24. Image pathaou, ami TikZ-e redraw korbo.}
+\begin{enumerate}[label=(\roman*)]
+  \item Why is the PC incremented by 4?
+  \item How is the length of the clock cycle determined in a single-cycle execution?
+  \item Why are the upper 4 bits of PC + 4 concatenated in the jump address calculation?
+  \item ``A single physical memory unit can be used to implement both instruction memory and data memory in a hardware-based implementation of a single-cycle datapath'' --- agree or disagree? Justify your answer.
+\end{enumerate}
+\mk{20} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item Identify the component(s) required to be added to implement the jump instruction in the single-cycle datapath figure of the previous question (2023--24 Q8(a)). Draw the diagram implementing the jump instruction assuming 32-bit addressing. [Include only the relevant components and control lines to implement the jump instruction in your drawing.]
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item In the given incomplete MIPS single-cycle datapath, add new connections (no need to draw the control unit; if you need control signal(s), just naming them will suffice) to support \texttt{beq}, \texttt{bneq}, \texttt{j} and \texttt{jr} instructions using the minimum number of MUXs. You can only use $2\times1$ MUXs.
+\figmissing{Incomplete MIPS single-cycle datapath, Figure for Question 3, 2022--23. Image pathaou, ami TikZ-e redraw korbo.}
+\mk{15/35/18} \yr{CSE 209 | L-2/T-2 | 2022--23, 2012--13, 2007--08}
+\variant{2007--08: Figure 3-a-1 shows the complete single-cycle datapath for \{lw, sw, add, sub, and, or, slt, beq\} and Figure 3-a-2 the control signals table; add necessary datapath and control signal(s) to include \{j, jal, jr\} and update the table if required}
+\variant{2012--13: in the single-cycle datapath of Figure 2 (add, sub, and, or, lw, sw, beq), implement bne, j, jr and jal; clearly explain your implementation and mention the control line values (including any additional control lines) for the new instructions}
+
+\item Complete the provided incomplete diagram of the MIPS single-cycle datapath for the branch-if-equal (\texttt{beq}) and jump (\texttt{j}) instructions.
+\figmissing{Incomplete single-cycle datapath, 2021--22 Q1(a). Image pathaou, ami TikZ-e redraw korbo.}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item A full datapath with a control unit is given in Figure 1. Highlight the datapath elements that will be active for the \texttt{ori \$t1, 100(\$t2)} instruction. Also, mention which control bits will be set.
+\figmissing{Datapath with control unit, Figure 1, 2020--21 Q3. Image pathaou, ami TikZ-e redraw korbo.}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Consider the single-cycle datapath shown in Figure 1.A. Update the figure to implement the following MIPS instructions: \texttt{bne}, \texttt{j}, \texttt{jr}, \texttt{jal}, \texttt{slt}, \texttt{lui}. Briefly explain your updates.
+\figmissing{Single-cycle datapath, Figure 1.A, 2018--19 Q1(a). Image pathaou, ami TikZ-e redraw korbo.}
+\mk{30} \yr{CSE 209 | L-3/T-1 | 2018--19}
+
+\item Why are single-cycle implementations not very efficient?
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2018--19}
+
+\item Consider the following set of instructions: \texttt{add}, \texttt{sw}, \texttt{beq} (2013--14) / \texttt{ADD}, \texttt{SW}, \texttt{JUMP} (2011--12). Draw the complete single-cycle datapath (not pipelined) and control that can execute the above set of instructions. Minimize the number of hardware units as much as possible, i.e.\ there should be no redundant hardware in your design. (No explanation required.)
+\mk{15/14/15} \yr{CSE 209 | L-3/T-1 | 2017--18, 2013--14, 2011--12}
+\variant{2017--18: 	exttt{add}, 	exttt{lw}, 	exttt{beq}}
+
+\item Answer the following questions based on the MIPS architecture shown in the figure:
+\figmissing{Single-cycle MIPS datapath, Figure 1, 2016--17 Q2. Image pathaou, ami TikZ-e redraw korbo.}
+\begin{enumerate}[label=(\alph*)]
+  \item Write the functions of the control signals ALUSrc, ALUOp, RegDst, MemWrite and RegWrite. \hfill [5]
+  \item Explain how the ALU control bits are set depending on the ALUOp control bits and the function codes for R-type instructions. \hfill [10]
+  \item Describe the datapath for R-type instructions. \hfill [10]
+  \item How is the content of the PC updated for the branch (\texttt{beq}) instruction? \hfill [5]
+  \item What are the two inputs of the MUX at the input of the ALU? \hfill [5]
+\end{enumerate}
+\mk{35} \yr{CSE 209 | L-3/T-1 | 2016--17}
+
+\item A simple MIPS datapath and its respective control signals are illustrated in the figure. Design the control bits corresponding to the instruction ``\texttt{beq rs, rt, address}'' for this datapath.
+\figmissing{MIPS datapath with control signals, 2014--15 Q8(c). Image pathaou, ami TikZ-e redraw korbo.}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2014--15}
+
+\item Present the microprogram for the control unit of the multi-cycle datapath of Figure 4-a-1.
+\mk{17/9} \yr{CSE 209 | L-3/T-1 | 2012--13, 2007--08}
+\variant{2012--13: present and explain a microprogram for the control unit of the multi-cycle implementation illustrated in Figure 3}
+
+\item Your friend claims that the \texttt{PCWriteCond} signal can be safely replaced by \texttt{PCSource}. Do you agree with him? Justify your answer.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item Write the purpose of using the ALU for R-type, load/store, and branch instructions.
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item The complete datapath for the single-cycle implementation of some MIPS instructions is given in the figure. Highlight the control lines, datapath units and connections that are active in operation for a store instruction.
+\figmissing{Single-cycle datapath, Figure 8, 2009--10. Image pathaou, ami TikZ-e redraw korbo.}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2009--10}
+
+\item Consider again the single-cycle datapath of Figure 3-a-1 (2007--08). A designer is proposing to eliminate the signal ``MemtoReg'' and suggesting that in its place, either ``ALUSrc'' or ``MemRead'' can be used. Do you think this modification will work correctly? Justify.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item Present the finite state machine control for the multi-cycle datapath of Figure 4-a-1 (see the exception question in Exceptions \& Interrupts). The finite state machine control must also be able to handle exceptions due to arithmetic overflow and undefined instructions.
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{Pipelined Datapath \& Control}
+\label{sub:s4-pipe}
+
+\begin{enumerate}
+
+\item What are the stages of the MIPS pipeline? Consider the following program: \texttt{lw \$1, 100(\$0)}; \texttt{lw \$2, 200(\$0)}; \texttt{lw \$3, 300(\$0)}. What is the speedup for the pipelined datapath over the single-cycle datapath for this program? What will be the speedup if we add 1,000,000 more load word (\texttt{lw}) instructions?
+\mk{5/5/9} \yr{CSE 209 | L-3/T-1 | 2017--18, 2015--16, 2013--14}
+\variant{2017--18: lw timings IF 200 ps, RR 100 ps, ALU 100 ps, MEM 200 ps, WB 100 ps; 3,000,000 more lw instructions; 2015--16: IF 200 ps, RR 100 ps, ALU 200 ps, MEM 200 ps, WB 100 ps; 2,000,000 more lw instructions}
+
+\item Perform the necessary modification of the single-cycle datapath in the figure for pipeline implementation by inserting pipeline registers, a forwarding unit (and, in 2016--17, a hazard detection unit). Describe the modification step by step and draw the final modified datapath with all necessary control signals.
+\figmissing{Single-cycle datapath, Figure 1 (2014--15) / Figure 2 (2016--17). Image pathaou, ami TikZ-e redraw korbo.}
+\mk{15/15} \yr{CSE 209 | L-3/T-1 | 2016--17, 2014--15}
+
+\item Draw the five-stage MIPS pipelined datapath. (2013--14: draw the complete MIPS pipelined datapath and control for the load word (\texttt{lw}) instruction with pipeline registers.)
+\mk{10/15/10} \yr{CSE 209 | L-3/T-1 | 2015--16, 2013--14, 2009--10}
+
+\item Consider the following MIPS instructions: (i) \texttt{LW \$6, 36(\$1)}, (ii) \texttt{ADD \$5, \$5, \$5}. What do these instructions perform in the EX and MEM stages? Assume that the pipelined datapath has 5 stages: IF (instruction fetch), ID (instruction decode and register file read), EX (execution or address calculation), MEM (data memory access), and WB (write back).
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item What are the values stored in the IF/ID and ID/EX pipeline registers?
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Explain the effect of addressing modes in the execution of instructions in a pipelined processor.
+\mk{7} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{Hazards}
+\label{sub:s4-haz}
+
+\begin{enumerate}
+
+\item Design a complete forwarding unit in the provided diagram in the figure with the necessary equations for the MIPS pipeline, considering double data hazard.
+\figmissing{Pipelined MIPS datapath, Figure for Question 1(a), 2023--24. Image pathaou, ami TikZ-e redraw korbo.}
+\mk{10/15/15} \yr{CSE 209 | L-2/T-2 | 2023--24, 2021--22, 2017--18}
+\variant{2017--18: design a complete forwarding unit with the necessary equations for MIPS considering double data hazard; draw the complete forwarding unit using the provided figure}
+\variant{2021--22: what do you mean by forwarding for data hazard? Design a complete forwarding unit in the provided diagram with the necessary equations considering double data hazard}
+
+\item You are given the following MIPS code:
+{\footnotesize\begin{verbatim}
+lw  $t0, 0($s0)
+add $t1, $t0, $s1
+beq $t1, $zero, L1
+add $t2, $t1, $s2
+bne $t2, $zero, L2
+sub $t3, $t2, $t1
+L1: and $t4, $t1, $t2
+L2: or  $t5, $t3, $t4
+\end{verbatim}
+}
+You can assume: 5-stage MIPS (IF--ID--EX--MEM--WB); code rescheduling is not available; all-stage forwarding available; branch resolved in ID; taken branch penalty = 1 cycle; load-use hazard = 1 stall. Identify all the data and control hazards and evaluate:
+\begin{enumerate}[label=(\roman*)]
+  \item Total stall cycles
+  \item Total cycles if both branches are not taken
+  \item Total cycles if the first branch is taken
+  \item Total cycles if the first branch is not taken, but the second branch is taken
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item Consider the following code:
+{\footnotesize\begin{verbatim}
+outer:
+    // some code
+inner:
+    // some code
+    beq $t0, $zero, inner
+    // some code
+    beq $t1, $zero, outer
+\end{verbatim}
+}
+Explain the problem with the above code if we use a 1-bit branch predictor. How can you solve that? ``Even with a perfect branch predictor, there is a 1-cycle penalty for a taken branch'' --- why does this penalty occur, and how can it be eliminated?
+\mk{10/5/5/4} \yr{CSE 209 | L-2/T-2 | 2023--24, 2021--22, 2017--18, 2013--14}
+
+\item Consider the following code:
+{\footnotesize\begin{verbatim}
+A = B + C;
+D = A + E;
+\end{verbatim}
+}
+All the above are memory instructions (i.e.\ the values of the variables are stored in memory locations). The base address is in register \texttt{\$f0} and the offsets are 0, 4, 8, 12, 16 for A, B, C, D and E, respectively. Write the equivalent MIPS assembly code and determine the number of cycles required to execute the code. Can you reduce the number of cycles computed above using code scheduling? If yes, rearrange the MIPS assembly code and recount the number of cycles required to execute the rearranged code.
+\mk{10/10/10} \yr{CSE 209 | L-2/T-2 | 2022--23, 2017--18, 2015--16}
+\variant{2017--18, 2015--16: base address in register 	exttt{t0}, offsets A(0), B(4), C(8), D(12), E(16); how many cycles are required? Can you reduce the number of cycles using code scheduling? Show each step}
+
+\item Consider the following code snippet:
+{\footnotesize\begin{verbatim}
+lw   $t0, 55($t1)
+addi $t1, $t0, 1
+lw   $t0, 57($t1)
+sw   $t0, 32($t4)
+\end{verbatim}
+}
+Identify the hazard(s) present in the given code snippet. Write the detection conditions for each identified hazard. Complete the Hazard Detection Unit by including all the necessary input and output signals in the provided reference figure to ensure that hazard(s) can be detected and stalls can be applied when necessary. Draw the given partial diagram in your script and complete only the Hazard Detection Unit.
+\figmissing{Partial pipelined datapath, Figure for Question 2, 2022--23. Image pathaou, ami TikZ-e redraw korbo.}
+\mk{15} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Consider the following code snippet:
+{\footnotesize\begin{verbatim}
+beq $1, $2, TARGET   # branch is/will be taken for this one
+lw  $3, 40($4)
+add $2, $3, $4
+sw  $2, 40($4)
+
+TARGET:
+or  $1, $1, $2
+\end{verbatim}
+}
+Assume that the branch decision is checked using the ALU zero signal (i.e.\ no separate hardware is placed to decide early). Can an attempt to flush and stall the pipeline occur simultaneously? If yes, explain with the help of an illustration. Will there be an issue if flush and stall signals occur simultaneously? If there is an issue, provide a solution. If there is no issue, clearly explain why not.
+\mk{15} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Read the following conversation between three friends.
+
+\emph{Chandler:} In the pipelined version of MIPS implementation, every jump instruction would need a 1-cycle stall.\\
+\emph{Joey:} If we just move the control unit to the IF stage, we won't need any stall for the jump instruction.\\
+\emph{Ross:} That would cause other problems. I have a better solution to avoid stalls (most of the time) which wouldn't cause any side-effect problem.
+\begin{enumerate}[label=(\roman*)]
+  \item Do you agree with Chandler's statement? Justify your answer.
+  \item If you implement Joey's solution, what would be the problem? Explain your answer.
+  \item Can you rediscover Ross's solution, which avoids the problem present in Joey's solution? Provide a brief explanation of your solution.
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item What do you mean by data hazard for branches? Give examples with MIPS code for each of the following cases of data hazards for branches: (1) needs no stall to resolve, (2) needs one cycle stall to resolve, (3) needs two cycle stalls to resolve.
+\mk{10/5/9} \yr{CSE 209 | L-3/T-1 | 2021--22, 2017--18, 2013--14}
+\variant{2017--18: give MIPS code for each of the cases of data hazard for branches: (i) needs one cycle stall to resolve, (ii) needs two cycle stalls to resolve}
+\variant{2021--22: give examples for (i) no stall, (ii) one-cycle stall, (iii) two-cycle stalls}
+
+\item Consider the following MIPS code. How many cycles are required to execute it? Can you reduce the number of cycles using code scheduling? If yes, what will be the resulting number of cycles?
+{\footnotesize\begin{verbatim}
+lw  $t1, 0($t0)
+lw  $t2, 4($t0)
+add $t3, $t1, $t2
+sw  $t3, 12($t0)
+lw  $t4, 8($t0)
+add $t5, $t1, $t4
+sw  $t5, 16($t0)
+\end{verbatim}
+}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item Suppose you are maintaining a 5-stage pipeline in a MIPS datapath. Identify all the data hazards that can occur in the following code using a multi-cycle pipeline diagram and mark where forwarding is needed. Also write down the forwarding conditions to mitigate the hazards. Can all of the hazards be addressed using forwarding? Defend your position.
+{\footnotesize\begin{verbatim}
+lw  $t0, 0($t1)
+add $t0, $t0, $t1
+add $t0, $t2, $t0
+add $t0, $t0, $t3
+sub $t1, $t2, $t3
+and $t4, $t5, $t6
+sw  $t0, 0($t6)
+\end{verbatim}
+}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Consider the following code snippet:
+{\footnotesize\begin{verbatim}
+      beq $1, $2, TARGET   # branch is/will be taken for this one
+      lw  $3, 40($4)
+      add $2, $3, $4
+      sw  $2, 40($4)
+TARGET: or $1, $1, $2
+\end{verbatim}
+}
+Assume the branch decision is checked using the ALU zero signal (no separate hardware to decide early). Can an attempt to flush and stall the pipeline occur simultaneously? If yes, will there be an issue? Explain with the help of a single-cycle illustration. If there is an issue, provide a solution; if not, clearly explain why not.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2018--19}
+
+\item Discuss what the issues are and how they can be handled in the following code snippet. Assume that, using extra hardware, the branch decision is checked as early as possible. Use multi-cycle illustrations. How many cycles are needed to complete the code?
+{\footnotesize\begin{verbatim}
+lw  $1, 100($2)
+add $1, $1, $2
+beq $1, $2, TARGET
+\end{verbatim}
+}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2018--19}
+
+\item ``Even with a perfect branch predictor, there is a 1-cycle penalty for a taken branch.'' Why is that? How can it be solved?
+\mk{5/5} \yr{CSE 209 | L-3/T-1 | 2017--18, 2015--16}
+
+\item What do you mean by a double data hazard? Write down the equations to detect forwarding in MIPS considering double data hazard. How does MIPS detect a hazard due to the use of a load instruction (and how does it stall the pipeline)?
+\mk{10/10} \yr{CSE 209 | L-3/T-1 | 2017--18, 2015--16}
+\variant{2017--18: briefly explain double data hazard with an example; how does MIPS detect hazard due to the use of a load instruction and how does it stall the pipeline?}
+
+\item What are pipeline hazards? Explain a structural pipeline hazard with a time-space diagram. What type of pipeline hazard occurs in the following code segment? How can it be overcome?
+{\footnotesize\begin{verbatim}
+lw  $t1, 0($t0)
+lw  $t2, 4($t0)
+add $t3, $t1, $t2
+sw  $t3, 12($t0)
+lw  $t4, 8($t0)
+add $t5, $t1, $t4
+sw  $t5, 16($t0)
+\end{verbatim}
+}
+\mk{10/10} \yr{CSE 209 | L-3/T-1 | 2016--17, 2014--15}
+
+\item What do you mean by Dynamic Branch Prediction? Briefly describe the 2-bit prediction scheme.
+\mk{10/9} \yr{CSE 209 | L-3/T-1 | 2014--15, 2007--08}
+\variant{2014--15: briefly describe different dynamic branch prediction techniques for dealing with control hazards}
+
+\item Consider the following MIPS code: \texttt{add \$s0, \$t0, \$t1}; \texttt{sub \$t2, \$s0, \$t3}; \texttt{lw \$s1, 20(\$t1)}; \texttt{sub \$t4, \$s1, \$t2}. How many data hazards are there? Describe the techniques to eliminate data hazards in the above code.
+\mk{7} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item Discuss how you can detect data hazards and solve those with the help of a forwarding unit.
+\mk{17} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item Present a scenario when you cannot solve a data hazard with the help of a forwarding unit. Suggest what to do in this case.
+\mk{13} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item What is a branch hazard?
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item What do you mean by hazards? Briefly describe the different kinds of hazards and their causes. How is forwarding used to resolve data hazards?
+\mk{8/10/14/6} \yr{CSE 209 | L-3/T-1 | 2011--12, 2009--10, 2007--08, 2006--07}
+\variant{2006--07: what are the different types of hazards that can occur in a pipelined processor? What are the causes of these hazards?}
+\variant{2011--12: what is a pipeline hazard? What are the different types of pipeline hazards? 2009--10: briefly describe different kinds of pipeline hazards}
+
+\item Give an example of a double data hazard.
+\mk{3} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Consider the following sequence of instructions: \texttt{LW \$1, 40(\$6)}; \texttt{ADD \$6, \$2, \$2}; \texttt{SW \$6, 50(\$1)}. Assume that there is no forwarding in this pipelined processor. Resolve the data hazards using \texttt{nop} instructions.
+\mk{4} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Consider the following repeating pattern of branch outcomes: T, T, NT, T. What is the accuracy of the two-bit predictor for this sequence of branch outcomes? What is the accuracy of the two-bit predictor in steady state if this pattern is repeated forever? Assume that the 2-bit predictor starts off in the bottom left state (predict not taken) of the figure given below.
+\figmissing{Two-bit branch predictor state diagram, Figure for Question 4(e), 2011--12. Image pathaou, ami TikZ-e redraw korbo.}
+\mk{7} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Given the following MIPS code:
+{\footnotesize\begin{verbatim}
+LW   R2, 0(R6)
+LW   R1, 0(R2)
+DADD R3, R1, R5
+LW   R4, 0(R3)
+DADDI R4, R4, #1
+SW   R4, 0(R3)
+\end{verbatim}
+}
+\begin{enumerate}[label=(\roman*)]
+  \item Show the timing diagram for the code assuming that there is no forwarding available.
+  \item Show the timing diagram for the code assuming forwarding is available.
+  \item How much faster does the code get executed if forwarding is available over the version with no forwarding?
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2009--10}
+
+\item Consider the following partial sequence of instructions in the pipeline:
+{\footnotesize\begin{verbatim}
+lw  $10, 20($1)   # lw is loaded at clock cycle 10.
+sub $11, $2, $3   # There could be no stall due to the
+and $12, $4, $5   # instructions before this sequence.
+or  $13, $6, $7   # Clock cycle count starts from 1.
+add $14, $8, $9
+\end{verbatim}
+}
+\begin{enumerate}[label=(\roman*)]
+  \item At which clock cycle will the execution of this whole sequence end?
+  \item How many instructions in total will have executed completely when this sequence would end completely?
+  \item What will be the state of each instruction during clock cycle 13?
+  \item Solve (i), (ii), (iii) again if the \texttt{sub} and \texttt{and} instructions are replaced by \texttt{sub \$11, \$10, \$10} and \texttt{and \$12, \$11, \$10} respectively. Assume that forwarding hardware is available.
+\end{enumerate}
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{Exceptions}
+\label{sub:s4-exc}
+
+\begin{enumerate}
+
+\item Make the necessary changes to incorporate precise exception handling in the pipelined version of MIPS hardware. You can make the changes in the figure given for this question. You do not need to draw any input signal for the Hazard Detection Unit. If any output signal is needed for incorporating precise exception handling you must draw that. For any other output signal which isn't necessary for exception handling you do not need to draw it.
+\figmissing{Pipelined MIPS datapath, Figure for Question 8, 2022--23. Image pathaou, ami TikZ-e redraw korbo.}
+\mk{15} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Discuss how a TLB miss is handled by the MIPS architecture. Consider the pipelined datapath in Figure 2.c, which is capable of handling undefined-instruction and overflow exceptions. Discuss how a TLB-miss exception may be handled there. You may update the figure if necessary.
+\figmissing{Pipelined datapath with exception handling, Figure 2.c, 2018--19 Q2(c). Image pathaou, ami TikZ-e redraw korbo.}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2018--19}
+
+\item Figure 4-a-1 shows a complete datapath for the multi-cycle implementation together with the necessary control lines. Modify the datapath and control to implement exceptions.
+\figmissing{Multi-cycle MIPS datapath with control lines, Figure 4-a-1, 2007--08. Image pathaou, ami TikZ-e redraw korbo.}
+\mk{8/8} \yr{CSE 209 | L-3/T-1 | 2012--13, 2007--08}
+\variant{2012--13: modify the implementation of Figure 3 so that it can handle the unimplemented instruction exception and the overflow exception}
+
+\item Which stage should you detect the overflow exception in so as to ensure that the offending instruction does not change the content of the destination register? Justify your answer.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item Why does the MIPS implementation use the EPC and Cause registers for processing an exception? What are precise and imprecise exceptions?
+\mk{7/5} \yr{CSE 209 | L-3/T-1 | 2011--12, 2009--10}
+\variant{2009--10: what are precise and imprecise exceptions?}
+
+\item Identify the cycle in which the following exceptions can be detected for the multi-cycle datapath of Figure 4-a-1: (i) divide by zero (assume that the division is implemented in the datapath using the ALU), (ii) external interrupts, (iii) invalid instruction memory access, (iv) invalid data memory access.
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\end{enumerate}
+
+% ══════════════ SECTION S5 ══════════════
+\secdivider{Instruction-Level Parallelism}{Multiple Issue, Superscalar, Out-of-Order Execution, Register Renaming}{cB}{cB}
+
+\markboth{S5: Instruction-Level Parallelism}{S5: Instruction-Level Parallelism}
+\titleformat{\section}{\large\bfseries\color{cB}}{}{0em}{}[\titlerule]
+\section{S5 \quad Instruction-Level Parallelism}
+\label{sec:S5}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{Multiple Issue, Static Scheduling \& Multithreading}
+\label{sub:s5-multi}
+
+\begin{enumerate}
+
+\item Consider the following program:
+{\footnotesize\begin{verbatim}
+Loop: lw   $t0, 0($s1)
+      addu $t0, $t0, $s2
+      sw   $t0, 0($s1)
+      addi $s1, $s1, -4
+      bne  $s1, $zero, Loop
+\end{verbatim}
+}
+Schedule the above program for a dual-issue MIPS with the following configuration: two-issue packets, one ALU/branch instruction and one load/store instruction, ALU/branch then load/store. What will be the IPC for this scheduling? Which technique can further increase the IPC, and how?
+\mk{15} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item Assume that you have four different threads. Show how the four threads could be combined to execute on the processor more efficiently using the following three multithreading options: (i) a superscalar with coarse-grained multithreading, (ii) a superscalar with fine-grained multithreading, (iii) a superscalar with simultaneous multithreading. How the four threads would execute independently on a superscalar without any multithreading support is given below (rows are time steps, letters are used issue slots).
+\begin{center}\small\begin{tabular}{llll}
+\toprule
+Thread A & Thread B & Thread C & Thread D\\
+\midrule
+AA & BBB & CCC & D\\
+A & BB & -- & --\\
+AAA & B & -- & DDD\\
+AA & B & CC & DD\\
+AAAA & B & C & DDDD\\
+-- & BBBB & CCC & --\\
+-- & BB & -- & --\\
+A & BB & -- & --\\
+AAA & -- & -- & --\\
+\bottomrule
+\end{tabular}\end{center}
+\mk{15/15} \yr{CSE 209 | L-3/T-1 | 2021--22, 2015--16}
+\variant{2021--22: show only the first 12 timeslots for each option; thread table has 8 time steps (T1: AA/BBB/CCC/D, T2: A/--/CCCC/DD, T3: AAAA/--/--/DDD, T4: empty, T5: --/--/CCC/DDDD, T6: A/--/--/DD, T7: AA/BBBB/CCCC/D, T8: AAA/BB/--/DDD)}
+
+\item Consider the following program. Schedule it for a dual-issue MIPS with two-issue packets: one ALU/branch instruction and one load/store instruction, ALU/branch first then load/store. What will be the IPC for this scheduling? Which technique can increase the IPC even more?
+{\footnotesize\begin{verbatim}
+Loop: lw   $t0, 0($s1)
+      addu $t0, $t0, $s2
+      sw   $t0, 0($s1)
+      addi $s1, $s1, -4
+      bne  $s1, $zero, Loop
+\end{verbatim}
+}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item You are given the following code snippet and have been tasked to run multiple issues in parallel for faster execution. Refactor the code so that IPC is maximized. Also compute the effective IPC. [Hint: you do not have to limit the code to two issues.]
+{\footnotesize\begin{verbatim}
+Loop: lw   $t0, 0($s0)
+      lw   $t1, 0($s1)
+      addu $t0, $t0, $t1
+      sw   $t0, 0($s1)
+      addi $s0, $s0, -4
+      addi $s1, $s1, -4
+      bne  $s1, $zero, Loop
+\end{verbatim}
+}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Differentiate between fine-grain and coarse-grain multithreading.
+\mk{4} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{Superscalar, Out-of-Order Execution \& Register Renaming}
+\label{sub:s5-ooo}
+
+\begin{enumerate}
+
+\item Draw the block diagram of a dynamically scheduled multiple-issue superscalar CPU.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item Explain the organization of a superscalar processor.
+\mk{13/7} \yr{CSE 209 | L-3/T-1 | 2014--15, 2006--07}
+\variant{2014--15: show the time-space diagram for pipelining in a superscalar processor; briefly describe the architecture of a typical superscalar RISC processor with necessary block diagrams; mention the differences between a superscalar processor and a VLIW processor}
+
+\item What do you know about spilling registers and loop unrolling?
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item How is out-of-order execution handled in a pipelined processor? Explain.
+\mk{7} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\end{enumerate}
+
+% ══════════════ SECTION S6 ══════════════
+\secdivider{Memory Organization}{Cache Memory, Cache Performance, Virtual Memory}{cC}{cC}
+
+\markboth{S6: Memory Organization}{S6: Memory Organization}
+\titleformat{\section}{\large\bfseries\color{cC}}{}{0em}{}[\titlerule]
+\section{S6 \quad Memory Organization}
+\label{sec:S6}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Cache Memory (Organization \& Mapping)}
+\label{sub:s6-cache}
+
+\begin{enumerate}
+
+\item For a direct-mapped cache design with a 32-bit address, the following bits of the address are used to access the cache:
+\begin{center}\small\begin{tabular}{ccc}
+\toprule
+Tag & Index & Offset\\
+\midrule
+31--30 & 9--5 & 4--0\\
+\bottomrule
+\end{tabular}\end{center}
+Starting from power on, the following byte-addressed cache references are recorded: \texttt{[0, 4, 16, 132, 232, 160, 1024, 30, 140, 3100, 180, 2180]}
+\begin{enumerate}[label=(\roman*)]
+  \item What is the cache block size (in words)?
+  \item How many entries does the cache have?
+  \item How many blocks are replaced?
+  \item What is the hit ratio?
+  \item List the final state of the cache, with each valid entry represented as $\langle$index, tag, data$\rangle$.
+\end{enumerate}
+\mk{15/10} \yr{CSE 209 | L-2/T-2 | 2023--24, 2015--16}
+\variant{2015--16: tag bits 31--10, index bits 9--5, offset bits 4--0; what is the cache block size (in words) and how many entries does the cache have? For the same reference stream, how many blocks are replaced and what is the hit ratio?}
+
+\item Determine the total size of a 4-way set-associative cache with the following specifications. Assume the cache has tag bits, a valid bit, a dirty bit, a protection bit, and the data bits. Address length: 48 bits; cache (data only) size: 64 KB; block size: 16 words; the cache has hardware support for the instruction \texttt{lb} (load byte).
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Assume there are three small caches, each consisting of 4 one-word blocks: one is fully associative, another is 2-way set associative, and the third is direct mapped. Find the number of misses for each cache organization given the following sequence of block addresses: 0, 4, 0, 2, 6, 8.
+\mk{15/15/15/15} \yr{CSE 209 | L-3/T-1 | 2021--22, 2017--18, 2015--16, 2011--12}
+\variant{2015--16: LRU replacement; two independent sequences: 0, 2, 4, 8, 10, 12, 14, 16, 0 and 1, 3, 5, 1, 3, 1, 3, 5, 3; 2017--18: LRU replacement; sequence 1, 3, 5, 1, 3, 1, 3, 5, 3, 1, 5, 3}
+\variant{2021--22: sequence 1, 3, 2, 4, 5, 1, 3, 1, 3, 5, 3, 2}
+
+\item Answer the questions below for the following memory address subdivision and a 2-way set associative LRU cache: bits 31--20 (12 bits), 19--12 (8 bits), 11--2 (10 bits), 1--0 (2 bits).
+\begin{enumerate}[label=(\alph*)]
+  \item How many distinct blocks of data can there be in the cache?
+  \item In which cache index will the decimal address 24092022 map to?
+  \item If a cache index is valid, what is the probability that one of its elements will have to be replaced in the next request? Assume each memory address has equal likelihood of being requested and each element in a cache index has equal likelihood of being filled.
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Suppose you are working on a computer architecture with: 32-bit address, byte-addressable RAM, 256 KB cache, 64-word blocks, random replacement and write-through scheme.
+\begin{enumerate}[label=(\roman*)]
+  \item What is the size of the cache?
+  \item What is the overhead if the cache is (1) direct-mapped, (2) 2-way set associative, (3) fully associative?
+  \item Consider the current value of \texttt{\$2} is 1000 (decimal). Assuming direct-mapped organization, find the cache address for \texttt{lw \$1, 18(\$2)}.
+\end{enumerate}
+\mk{16} \yr{CSE 209 | L-3/T-1 | 2018--19}
+
+\item What do you mean by the principle of locality of reference? Discuss the role of the principle of locality of reference in designing the memory hierarchy. (2014--15: also list out the key characteristics of computer systems.)
+\mk{5/12} \yr{CSE 209 | L-3/T-1 | 2016--17, 2014--15}
+
+\item Answer the following questions for a memory system that uses a 32-bit address at the byte level, and a cache that uses a 64-byte line size.
+\begin{enumerate}[label=(\roman*)]
+  \item Assume a direct cache with a tag field in the address of 20 bits. Show the address format and determine the number of addressable units, the number of blocks in main memory, and the number of lines in the cache.
+  \item Assume an associative cache. Show the address format and determine the number of addressable units, the number of blocks of main memory, the number of lines in the cache and the size of the tag.
+  \item Assume a four-way set-associative cache with a tag field in the address of 9 bits. Show the address format and determine the number of addressable units, the number of blocks in main memory, the number of lines in a set, the number of sets in the cache, and the number of lines in the cache.
+\end{enumerate}
+\mk{15/15} \yr{CSE 209 | L-3/T-1 | 2016--17, 2014--15}
+
+\item Define temporal locality and spatial locality.
+\mk{6/4} \yr{CSE 209 | L-3/T-1 | 2013--14, 2006--07}
+\variant{2013--14: state the principle of temporal locality and the principle of spatial locality}
+
+\item Assume a two-way set associative cache with four blocks. The current state of the cache is empty. Assuming an LRU replacement policy, how many hits does the address sequence 0, 2, 4, 0, 2, 4, 0, 2, 4 exhibit? Show the state of the cache after every address access.
+\mk{9} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item What is the size of the tag field for a direct-mapped cache with $2^n$ blocks and the following configuration: 32-bit byte address and block size of $2^m$ words? (Assume 1 word = 4 bytes.)
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item If a cache has a capacity of 16 KB and a line length (block size) of 128 bytes, how many sets does the cache have if it is 2-way, 4-way and 8-way set associative?
+\mk{9} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item What are the `direct mapped', `set associative', and `fully associative' cache schemes?
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item What is a split cache? How is it different from a multilevel cache system?
+\mk{4} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Draw the state diagram of a simple cache controller.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Assuming a cache of 16K blocks, a 4-word block size and a 32-bit address, find the total number of tag bits for a 4-way set associative cache. Also find the total size of the cache. [byte offset = 2 bits, 1 word = 32 bits, and 1K = $2^{10}$]
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Explain with the help of a figure how you can determine a hit or a miss in a cache. Assume that the reference addresses are byte-addressable, each block of the cache contains 4 words and there are 4K entries in the cache.
+\mk{9} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item Suppose you have a cache with 64 entries. The reference addresses are word-addressable and each block of the cache contains 4 words. The cache system uses 1 valid bit, 1 reference bit, 1 user bit and another bit for special purposes. Now assume that in two systems, the above cache is organized as direct-mapped (C1) and 2-way set associative (C2) respectively.
+\begin{enumerate}[label=(\roman*)]
+  \item Calculate the percentage of overhead in C1 and C2.
+  \item Where does word address 1200 map to in C1 and C2?
+\end{enumerate}
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item Define hit, miss, hit rate and miss rate with respect to cache.
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Cache Performance \& Optimization Techniques}
+\label{sub:s6-perf}
+
+\begin{enumerate}
+
+\item Suppose we have a processor with a base CPI of 1.0, assuming all references hit in the primary cache, and a clock rate of 4 GHz. The main memory access time is 200 ns, including all miss-handling overhead. The miss rate per instruction in the primary cache is 5\%.
+\begin{enumerate}[label=(\roman*)]
+  \item How much faster will the processor be if we add a second-level cache with an access time of 10 ns (for both hits and misses), assuming it reduces the miss rate to main memory to 2\%?
+  \item How much faster will the processor be if we further add a third-level cache with an access time of 40 ns (for both hits and misses), assuming it reduces the miss rate to main memory to 1\%?
+\end{enumerate}
+\mk{10/10/10/5} \yr{CSE 209 | L-2/T-2 | 2023--24, 2021--22, 2017--18, 2015--16}
+\variant{2017--18: primary miss rate 4\%; L2 10 ns reducing the miss rate to main memory to 1\%; L3 40 ns reducing it to 0.5\%; 2015--16: base CPI 1.0, 4 GHz, main memory 100 ns, primary miss rate 3\%, L2 with 5 ns access time reducing the miss rate to main memory to 1\%}
+
+\item What are the advantages and disadvantages of larger cache blocks? What do you mean by early restart and critical-word-first? What are the uses of the write buffer in the write-through and write-back schemes?
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item Assume there are two processors, P1 and P2, where P1 has two levels of cache (L1 and L2) and P2 has three levels of cache (L1, L2 and L3). The DRAM memory access time is 100 ns, and memory accesses constitute 30\% of all instructions. The L2 hit time is twenty times the cycle time for both P1 and P2. The base CPI for both P1 and P2 is 1.
+\begin{center}\small\begin{tabular}{lcccc}
+\toprule
+ & L1 size & L1 miss rate & L1 hit time & \\
+\midrule
+P1 & 16 KB & 4\% & 1.16 ns & \\
+P2 & 32 KB & 3\% & 2.04 ns & \\
+\midrule
+ & L2 size & L2 miss rate & L2 hit time & \\
+\midrule
+P1 & 16 MB & 65\% & 27.5 ns & \\
+P2 & 8 MB & 50\% & 30.5 ns & \\
+\midrule
+ & L3 size & L3 global miss rate & L3 hit time & \\
+\midrule
+P2 & 64 MB & 1\% & 50.7 ns & \\
+\bottomrule
+\end{tabular}\end{center}
+\begin{enumerate}[label=(\roman*)]
+  \item Determine the faster processor between P1 and P2. Justify your answer by determining the effective CPI for each processor.
+  \item If P1 is faster, determine the miss rate P2 would need in its L2 cache to match P1's performance. If P2 is faster, determine the miss rate P1 would need in its L2 cache to match P2's performance.
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Suppose in a memory hierarchy there are four types of memories: Cache $\rightarrow$ RAM $\rightarrow$ SSD $\rightarrow$ HDD. Their local miss rates are 5\%, 15\%, 25\% and 0\%, and their access times are 1, 10, 100 and 1,000 cycles, respectively.
+\begin{enumerate}[label=(\alph*)]
+  \item What is the probability that data will be fetched from the SSD?
+  \item What is the expected time of a fetch?
+  \item If the cache is separated into an I-cache and a D-cache, what will the miss rate of the I-cache be for a program that accesses data elements in 10\% of its instructions, if the overall miss rate remains constant (5\%) and the D-cache miss rate is 10\%?
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Consider three processors with different cache configurations:
+\begin{center}\small\begin{tabular}{lccccc}
+\toprule
+Proc. & Cycle time & Organization & Block (words) & I-miss & D-miss\\
+\midrule
+1 & 420 ps & Direct-mapped & 1 & 4\% & 6\%\\
+2 & 420 ps & Direct-mapped & 4 & 2\% & 4\%\\
+3 & 310 ps & 2-way set assoc. & 4 & 2\% & 3\%\\
+\bottomrule
+\end{tabular}\end{center}
+One half of the instructions contain a data reference, and the cache miss penalty is $6+$ block size in words. The CPI of this workload measured on Processor 1 was 2.0.
+\begin{enumerate}[label=(\roman*)]
+  \item Which processor spends the most cycles on cache misses?
+  \item Which processor is the fastest and which is the slowest?
+  \item For processor 3, show the cache organization and how the cache will be accessed with a detailed illustration.
+\end{enumerate}
+\mk{19} \yr{CSE 209 | L-3/T-1 | 2018--19}
+
+\item Explain write-through and write-back schemes for handling write cache misses.
+\mk{15/10/6} \yr{CSE 209 | L-3/T-1 | 2017--18, 2015--16, 2006--07}
+\variant{2015--16: briefly explain write-through and write-back schemes for cache; how do they handle a write miss? 2017--18: also, what is meant by spatial and temporal locality?}
+
+\item Assume that the instruction cache miss rate for a program is 2\% and the data cache miss rate is 4\%. If a processor has a CPI of 2 without any memory stalls and the miss penalty is 100 cycles for each miss, determine how much faster a processor would run with a perfect cache that never misses. Assume that the frequency of loads and stores is 36\%.
+\mk{5/5/10/10} \yr{CSE 209 | L-3/T-1 | 2017--18, 2015--16, 2011--12, 2006--07}
+\variant{2011--12: instruction cache miss rate 2\%, data cache miss rate 4\%, CPI of 6 without memory stalls, main memory access time 100 ns (including all miss handling), clock rate 4 GHz}
+\variant{2015--16: I-cache miss rate 3\%, D-cache miss rate 5\%, CPI 2, miss penalty 100 cycles, loads/stores 40\%; also, what is the amount of execution time spent on memory stalls? 2017--18: same with miss penalty 200 cycles}
+
+\item What are the three sources of cache misses? The specification of an ideal disk is as follows: sector size 1 MB, rotational speed 10000 rpm, average seek time 5 ms, transfer rate 100 MB/s, and controller overhead 0.5 ms. What is the average read time for the disk? If the average seek time can be reduced to 2 ms, then how much improvement is possible on the average read time?
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2017--18}
+
+\item The access time of the cache M1 of a single cache memory system is 6 ns/bit during a hit and that of the main memory M2 is 900 ns/bit during a miss. Calculate the block transfer time and the access efficiency of the memory system at the hit ratio of 0.8.
+\mk{5/5} \yr{CSE 209 | L-3/T-1 | 2016--17, 2014--15}
+
+\item A program accesses 2 cache blocks, one that begins at memory address \texttt{0x1000} and another one that begins at memory address \texttt{0x2000}. Memory accesses alternate between these two blocks and each block is accessed 100 times. If the program is run on a system with a 1 KB direct-mapped cache with 32 blocks, how many cache misses will occur? How many of these misses will be compulsory and conflict misses? Mention the reason behind classifying a miss as a compulsory or a conflict miss. Note that there will be no capacity miss as the total amount of data accessed by the program is less than the capacity of the cache.
+\mk{13} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item State the advantages of using a write-back cache.
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item Consider a processor with the following parameters: base CPI with no memory stalls: 2.0; processor speed: 1 GHz; main memory access time: 100 ns; first-level cache miss rate per instruction: 4\%; second-level direct-mapped cache speed: 10 cycles, global miss rate 4\%; second-level eight-way set associative cache speed: 20 cycles, global miss rate 1.6\%. Calculate the CPI for the processor using (i) only a first-level cache, (ii) both a first-level cache and a second-level direct-mapped cache, (iii) both a first-level cache and a second-level eight-way set associative cache.
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item Briefly discuss interleaved memory organization.
+\mk{4} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item Write down the steps to handle a cache miss.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Given the following C code, where array \texttt{a} is defined as \texttt{int a[128][16]}, and assuming a direct-mapped data cache of 64 blocks where each block can store 16 words, answer the questions below. The cache uses write-allocate so that a block is loaded into the cache upon a miss whether the miss is a read or a write. Assume arrays are kept row-wise in memory.
+{\footnotesize\begin{verbatim}
+for(j=0;j<128;j++)
+    a[j] = x;
+for(k=1;k<16;k++)
+    for(j=0;j<128;j++)
+        a[j][k] = a[j][k-1] + 1;
+\end{verbatim}
+}
+\begin{enumerate}[label=(\roman*)]
+  \item If the data cache is originally empty, determine the number of cache misses that will arise in the above code.
+  \item Rewrite the C code to reduce the number of cache misses.
+  \item How many misses arise in your new code?
+  \item How much faster is your code over the original?
+\end{enumerate}
+\mk{20} \yr{CSE 209 | L-3/T-1 | 2009--10}
+
+\item Consider 3 processors with different cache organizations: Cache 1: direct mapped with 1-word blocks; Cache 2: direct mapped with 4-word blocks; Cache 3: 2-way set associative with 4-word blocks. The following miss rates have been measured: Cache 1: instruction miss rate 4\%, data miss rate 6\%; Cache 2: instruction miss rate 2\%, data miss rate 4\%; Cache 3: instruction miss rate 2\%, data miss rate 3\%. For these processors one half of the instructions contain a data reference. Assume that the cache miss penalty is $6 + $ block size in words. The base CPI was measured to be 1.51. Determine which processor spends the most cycles on cache misses.
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item Describe the different types of cache misses. What are the techniques for reducing these misses?
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Virtual Memory \& TLB}
+\label{sub:s6-vm}
+
+\begin{enumerate}
+
+\item Although both the TLB and the data cache are types of cache memory, explain how they differ. Illustrate, with a flow diagram, the interaction between the TLB and the data cache during both read and write operations.
+\mk{10/8/5/10} \yr{CSE 209 | L-2/T-2 | 2023--24, 2018--19, 2017--18, 2015--16}
+\variant{2015--16: how are TLB and data cache different? Explain with a flow chart the interaction between the TLB and the data cache for both read and write operations; 2017--18: interaction for only the write operation}
+\variant{2018--19: with a flowchart, show how a real read or write request is processed in a system with a TLB interacting with an appropriate cache and virtual memory}
+
+\item Virtual memory uses a page table to map virtual addresses to physical addresses. The following data constitutes a stream of virtual addresses as seen on a system. Assume 4 KB pages, a 4-entry fully associative TLB, and LRU replacement. If pages must be brought in from disk, increment the next largest page number (for example, the new pages will be assigned page numbers 13, 14, 15, and so on). The virtual page number is computed as the floor of the virtual address divided by the page size in bytes.
+
+Virtual address stream: \texttt{[4669, 2227, 13916, 34587, 48870, 12608, 49225]}
+\begin{center}\small
+\begin{tabular}{ccc}
+\multicolumn{3}{c}{TLB initial state}\\
+\toprule
+Valid & Tag & Physical page number\\
+\midrule
+1 & 11 & 12\\
+1 & 7 & 4\\
+1 & 3 & 6\\
+0 & 4 & 9\\
+\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{cc}
+\multicolumn{2}{c}{Page table initial state}\\
+\toprule
+Valid & Physical page or disk\\
+\midrule
+1 & 5\\
+0 & Disk\\
+0 & Disk\\
+1 & 6\\
+1 & 9\\
+1 & 11\\
+0 & Disk\\
+1 & 4\\
+0 & Disk\\
+0 & Disk\\
+1 & 3\\
+1 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Given the address stream and the initial TLB and page table states:
+\begin{enumerate}[label=(\roman*)]
+  \item List for each reference whether it is a hit in the TLB, a hit in the page table, or a page fault.
+  \item Show the final state of the page table and the TLB.
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item Consider a memory system where the virtual address is 38 bits long, the physical DRAM installed is 8 GB, the page size is 16 KB, and the PTE size is 4 bytes. The computer system where this memory system is used has 75 processes running. The PID of each process is 8 bits long.
+\begin{enumerate}[label=(\roman*)]
+  \item For a single-level page table, calculate how much physical memory is needed for storing the page tables.
+  \item For a three-level page table where each level has an equal length of bits, calculate how much physical memory is needed for storing the page tables in the best case, average case and worst case scenario.
+  \item For an inverted page table, calculate how much physical memory is needed for storing the page table. An extra 4 bytes of information besides the required ones is stored in the PTE.
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Draw the block diagram of the TLB and data cache interaction with necessary labels in a memory system with the following specifications: page size is 32 KB, and the virtual address is 64 bits long; the physical DRAM size is 64 GB; the TLB has 32 entries and is fully associative, with tag bits, a valid bit, a dirty bit, 24 bookkeeping bits and the data bits; the data cache is 64 KB and direct-mapped with 64 words/block, and is a physically indexed, physically tagged cache.
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Why must the operating system clear the TLB and data cache during a context switch? How does the operating system address these issues to avoid clearing the caches?
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2022--23}
+
+\item Briefly explain how a page table works with respect to the virtual address, physical address, main memory and disk.
+\mk{10/5/5} \yr{CSE 209 | L-3/T-1 | 2021--22, 2017--18, 2015--16}
+\variant{2021--22: explain with necessary diagrams}
+
+\item The hit/miss status of the TLB, page table and cache for five scenarios is given below. Explain which scenarios are possible or impossible and under what circumstances, with proper reasoning.
+\begin{center}\small\begin{tabular}{cccc}
+\toprule
+Serial & TLB & Page table & Cache\\
+\midrule
+1 & Hit & Hit & Hit\\
+2 & Hit & Miss & Hit\\
+3 & Miss & Miss & Hit\\
+4 & Miss & Miss & Miss\\
+5 & Miss & Hit & Hit\\
+\bottomrule
+\end{tabular}\end{center}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item Suppose you have implemented an approximate LRU page replacement scheme using a reference bit for each page table entry. Your virtual memory has eight pages and the page table has four entries. After every four time steps, the reference bits are cleared. Assuming a fully associative page table, simulate your scheme for the following virtual page references, printing the page table after each reference and mentioning whether it is a hit or a miss:
+\[0,\ 0,\ 2,\ 7,\ 0,\ 6,\ 1,\ 2,\ 6,\ 7,\ 1,\ 1,\ 7,\ 1,\ 4,\ 1\]
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Consider a virtual memory system with a 40-bit virtual byte address, 16 KB pages and a 36-bit physical byte address. All virtual pages are in use, and there are valid, protection, dirty and use bits. Disk addresses are not stored in the page table. There is a 2-way set associative TLB with a total of 256 entries.
+\begin{enumerate}[label=(\roman*)]
+  \item What is the size of the page table?
+  \item What will be the size of the page table if we use the inverted page table concept?
+  \item With an appropriate illustration, show how the virtual-to-physical mapping is done. Assume a 16 KB direct-mapped cache with 16-word blocks.
+\end{enumerate}
+\mk{19} \yr{CSE 209 | L-3/T-1 | 2018--19}
+
+\item You have designed a processor with a 16-entry TLB and 4 KB pages and have exhausted your budget. During trials you found that programs access at least 2 MB of memory at a time. How would your system perform and why? Can you suggest how to improve performance if no more money is available? What if more money is available?
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2018--19}
+
+\item Describe with an example why a TLB is necessary to improve memory performance in a virtual memory system. What is the limitation of a processor that does not have a TLB but uses the virtual memory technique?
+\mk{5/5/10} \yr{CSE 209 | L-3/T-1 | 2017--18, 2013--14, 2009--10}
+\variant{2013--14: what is the limitation of a processor that does not have a TLB but uses the virtual memory technique?; 2009--10: describe with example why a TLB is necessary to improve memory performance}
+\variant{2017--18: what is meant by TLB? Why is the TLB necessary in a virtual memory system?}
+
+\item A virtual memory system has the following parameters: virtual address: 32 bits; physical DRAM installed: 4 GB; page size: 8 KB; PTE size: 4 bytes. How many page table entries are needed? How much physical memory is needed for storing the page table?
+\mk{7} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item Write down the procedure to handle a TLB page miss.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item What is the disadvantage of using a virtually addressed cache?
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item ``The TLB acts as a cache of the page table for the entries that map to physical pages only'' --- Do you agree or disagree? Explain.
+\mk{7} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item Virtual memory scheme:
+\begin{enumerate}[label=(\roman*)]
+  \item What do you understand by the `virtual memory' scheme? \hfill [3]
+  \item Explain the purpose of a `page table' and a `page table register' in this scheme. \hfill [6]
+  \item Draw the mapping from a 32-bit virtual address to a 30-bit physical address using a page table. \hfill [6]
+  \item With a 32-bit virtual address, 4 KB pages and 4 bytes per page table entry, compute the total size of a page table. \hfill [5]
+\end{enumerate}
+\mk{20} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item What is memory segmentation? Why is segmentation with paging advantageous?
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2009--10}
+
+\item What happens when a page fault is detected?
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\item Write short notes on: (1) Virtual Memory, (2) TLB.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Disk Storage, RAID \& Flash Memory}
+\label{sub:s6-disk}
+
+\begin{enumerate}
+
+\item Write short notes on (i) flash storage and (ii) holographic data storage.
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2014--15}
+
+\item Why does RAID 0 improve disk performance?
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item What is the average time to read or write a 512-byte sector for a typical disk rotating at 15,000 RPM? The seek time is 4 ms, the transfer rate is 100 MB/sec, and the controller overhead is 0.2 ms. Assume that the disk is idle so that there is no waiting time.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item What is the purpose of using RAID organization? Briefly describe the concept of different RAID levels with diagrams.
+\mk{20} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item Differentiate between NAND and NOR flash memories.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item Discuss the components of disk data access time.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\end{enumerate}
+
+% ══════════════ SECTION S7 ══════════════
+\secdivider{Multiprocessors \& Parallel Architectures}{Cache Coherence, GPU Architecture}{cC}{cC}
+
+\markboth{S7: Multiprocessors \& Parallel Architectures}{S7: Multiprocessors \& Parallel Architectures}
+\titleformat{\section}{\large\bfseries\color{cC}}{}{0em}{}[\titlerule]
+\section{S7 \quad Multiprocessors \& Parallel Architectures}
+\label{sec:S7}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Multiprocessor Taxonomy (SISD, SIMD, MIMD, SPMD), Shared Memory \& Message Passing}
+\label{sub:s7-taxonomy}
+
+\begin{enumerate}
+
+\item Discuss how subword parallelism can be used to accelerate common operations, such as matrix multiplication or image processing.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item With illustrative example(s), explain how a vector processor differs from an array processor.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item Describe SISD, SIMD, MIMD and MISD architectures with block diagrams.
+\mk{10/10} \yr{CSE 209 | L-3/T-1 | 2016--17, 2014--15}
+\variant{2016--17: describe SISD, SIMD and MISD architectures with block diagrams}
+
+\item Suppose we want to sum 64,000 numbers on a shared memory multiprocessor computer with uniform memory access time. Let's assume we have 64 (i) UMA processors, (ii) message passing processors. Write the corresponding C code (a) for each processor to sum their subset of numbers, (b) to add the partial sums.
+\mk{20} \yr{CSE 209 | L-3/T-1 | 2015--16}
+
+\item Draw the organization of a message passing multiprocessor.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2015--16}
+
+\item Differentiate UMA shared memory multiprocessor from NUMA shared memory multiprocessor.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item Briefly describe the `shared memory multiprocessor' and the `message passing multiprocessor' systems.
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Interconnection Networks}
+\label{sub:s7-net}
+
+\begin{enumerate}
+
+\item Determine the total network bandwidth and bisection bandwidth for ring and fully connected topologies. Assume that the number of processors is $P$.
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item Discuss the crossbar network and the Omega network with diagrams.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2012--13}
+
+\item What are the practical considerations that we must take into account when comparing different interconnection network topologies in a multiprocessor system?
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2009--10}
+
+\item Briefly describe the multistage shuffle network for multiprocessor systems.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2009--10}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Cache Coherence}
+\label{sub:s7-coh}
+
+\begin{enumerate}
+
+\item What do you mean by the cache coherence problem? Explain how the snooping protocol solves the cache coherence problem with an example.
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item Explain how the snooping protocol solves the cache coherence problem with an example.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item What are the different methods to maintain coherence among all caches and global memory in a shared memory system? Describe briefly.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2015--16}
+
+\item State three conditions required for a cache/memory to be coherent.
+\mk{9} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item What is the ``DMA stale data problem''? How can it occur in a system with caches?
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{GPU Architecture}
+\label{sub:s7-gpu}
+
+\begin{enumerate}
+
+\item Show with block diagrams how contemporary PCs with Intel and AMD CPUs connect a separate GPU. How do the CPU and GPU access each other's memory?
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item What do you mean by kernel, grid, and thread block of the CUDA paradigm? Briefly describe how they map to the streaming processor (SP) cores and streaming multiprocessors (SM) of the unified GPU architecture of NVIDIA.
+\mk{10} \yr{CSE 209 | L-2/T-2 | 2023--24}
+
+\item Show with block diagrams how contemporary PCs with Intel and AMD CPUs connect a separate GPU. How do the CPU and GPU access each other's memory?
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item What do you mean by kernel, grid and thread block of the CUDA paradigm? Briefly describe how they map to the streaming processor (SP) cores and streaming multiprocessors (SM) of the unified GPU architecture of NVIDIA.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Parallel Performance}
+\label{sub:s7-perf}
+
+\begin{enumerate}
+
+\item Assume that 2\% of the runtime of a program is not parallelizable. The program runs on 24 cores of an Intel Xeon Gold processor, at the same speed on all cores, with no additional overheads.
+\begin{enumerate}[label=(\roman*)]
+  \item What is the parallel speedup for 24 cores?
+  \item Is it possible to make the program 60 times faster? If yes, how can that be achieved? If not, mention the reasons.
+\end{enumerate}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2021--22}
+
+\item You want to perform two sums in a program: a sum of 8 scalar variables and a matrix sum of a pair of two-dimensional arrays of size $8\times 8$. Assume you are doing these sums with 8 processors.
+\begin{enumerate}[label=(\alph*)]
+  \item Assuming only the matrix sum is parallelizable, what speed-up will you get with 8 versus 16 processors?
+  \item Again assuming only the matrix sum is parallelizable, calculate the speed-up when the matrices grow to $16\times 16$.
+  \item Devise a recursive algorithm to speed up the scalar sum and calculate the new speed-up.
+\end{enumerate}
+\mk{15} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item Consider a bus-based shared memory multiprocessor system. It is constructed using processors with a speed of $10^6$ fetches/sec and a bus with a peak bandwidth of $10^5$ fetches/sec. The caches are designed to support a hit rate of 90\%. (i) What is the maximum number of processors that can be supported by this system? (ii) What hit rate is needed to support a 20-processor system?
+\mk{4/10/8} \yr{CSE 209 | L-3/T-1 | 2016--17, 2015--16, 2014--15}
+\variant{2015--16: find the maximum number of processors, each having clock rate $i$, with cache memories, that a bus with bandwidth $B$ can support}
+
+\item Suppose a single shared memory processor has 20 GB of main memory. Five clustered computers occupy 4 GB each and the OS occupies 2 GB (2013--14: 1 GB). How much more space is there for users with shared memory?
+\mk{5/8} \yr{CSE 209 | L-3/T-1 | 2013--14, 2011--12}
+\variant{2013--14: each clustered computer has 4 GB and the OS occupies 1 GB; 2011--12: five clustered computers occupy 4 GB each and the OS occupies 2 GB}
+
+\end{enumerate}
+
+% ══════════════ SECTION S8 ══════════════
+\secdivider{Out-of-Syllabus Topics}{Control Unit Design \& Microprogramming, Buses, I/O and Interrupts}{cD}{cD}
+
+\markboth{S8: Out-of-Syllabus Topics}{S8: Out-of-Syllabus Topics}
+\titleformat{\section}{\large\bfseries\color{cD}}{}{0em}{}[\titlerule]
+\section{S8 \quad Out-of-Syllabus Topics}
+\label{sec:S8}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cD}{Control Unit Design, Microprogramming \& Datapath Organization}
+\label{sub:s8-micro}
+
+\begin{enumerate}
+
+\item Consider the figure of a processor unit employing a scratchpad memory. How many micro-operations does it require to complete an addition of two operands and store the result? Which changes and constraints are required to reduce the number of micro-operations to only one?
+\figmissing{Processor unit with scratchpad memory, Figure 11b, 2020--21. Image pathaou, ami TikZ-e redraw korbo.}
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2020--21}
+
+\item What are the advantages and disadvantages of horizontal and vertical micro-instruction formats?
+\mk{5/6} \yr{CSE 209 | L-3/T-1 | 2016--17, 2006--07}
+\variant{2016--17: what are the relative merits of horizontal and vertical microinstruction formats?}
+
+\item Consider a CPU which has PC, MAR, MDR, IR, ALU and an instruction decoder. There are six general purpose registers R0, R1, R2, R3, R4, R5 and a temporary register TEMP inside the CPU. The CPU gets one input directly from the bus and the other input through a register Y. The output of the ALU is sent to the bus through a register Z. The ALU can perform ten arithmetic-logic operations and has a special input for carry-in.
+\begin{enumerate}[label=(\alph*)]
+  \item Draw a block diagram of the single bus datapath inside the CPU following the description above. \hfill [10]
+  \item Show step-wise control signals for executing the instruction \texttt{Add (R3), R1}, which adds the contents of the memory location pointed to by register R3 to register R1. Assume that the instruction is stored in memory and PC contains the address of the instruction. \hfill [10]
+  \item Design a control word for the CPU above such that the number of bits in the control word is significantly smaller than the number of control signals. \hfill [10]
+\end{enumerate}
+\mk{30} \yr{CSE 209 | L-3/T-1 | 2016--17}
+
+\item Briefly describe the properties of hardwired and microprogrammed control unit design.
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Why do you need buffer registers during information transfer?
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\item Draw a three-bus organization of the data path inside a processor. Then write the control sequence for the fetch and execution phases of the instruction \texttt{ADD R1, (R2)}, which adds the content of register R1 to the content of the memory location pointed to by register R2 and then stores the result to the memory location pointed to by register R2.
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\item Explain the organization of a hardwired control unit with separate encoding and decoding functions.
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\item Explain the vertical micro-instruction organization with an example.
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\item How are branch instructions executed in the processing unit? Explain with a control sequence as an example.
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\item Draw the organization of the control unit to allow conditional branching in the micro-program.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cD}{Buses, I/O Interface \& Interrupts}
+\label{sub:s8-bus}
+
+\begin{enumerate}
+
+\item In the following figure, a single bus computer architecture was drawn where various devices like the processor, memory, and I/O devices are connected with each other via a single bus. Note that these devices do not operate at a similar rate. How can you redesign this single bus computer architecture so that these devices can interact with each other smoothly using this single bus? Just draw your redesigned single bus computer architecture.
+\figmissing{Single bus computer architecture, 2016--17 Q8(b). Image pathaou, ami TikZ-e redraw korbo.}
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2016--17}
+
+\item Describe the steps of a DMA transfer.
+\mk{12/8} \yr{CSE 209 | L-3/T-1 | 2014--15, 2012--13}
+\variant{2014--15: mention the advantages of DMA transfer over programmed I/O and interrupt-driven I/O; briefly describe a DMA transfer structure with necessary diagrams}
+
+\item Show the components of an I/O module using a block diagram and describe the functions of each component.
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2014--15}
+
+\item Describe the operation of a vector interrupt structure with daisy chain interface for detecting and managing interrupting I/O devices.
+\mk{10} \yr{CSE 209 | L-3/T-1 | 2014--15}
+
+\item Write down the steps of handling an interrupt.
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item What happens if the interrupt enable bit of the Cause register is not set when handling an interrupt? What value could the interrupt mask take to accomplish the same thing?
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2013--14}
+
+\item What are the `synchronous' and the `asynchronous' bus systems?
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item What are the processor-memory bus and the back-plane bus?
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2011--12}
+
+\item Explain the I/O interface for an input device.
+\mk{15/6} \yr{CSE 209 | L-3/T-1 | 2009--10, 2006--07}
+\variant{2009--10: draw the block diagram of the keyboard-to-processor connection and also the circuit diagram of the input interface circuit}
+
+\item Why is the feature of disabling interrupts necessary?
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2009--10}
+
+\item Discuss the handshaking protocol for asynchronous bus transmission.
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item Suppose we have a system with the following characteristics: (1) a memory and bus system supporting block access of 4 to 16 32-bit words; (2) a 64-bit synchronous bus clocked at 200 MHz, with each 64-bit transfer taking 1 clock cycle and 1 clock cycle required to send an address to memory; (3) two clock cycles needed between each bus operation; (4) a memory access time for the first 4 words of 200 ns, each additional set of 4 words can be read in 20 ns. Assume that a bus transfer and a read of the next 4 words can be overlapped. Find the bandwidth and the latency for a read of 256 words for transfers that use 4-word blocks and for transfers that use 16-word blocks. Also compute the effective number of bus transactions per second for each case.
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item Discuss the daisy chain arbitration scheme with relative advantages and disadvantages.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2007--08}
+
+\item Explain the timing diagram of a memory read operation.
+\mk{8} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\item Explain the timing diagram of a multi-cycle input transfer on a synchronous bus.
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\item What happens in each of the following cases if the addressed device does not respond due to a malfunction? What problems would this cause and what are the possible remedies? (i) synchronous bus with single-cycle transfer, (ii) synchronous bus with multi-cycle transfer, (iii) asynchronous bus.
+\mk{12} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\item What is the difference between a subroutine and an interrupt service routine?
+\mk{6} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\item Explain the implementation of interrupt priority groups using bused interrupt request and daisy-chained interrupt acknowledgement.
+\mk{5} \yr{CSE 209 | L-3/T-1 | 2006--07}
+
+\end{enumerate}
+
+\end{document}

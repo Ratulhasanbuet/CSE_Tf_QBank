@@ -189,6 +189,8 @@
 \setlist[enumerate,3]{label=(\roman*),leftmargin=2.5em,itemsep=2pt}
 
 
+\input{NewStyle}
+
 \begin{document}
 
 %% ══════════════════════════════════════════════════════════════════════
@@ -207,7 +209,7 @@
   {\Large\bfseries\textcolor{pblue}{Bangladesh University of Engineering and Technology}}\\[4pt]
   {\normalsize\textcolor{dgray}{Department of Computer Science \& Engineering}}\\[18pt]
   \textcolor{pblue}{\rule{\textwidth}{1pt}}\\[14pt]
-  {\fontsize{22}{28}\selectfont\bfseries\textcolor{pblue}{MATH 241 Question Bank}}\\[8pt]
+  {\fontsize{22}{28}\selectfont\bfseries\textcolor{pblue}{Advanced Calculus Question Bank}}\\[8pt]
   {\fontsize{13}{17}\selectfont\textcolor{dgray}{ Vector Calculus $\cdot$ Complex Calculus $\cdot$ PDE }}\\[4pt]
   \textcolor{pblue}{\rule{\textwidth}{0.5pt}}\\[14pt]
 
@@ -222,6 +224,7 @@
     \end{tabular}
 \end{tcolorbox}
 \newpage
+
 
 
 
@@ -304,12 +307,15 @@
         \item \tocsub{sub:s6-Nhhigher}{Non-homogeneous linear PDE with constant coefficients}
         \item \tocsub{sub:s6-euler}{Euler-Cauchy type PDE}
         \item \tocsub{sub:s6-separation}{Solution by Separation of Variables}
-        \item \tocsub{sub:s6-bvp}{Boundary Value Problems}
+        \item \tocsub{sub:s6-wave}{Wave Equation}
+        \item \tocsub{sub:s6-heat}{Heat Equation}
       \end{itemize}
   \end{itemize}
 \end{tcolorbox}
 
 \newpage
+
+\input{pdepgfplots.tex}
 
 %% ══════════════════════════════════════════════════════════════════════
 %%  PART IV — VECTOR CALCULUS
@@ -330,10 +336,8 @@
 \mk{15} \yr{MATH 147 | L-1/T-2 | 2020--21}
 
 
-
 \item Find a set of vectors reciprocal to: $2\mathbf{i}+3\mathbf{j}-\mathbf{k}$, $\mathbf{i}-\mathbf{j}-2\mathbf{k}$, $-\mathbf{i}+2\mathbf{j}+2\mathbf{k}$.
 \mk{22} \yr{MATH 147 | L-1/T-2 | 2019--20}
-
 
 
 \item Show that:
@@ -344,10 +348,8 @@
 \mk{30} \yr{MATH 147 | L-1/T-2 | 2018--19}
 
 
-
 \item Examine whether $\mathbf{u}=3\mathbf{i}+2\mathbf{j}-\mathbf{k}$, $\mathbf{v}=-\mathbf{i}+4\mathbf{j}-5\mathbf{k}$, $\mathbf{w}=-2\mathbf{i}+\mathbf{j}-3\mathbf{k}$ are linearly dependent or independent. If $\mathbf{x}=-\mathbf{i}-3\mathbf{j}+6\mathbf{k}$, find $a,b,c$ such that $\mathbf{x}=a\mathbf{u}+b\mathbf{v}+c\mathbf{w}$.
 \mk{23} \yr{MATH 147 | L-1/T-2 | 2017--18}
-
 
 
 \item Given $\mathbf{p}=3\mathbf{i}+\mathbf{j}+2\mathbf{k}$ and $\mathbf{q}=\mathbf{i}-2\mathbf{j}-4\mathbf{k}$ are position vectors of $P$ and $Q$.
@@ -358,25 +360,20 @@
 \mk{23} \yr{MATH 147 | L-1/T-2 | 2017--18}
 
 
-
 \item Prove that the vectors $\mathbf{A}=3\mathbf{i}+\mathbf{j}-2\mathbf{k}$, $\mathbf{B}=-\mathbf{i}+3\mathbf{j}+4\mathbf{k}$, $\mathbf{C}=4\mathbf{i}-2\mathbf{j}-6\mathbf{k}$ can form the sides of a triangle. Find the lengths of the medians of the triangle.
 \mk{20} \yr{MATH 147 | L-1/T-2 | 2016--17}
-
 
 
 \item Let $\mathbf{a}=\mathbf{i}-3\mathbf{j}+2\mathbf{k}$ and $\mathbf{b}=2\mathbf{i}-4\mathbf{j}-\mathbf{k}$. Find the vector component of $\mathbf{a}$ in the direction of $\mathbf{b}$ and perpendicular to $\mathbf{b}$.
 \mk{13} \yr{MATH 147 | L-1/T-2 | 2016--17}
 
 
-
 \item Show that any vector $\mathbf{r}$ can be represented as a linear combination of three non-coplanar vectors $\mathbf{a},\mathbf{b},\mathbf{c}$. Hence find a linear relation among $(2,-3,4)$, $(1,-1,1)$, $(-1,1,1)$ and $(1,1,1)$.
 \mk{20} \yr{MATH 147 | L-1/T-2 | 2015--16}
 
 
-
 \item Prove that $[\mathbf{a}\times\mathbf{p},\;\mathbf{b}\times\mathbf{q},\;\mathbf{c}\times\mathbf{r}]+[\mathbf{a}\times\mathbf{q},\;\mathbf{b}\times\mathbf{r},\;\mathbf{c}\times\mathbf{p}]+[\mathbf{a}\times\mathbf{r},\;\mathbf{b}\times\mathbf{p},\;\mathbf{c}\times\mathbf{q}]=0$.
 \mk{13} \yr{MATH 147 | L-1/T-2 | 2015--16}
-
 
 
 \end{enumerate}
@@ -390,15 +387,12 @@
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2023--24}
 
 
-
 \item A particle moves through 3-space so that its position vector at time $t$ is $\mathbf{r}=t\,\hat{\mathbf{i}}+t^{2}\,\hat{\mathbf{j}}+t^{3}\,\hat{\mathbf{k}}$. Find the vector tangential and normal components of acceleration at $t=1$.
 \mk{15} \yr{MATH 241 | L-2/T-1 | 2023--24}
 
-    
 
 \item Find the unit tangent $\mathbf{T}$, principal normal $\mathbf{N}$ and binormal $\mathbf{B}$ for the space curve $x=t-t^{3}/3$, $y=t^{2}$, $z=t+t^{3}/3$.
 \mk{24} \yr{MATH 147 | L-1/T-2 | 2019--20}
-
 
 
 
@@ -406,10 +400,8 @@
 \mk{10} \yr{MATH 147 | L-1/T-2 | 2018--19}
 
 
-
 \item A particle moves along $x=2t^{2}$, $y=t^{2}-4t$, $z=3t-5$. Find the components of velocity and acceleration at $t=1$ in the direction $\mathbf{i}-3\mathbf{j}+2\mathbf{k}$.
 \mk{14} \yr{MATH 147 | L-1/T-2 | 2017--18}
-
 
 
 \end{enumerate}
@@ -424,64 +416,49 @@
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2024--25}
 
 
-
 \item Find the directional derivative of $f(x,y,z)=y-\sqrt{x^{2}+z^{2}}$ at $(-3,1,4)$ in the direction of $2\mathbf{i}-2\mathbf{j}-\mathbf{k}$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2024--25}
-
 
 
 \item If $\nabla\phi=2xyz^{3}\mathbf{i}+x^{2}z^{3}\mathbf{j}+3x^{2}yz^{2}\mathbf{k}$, find $\phi(x,y,z)$ when $\phi(1,-2,2)=4$.
 \mk{13} \yr{MATH 241 | L-2/T-1 | 2024--25}
 
 
-
 \item Write down some applications of gradient. Find the angle between the surfaces $xy^{2}z-3x-z^{2}=0$ and $3x^{2}-y^{2}+2z=1$ at the point $(1,-1,2)$.
 \mk{8} \yr{MATH 241 | L-2/T-1 | 2023--24}
-
 
 
 \item Find equations for the tangent plane and normal line to the surface $4z=x^{2}-y^{2}$ at $(3,1,2)$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2022--23}
 
 
-
 \item Find the directional derivative of $\phi(x,y,z)=4xz^{3}-3x^{2}y^{2}z$ at $(2,-1,2)$ in the direction of $2\mathbf{i}-3\mathbf{j}+6\mathbf{k}$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2022--23}
-
 
 
 \item Find an equation of the tangent plane to the ellipsoid $x^{2}+4y^{2}+z^{2}=18$ at $(1,2,1)$.
 \mk{15} \yr{MATH 147 | L-1/T-2 | 2020--21}
 
 
-
 \item Find the directional derivative of $f(x,y,z)=x^{2}yz+4xz^{2}$ at $(1,-2,-1)$ in the direction of $2\mathbf{i}-\mathbf{j}-2\mathbf{k}$.
 \mk{$16\tfrac{2}{3}$} \yr{MATH 147 | L-1/T-2 | 2020--21}
 
 
-
 \item Find the values of constants $a,b,c$ so that the directional derivative of $\phi=axy^{2}+byz+cz^{2}x^{3}$ at $(1,2,-1)$ has a maximum magnitude 64 in the direction parallel to the $z$-axis.
-\mk{15} \yr{MATH 147 | L-1/T-2 | 2018--19}
-
+\mk{15} \yr{MATH 147 | L-1/T-2 | 2018--19, 2015--16}
 
 
 \item In what direction from $(2,1,-1)$ is the directional derivative of $\phi=x^{2}yz^{3}$ maximum? What is the maximum value of the directional derivative?
 \mk{14} \yr{MATH 147 | L-1/T-2 | 2016--17}
 
 
-
 \item If $\mathbf{r}=x\mathbf{i}+y\mathbf{j}+z\mathbf{k}$ and $r=|\mathbf{r}|$, prove that $\operatorname{div}\{\dfrac{f(r)\mathbf{r}}{r}\}=\dfrac{1}{r^{2}}\dfrac{d}{dr}\{r^{2}f(r)\}$.
 \mk{13} \yr{MATH 147 | L-1/T-2 | 2015--16}
-
 
 
 \item Find the equation of the binormal at any point $t$ of the curve $x=3\cos t$, $y=3\sin t$, $z=4t$.
 \mk{15} \yr{MATH 147 | L-1/T-2 | 2015--16}
 
-
-
-\item Find the values of constants $a,b,c$ so that the directional derivative of $\phi=axy^{2}+byz+cz^{2}x^{3}$ at $(1,2,-1)$ has a maximum magnitude 64 in the direction parallel to the $z$-axis.
-\mk{15} \yr{MATH 147 | L-1/T-2 | 2015--16}
 
 
 
@@ -496,30 +473,24 @@
 \mk{15} \yr{MATH 241 | L-2/T-1 | 2024--25}
 
 
-
 \item Define a solenoidal vector field. Find the most general function $f(r)$ so that $f(r)\,\mathbf{r}$ is solenoidal.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2023--24}
-
 
 
 \item Test whether $\mathbf{E}=\dfrac{\mathbf{r}}{r^{2}}$ is irrotational. If so, find $\phi$ such that $\mathbf{E}=\operatorname{grad}\phi$ with $\phi(a)=0$, $a>0$.
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2023--24}
 
 
-
 \item Show that $\mathbf{F}=(6xy+z^{3})\mathbf{i}+(3x^{2}-z)\mathbf{j}+(3xz^{2}-y)\mathbf{k}$ is irrotational. Hence find $\phi$ such that $\mathbf{F}=\nabla\phi$.
 \mk{13} \yr{MATH 241 | L-2/T-1 | 2022--23}
-
 
 
 \item Prove that $\nabla\times(\nabla\times\mathbf{F})=-\nabla^{2}\mathbf{F}+\nabla(\nabla\cdot\mathbf{F})$.
 \mk{15} \yr{MATH 241 | L-2/T-1 | 2022--23}
 
 
-
 \item Prove that $\nabla\times(\nabla\times\mathbf{A})=\nabla(\nabla\cdot\mathbf{A})-\nabla^{2}\mathbf{A}$.
 \mk{13} \yr{MATH 147 | L-1/T-2 | 2016--17}
-
 
 
 \end{enumerate}
@@ -534,15 +505,12 @@
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2024--25, 2023--24}
 
 
-
 \item Define Jacobian matrix, Hessian matrix and Laplacian operator.
 \mk{5} \yr{MATH 241 | L-2/T-1 | 2022--23}
 
 
-
 \item Evaluate $\displaystyle\iint_{R}\frac{x-y}{x+y}\,dA$ where $R$ is the region enclosed by $x-y=0$, $x-y=1$, $x+y=1$ and $x+y=3$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2022--23}
-
 
 
 
@@ -552,21 +520,20 @@
 \subtopic{cA}{Line Integrals}
 \label{sub:s4-lineint}
 
+% ---- figure helpers for this subtopic ----
+\providecommand{\FIGSCALE}[1]{\scalebox{1.25}{#1}}
 \begin{enumerate}
     
 \item Find the work done in moving a particle in $\mathbf{F}(x,y,z)=(3x^{2}+6y)\mathbf{i}-14yz\mathbf{j}+20xz^{2}\mathbf{k}$ along the straight lines from $(1,0,0)$ to $(1,1,0)$ and then to $(1,1,1)$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2024--25}
 
 
-
 \item State Green's theorem and verify in the plane for $\displaystyle\oint_{C}(3x^{2}-8y^{2})\,dx+(4y-6xy)\,dy$ where $C$ bounds the region enclosed by $y=\sqrt{x}$ and $y=x^{2}$.
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2024--25, 2022--23}
 
 
-
 \item Find the work done by $\mathbf{F}=(3x^{2}+2y)\hat{\mathbf{i}}-(x+3\cos y)\hat{\mathbf{j}}$ around the parallelogram with vertices $(0,0)$, $(2,0)$, $(3,1)$, $(1,1)$.
 \mk{13} \yr{MATH 241 | L-2/T-1 | 2023--24}
-
 
 
 \item Find the work done in moving a particle in $\mathbf{F}(x,y,z)=3x^{2}\mathbf{i}+(2xz-y)\mathbf{j}+z\mathbf{k}$ along $x^{2}=4y$, $3x^{3}=8z$ from $x=0$ to $x=2$.
@@ -576,10 +543,8 @@
 
 
 
-
 \item Evaluate $\displaystyle\oint_{C}[(x+2y)\,dx+(x-y)\,dy]$ along $C$: $x=2\cos t$, $y=4\sin t$, $0\le t\le\pi/4$.
 \mk{16} \yr{MATH 147 | L-1/T-2 | 2020--21}
-
 
 
 \item Use Green's Theorem to evaluate $\displaystyle\oint_{C}x^{2}y\,dx-xy^{2}\,dy$ where $C$ bounds the first-quadrant region enclosed by the coordinate axes and the circle $x^{2}+y^{2}=16$.
@@ -588,34 +553,25 @@
 
 
 
-\item Using Stokes' theorem evaluate $\oint_{C}(\sin z\,dx - \cos x\,dy + \sin y\,dz)$, where $C$ is the boundary of the rectangle $0\le x\le\pi$, $0\le y\le 1$, $z=3$.
-\mk{22} \yr{MATH 147 | L-1/T-2 | 2019--20}
-
-
 
 \item If $\mathbf{A}=(3x^{2}+6y)\mathbf{i}-14yz\mathbf{j}+20xz^{2}\mathbf{k}$, evaluate $\int_{C}\mathbf{A}\cdot d\mathbf{r}$ from $(0,0,0)$ to $(1,1,1)$ along straight lines $(0,0,0)\to(1,0,0)\to(1,1,0)\to(1,1,1)$.
 \mk{16} \yr{MATH 147 | L-1/T-2 | 2017--18}
-
 
 
 \item Use a line integral to find the area of the ellipse $x=a\cos t$, $y=b\sin t$, $0\le t\le 2\pi$.
 \mk{16} \yr{MATH 147 | L-1/T-2 | 2017--18}
 
 
-
 \item If $\mathbf{A}=(2y+3)\mathbf{i}+xz\mathbf{j}+(yz-x)\mathbf{k}$, evaluate $\int_{C}\mathbf{A}\cdot d\mathbf{r}$ along straight lines from $(0,0,0)$ to $(1,0,0)$, then to $(1,1,0)$, then to $(2,1,1)$.
 \mk{16} \yr{MATH 147 | L-1/T-2 | 2016--17}
-
 
 
 \item Use a line integral to find the area of the region enclosed by the asteroid $x=a\cos^{3}\phi$, $y=a\sin^{3}\phi$, $0\le\phi\le 2\pi$.
 \mk{16} \yr{MATH 147 | L-1/T-2 | 2016--17}
 
 
-
 \item If $\mathbf{F}=(y^{2}\cos x+z^{3})\mathbf{i}+(2y\sin x-4)\mathbf{j}+(3xz^{2}+2)\mathbf{k}$, show that $\int\mathbf{F}\cdot d\mathbf{r}$ is independent of path. Find the work done in moving an object from $(0,1,-1)$ to $(\pi/2,-1,2)$.
 \mk{15} \yr{MATH 147 | L-1/T-2 | 2015--16}
-
 
 
 \end{enumerate}
@@ -624,41 +580,35 @@
 \subtopic{cA}{Surface Integrals \& Divergence Theorem}
 \label{sub:s4-surface}
 
+\providecommand{\FIGSCALE}[1]{\scalebox{1.2}{#1}}
 \begin{enumerate}
     
     \item Evaluate $\displaystyle\iint_{S}\mathbf{F}\cdot\hat{n}\,dS$ where $\mathbf{F}=(x+y^{2})\mathbf{i}-2x\mathbf{j}+2yz\mathbf{k}$ and $S$ is the surface of the plane $2x+y+2z=6$ in the first octant.
 \mk{20} \yr{MATH 147 | L-1/T-2 | 2020--21}
 
 
-
 \item If $\mathbf{F}=(2x^{2}-3z)\mathbf{i}-2xy\mathbf{j}-4x\mathbf{k}$, evaluate $\displaystyle\iiint_{V}\nabla\cdot\mathbf{F}\,dV$ where $V$ is the closed region bounded by $x=0$, $y=0$, $z=0$ and $2x+2y+z=4$.
 \mk{24} \yr{MATH 147 | L-1/T-2 | 2019--20}
-
 
 
 \item Using the Divergence Theorem evaluate $\displaystyle\iint_{S}\mathbf{F}\cdot\hat{n}\,dS$, where $\mathbf{F}=2xy\mathbf{i}+yz^{2}\mathbf{j}+xz\mathbf{k}$ and $S$ is the surface of the parallelepiped bounded by $x=0$, $y=0$, $z=0$, $x=2$, $y=1$ and $z=3$.
 \mk{24} \yr{MATH 147 | L-1/T-2 | 2019--20}
 
 
-
 \item Evaluate $\displaystyle\iiint_{V}\nabla\cdot\mathbf{F}\,dV$ where $\mathbf{F}=yx^{2}\mathbf{i}+(xy^{2}-3z^{4})\mathbf{j}+(x^{3}+y^{3})\mathbf{k}$ and $V$ is the region bounded by $x^{2}+y^{2}+z^{2}=16$, $y\le 0$ and $z\ge 0$.
 \mk{25} \yr{MATH 147 | L-1/T-2 | 2018--19}
-
 
 
 \item Evaluate $\displaystyle\iint_{S}\mathbf{A}\cdot\hat{n}\,dS$, where $\mathbf{A}=18z\mathbf{i}-12\mathbf{j}+3y\mathbf{k}$ and $S$ is that part of the plane $2x+3y+6z=12$ in the first octant.
 \mk{23} \yr{MATH 147 | L-1/T-2 | 2017--18, 2016--17}
 
 
-
 \item Use the Divergence Theorem to find the outward flux of $\mathbf{F}=x^{3}\mathbf{i}+y^{3}\mathbf{j}+z^{3}\mathbf{k}$ across the surface of the region enclosed by $z=\sqrt{a^{2}-x^{2}-y^{2}}$ and the plane $z=0$.
 \mk{23} \yr{MATH 147 | L-1/T-2 | 2017--18, 2016--17}
 
 
-
 \item State the Divergence Theorem and verify it for $\mathbf{F}=(x+y^{2})\mathbf{i}-2x\mathbf{j}+2yz\mathbf{k}$ for the tetrahedron bounded by the coordinate planes and the plane $2x+y+2z=6$.
 \mk{16} \yr{MATH 147 | L-1/T-2 | 2015--16}
-
 
 
 \end{enumerate}
@@ -673,19 +623,19 @@
 \mk{$26\tfrac{2}{3}$} \yr{MATH 147 | L-1/T-2 | 2020--21}
 
 
+\item Using Stokes' theorem evaluate $\oint_{C}(\sin z\,dx - \cos x\,dy + \sin y\,dz)$, where $C$ is the boundary of the rectangle $0\le x\le\pi$, $0\le y\le 1$, $z=3$.
+\mk{22} \yr{MATH 147 | L-1/T-2 | 2019--20}
+
 
 \item State Stokes' theorem and verify it for $\mathbf{F}=(z^{2}-1)\mathbf{i}+(z+xy^{3})\mathbf{j}+6\mathbf{k}$ taken over the portion of $x=6-4y^{2}-4z^{2}$ in front of $x=-2$.
 \mk{40} \yr{MATH 147 | L-1/T-2 | 2018--19}
-
 
 
 \item Evaluate $\displaystyle\iint(\nabla\times\mathbf{A})\cdot\hat{n}\,dS$ where $\mathbf{A}=(x^{2}+y-4)\mathbf{i}+3xy\mathbf{j}+(2xz+z^{2})\mathbf{k}$ and $S$ is the surface of the hemisphere $x^{2}+y^{2}+z^{2}=16$ above the $xy$-plane.
 \mk{26} \yr{MATH 147 | L-1/T-2 | 2015--16}
 
 
-
 \end{enumerate}
-
 
 %% ══════════════════════════════════════════════════════════════════════
 %%  PART V — COMPLEX CALCULUS
@@ -701,6 +651,10 @@
 \subtopic{cB}{Roots \& Geometry of Complex Numbers}
 \label{sub:s5-geometry}
 
+\providecommand{\cxaxes}[5][gray!22]{\draw[#1,thin,step=1] (#2,#4) grid (#3,#5);
+\draw[->,thick] (#2,0)--(#3,0) node[right,font=\small]{$\mathrm{Re}$}; \draw[->,thick] (0,#4)--(0,#5) node[above,font=\small]{$\mathrm{Im}$};}
+
+\providecommand{\FIGSCALE}[1]{\scalebox{1.2}{#1}}
 \begin{enumerate}
 
 \item Find all values of $z$ for which $z^{5}=-32$, and locate these values in the complex plane.
@@ -708,14 +662,8 @@
 
 
 
-\item Find the image of $\operatorname{Im}(z)\ge 0$ under the transformation $w=\dfrac{z-i}{iz-1}$. Sketch the region $\operatorname{Im}(z)\ge 0$ and its image.
-\mk{8} \yr{MATH 241 | L-2/T-1 | 2022--23}
-
-
-
 \item Show that $\operatorname{Log}(-1+i\sqrt{3})^{2}\neq 2\operatorname{Log}(-1+i\sqrt{3})$.
-\mk{6} \yr{MATH 241 | L-2/T-1 | 2022--23, 2016--17, 2015--16}
-
+\mk{6} \yr{MATH 241 | L-2/T-1 | 2022--23, 2016--17, 2015--16}\yr{MATH 245 | L-2/T-1 | 2020--21}
 
 
 
@@ -723,14 +671,9 @@
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2021--22}
 
 
-
 \item Identify $|z-3i|+|z+3i|=8$ and $|z-1|=|z+i|$ geometrically.
 \mk{15} \yr{MATH 245 | L-2/T-1 | 2021--22}
 
-
-
-\item Let $R$ be the region in the $z$-plane bounded by $x=0$, $y=0$, $x=2$, $y=1$. Determine the region $R'$ of the $w$-plane into which $R$ is mapped under $w=\sqrt{2}\,e^{i\pi/4}z+(1-2i)$.
-\mk{15} \yr{MATH 245 | L-2/T-1 | 2019--20}
 
 
 
@@ -738,45 +681,36 @@
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2018--19}
 
 
-
 \item Prove that if the ratio $\dfrac{z-i}{z-1}$ is purely imaginary, then the point $z$ lies on the circle whose centre is $\tfrac{1}{2}(1+i)$ and radius $\dfrac{1}{\sqrt{2}}$.
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2018--19}
-
 
 
 \item Find all roots of $(-2\sqrt{3}-2i)^{1/4}$ in rectangular coordinates and exhibit them graphically.
 \mk{13} \yr{MATH 241 | L-2/T-1 | 2015--16}
 
 
-
 \item Describe mathematically and graphically the region represented by $z(\bar{z}+2)=3$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2015--16, 2014--15}
-
 
 
 \item Find the image of $\operatorname{Re}(z)\ge 0$ under the transformation $w=\dfrac{z-1}{z+1}$. Sketch the region $\operatorname{Re}(z)\ge 0$ and its image.
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2015--16}
 
 
-
 \item Find the principal argument of $z=(\sqrt{3}-i)^{6}$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2014--15}
-
 
 
 \item Prove that $|z_{1}+z_{2}| \ge \bigl||z_{1}|-|z_{2}|\bigr|$ where $z_{1},z_{2}$ are nonzero complex numbers.
 \mk{8} \yr{MATH 241 | L-2/T-1 | 2014--15}
 
 
-
 \item Show that the equation $|z-z_{0}|=R$ represents a circle centred at $z_{0}$ with radius $R$, which can be written as $z\bar{z}-2\operatorname{Re}(z\bar{z}_{0})+|z_{0}|^{2}=R^{2}$.
 \mk{7} \yr{MATH 241 | L-2/T-1 | 2014--15}
 
 
-
 \item Find all the roots of $(-2\sqrt{3}-2i)^{1/4}$ in rectangular coordinates and exhibit the distinct roots graphically.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2013--14, 2011--12}
-
 
 
 
@@ -788,10 +722,8 @@ where $z_{1},z_{2},a,b$ are complex numbers.
 \mk{20} \yr{MATH 241 | L-2/T-1 | 2013--14}
 
 
-
 \item Describe mathematically and graphically the region represented by $|z+2-3i|+|z-2+3i|<10$.
 \mk{5} \yr{MATH 241 | L-2/T-1 | 2013--14}
-
 
 
 \item Find all the roots of the following equations in rectangular coordinates, exhibit them geometrically, and point out which is the principal root:
@@ -802,7 +734,6 @@ where $z_{1},z_{2},a,b$ are complex numbers.
 \mk{18} \yr{MATH 241 | L-2/T-1 | 2012--13}
 
 
-
 \item Prove the triangle inequalities of complex numbers:
 \begin{enumerate}
   \item $|z_{1}+z_{2}| \le |z_{1}|+|z_{2}|$
@@ -811,14 +742,11 @@ where $z_{1},z_{2},a,b$ are complex numbers.
 \mk{17} \yr{MATH 241 | L-2/T-1 | 2012--13}
 
 
-
 \item Show that the equation $\left|z+\dfrac{1}{z}\right|=2$ represents two circles with centres $(0,1)$, $(0,-1)$ and radius $\sqrt{2}$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2011--12}
 
 
-
 \end{enumerate}
-
 
 
 
@@ -826,20 +754,20 @@ where $z_{1},z_{2},a,b$ are complex numbers.
 \subtopic{cB}{Limits and Continuity of Complex Functions}
 \label{sub:s5-limcont}
 
+\providecommand{\FIGSCALE}[1]{\scalebox{1.2}{#1}}
+\pgfplotsset{lc3d/.style={width=11.5cm,height=8.2cm,grid=major,grid style={gray!25},tick label style={font=\footnotesize},label style={font=\small},colormap/viridis,view={-45}{28},xlabel={$x$},ylabel={$y$},scale only axis}}
 \begin{enumerate}
 
 
 \item Test $f(z)=\begin{cases}(\bar{z})^{2}/z, & z\neq 0\\ 0, & z=0\end{cases}$ for continuity and differentiability at $z=0$.
 \mk{12/10} \yr{MATH 241 | L-2/T-1 | 2022--23, 2014--15}
 
-    
 
 \item Evaluate the following limit:
 \[
 \lim_{z\to i}\left[\frac{\tan^{-1}(z^{2}+1)^{2}}{\sin^{2}(z^{2}+1)}\right].
 \]
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2021--22}
-
 
 
 \end{enumerate}
@@ -856,15 +784,12 @@ where $z_{1},z_{2},a,b$ are complex numbers.
 
 
 
-
 \item Show that $v(x,y)=\dfrac{x}{x^{2}+y^{2}}+\cosh x\cos y$ is a harmonic function. Hence, find an analytic function $f(z)=u+iv$ and express $f(z)$ in terms of $z$.
 \mk{17} \yr{MATH 241 | L-2/T-1 | 2024--25}
 
 
-
 \item If $f(z)=e^{\bar{z}}$, apply the Cauchy-Riemann equations to show that $f'(z)$ does not exist at any point.
 \mk{8} \yr{MATH 241 | L-2/T-1 | 2024--25}
-
 
 
 
@@ -873,10 +798,8 @@ where $z_{1},z_{2},a,b$ are complex numbers.
 
 
 
-
 \item Prove that the function $u=e^{-x}(x\sin y - y\cos y)$ is harmonic. Find its harmonic conjugate $v$ such that $f(z)=u+iv$ is analytic, and express $f(z)$ explicitly in terms of $z$.
 \mk{15} \yr{MATH 241 | L-2/T-1 | 2011--12, 2023--24}
-
 
 
 \item Locate and name all the singularities of the function:
@@ -889,15 +812,12 @@ Hence, determine the domain where $f(z)$ is analytic.
 
 
 
-
 \item For $f(z)=z^{2}e^{2z}$, find the real component $u(x,y)$ and imaginary component $v(x,y)$ such that $f(z)=u+iv$.
 \mk{7} \yr{MATH 241 | L-2/T-1 | 2023--24}
 
 
-
 \item Show that $u(x,y)=\tfrac{1}{2}\log(x^{2}+y^{2})$ is harmonic in a specific domain. Find its harmonic conjugate $v(x,y)$ such that $f(z)=u+iv$ is analytic, and express $f(z)$ in terms of $z$.
 \mk{15} \yr{MATH 241 | L-2/T-1 | 2013--14, 2022--23} \yr{MATH 245 | L-2/T-1 | 2016--17}
-
 
 
 
@@ -913,10 +833,8 @@ Hence, determine the domain where $f(z)$ is analytic.
 
 
 
-
 \item Define a harmonic function and an analytic function. Prove that $u=\cos x\cosh y$ is harmonic, find its harmonic conjugate, and express the resulting analytic function $f(z)$ in terms of $z$.
 \mk{15} \yr{MATH 245 | L-2/T-1 | 2021--22}
-
 
 
 
@@ -926,16 +844,13 @@ Hence, determine the domain where $f(z)$ is analytic.
 
 
 
-
 \item Test the differentiability of the function $f(z)=\dfrac{z^{4}}{64}$ within its natural domain.
 \mk{11} \yr{MATH 245 | L-2/T-1 | 2020--21}
 
 
 
-
 \item Prove that $u(x,y)=\sinh x\sin y+\dfrac{y}{x^{2}+y^{2}}$ is harmonic, and compute its corresponding harmonic conjugate.
 \mk{15} \yr{MATH 245 | L-2/T-1 | 2020--21}
-
 
 
 
@@ -952,10 +867,8 @@ Hence, determine the domain where $f(z)$ is analytic.
 
 
 
-
 \item Show that $u(x,y)=3x^{2}y+2x^{2}-y^{3}-2y^{2}-c$ (where $c=0$ or $c=1$) is harmonic. Find $v(x,y)$ such that $f(z)=u+iv$ is analytic, and express $f(z)$ directly as a function of $z$.
 \mk{20} \yr{MATH 241 | L-2/T-1 | 2012--13} \yr{MATH 245 | L-2/T-1 | 2019--20}
-
 
 
 
@@ -963,10 +876,8 @@ Hence, determine the domain where $f(z)$ is analytic.
 \mk{15} \yr{MATH 245 | L-2/T-1 | 2018--19}
 
 
-
 \item Show that $u=e^{x}\cos y$ is a harmonic function. Find an analytic function $f(z)=u(x,y)+iv(x,y)$ and express $f(z)$ in terms of $z$.
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2018--19}
-
 
 
 
@@ -979,10 +890,8 @@ where the partial derivatives are evaluated at $(r_{0},\theta_{0})$.
 
 
 
-
 \item Prove that $u(x,y)=e^{x}(x\cos y - y\sin y)$ is a harmonic function. Find its harmonic conjugate $v(x,y)$ and express $f(z)=u+iv$ as a function of $z$.
 \mk{15} \yr{MATH 241 | L-2/T-1 | 2015--16}
-
 
 
 
@@ -993,23 +902,21 @@ where the partial derivatives are evaluated at $(r_{0},\theta_{0})$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2011--12}
 
 
-
 \item Find the polar form of the Cauchy-Riemann equations, and use the result to derive the Laplace equation in polar coordinates.
 \mk{15} \yr{MATH 241 | L-2/T-1 | 2011--12}
 
 
-
 \end{enumerate}
-
 %%──────────────────────────────────────────────────────────────────────
 \subtopic{cB}{Elementary Complex Functions}
 \label{sub:s5-elementary}
 
+\providecommand{\FIGSCALE}[1]{\scalebox{1.2}{#1}}
+\pgfplotsset{lc3d/.style={width=11.5cm,height=8.2cm,grid=major,grid style={gray!25},tick label style={font=\footnotesize},label style={font=\small},colormap/viridis,view={-45}{28},xlabel={$x$},ylabel={$y$},scale only axis}}
 \begin{enumerate}
 
 \item Solve the complex equation $\cos z=2$ by equating its real and imaginary parts.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2024--25}
-
 
 
 
@@ -1019,14 +926,8 @@ where the partial derivatives are evaluated at $(r_{0},\theta_{0})$.
 
 
 
-
   \item Find all roots of the equation $\cos z = 4$ by equating the real and imaginary parts in the equation.
 \mk{12} \yr{MATH 245 | L-2/T-1 | 2020--21}
-
-
-
-\item Show that $\operatorname{Log}(-1+i)^{2} \neq 2\log(-1+i)$.
-\mk{10} \yr{MATH 245 | L-2/T-1 | 2020--21}
 
 
 
@@ -1037,10 +938,8 @@ where the partial derivatives are evaluated at $(r_{0},\theta_{0})$.
 
 
 
-
 \item Show that Euler's formula $e^{i\theta}=\cos \theta+i\sin \theta$ continues to hold when $\theta$ is replaced by $z$.
 \mk{5} \yr{MATH 241 | L-2/T-1 | 2014--15} \yr{MATH 245 | L-2/T-1 | 2016--17}
-
 
 
 
@@ -1048,10 +947,8 @@ where the partial derivatives are evaluated at $(r_{0},\theta_{0})$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2014--15}
 
 
-
 \item Express $\sinh z$ in the complex form $a+ib$ and show that $|\sinh z|^{2}=\sinh^{2}x+\sin^{2}y$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2011--12}
-
 
 
 \end{enumerate}
@@ -1070,20 +967,16 @@ where the partial derivatives are evaluated at $(r_{0},\theta_{0})$.
 \mk{16} \yr{MATH 241 | L-2/T-1 | 2012--13, 2015--16, 2024--25}
 
 
-
 \item Prove that $\left|\displaystyle\int_{C}\frac{dz}{z^{2}-1}\right|\le\dfrac{\pi}{3}$ where $C$ is the arc of $|z|=2$ from $z=2$ to $z=2i$ in the first quadrant.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2012--13, 2024--25}
-
 
 
 \item Show that $\displaystyle\int_{C}\frac{dz}{z}=-\pi i$ or $\pi i$ according as $C$ is the semi-circular arc of $|z|=1$ above or below the $x$-axis.
 \mk{5} \yr{MATH 241 | L-2/T-1 | 2023--24}
 
 
-
 \item Evaluate $\displaystyle\int_{C}(3xy+iy^{2})\,dz$ along the straight line joining $z=i$ and $z=2-i$.
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2022--23}
-
 
 
 \item Evaluate $\displaystyle\int_{i}^{2+5i}(3x-y)\,dx+(2y+x)\,dy$ along: 
@@ -1094,11 +987,9 @@ where the partial derivatives are evaluated at $(r_{0},\theta_{0})$.
 \mk{18} \yr{MATH 245 | L-2/T-1 | 2019--20}
 
 
-
 \item If $C$ is the boundary of the triangle with vertices $0$, $3i$ and $-4$ (counterclockwise), show that $\left|\displaystyle\oint_{C}(e^{z}-\bar{z})\,dz\right|\le 57$.
 \mk{18} \yr{MATH 245 | L-2/T-1 | 2019--20}
 
-  
 
 \item Let $C$ be the arc of the circle $|z|=2$ from $z=2$ to $z=2i$ that lies in the first quadrant. Show that
 \[
@@ -1107,15 +998,12 @@ where the partial derivatives are evaluated at $(r_{0},\theta_{0})$.
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2020--21}
 
 
-
 \item Show that the integral of $\bar{z}$ along a semicircular arc $|z|=1$ from $-1$ to $1$ has the value $-\pi i$ or $\pi i$ according as the arc lies above or below the real axis.
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2018--19}
 
 
-
 \item Evaluate $\oint_{C}\bar{z}\,dz$ around (i) the circle $|z-2|=3$, and (ii) the ellipse $|z-3|+|z+3|=10$.
 \mk{12} \yr{MATH 245 | L-2/T-1 | 2016--17, 2013--14}
-
 
 
 \item Evaluate $\displaystyle\int_{C}(z^{2}+3z)\,dz$ along the circle $|z|=2$ from $(2,0)$ to $(0,2)$.
@@ -1123,10 +1011,8 @@ where the partial derivatives are evaluated at $(r_{0},\theta_{0})$.
 
 
 
-
 \item If $f(z)$ is integrable along a curve $C$ having finite length $L$ and if there exists a positive number $M$ such that $|f(z)|\le M$ on $C$, show that $\left|\oint_{C}f(z)\,dz\right|\le ML$. Use this result to show that $\left|\oint_{C}\dfrac{dz}{z^{2}-1}\right|\le \dfrac{\pi}{3}$, where $C$ is the contour $|z|=2$ in the first quadrant.
 \mk{17} \yr{MATH 241 | L-2/T-1 | 2012--13}
-
 
 
 \end{enumerate}
@@ -1136,6 +1022,7 @@ where the partial derivatives are evaluated at $(r_{0},\theta_{0})$.
 \label{sub:s5-cauchy}
 
 
+\providecommand{\FIGSCALE}[1]{\scalebox{1.2}{#1}}
 \begin{enumerate}
 
 
@@ -1143,36 +1030,29 @@ where the partial derivatives are evaluated at $(r_{0},\theta_{0})$.
 \mk{12} \yr{MATH 245 | L-2/T-1 | 2016--17} \yr{MATH 241 | L-2/T-1 | 2024--25}
 
 
-
 \item Use Cauchy's integral formula to show that $\dfrac{1}{2\pi i}\displaystyle\oint_{C}\frac{e^{zt}}{(z^{2}+1)^{2}}\,dz=\tfrac{1}{2}(\sin t - t\cos t)$ if $t>0$ and $C\colon|z|=\tfrac{3}{2}$.
 \mk{15} \yr{MATH 241 | L-2/T-1 | 2023--24}
-
 
 
 \item State Cauchy-Goursat theorem and apply it to find $\displaystyle\int_{C}\operatorname{sech}z\,dz$ where $C$ is the circle $|z|=1$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2022--23}
 
 
-
 \item Use Cauchy's integral formula to evaluate $\displaystyle\oint_{C}\frac{4-3z}{z(z-1)(z-2)}\,dz$ where $C\colon|z|=\tfrac{3}{2}$.
 \mk{13} \yr{MATH 241 | L-2/T-1 | 2022--23}
-
 
 
 \item Compute $\displaystyle\oint_{C}\frac{7-2z}{(z+1)(z-1)(z-3)}\,dz$ over $C\colon|z|=\tfrac{5}{2}$ using Cauchy's Integral Formula.
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2021--22}
 
 
-
 \item State and prove Cauchy's Integral formula.
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2015--16}
-
 
 
 \item Use Cauchy's Integral formula to evaluate $\displaystyle\oint_{C}\frac{\cos z}{z^{2}(z^{2}+8)}\,dz$ where $C\colon|z|=2$.
 \mk{7} \yr{MATH 241 | L-2/T-1 | 2015--16}
   
-
   
   \item Use Cauchy's integral formula to evaluate the integral
 \[
@@ -1182,25 +1062,20 @@ where $C$ is the circle $|z|=3$, taken in the positive sense.
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2020--21}
 
 
-
 \item Use Cauchy's integral formula to evaluate $\displaystyle\oint_{C}\frac{\sin^{6}z}{(z-\pi/6)^{3}}\,dz$, where $C$ is the circle $|z|=1$.
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2018--19}
-
 
 
 \item Use Cauchy's integral formula to evaluate $\displaystyle\oint_{C}\frac{z}{(9-z^{2})(z+i)}\,dz$, where $C$ is the circle $|z|=2$, taken in the positive sense.
 \mk{12} \yr{MATH 245 | L-2/T-1 | 2016--17}
 
 
-
 \item Using Cauchy's integral formula, find the value of $\displaystyle\oint_{C}\frac{dz}{(z^{2}+4)^{2}}$ around the circle $C\colon|z-i|=2$, taken in the positive sense.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2014--15}
 
 
-
 \item Evaluate $\displaystyle\oint_{C} \frac{1}{(z+2)(z-4i)}\,dz$ by Cauchy's integral formula around the circle $C\colon |z-i|=4$ taken in the positive sense.
 \mk{8} \yr{MATH 241 | L-2/T-1 | 2013--14}
-
 
 
 \item Use Cauchy's integral formula to evaluate
@@ -1211,7 +1086,6 @@ where $C$ is the boundary of the square defined by the lines $x=\pm 2$, describe
 \mk{17} \yr{MATH 241 | L-2/T-1 | 2012--13}
 
 
-
 \item State and prove Cauchy's integral formula. Use this formula to evaluate
 \[
 \oint_{C} \frac{z}{z^{2}+1}\,dz,
@@ -1220,14 +1094,12 @@ where $C$ is the circle $|z+i|=1$.
 \mk{18} \yr{MATH 241 | L-2/T-1 | 2011--12}
 
 
-
 \item Evaluate
 \[
 \oint_{C} \frac{z^{4}+1}{z^{2}(z+2)(2z+1)}\,dz,
 \]
 where $C$ is the circle $|z|=1$.
 \mk{17} \yr{MATH 241 | L-2/T-1 | 2011--12}
-
 
 
 \end{enumerate}
@@ -1242,18 +1114,17 @@ where $C$ is the circle $|z|=1$.
 \mk{8} \yr{MATH 245 | L-2/T-1 | 2016--17}
 
 
-
 \end{enumerate}
   
   %%────────────────────────────────────────────────────────────────────
 \subtopic{cB}{Laurent Series}
 \label{sub:s5-laurent}
 
+\providecommand{\FIGSCALE}[1]{\scalebox{1.2}{#1}}
 \begin{enumerate}
 
 \item Expand $f(z)=\dfrac{z}{(z-1)(2-z)}$ in a Laurent series valid for $0<|z-2|<1$.
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2021--22}
-
 
 
 \item Expand $f(z)=\dfrac{5}{(z+1)(z+3)}$ in a Laurent series valid for
@@ -1264,39 +1135,37 @@ where $C$ is the circle $|z|=1$.
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2020--21}
 
 
-
 \item Find the Laurent series of $f(z)=\dfrac{z^{2}}{z^{2}-3z+2}$ in each domain: (i) $1<|z|<2$; (ii) $1<|z-3|<2$.
 \mk{15} \yr{MATH 245 | L-2/T-1 | 2019--20}
-
 
 
 \item Express $f(z)=\dfrac{1}{(z^{2}+1)(z+2)}$ in a Laurent series valid in the region $1<|z|<2$.
 \mk{13} \yr{MATH 245 | L-2/T-1 | 2018--19}
 
 
-
 \item State Laurent's theorem. Find two Laurent series of $f(z)=\dfrac{1}{(z+1)(z+3)}$ valid in the regions (i)~$1<|z|<3$ and (ii)~$0<|z+1|<2$.
 \mk{15} \yr{MATH 245 | L-2/T-1 | 2016--17}
-
 
 
 \item State Laurent's theorem. Expand $f(z)=\dfrac{1}{(z-1)(2-z)}$ in a Laurent series valid for (i)~$1<|z|<2$ and (ii)~$0<|z-2|<1$.
 \mk{18} \yr{MATH 241 | L-2/T-1 | 2014--15, 2011--12}
 
 
-
 \item Find a Laurent series expansion for $f(z)=\dfrac{1}{(z+1)(z-3i)}$ in powers of $(z+1)$ and state the region of convergence of the series.
 \mk{8} \yr{MATH 241 | L-2/T-1 | 2013--14}
-
 
 
 \end{enumerate}
 
 
 %%──────────────────────────────────────────────────────────────────────
+
+
+%%──────────────────────────────────────────────────────────────────────
 \subtopic{cB}{Residues \& Residue Theorem}
 \label{sub:s5-residue}
 
+\providecommand{\FIGSCALE}[1]{\scalebox{1.2}{#1}}
 \begin{enumerate}
 
   
@@ -1304,15 +1173,12 @@ where $C$ is the circle $|z|=1$.
 \mk{15} \yr{MATH 241 | L-2/T-1 | 2023--24}
 
 
-
 \item Determine the poles of $\dfrac{3+4z}{z(z+1)^{2}(z-3)}$ over $C:|z|=4$ and the residue at each pole. Hence find $\displaystyle\oint_{C}\frac{3+4z}{z(z+1)^{2}(z-3)}\,dz$.
 \mk{15} \yr{MATH 245 | L-2/T-1 | 2021--22}
 
 
-
 \item Evaluate $\displaystyle\oint_{C} \frac{\sin\pi z}{(z-3)^{3}}\,dz$, where $C$ is the circle $|z|=4$, by Cauchy's residue theorem.
 \mk{15} \yr{MATH 245 | L-2/T-1 | 2020--21}
-
 
 
 \item Evaluate $\displaystyle\oint_{C}\frac{e^{-iz}}{(z+3)(z-i)^{2}}\,dz$ by Cauchy's Residue theorem, where $C=\{z:z=1+2e^{i\theta},\,0\le\theta\le 2\pi\}$.
@@ -1320,14 +1186,8 @@ where $C$ is the circle $|z|=1$.
 
 
 
-\item Evaluate $\displaystyle\int_{0}^{\pi}\frac{d\theta}{2-\cos\theta}$ by the method of contour integration.
-\mk{17} \yr{MATH 245 | L-2/T-1 | 2019--20}
-
-
-
 \item Evaluate $\displaystyle\oint_{C}\frac{1}{z(2z-1)(z-4)}\,dz$, where $C=\{z:|z+2|+|z-2|=6,\text{ positively oriented}\}$, by Cauchy's residue theorem.
 \mk{12} \yr{MATH 245 | L-2/T-1 | 2018--19}
-
 
 
 \item Evaluate by Cauchy's residue theorem where $C$ is the circle $|z|=3$:
@@ -1339,15 +1199,12 @@ where $C$ is the circle $|z|=1$.
 \mk{23} \yr{MATH 245 | L-2/T-1 | 2016--17}
 
 
-
 \item What is a residue? Expand $f(z)=\dfrac{1}{(z+1)(z+3)}$ in a Laurent series valid for (i)~$|z|>3$; (ii)~$0<|z+1|<2$. Write the residue in each case.
 \mk{17} \yr{MATH 241 | L-2/T-1 | 2015--16}
 
 
-
 \item Evaluate $\dfrac{1}{2\pi i}\displaystyle\oint_{C}\frac{e^{zt}}{z^{2}(z^{2}+2z+2)}\,dz$ around the circle $C:|z|=3$.
 \mk{18} \yr{MATH 241 | L-2/T-1 | 2015--16}
-
 
 
 \item Evaluate the following integrals using residues and contours:
@@ -1362,7 +1219,6 @@ where $C$ is the circle $|z|=1$.
 \yr{MATH 241 | L-2/T-1 | 2015--16}
 
 
-
 \item State Cauchy's residue theorem and use it to find $\displaystyle\oint_{C}\frac{3z^{3}+2}{(z-1)(z^{2}+9)}\,dz$ counterclockwise around:
 \begin{enumerate}
   \item $|z-2|=2$
@@ -1371,15 +1227,12 @@ where $C$ is the circle $|z|=1$.
 \mk{17} \yr{MATH 241 | L-2/T-1 | 2014--15}
 
 
-
 \item Find the residue of $f(z)=\dfrac{(\log z)^{3}}{z^{2}+1}$ at the point $z=i$.
 \mk{8} \yr{MATH 241 | L-2/T-1 | 2013--14}
 
 
-
 \item Use Cauchy's residue theorem to evaluate $\displaystyle\oint_{C}\frac{1+z^{2}}{(z-1)^{2}(z+2i)}\,dz$, where $C$ is the circle $|z|=3$.
 \mk{11} \yr{MATH 241 | L-2/T-1 | 2013--14}
-
 
 
 \item Determine the poles of $f(z)=\dfrac{e^{z}}{z^{2}+\pi^{2}}$ and find residues at each pole. Then use the residue theorem to evaluate
@@ -1390,10 +1243,8 @@ where $C$ is the circle $|z|=4$.
 \mk{18} \yr{MATH 241 | L-2/T-1 | 2012--13}
 
 
-
 \item Evaluate: (a) $\displaystyle\int_{0}^{\infty}\frac{dx}{x^{4}+1}$ \quad (b) $\displaystyle\int_{0}^{2\pi}\frac{\cos 3\theta}{5-4\cos\theta}\,d\theta$ using residues and contours.
 \mk{35} \yr{MATH 241 | L-2/T-1 | }
-
 
 
 \end{enumerate}
@@ -1408,11 +1259,11 @@ where $C$ is the circle $|z|=4$.
 %%%───────────────────────────────────────────────────────────────────
 \subsection*{Type 1: Integrals of Rational Trigonometric Functions}
 
+\providecommand{\FIGSCALE}[1]{\scalebox{1.2}{#1}}
 \begin{enumerate}
 
 \item Evaluate by contour integration: $\displaystyle\int_{0}^{2\pi}\frac{\cos 2\theta}{5+4\cos\theta}\,d\theta$.
 \mk{17} \yr{MATH 241 | L-2/T-1 | 2012--13} \yr{MATH 245 | L-2/T-1 | 2021--22}
-
 
 
 \item Evaluate the following integral using the method of contour integration:
@@ -1423,24 +1274,24 @@ where $C$ is the circle $|z|=4$.
 
 
 
+\item Evaluate $\displaystyle\int_{0}^{\pi}\frac{d\theta}{2-\cos\theta}$ by the method of contour integration.
+\mk{17} \yr{MATH 245 | L-2/T-1 | 2019--20}
+
+
 \item Evaluate by contour integration: $\displaystyle\int_{0}^{2\pi}\frac{\sin 2\theta}{5-3\cos\theta}\,d\theta$.
 \mk{17} \yr{MATH 245 | L-2/T-1 | 2018--19}
-
 
 
 \item Evaluate by contour integration: $\displaystyle\int_{0}^{2\pi}\frac{\cos(3\theta)}{5+4\cos\theta}\,d\theta$.
 \mk{17} \yr{MATH 245 | L-2/T-1 | 2016--17}
 
 
-
 \item Evaluate by contour integration: $\displaystyle\int_{0}^{2\pi}\frac{\cos 2\theta}{1-2a\cos\theta+a^{2}}\,d\theta$, \quad $a^{2}<1$.
 \mk{18} \yr{MATH 241 | L-2/T-1 | 2014--15}
 
 
-
 \item Evaluate by contour integration: $\displaystyle\int_{0}^{2\pi} \frac{d\theta}{1+a\cos\theta}$, \quad $-1<a<1$.
 \mk{18} \yr{MATH 241 | L-2/T-1 | 2013--14}
-
 
 
 \end{enumerate}
@@ -1459,7 +1310,6 @@ where $C$ is the circle $|z|=4$.
 \mk{18} \yr{MATH 245 | L-2/T-1 | 2021--22} 
 
 
-
 \item Evaluate the following integral using the method of contour integration:
 \[
 \int_{-\infty}^{\infty} \frac{x^{2}\,dx}{1+x^{6}} \quad \left(\text{or } \int_{0}^{\infty} \frac{x^{2}\,dx}{1+x^{6}}\right).
@@ -1467,15 +1317,12 @@ where $C$ is the circle $|z|=4$.
 \mk{18} \yr{MATH 241 | L-2/T-1 | 2013--14} \yr{MATH 245 | L-2/T-1 | 2020--21}
 
 
-
 \item Evaluate by contour integration: $\displaystyle\int_{0}^{\infty}\frac{dx}{(1+x^{2})^{2}}$ \quad $\left(\text{or } \int_{-\infty}^{\infty} \frac{x^{2}}{{(x^{2}+1)}^{2}}\,dx\right)$.
 \mk{18} \yr{MATH 241 | L-2/T-1 | 2012--13} \yr{MATH 245 | L-2/T-1 | 2018--19}
 
 
-
 \item Evaluate by contour integration: $\displaystyle\int_{0}^{\infty}\frac{dx}{(a^{2}+x^{2})^{2}}$.
 \mk{18} \yr{MATH 245 | L-2/T-1 | 2016--17}
-
 
 
 \item Evaluate by contour integration:
@@ -1483,7 +1330,6 @@ where $C$ is the circle $|z|=4$.
 \int_{0}^{\infty} \frac{x^2 dx}{(x^2 + 9)(x^2 + 4)^2}.
 \]
 \mk{17} \yr{MATH 241 | L-2/T-1 | 2011--12}
-
 
 
 \end{enumerate}
@@ -1502,15 +1348,14 @@ where $C$ is the circle $|z|=4$.
 \mk{17} \yr{MATH 241 | L-2/T-1 | 2014--15}
 
 
-
 \item Evaluate by contour integration:
 \[
 \int_{-\infty}^{\infty} \frac{x\sin\pi x}{x^{2}+2x+5}\,dx.
 \]
 
 
-
 \end{enumerate}
+%%──────────────────────────────────────────────────────────────────────
 %%──────────────────────────────────────────────────────────────────────
 \subtopic{cB}{Conformal Mapping}
 \label{sub:s5-conformal}
@@ -1520,31 +1365,38 @@ where $C$ is the circle $|z|=4$.
 %%%───────────────────────────────────────────────────────────────────
 \subsection*{Type 1: Geometric Images under Mapping}
 
+\providecommand{\FIGSCALE}[1]{\scalebox{1.2}{#1}}
 \begin{enumerate}
+
+    \item Find the image of $\operatorname{Im}(z)\ge 0$ under the transformation $w=\dfrac{z-i}{iz-1}$. Sketch the region $\operatorname{Im}(z)\ge 0$ and its image.
+\mk{8} \yr{MATH 241 | L-2/T-1 | 2022--23}
+
 
 \item What is the region of the $w$-plane into which the rectangular region in the $z$-plane bounded by $x=0$, $y=0$, $x=2$, $y=1$ is mapped under $w=z+(2-i)$?
 \mk{10} \yr{MATH 245 | L-2/T-1 | 2021--22}
 
 
-
 \item Transform the circle $x^{2}+y^{2}-25x=0$ into a straight line under the transformation $w=\dfrac{5z+4}{z+3}$.
 \mk{12} \yr{MATH 245 | L-2/T-1 | 2020--21}
 
-
   
+
+\item Let $R$ be the region in the $z$-plane bounded by $x=0$, $y=0$, $x=2$, $y=1$. Determine the region $R'$ of the $w$-plane into which $R$ is mapped under $w=\sqrt{2}\,e^{i\pi/4}z+(1-2i)$.
+\mk{15} \yr{MATH 245 | L-2/T-1 | 2019--20}
+
+
+
+
 \item Show that the transformation $w=\dfrac{1+iz}{z+i}$ transforms the real axis on the $z$-plane onto a circle in the $w$-plane. Find the centre and radius of this circle.
 \mk{15} \yr{MATH 245 | L-2/T-1 | 2018--19}
-
 
 
 \item Find the image of the hyperbola $x^{2}-y^{2}=1$ under the transformation $w=\dfrac{1}{z}$ and sketch the graph of the image.
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2013--14}
 
 
-
 \item Show that the transformation $w=\dfrac{5-4z}{z-2}$ transforms the circle $|z|=1$ into a circle in the $w$-plane. Find the centre and radius of this circle.
 \mk{17} \yr{MATH 241 | L-2/T-1 | 2011--12}
-
 
 
 \end{enumerate}
@@ -1562,20 +1414,16 @@ where $C$ is the circle $|z|=4$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2024--25}
 
 
-
 \item Find the bilinear transformation which maps the points $z_{1}=-i,\,z_{2}=0,\,z_{3}=i$ to $w_{1}=-1,\,w_{2}=i,\,w_{3}=1$ respectively.
 \mk{12} \yr{MATH 245 | L-2/T-1 | 2016--17}
-
 
 
 \item Find the bilinear transformation which maps the points $z_{1}=2,\,z_{2}=i,\,z_{3}=-2$ to $w_{1}=1,\,w_{2}=i,\,w_{3}=-1$ respectively.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2014--15}
 
 
-
 \item Find a bilinear transformation which maps the upper half of the $z$-plane into the unit circle in the $w$-plane such that $z=i$ is mapped to $w=0$ and the point at infinity is mapped to $w=-1$.
 \mk{17} \yr{MATH 241 | L-2/T-1 | 2012--13}
-
 
 
 \end{enumerate}
@@ -1589,6 +1437,7 @@ where $C$ is the circle $|z|=4$.
 \section{S3. Partial Differential Equations}
 \label{sec:S6}
 \markboth{S3. Partial Differential Equations}{}
+%% ═══════════════════════════════════════════════════════════════════
 
 %%──────────────────────────────────────────────────────────────────────
 \subtopic{cC}{Introduction \& Formation of PDE}
@@ -1600,15 +1449,12 @@ where $C$ is the circle $|z|=4$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2022--23}
 
 
-
 \item Form a PDE by eliminating the arbitrary function $f$ from $z=e^{mx}f(x+y)$.
 \mk{12} \yr{MATH 147 | L-1/T-2 | 2017--18}
 
 
-
 \item Form a PDE by eliminating the arbitrary constants from $z=ax+by+a^{2}+b^{2}$.
 \mk{12} \yr{MATH 147 | L-1/T-2 | 2016--17}
-
 
 
 \end{enumerate}
@@ -1624,10 +1470,8 @@ where $C$ is the circle $|z|=4$.
 \mk{10} \yr{MATH 241 | L-2/T-1 | 2024--25}
 
 
-
 \item Find the surface satisfying $4yzp+q+2y=0$ and passing through $y^{2}+z^{2}=1$, $x+z=2$.
 \mk{13} \yr{MATH 241 | L-2/T-1 | 2024--25}
-
 
 
 
@@ -1636,10 +1480,8 @@ where $C$ is the circle $|z|=4$.
 \mk{11} \yr{MATH 143 | L-1/T-2 | 2013--14} \yr{MATH 241 | L-2/T-1 | 2023--24}
 
 
-
 \item Find the integral surface of $(y+zx)p+(x+yz)q=z^{2}-1$ which passes through $x=t$, $y=1$, $z=t^{2}$.
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2023--24}
-
 
 
 
@@ -1650,10 +1492,8 @@ where $C$ is the circle $|z|=4$.
 
 
 
-
 \item Solve: $(y-zx)p+(x+yz)q=x^{2}+y^{2}$.
 \mk{15} \yr{MATH 147 | L-1/T-2 | 2016--17, 2020--21}
-
 
 
 
@@ -1664,16 +1504,13 @@ where $C$ is the circle $|z|=4$.
 
 
 
-
 \item Find the integral surface of $(2xy+1)p-(z+2x^{2})q=2(x-yz)$ which passes through the line $x=1$, $y=0$.
 \mk{20} \yr{MATH 147 | L-1/T-2 | 2018--19}
 
 
 
-
 \item Find the integral surface of $(x-y)p+(y-x-z)q=z$ which passes through $x^{2}+y^{2}=1$, $z=1$.
 \mk{17} \yr{MATH 147 | L-1/T-2 | 2017--18}
-
 
 
 
@@ -1684,10 +1521,8 @@ where $C$ is the circle $|z|=4$.
 
 
 
-
 \item Find the integral surface of $(x-y)p+(y-z-x)q=z$ through the circle $z=1$, $x^{2}+y^{2}=1$.
 \mk{16} \yr{MATH 147 | L-1/T-2 | 2015--16}
-
 
 
 \item Solve: $x(x+y)p-y(x+y)q+(x-y)(2x+2y+z)=0$.
@@ -1696,10 +1531,8 @@ where $C$ is the circle $|z|=4$.
 
 
 
-
 \item Find the integral surface of $px^{2}+qy^{2}+z^{2}=0$ which passes through the hyperbola $xy=x+y$, $z=1$.
 \mk{16.5} \yr{MATH 143 | L-1/T-2 | 2014--15}
-
 
 
 \item Find the integral surface of the first order linear partial differential equation: 
@@ -1711,10 +1544,8 @@ which contains the line $x+y=0$, $z=1$.
 
 
 
-
 \item Solve: $pz-qz=z^{2}+(x+y)^{2}$.
 \mk{15} \yr{MATH 143 | L-1/T-2 | 2012--13}
-
 
 
 
@@ -1725,9 +1556,11 @@ which contains the line $x+y=0$, $z=1$.
 
 
 
-
 \end{enumerate}
 
+
+
+%% ═══════════════════════════════════════════════════════════════════
 
 \subtopic{cC}{First Order Non-linear PDE}
 \label{sub:s6-firstNon}
@@ -1739,10 +1572,8 @@ which contains the line $x+y=0$, $z=1$.
 
 
 
-
 \item Use Charpit's method to find a complete integral and singular integral (if exists) of $2(z+px+qy)=yp^{2}$.
 \mk{12} \yr{MATH 143 | L-1/T-2 | 2010--11} \yr{MATH 241 | L-2/T-1 | 2023--24}
-
 
 
 
@@ -1751,10 +1582,8 @@ which contains the line $x+y=0$, $z=1$.
 
 
 
-
 \item Find the complete, singular, and general integrals of $(p^{2}+q^{2})y=qz$.
 \mk{16} \yr{MATH 143 | L-1/T-2 | 2011--12} \yr{MATH 147 | L-1/T-2 | 2016--17, 2020--21}
-
 
 
 
@@ -1763,10 +1592,8 @@ which contains the line $x+y=0$, $z=1$.
 
 
 
-
 \item Find the complete integral and singular integral (if exist) of $p-3x^{2}=q^{2}-y$.
 \mk{20} \yr{MATH 147 | L-1/T-2 | 2018--19}
-
 
 
 
@@ -1775,10 +1602,8 @@ which contains the line $x+y=0$, $z=1$.
 
 
 
-
 \item Find the complete and singular integral (if exists) of $z=px+qy+c\sqrt{1+p^{2}+q^{2}}$.
 \mk{15} \yr{MATH 147 | L-1/T-2 | 2015--16}
-
 
 
 
@@ -1787,16 +1612,13 @@ which contains the line $x+y=0$, $z=1$.
 
 
 
-
 \item Find the complete integral and singular integral (if it exists) of $z^{2}(p^{2}+q^{2}+1)=4$.
 \mk{15} \yr{MATH 143 | L-1/T-2 | 2013--14}
 
 
 
-
 \item Solve: $p(q^{2}+1)+(3-z)q=0$.
 \mk{16.5} \yr{MATH 143 | L-1/T-2 | 2012--13}
-
 
 
 
@@ -1806,8 +1628,8 @@ which contains the line $x+y=0$, $z=1$.
 
 
 
-
 \end{enumerate}
+
 
 %%──────────────────────────────────────────────────────────────────────
 \subtopic{cC}{Second Order Linear PDE: Classifications}
@@ -1820,7 +1642,6 @@ which contains the line $x+y=0$, $z=1$.
 u_{xx}+2\sin x\,u_{xy}-\cos^{2}x\,u_{yy}-\cos x\,u_{y}=0.
 \]
 \mk{20} \yr{MATH 147 | L-1/T-2 | 2015--16}
-
 
 
 \end{enumerate}
@@ -1837,10 +1658,8 @@ u_{xx}+2\sin x\,u_{xy}-\cos^{2}x\,u_{yy}-\cos x\,u_{y}=0.
 
 
 
-
 \item Solve $(6D_{x}^{2}-D_{x}D_{y}-12D_{y}^{2})z=e^{2x+3y}+x^{2}y^{2}$.
 \mk{11} \yr{MATH 241 | L-2/T-1 | 2023--24}
-
 
 
 
@@ -1854,11 +1673,9 @@ u_{xx}+2\sin x\,u_{xy}-\cos^{2}x\,u_{yy}-\cos x\,u_{y}=0.
 
 
 
-
 \item Solve the following homogeneous partial differential equation: $(D_{x}^{2}-2D_{x}D_{y})z=4e^{2x}+5x^{2}y$ \mk{13}
 
 \yr{MATH 147 | L-1/T-2 | 2020--21}
-
 
 
 \item Solve the following:
@@ -1866,9 +1683,7 @@ u_{xx}+2\sin x\,u_{xy}-\cos^{2}x\,u_{yy}-\cos x\,u_{y}=0.
 \yr{MATH 147 | L-1/T-2 | 2017--18}
 
 
-
 \item Solve the following equations: $(D_{x}^{2}-D_{x}D_{y}-2D_{y}^{2})z=(y-1)e^{x}$ \mk{15} \yr{MATH 143 | L-1/T-2 | 2014--15} \yr{MATH 147 | L-1/T-2 | 2016--17}
-
 
 
 
@@ -1879,16 +1694,13 @@ u_{xx}+2\sin x\,u_{xy}-\cos^{2}x\,u_{yy}-\cos x\,u_{y}=0.
 
 
 
-
 \item Solve: $(D_{x}^{3}-4D_{x}^{2}D_{y}+4D_{x}D_{y}^{2})z=4\sin(2x+y)$.
 \mk{15} \yr{MATH 143 | L-1/T-2 | 2013--14}
 
 
 
-
 \item Solve: $(6D_{x}^{2}+8D_{x}D_{y}-8D_{y}^{2})z=e^{2x+y}\cdot xy^{2}$.
 \mk{14} \yr{MATH 143 | L-1/T-2 | 2012--13}
-
 
 
 
@@ -1899,10 +1711,8 @@ u_{xx}+2\sin x\,u_{xy}-\cos^{2}x\,u_{yy}-\cos x\,u_{y}=0.
 
 
 
-
 \item Solve: $(4D_{x}^{2}-4D_{x}D_{y}+D_{y}^{2})z=\log(x+2y)+e^{3x-2y}$.
 \mk{15} \yr{MATH 143 | L-1/T-2 | 2010--11}
-
 
 
 \end{enumerate}
@@ -1919,10 +1729,8 @@ u_{xx}+2\sin x\,u_{xy}-\cos^{2}x\,u_{yy}-\cos x\,u_{y}=0.
 
 
 
-
 \item Solve $(3D_{x}^{2}-2D_{y}^{2}+D_{x}-1)z=4e^{x+y}\sin(x+y)$.
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2023--24}
-
 
 
 
@@ -1932,10 +1740,8 @@ u_{xx}+2\sin x\,u_{xy}-\cos^{2}x\,u_{yy}-\cos x\,u_{y}=0.
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2022--23}
 
 
-
 \item Solve $(D_{x}^{2}D_{y}+D_{y}^{2}-2)z=4e^{x+y}\cos(x+y)$.
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2022--23}
-
 
 
 \item Solve the following non-homogeneous partial differential equation:
@@ -1947,15 +1753,12 @@ u_{xx}+2\sin x\,u_{xy}-\cos^{2}x\,u_{yy}-\cos x\,u_{y}=0.
 
 
 
-
 \item Find the general solution of: $(D_{x}^{2}+3D_{y}-2D_{x})z=(x^{2}+2y^{2})e^{2x+y}$.
 \mk{22} \yr{MATH 147 | L-1/T-2 | 2019--20}
 
 
-
 \item Solve: $(D_{x}^{2}-D_{y}^{2}-3D_{x}+3D_{y})z=xy+e^{x+2y}$.
 \mk{15} \yr{MATH 147 | L-1/T-2 | 2018--19}
-
 
 
 
@@ -1967,13 +1770,11 @@ u_{xx}+2\sin x\,u_{xy}-\cos^{2}x\,u_{yy}-\cos x\,u_{y}=0.
 \yr{MATH 147 | L-1/T-2 | 2017--18}
 
 
-
 \item Solve the following equations:
 \begin{enumerate}
   \item $(D_{x}^{2}-D_{x}D_{y}+D_{y}-1)z=\cos(x+2y)+e^{y}+xy+1$ \mk{10} \yr{MATH 147 | L-1/T-2 | 2016--17}
   \item $(D_{x}^{2}+D_{x}D_{y}+D_{y}-1)z=\cos(x+2y)$ \mk{15} \yr{MATH 143 | L-1/T-2 | 2010--11}
 \end{enumerate}
-
 
 
 
@@ -1984,17 +1785,14 @@ u_{xx}+2\sin x\,u_{xy}-\cos^{2}x\,u_{yy}-\cos x\,u_{y}=0.
 
 
 
-
 \item Solve: $(3D_{x}-4D_{y}+2)(5D_{x}+3D_{y}-6)z=\sin(2x-3y)$.
 \mk{15} \yr{MATH 143 | L-1/T-2 | 2012--13}
 
 
 
 
-
 \item Solve: $(2D_{x}-5D_{y}+6)(3D_{x}+2D_{y}-3)z=\cos(2x+3y)$.
 \mk{15} \yr{MATH 143 | L-1/T-2 | 2011--12}
-
 
 
 \end{enumerate}
@@ -2014,10 +1812,8 @@ $(x^{2}D_{x}^{2}-4xyD_{x}D_{y}+4y^{2}D_{y}^{2}+6yD_{y})z=x^{3}y^{4}.$
 
 
 
-
 \item Solve $(x^{2}D_{x}^{2}-xyD_{x}D_{y}-2y^{2}D_{y}^{2}+xD_{x}-2yD_{y})z=x^{2}y^{3}$.
 \mk{12} \yr{MATH 241 | L-2/T-1 | 2023--24}
-
 
 
 
@@ -2031,15 +1827,12 @@ $(x^{2}D_{x}^{2}-4xyD_{x}D_{y}+4y^{2}D_{y}^{2}+6yD_{y})z=x^{3}y^{4}.$
 
 
 
-
 \item Solve the variable-coefficient equation $(x^{2}D_{x}^{2}-y^{2}D_{y}^{2}+xD_{x}-yD_{y})z=\ln x$.
 \mk{14} \yr{MATH 143 | L-1/T-2 | 2011--12} \yr{MATH 147 | L-1/T-2 | 2016--17, 2015--16}
 
 
-
 \item Solve: $(x^{2}D_{x}^{2}-2xyD_{x}D_{y}+y^{2}D_{y}^{2}-xD_{x}+3yD_{y})z=8y/x$.
 \mk{16.5} \yr{MATH 143 | L-1/T-2 | 2014--15}
-
 
 
 
@@ -2051,7 +1844,6 @@ $(x^{2}D_{x}^{2}-4xyD_{x}D_{y}+4y^{2}D_{y}^{2}+6yD_{y})z=x^{3}y^{4}.$
 
 
 
-
 \item Solve the variable-coefficient problem $(x^{2}D_{x}^{2}-xyD_{x}D_{y}-2y^{2}D_{y}^{2}+xD_{x}-2yD_{y})z = f(x,y)$ where:
 \begin{enumerate}
   \item $f(x,y) = \log(y/x)-\tfrac{1}{2}$ \mk{17.5} \yr{MATH 143 | L-1/T-2 | 2012--13}
@@ -2059,8 +1851,9 @@ $(x^{2}D_{x}^{2}-4xyD_{x}D_{y}+4y^{2}D_{y}^{2}+6yD_{y})z=x^{3}y^{4}.$
 \end{enumerate}
 
 
-
 \end{enumerate}
+
+
 
 
 %%──────────────────────────────────────────────────────────────────────
@@ -2073,23 +1866,19 @@ $(x^{2}D_{x}^{2}-4xyD_{x}D_{y}+4y^{2}D_{y}^{2}+6yD_{y})z=x^{3}y^{4}.$
 \mk{15} \yr{MATH 147 | L-1/T-2 | 2015--16}
 
 
-
 \end{enumerate}
 
+
+%% ═══════════════════════════════════════════════════════════════════
+
 %%──────────────────────────────────────────────────────────────────────
-\subtopic{cC}{Boundary Value Problems}
-\label{sub:s6-bvp}
+\subtopic{cC}{Wave Equation}
+\label{sub:s6-wave}
 
 \begin{enumerate}
 
 \item A string is fastened at two points $l$ apart. Motion is started by displacing the string into $y=k(lx-x^{2})$ and releasing it at $t=0$. Find the displacement of any point at distance $x$ from one end at time $t$.
 \mk{18} \yr{MATH 241 | L-2/T-1 | 2024--25}
-
-
-
-\item Use the separation of variables method to solve the related partial differential equations and find the temperature distribution in a bar of length 2 whose ends are kept at zero, the lateral surface is insulated, and the initial temperature is given by $\sin\dfrac{\pi x}{2}+3\sin\dfrac{5\pi x}{2}$.
-\mk{17} \yr{MATH 241 | L-2/T-1 | 2024--25}
-
 
 
 \item Solve the wave equation $\dfrac{\partial^{2}u}{\partial t^{2}}=16\dfrac{\partial^{2}u}{\partial x^{2}}$, $0<x<2$, $t>0$, subject to the boundary and initial conditions: 
@@ -2100,20 +1889,28 @@ Find the explicit expression for $u(x,t)$.
 \mk{18} \yr{MATH 241 | L-2/T-1 | 2023--24}
 
 
-
-\item A bar 10 cm long has its ends $A$ and $B$ maintained at $50^{\circ}$C and $100^{\circ}$C respectively until a steady state prevails. The temperature at $A$ is then suddenly raised to $90^{\circ}$C and at $B$ lowered to $60^{\circ}$C. Find the temperature distribution in the bar at any subsequent time $t$.
-\mk{17} \yr{MATH 241 | L-2/T-1 | 2023--24}
-
-
-
 \item Solve the wave equation $\dfrac{\partial^{2}u}{\partial t^{2}}=16\dfrac{\partial^{2}u}{\partial x^{2}}$ subject to the conditions $u(0,t)=u(2,t)=0$, $u(x,0)=x(2-x)$, and $\dfrac{\partial u}{\partial t}\Big|_{t=0}=0$ for $0<x<2$.
 \mk{25} \yr{MATH 241 | L-2/T-1 | 2022--23}
-
 
 
 \item Solve the wave equation $\dfrac{\partial^{2}y}{\partial t^{2}}=4\dfrac{\partial^{2}y}{\partial x^{2}}$ by separation of variables satisfying the conditions: $y(0,t)=0$, $y(\pi,t)=0$ for $t\ge 0$; $y(x,0)=\pi x-x^{2}$ and $y_{t}(x,0)=0$ for $0\le x\le\pi$.
 \mk{20.67} \yr{MATH 147 | L-1/T-2 | 2020--21}
 
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────
+\subtopic{cC}{Heat Equation}
+\label{sub:s6-heat}
+
+\begin{enumerate}
+
+\item Use the separation of variables method to solve the related partial differential equations and find the temperature distribution in a bar of length 2 whose ends are kept at zero, the lateral surface is insulated, and the initial temperature is given by $\sin\dfrac{\pi x}{2}+3\sin\dfrac{5\pi x}{2}$.
+\mk{17} \yr{MATH 241 | L-2/T-1 | 2024--25}
+
+
+\item A bar 10 cm long has its ends $A$ and $B$ maintained at $50^{\circ}$C and $100^{\circ}$C respectively until a steady state prevails. The temperature at $A$ is then suddenly raised to $90^{\circ}$C and at $B$ lowered to $60^{\circ}$C. Find the temperature distribution in the bar at any subsequent time $t$.
+\mk{17} \yr{MATH 241 | L-2/T-1 | 2023--24}
 
 
 \item Solve the following boundary value problem for heat conduction:
@@ -2124,14 +1921,12 @@ where $0<x<4$ and $t>0$.
 \mk{24} \yr{MATH 147 | L-1/T-2 | 2019--20}
 
 
-
 \item Solve the heat conduction equation:
 \[
 \frac{\partial u}{\partial t}=100\frac{\partial^{2}u}{\partial x^{2}},\quad u(0,t)=0,\quad u(1,t)=0,\quad u(x,0)=\sin 2\pi x-\sin 5\pi x,
 \]
 where $0<x<1$ and $t>0$.
 \mk{25} \yr{MATH 147 | L-1/T-2 | 2018--19}
-
 
 
 \item Solve the boundary value problem:
@@ -2142,7 +1937,6 @@ where $0<x<2$ and $t>0$.
 \mk{20} \yr{MATH 147 | L-1/T-2 | 2017--18}
 
 
-
 \item Solve the boundary value problem and give a physical interpretation of the solution:
 \[
 \frac{\partial u}{\partial t}=3\frac{\partial^{2}u}{\partial x^{2}},\quad u(0,t)=0,\quad u(2,t)=0,\quad u(x,0)=x,
@@ -2151,14 +1945,12 @@ where $0<x<2$ and $t>0$.
 \mk{16} \yr{MATH 147 | L-1/T-2 | 2016--17}
 
 
-
 \item Solve the boundary value problem by separation of variables:
 \[
 \frac{\partial u}{\partial t}=4\frac{\partial^{2}u}{\partial x^{2}},\quad u(0,t)=0,\quad u(\pi,t)=0,\quad u(x,0)=2\sin 3x-4\sin 5x,
 \]
 where $0<x<\pi$ and $t>0$.
 \mk{20} \yr{MATH 147 | L-1/T-2 | 2015--16}
-
 
 
 \end{enumerate}

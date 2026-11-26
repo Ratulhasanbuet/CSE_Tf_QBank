@@ -63,13 +63,24 @@
 %% ── Image folder ──────────────────────────────────────────────────────
 \graphicspath{{images/}}
 
+
+%% ── Uniform figure sizing for A3 (edit the three boxes here only) ─────
+%% \qpic{file}      normal  : fits inside 0.50\textwidth x 0.20\textheight
+%% \qpic[S]{file}   small   : fits inside 0.38\textwidth x 0.15\textheight
+%% \qpic[L]{file}   wide    : fits inside 0.62\textwidth x 0.24\textheight
+%% Aspect ratio is always kept; nothing is stretched.
+\newcommand{\qpic}[2][M]{%
+  \ifx S#1\includegraphics[width=0.38\textwidth,height=0.15\textheight,keepaspectratio]{#2}\else
+  \ifx L#1\includegraphics[width=0.62\textwidth,height=0.24\textheight,keepaspectratio]{#2}\else
+  \includegraphics[width=0.50\textwidth,height=0.20\textheight,keepaspectratio]{#2}\fi\fi}
+
 %% ── Inline image below a question ────────────────────────────────────
 %% Normal image:    \qimg{fig_001}      (upload images/fig_001.png to Overleaf)
 %% Full-page image: \qimgfull{fig_045}  (renders on its own page)
 \newcommand{\qimg}[1]{%
   \par\vspace{4pt}%
   \begin{center}%
-    \includegraphics[width=0.82\textwidth,keepaspectratio]{#1}%
+    \qpic{#1}%
   \end{center}%
   \vspace{2pt}%
 }
@@ -77,7 +88,7 @@
   \par\newpage\thispagestyle{fancy}%
   \vspace*{\fill}%
   \begin{center}%
-    \includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{#1}%
+    \qpic[L]{#1}%
   \end{center}%
   \vspace*{\fill}%
   \newpage%
@@ -174,6 +185,8 @@ mark=at position 0.52 with {\arrow[>=stealth,line width=1.5pt]{>};
 \newcommand{\qbTotal}{\ifcsname qb@total\endcsname\qb@total\else ?\fi}
 \makeatother
 
+\input{NewStyle}
+
 \begin{document}
 
 %% ── COVER ─────────────────────────────────────────────────────────────
@@ -198,7 +211,7 @@ mark=at position 0.52 with {\arrow[>=stealth,line width=1.5pt]{>};
   \begin{center}
     {\small\bfseries\textcolor{dgray}{Authors \& Contributors}}\\[6pt]
     \begin{tabular}{rl}
-      \textcolor{pblue}{\textbf{Md Ratul Hasan}}  \textcolor{dgray}{\small(2405009)}& --- Question Curation \& Organisation \\
+      \textbf{Md Ratul Hasan}  \textcolor{dgray}{\small(2405009)}& --- Question Curation \& Organisation \\
       & --- \LaTeX\ Typesetting\\[3pt]
       \textbf{NotebookLM} & --- Research \& Extraction\\[3pt]
       \textbf{Claude AI}  & --- \LaTeX\ Typesetting\\[3pt]
@@ -207,6 +220,8 @@ mark=at position 0.52 with {\arrow[>=stealth,line width=1.5pt]{>};
   \end{center}
 \end{tcolorbox}
 \newpage
+
+
 
 
 %% ── TABLE OF CONTENTS ─────────────────────────────────────────────────
@@ -267,19 +282,15 @@ mark=at position 0.52 with {\arrow[>=stealth,line width=1.5pt]{>};
 
 \begin{enumerate}
 \item \label{qlabel:A1-Q1}
-With a neat sketch, briefly describe the working principle of a hydroelectric power plant. \mk{15}
+With a neat sketch, briefly describe the working principle of a hydroelectric power plant. \mk{15}\\
 Write short notes on any \textbf{three}: (i) OTEC, (ii) Solar Photovoltaics, (iii) Fissionable and Fissile Nuclei, (iv) Geothermal Energy. \mk{15}
 \yr{2023--24, 2021--22}
-
-
 
 
 % ── Q2 ────────────────────────────────────────────────────────
 \item \label{qlabel:A1-Q2}
 How does the integration of solar power impact the stability of the national power grid? Explain briefly. \mk{10}
 \yr{2023--24}
-
-
 
 
 % ── Q3 ────────────────────────────────────────────────────────
@@ -289,8 +300,6 @@ How does the integration of solar power impact the stability of the national pow
 \yr{2021--22}
 
 
-
-
 % ── Q8 ────────────────────────────────────────────────────────
 \item \label{qlabel:A1-Q6}
 (a) What is the heating value of a fuel? Describe its types. \mk{10}\\
@@ -298,14 +307,10 @@ How does the integration of solar power impact the stability of the national pow
 \yr{2020--21}
 
 
-
-
 % ── Q7 ────────────────────────────────────────────────────────
 \item \label{qlabel:A1-Q5}
 With suitable diagrams or flowcharts, write short notes on: (i) Ocean Thermal Energy Conversion (OTEC), (ii) Hydroelectric energy. \mk{15}
 \yr{2018--19}
-
-
 
 
 % ── Q6 ────────────────────────────────────────────────────────
@@ -315,15 +320,11 @@ With suitable diagrams or flowcharts, write short notes on: (i) Ocean Thermal En
 \yr{2017--18}
 
 
-
-
 % ── Q5 ────────────────────────────────────────────────────────
 \item \label{qlabel:A1-Q3}
 (a) What are the potential renewable energy sources in Bangladesh? Discuss the challenges and future prospects of renewable energy in Bangladesh. \mk{15}\\
 (b) Write short notes on any \textbf{four}: (i) Solar photovoltaic cell, (ii) Pressurised water nuclear reactor, (iii) Ocean thermal energy conversion (OTEC), (iv) Pumped hydro storage system, (v) CETO technology. \mk{20}
 \yr{2016--17}
-
-
 
 
 % ── Q4 ────────────────────────────────────────────────────────
@@ -332,14 +333,10 @@ Define renewable energy and give examples. With suitable diagrams or flowcharts,
 \yr{2015--16}
 
 
-
-
 % ── Q15 ────────────────────────────────────────────────────────
 \item \label{qlabel:A1-Q13}
 Write down the names of potential sources of renewable energy and briefly describe solar thermal energy. \mk{10}
 \yr{2014--15}
-
-
 
 
 % ── Q14 ────────────────────────────────────────────────────────
@@ -348,14 +345,10 @@ Write down the potential sources of renewable energy and briefly explain geother
 \yr{2013--14}
 
 
-
-
 % ── Q13 ────────────────────────────────────────────────────────
 \item \label{qlabel:A1-Q8}
 Define renewable energy and list the potential sources of renewable and non-renewable energy. \mk{10}
 \yr{2012--13}
-
-
 
 
 % ── Q9 ────────────────────────────────────────────────────────
@@ -366,15 +359,11 @@ Define renewable energy and list the potential sources of renewable and non-rene
 \yr{2011--12}
 
 
-
-
 % ── Q10 ────────────────────────────────────────────────────────
 \item \label{qlabel:A1-Q10}
 (a) Discuss the various concepts of extracting solar energy. \mk{10}\\
 (b) Describe briefly the extraction method of crude oil. \mk{10}
 \yr{2010--11}
-
-
 
 
 % ── Q11 ────────────────────────────────────────────────────────
@@ -384,8 +373,6 @@ Define renewable energy and list the potential sources of renewable and non-rene
 \yr{2010--11}
 
 
-
-
 % ── Q12 ────────────────────────────────────────────────────────
 \item \label{qlabel:A1-Q15}
 (a) State the criteria of a source of energy. Hence explain that nuclear energy qualifies as one. \mk{12}\\
@@ -393,15 +380,11 @@ Define renewable energy and list the potential sources of renewable and non-rene
 \yr{2008--09}
 
 
-
-
 % ── Q16 ────────────────────────────────────────────────────────
 \item \label{qlabel:A1-Q16}
 (a) What environmental hazards are associated with burning fossil fuels? \mk{10}\\
 (b) Write short notes on: (i) Geothermal Energy, (ii) Solar Energy. \mk{20}
 \yr{2006--07}
-
-
 
 
 % ── Q17 ────────────────────────────────────────────────────────
@@ -412,14 +395,10 @@ Define renewable energy and list the potential sources of renewable and non-rene
 \yr{2005--06}
 
 
-
-
 % ── Q18 ────────────────────────────────────────────────────────
 \item \label{qlabel:A1-Q18}
 What are the main renewable energy sources? Explain briefly what geothermal energy is. \mk{10}
 \yr{2003--04}
-
-
 
 
 
@@ -448,8 +427,6 @@ What are the main renewable energy sources? Explain briefly what geothermal ener
 \yr{2023--24}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q2
 %%────────────────────────────────────────────────────────────
@@ -460,16 +437,12 @@ What are the main renewable energy sources? Explain briefly what geothermal ener
 \yr{2023--24}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q3
 %%────────────────────────────────────────────────────────────
 \item \label{qlabel:A2-Q12}
 In an air-standard Diesel cycle, temperature and pressure at end of compression\,$= 650$\textdegree C and 4.5\,MPa. Pressure at start of compression\,$= 0.1$\,MPa. Cut-off ratio\,$= 2.8$. Calculate: (i) compression ratio, (ii) temperature at each state, (iii) heat addition and work per kg, (iv) cycle efficiency, (v) MEP. \mk{15}
 \yr{2023--24}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -481,8 +454,6 @@ In an air-standard Diesel cycle, temperature and pressure at end of compression\
 \yr{2021--22}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q8
 %%────────────────────────────────────────────────────────────
@@ -490,16 +461,12 @@ In an air-standard Diesel cycle, temperature and pressure at end of compression\
 A 450\,cc single-cylinder square four-stroke SI engine at 2400\,rpm, compression ratio\,$= 10$. Calculate: (i) clearance volume, (ii) bore and stroke, (iii) average piston speed, (iv) air standard efficiency, (v) MEP if heat generated at 7.5\,kW. \mk{20}
 \yr{2021--22}
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q12
 %%────────────────────────────────────────────────────────────
 \item \label{qlabel:A2-Q5}
 Define internal combustion engine. Briefly discuss its classification in terms of cylinder arrangement and ignition method. \mk{15}
 \yr{2020--21}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -510,16 +477,12 @@ With a neat sketch, describe the operation of a four-stroke SI engine. \mk{17}
 \yr{2020--21}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q7
 %%────────────────────────────────────────────────────────────
 \item \label{qlabel:A2-Q10}
 A 200\,cc single-cylinder square SI engine, compression ratio\,$= 10$. Calculate: (i) clearance volume, (ii) bore and stroke, (iii) air standard efficiency, (iv) air standard MEP if heat input\,$= 150\times10^{-6}$\,J/cycle. \mk{18}
 \yr{2020--21}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -529,8 +492,6 @@ A 200\,cc single-cylinder square SI engine, compression ratio\,$= 10$. Calculate
 (a) Do diesel or gasoline engines operate at higher compression ratios? Why? \mk{7.5}\\
 (b) What is the typical fuel of an SI engine? Will it be suitable in a CI engine? \mk{7.5}
 \yr{2019--20}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -543,8 +504,6 @@ Where $C_p$ is specific heat capacity, $T$ is temperature, $k$ is specific heat 
 \yr{2019--20}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q5
 %%────────────────────────────────────────────────────────────
@@ -552,8 +511,6 @@ Where $C_p$ is specific heat capacity, $T$ is temperature, $k$ is specific heat 
 In an air-standard Otto cycle, compression begins at 35\textdegree C and 0.1\,MPa. Heat added\,$= 1.675$\,MJ/kg, compression ratio\,$= 7$. Find: (i) work done per kg of air, (ii) cycle efficiency. \mk{20}
 \yr{2019--20}
 \variant{Similar in 2013--14 and Comp-1}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -564,8 +521,6 @@ A 4-litre SI V8 engine on a four-stroke cycle at 4000\,rpm. Compression ratio\,$
 \yr{2019--20}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q10
 %%────────────────────────────────────────────────────────────
@@ -574,8 +529,6 @@ A 4-litre SI V8 engine on a four-stroke cycle at 4000\,rpm. Compression ratio\,$
 (b) Draw a schematic diagram of a cam-operated valve. \mk{5}\\
 (c) In a Diesel cycle: compression begins at 0.1\,MPa, 40\textdegree C, compression ratio\,$= 15$, heat added\,$= 1.675$\,MJ/kg, $C_v = 0.718$\,kJ/kgK. Find: (i) maximum temperature, (ii) work per kg, (iii) cycle efficiency, (iv) temperature at end of isentropic expansion, (v) cut-off ratio. \mk{15}
 \yr{2018--19}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -590,8 +543,6 @@ A 4-litre SI V8 engine on a four-stroke cycle at 4000\,rpm. Compression ratio\,$
 \yr{2017--18}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q14
 %%────────────────────────────────────────────────────────────
@@ -600,8 +551,6 @@ A 4-litre SI V8 engine on a four-stroke cycle at 4000\,rpm. Compression ratio\,$
 (b) With a block diagram, describe the fuel supply sub-system of an IC engine. \mk{10}\\
 (c) A V12 engine: stroke\,$= 86.8$\,mm, bore\,$= 87$\,mm, clearance volume\,$= 0.05$\,litre/cylinder. Calculate displacement volume and compression ratio. State whether petrol or diesel. \mk{5}
 \yr{2015--16}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -615,8 +564,6 @@ A 4-litre SI V8 engine on a four-stroke cycle at 4000\,rpm. Compression ratio\,$
 \yr{2014--15}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q22
 %%────────────────────────────────────────────────────────────
@@ -625,8 +572,6 @@ A 4-litre SI V8 engine on a four-stroke cycle at 4000\,rpm. Compression ratio\,$
 (b) Draw an actual indicator diagram for a 4-stroke SI engine. \mk{10}\\
 (c) An ideal Otto cycle: compression ratio\,$= 8$, start of compression $P = 100$\,kPa, $T = 20$\textdegree C, heat added\,$= 850$\,kJ/kg. Determine: (i) maximum temperature and pressure, (ii) net work output, (iii) thermal efficiency. \mk{20}
 \yr{2013--14}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -638,8 +583,6 @@ A 4-litre SI V8 engine on a four-stroke cycle at 4000\,rpm. Compression ratio\,$
 (c) Draw engine valve timing diagrams for an actual medium-performance engine and an ideal engine. \mk{10}
 \yr{2012--13}
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q20
 %%────────────────────────────────────────────────────────────
@@ -650,8 +593,6 @@ A 4-litre SI V8 engine on a four-stroke cycle at 4000\,rpm. Compression ratio\,$
 \yr{2011--12}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q18
 %%────────────────────────────────────────────────────────────
@@ -659,8 +600,6 @@ A 4-litre SI V8 engine on a four-stroke cycle at 4000\,rpm. Compression ratio\,$
 (a) With necessary sketches, describe the operating principle of a closed-loop gas turbine. Draw the corresponding thermodynamic cycle. \mk{18}\\
 (b) With T-S diagrams, explain the merits of adding regeneration, inter-cooling and reheating to a closed-loop gas turbine. \mk{17}
 \yr{2011--12}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -673,16 +612,12 @@ A 4-litre SI V8 engine on a four-stroke cycle at 4000\,rpm. Compression ratio\,$
 \yr{2010--11}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q16
 %%────────────────────────────────────────────────────────────
 \item \label{qlabel:A2-Q16}
 Draw the fuel supply system layout of a compression ignition engine with individual fuel pumps for each cylinder. \mk{12}
 \yr{2010--11}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -695,8 +630,6 @@ Draw the fuel supply system layout of a compression ignition engine with individ
 \yr{2008--09}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q24
 %%────────────────────────────────────────────────────────────
@@ -705,8 +638,6 @@ Draw the fuel supply system layout of a compression ignition engine with individ
 (b) Describe the actual valve timing diagram of a four-stroke SI engine. \mk{14}\\
 (c) Describe the Otto cycle and Dual cycle on p-v and T-s planes. \mk{12}
 \yr{2008--09}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -720,8 +651,6 @@ Draw the fuel supply system layout of a compression ignition engine with individ
 \yr{2006--07}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q26
 %%────────────────────────────────────────────────────────────
@@ -731,16 +660,12 @@ Draw the fuel supply system layout of a compression ignition engine with individ
 \yr{2006--07}
 
 
-
-
 \item \label{qlabel:A2-Q26}
 (a) Explain with necessary sketches the sequence of operation of a 4-stroke SI engine. \mk{12}\\
 (b) Draw the valve timing diagram of a 4-stroke diesel engine. \mk{8}\\
 (c) Draw the indicator diagram of a 4-stroke SI engine. \mk{7}\\
 (d) Why are inlet valves opened earlier and exhaust valves closed later w.r.t.\ TDC? \mk{8}
 \yr{2005--06}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -753,8 +678,6 @@ Draw the fuel supply system layout of a compression ignition engine with individ
 \yr{2004--05}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% A2-Q28
 %%────────────────────────────────────────────────────────────
@@ -763,8 +686,6 @@ Draw the fuel supply system layout of a compression ignition engine with individ
 (b) How is the liquid phase of coolant maintained in the cooling circuit? \mk{5}\\
 (c) Why are four-stroke engines less harmful to the atmosphere than two-stroke engines? \mk{10}
 \yr{2003--04}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -798,10 +719,8 @@ Draw the fuel supply system layout of a compression ignition engine with individ
 (c) Draw a neat sketch of a split-type AC and mention its advantages and disadvantages. \mk{15}
 \yr{2023--24}
 \begin{center}
-  \includegraphics[height=0.7\textheight, width=0.75\textwidth,keepaspectratio]{/123.jpeg}
+  \qpic{/123.jpeg}
 \end{center}
-
-
 
 
 
@@ -1135,8 +1054,6 @@ Sat. & 0.016715 & 253.81 & 273.87 & 0.9130 & 0.014107 & 256.37 & 276.12 & 0.9105
 \end{center}
 
 
-
-
 \item \label{qlabel:A3-Q3}
 A refrigerator uses R-134a. Enthalpy after expansion valve\,$= 85.26$\,kJ/kg, condenser rejects 19.1\,kW, mass flow rate\,$= 0.1$\,kg/s. (i) Draw T-S diagram, (ii) determine pressure and temperature at each state, (iii) calculate COP. \mk{15}
 \yr{2023--24}
@@ -1467,8 +1384,6 @@ Sat. & 0.016715 & 253.81 & 273.87 & 0.9130 & 0.014107 & 256.37 & 276.12 & 0.9105
 
 
 
-
-
 \item \label{qlabel:A3-Q4}
 (a) What is meant by a ton of refrigeration? Why should refrigerant have high latent heat of vaporisation? \mk{10}\\
 (b) Using suitable diagrams, briefly explain the working principle of a Conventional All-Air HVAC system. \mk{20}
@@ -1478,14 +1393,10 @@ Sat. & 0.016715 & 253.81 & 273.87 & 0.9130 & 0.014107 & 256.37 & 276.12 & 0.9105
 
 
 
-
-
 \item \label{qlabel:A3-Q8}
 (a) What do you understand by one ton of refrigeration? Convert to SI units. \mk{6}\\
 (b) What does an air handling unit (AHU) do in a central air conditioning system? \mk{9}
 \yr{2021--22}
-
-
 
 
 \item \label{qlabel:A3-Q11}
@@ -1561,13 +1472,11 @@ $P$ kPa & $T_{\text{sat}}$ $^\circ\text{C}$ & $v_f$ & $v_g$ & $u_f$ & $u_{fg}$ &
 \end{center}
 
 
-
-
 \item \label{qlabel:A3-Q12}
 Air at 35\textdegree C DBT and 60\% RH flowing at 2\,kg/s is adiabatically mixed with air at 4\,kg/s, 20\textdegree C WBT and 30\textdegree C DBT. Determine for the final mixture: (i) Enthalpy, (ii) Absolute humidity, (iii) Relative humidity, (iv) DBT and WBT, (v) Dew point. \mk{20}
 \yr{2021--22}
 \begin{center}
-  \includegraphics[width=0.85\textwidth,keepaspectratio]{/149.png}
+  \qpic[L]{/149.png}
 \end{center}
 
 \item \label{qlabel:A3-Q9}
@@ -1647,13 +1556,9 @@ $P$ kPa & $T_{\text{sat}}$ $^\circ\text{C}$ & $v_f$ & $v_g$ & $u_f$ & $u_{fg}$ &
 \end{center}
 
 
-
-
 \item \label{qlabel:A3-Q5}
 How does an absorption refrigeration system differ from a vapour-compression refrigeration system? \mk{10}
 \yr{2019--20}
-
-
 
 
 
@@ -2021,15 +1926,13 @@ Sat. & 0.016715 & 253.81 & 273.87 & 0.9130 & 0.014107 & 256.37 & 276.12 & 0.9105
 \end{center}
 
 
-
-
 \item \label{qlabel:A3-Q7}
 (a) In a fine morning, temperature is 15\textdegree C and RH is 100\%. What is the wet-bulb temperature? Will dew point be higher or lower than 25\textdegree C? \mk{5}\\
 (b) Referring to the psychrometric chart with points 1, 2, 3, which of the following are true: (i) RH at point 2 $>$ point 1, (ii) RH at point 2 $>$ point 3, (iii) RH at point 3 $>$ point 1, (iv) RH at point 3 $>$ point 2. \mk{5}
 \yr{2019--20}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/129.png}
+  \qpic{/129.png}
 \end{center}
 
 \item \label{qlabel:A3-Q16}
@@ -2261,15 +2164,13 @@ Sat. & 0.016715 & 253.81 & 273.87 & 0.9130 & 0.014107 & 256.37 & 276.12 & 0.9105
 \end{center}
 
 
-
-
 \item \label{qlabel:A3-Q17}
 (a) What is Dew Point Temperature? Draw schematic of a chiller-type Air Conditioning System. \mk{10}\\
 (b) Air at 35\textdegree C DBT and 60\% RH at 2\,kg/s mixed with air at 4\,kg/s, 20\textdegree C WBT and 30\textdegree C DBT. Calculate for final mixture: (i) Absolute humidity, (ii) Relative humidity, (iii) DBT and WBT, (iv) Dew point, (v) Enthalpy. \mk{20}
 \yr{2018--19} \variant{A3-Q12 same numerical}
 
 \begin{center}
-  \includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{/150.png}
+  \qpic[L]{/150.png}
 \end{center}
 
 \item \label{qlabel:A3-Q15}
@@ -2280,10 +2181,8 @@ Sat. & 0.016715 & 253.81 & 273.87 & 0.9130 & 0.014107 & 256.37 & 276.12 & 0.9105
 \yr{2017--18}
 \newpage
 \begin{center}
-  \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{/j.png}
+  \qpic[L]{/j.png}
 \end{center}
-
-
 
 
 
@@ -2292,7 +2191,7 @@ Sat. & 0.016715 & 253.81 & 273.87 & 0.9130 & 0.014107 & 256.37 & 276.12 & 0.9105
 An air-conditioning system takes in outdoor air at 10\textdegree C and 30\% RH at 45\,m$^3$/min. It conditions the air to 25\textdegree C and 60\% RH. Outdoor air is first heated to 22\textdegree C then humidified by injecting steam. At 100\,kPa, determine the heat supply in the heating stage. \mk{12}
 \yr{2017--18}
 \begin{center}
-  \includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{/k.png}
+  \qpic[L]{/k.png}
 \end{center}
 
 \item \label{qlabel:A3-Q13}
@@ -2303,10 +2202,8 @@ An air-conditioning system takes in outdoor air at 10\textdegree C and 30\% RH a
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{/r.png}
+  \qpic[L]{/r.png}
 \end{center}
-
-
 
 
 
@@ -2319,10 +2216,8 @@ An air-conditioning system takes in outdoor air at 10\textdegree C and 30\% RH a
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{/s.png}
+  \qpic[L]{/s.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:A3-Q27}
@@ -2462,15 +2357,13 @@ Sat. & 0.01405 & 253.74 & 273.40 & 0.9003 & & Sat. & 0.01208 & 256.00 & 275.33 &
 \end{center}
 
 
-
-
 \item \label{qlabel:A3-Q28}
 Air at 35\textdegree C DBT and 60\% RH at 2\,kg/s mixed with air at 4\,kg/s, 20\textdegree C WBT and 30\textdegree C DBT. Calculate for final mixture: (i) Absolute humidity, (ii) RH, (iii) DBT and WBT, (iv) Dew point, (v) Enthalpy. \mk{15}
 \yr{2015--16} \variant{A3-Q12, A3-Q17 identical numerical}
 
 
 \begin{center}
-  \includegraphics[width=0.85\textwidth,height=0.85\textheight,keepaspectratio]{/29.png}
+  \qpic[L]{/29.png}
 \end{center}
 
 \item \label{qlabel:A3-Q25}
@@ -2487,7 +2380,7 @@ Air at 35\textdegree C DBT and 60\% RH at 2\,kg/s mixed with air at 4\,kg/s, 20\
 
 
 \begin{center}
-  \includegraphics[width=0.85\textwidth,height=0.9\textheight,keepaspectratio]{/100.png}
+  \qpic[L]{/100.png}
 \end{center}
 
 \item \label{qlabel:A3-Q23}
@@ -2759,14 +2652,12 @@ K & kJ/kg & $P_r$ & kJ/kg & $v_r$ & kJ/kg$\cdot$K & K & kJ/kg & $P_r$ & kJ/kg & 
 
 
 
-
-
 \item \label{qlabel:A3-Q24}
 1\,kg air at 30\textdegree C DBT and 40\% RH mixed with 1\,kg air at 20\textdegree C DBT and 15\textdegree C WBT. Calculate temperature and humidity of the mixture. \mk{17}
 \yr{2013--14}
 
 \begin{center}
-  \includegraphics[width=0.85\textwidth,height=0.9\textheight,keepaspectratio]{/76.png}
+  \qpic[L]{/76.png}
 \end{center}
 
 \item \label{qlabel:A3-Q21}
@@ -2783,8 +2674,6 @@ K & kJ/kg & $P_r$ & kJ/kg & $v_r$ & kJ/kg$\cdot$K & K & kJ/kg & $P_r$ & kJ/kg & 
 
 
 
-
-
 \item \label{qlabel:A3-Q20}
 (a) Differentiate between natural cooling and refrigeration. \mk{7}\\
 (b) Define ton of refrigeration. \mk{6}\\
@@ -2793,10 +2682,8 @@ K & kJ/kg & $P_r$ & kJ/kg & $v_r$ & kJ/kg$\cdot$K & K & kJ/kg & $P_r$ & kJ/kg & 
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[width=0.85\textwidth,height=0.9\textheight,keepaspectratio]{/10.png}
+  \qpic[L]{/10.png}
 \end{center}
-
-
 
 
 
@@ -2812,8 +2699,6 @@ K & kJ/kg & $P_r$ & kJ/kg & $v_r$ & kJ/kg$\cdot$K & K & kJ/kg & $P_r$ & kJ/kg & 
 
 
 
-
-
 \item \label{qlabel:A3-Q29}
 (a) What are the desirable properties of a good refrigerant? Write commercial name, chemical formula and chemical name of R$_{11}$ and R$_{113}$. \mk{12}\\
 (b) Describe a winter air-conditioning system with necessary sketch. \mk{11}\\
@@ -2821,10 +2706,8 @@ K & kJ/kg & $P_r$ & kJ/kg & $v_r$ & kJ/kg$\cdot$K & K & kJ/kg & $P_r$ & kJ/kg & 
 \yr{2008--09}
 
 \begin{center}
-  \includegraphics[width=0.85\textwidth,height=0.85\textheight,keepaspectratio]{/39.png}
+  \qpic[L]{/39.png}
 \end{center}
-
-
 
 
 
@@ -2840,16 +2723,12 @@ K & kJ/kg & $P_r$ & kJ/kg & $v_r$ & kJ/kg$\cdot$K & K & kJ/kg & $P_r$ & kJ/kg & 
 
 
 
-
-
 \item \label{qlabel:A3-Q31}
 (a) What are the different processes in a standard vapour-compression refrigeration cycle? Show on P-h and T-s diagrams. \mk{12}\\
 (b) What are the desirable properties of a refrigerant? \mk{5}\\
 (c) Draw the simple vapour absorption system with its components. \mk{8}\\
 (d) Show cooling and dehumidification on a psychrometric chart. Draw the window air-conditioning unit. \mk{10}
 \yr{2005--06}
-
-
 
 
 
@@ -2862,10 +2741,8 @@ K & kJ/kg & $P_r$ & kJ/kg & $v_r$ & kJ/kg$\cdot$K & K & kJ/kg & $P_r$ & kJ/kg & 
 
 
 \begin{center}
-  \includegraphics[width=\textwidth,height=0.9\textheight,keepaspectratio]{/47.png}
+  \qpic[L]{/47.png}
 \end{center}
-
-
 
 
 
@@ -2876,8 +2753,6 @@ K & kJ/kg & $P_r$ & kJ/kg & $v_r$ & kJ/kg$\cdot$K & K & kJ/kg & $P_r$ & kJ/kg & 
 (c) Draw schematic of a refrigeration system with two compressors, one evaporator, and an intercooler. Show the P-h diagram. \mk{10}\\
 (d) Show on a psychrometric chart: (i) Cooling with dehumidification, (ii) Humidification at constant DBT, (iii) Mixing in an air handling unit. \mk{11}
 \yr{2003--04}
-
-
 
 
 
@@ -2899,30 +2774,24 @@ Three cables tether a balloon. Tension in cable AD\,$= 481$\,N. Determine the ve
 \yr{2023--24 , 2020--21,  2018--19}
 
 \begin{center}
-  \includegraphics[height=0.5\textheight,width=0.75\textwidth,keepaspectratio]{/113.jpeg}
+  \qpic{/113.jpeg}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q3}
 A 500-lb cylindrical tank, 8\,ft in diameter, is to be raised over a 2-ft obstruction. A cable is wrapped around the tank and pulled horizontally. Find the required tension in the cable and the reaction at A. \mk{15}
 \yr{2023--24}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/115.png}
+  \qpic[S]{/115.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q49}
 T-shaped bracket supports a 300-N load. Determine reactions at A and C when $\alpha = 60$\textdegree. \mk{15}
 \yr{2023--24} \variant{B1-Q20 same bracket, $\alpha = 45$\textdegree}
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/103.png}
+  \qpic{/103.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q48}
@@ -2931,10 +2800,8 @@ Transmission tower held by three guy wires at A anchored at B, C, D. Tension in 
 
 
 \begin{center}
-  \includegraphics[height=0.35\textheight,width=0.75\textwidth,keepaspectratio]{/116.jpeg}
+  \qpic{/116.jpeg}
 \end{center}
-
-
 
 
 
@@ -2944,10 +2811,8 @@ In trying to move across an icy surface, a 180-lb man uses two ropes AB and AC. 
 \yr{2021--22}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/141.png}
+  \qpic{/141.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q9}
@@ -2955,10 +2820,8 @@ A uniform rod AB of length 2R and weight W rests inside a hemispherical bowl of 
 \yr{2021--22}
 
 \begin{center}
-  \includegraphics[height=0.25\textheight,width=0.75\textwidth,keepaspectratio]{/142.png}
+  \qpic[S]{/142.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q10}
@@ -2966,10 +2829,8 @@ Triangular plate ABC supported by ball-and-socket joints at B and D, held by cab
 \yr{2021--22}
 
 \begin{center}
-  \includegraphics[height=0.45\textheight,width=0.75\textwidth,keepaspectratio]{/o.png}
+  \qpic{/o.png}
 \end{center}
-
-
 
 
 
@@ -2982,10 +2843,8 @@ Why is equilibrium of particles different from equilibrium of rigid bodies? Expl
 Two links AB and DE connected by a bell crank. Tension in link AB\,$= 720$\,N. Determine: (i) tension in link DE, (ii) reaction at C. \mk{14}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/b.png}
+  \qpic{/b.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q5}
@@ -2993,7 +2852,7 @@ Two links AB and DE are connected by a bell crank. Tension in link AB\,$= P$\,N 
 \yr{2019--20}
 
 \begin{center}
-  \includegraphics[height=0.5\textheight,width=0.75\textwidth,keepaspectratio]{/135.png}
+  \qpic{/135.png}
 \end{center}
 
 
@@ -3002,10 +2861,8 @@ Four forces applied to machine component ABDE. Replace these forces with an equi
 \yr{2016--17, 2018--19}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/u.png}
+  \qpic{/u.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q14}
@@ -3013,20 +2870,16 @@ A 2.4-m boom held by ball-and-socket joint at C and by cables AD and AE. Determi
 \yr{2016--17, 2018--19}
 
 \begin{center}
-  \includegraphics[height=0.38\textheight,width=0.75\textwidth, keepaspectratio]{/w.png}
+  \qpic{/w.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q15}
 A continuous cable of total length 4\,m is wrapped around pulleys at A, B, C, D. Each spring is stretched 300\,mm. Springs unstretched when $d = 2$\,m. Determine mass of each block. \mk{20}
 \yr{2017--18}
 \begin{center}
-  \includegraphics[height=0.45\textheight,width=0.75\textwidth,keepaspectratio]{/l.png}
+  \qpic{/l.png}
 \end{center}
-
-
 
 
 
@@ -3034,20 +2887,16 @@ A continuous cable of total length 4\,m is wrapped around pulleys at A, B, C, D.
 Light bar AB supports a 15-kg block at midpoint C. Rollers at A and B rest against frictionless surfaces; horizontal cable AD attached at A. Determine: (a) tension in cable AD, (b) reactions at A and B. \mk{15}
 \yr{2017--18}
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/m.jpeg}
+  \qpic{/m.jpeg}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q17}
 Boom supported by ball-and-socket joint at A and guy wire at B. Two 5-kN loads lie in a plane parallel to x-y plane. Determine x, y, z components of reaction at A and tension in cable. \mk{17}
 \yr{2017--18}
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/n.png}
+  \qpic{/n.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q11}
@@ -3055,10 +2904,8 @@ A cable system maintains a cylinder in equilibrium. Tension in cable AB\,$= 1000
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/t.png}
+  \qpic{/t.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q13}
@@ -3066,10 +2913,8 @@ Neglecting friction and radius of pulley, determine: (i) tension in cable ADB, (
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/v.png}
+  \qpic{/v.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q19}
@@ -3077,10 +2922,8 @@ Three cables connected at A where force P is applied. Find value of P for which 
 \yr{2015--16}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/31.jpeg}
+  \qpic{/31.jpeg}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q20}
@@ -3088,10 +2931,8 @@ Wire AE stretched between corners A and E of a bent plate. Tension\,$= 435$\,N. 
 \yr{2015--16}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/32.png}
+  \qpic{/32.png}
 \end{center}
-
-
 
 
 
@@ -3100,10 +2941,8 @@ Determine tension in cables to support the 100-kg crate in equilibrium. \mk{15}
 \yr{2014--15}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/101.png}
+  \qpic[S]{/101.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q23}
@@ -3111,10 +2950,8 @@ Three control rods attached to lever ABC exert forces shown. (a) Replace with eq
 \yr{2014--15}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/102.png}
+  \qpic[S]{/102.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q24}
@@ -3122,10 +2959,8 @@ T-shaped bracket supports a 300-N load. Determine reactions at A and C when $\al
 \yr{2014--15} \variant{B1-Q21 same bracket, $\alpha = 60$\textdegree}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/103.png}
+  \qpic{/103.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q25}
@@ -3133,10 +2968,8 @@ Hydraulic cylinder BC exerts force P on member AB along line BC. P must have a 6
 \yr{2013--14}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth,keepaspectratio]{/77a.jpeg}
+  \qpic{/77a.jpeg}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q26}
@@ -3144,10 +2977,8 @@ Single force P acts at C perpendicular to handle BC of the crank. $M_x = +20$\,N
 \yr{2013--14}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/78.png}
+  \qpic{/78.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q32}
@@ -3155,10 +2986,8 @@ Three wires connected at point D, 18\,in.\ below T-shaped support ABC. A 180-lb 
 \yr{2012--13}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/6.jpeg}
+  \qpic{/6.jpeg}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q33}
@@ -3166,7 +2995,7 @@ A tree surgeon exerts a 400-N pull on a line looped around branch at A. Determin
 \yr{2012--13}
 
 \begin{center}
-  \includegraphics[height=0.45\textheight,width=0.75\textwidth, keepaspectratio]{/7.png}
+  \qpic{/7.png}
 \end{center}
 
 \item \label{qlabel:B1-Q34}
@@ -3174,7 +3003,7 @@ Rectangular sign: mass 100\,kg, centre of mass at centre. Ball-and-socket at C, 
 \yr{2012--13}
 
 \begin{center}
-  \includegraphics[height=0.45\textheight,width=0.75\textwidth, keepaspectratio]{/8.png}
+  \qpic{/8.png}
 \end{center}
 
 \item \label{qlabel:B1-Q29}
@@ -3182,10 +3011,8 @@ Beam OA carries load P, supported by cables AB and AC. Tension in cable AB\,$= 7
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/11.png}
+  \qpic{/11.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q30}
@@ -3193,10 +3020,8 @@ Beam OA carries load P, supported by cables AB and AC. Tension in cable AB\,$= 7
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight, width=0.75\textwidth,keepaspectratio]{/12.png}
+  \qpic{/12.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q31}
@@ -3204,10 +3029,8 @@ Lever AB hinged at C, attached to control cable at A. A 1.5-kN horizontal force 
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/13.png}
+  \qpic{/13.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q27}
@@ -3215,10 +3038,8 @@ Angle bracket: $\alpha = 50$\textdegree. Replace the 600-N force by: (i) equival
 \yr{2010--11}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/66.png}
+  \qpic{/66.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q28}
@@ -3229,10 +3050,8 @@ determine the magnitude of P. \mk{20}
 \yr{2010--11}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/67.png}
+  \qpic{/67.png}
 \end{center}
-
-
 
 
 
@@ -3246,10 +3065,8 @@ equivalent to the couple obtained in part a\mk{15}
 
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/40.png}
+  \qpic{/40.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q36}
@@ -3257,10 +3074,8 @@ Hoist trolley subjected to three forces. Determine: (i) value of $\alpha$ for wh
 \yr{2008--09}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/41.png}
+  \qpic[S]{/41.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q37}
@@ -3268,10 +3083,8 @@ One end of rod AB rests in corner A; other end attached to cord BD. Rod supports
 \yr{2008--09}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/42.png}
+  \qpic{/42.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q38}
@@ -3279,10 +3092,8 @@ The 15-lb collar A may slide on a frictionless vertical rod and is connected to 
 \yr{2008--09}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/43.png}
+  \qpic{/43.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q39}
@@ -3290,10 +3101,8 @@ Three forces and a couple applied to an angle bracket. (i) Find the resultant. (
 \yr{2006--07}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/93a.png}
+  \qpic{/93a.png}
 \end{center}
-
-
 
 
 
@@ -3302,10 +3111,8 @@ A 600-N force applied at A. Determine: (a) moment of 600-N force about D, (b) sm
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/18.png}
+  \qpic{/18.png}
 \end{center}
-
-
 
 
 
@@ -3314,10 +3121,8 @@ Rod AB held by cord AC. Tension in cord\,$= 2000$\,N. Determine moment about B o
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/19.png}
+  \qpic{/19.png}
 \end{center}
-
-
 
 
 
@@ -3326,7 +3131,7 @@ Internal spring AC has constant $K$, unstretched at $\theta = 50$\textdegree. (a
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/20.png}
+  \qpic{/20.png}
 \end{center}
 
 \item \label{qlabel:B1-Q46}
@@ -3334,10 +3139,8 @@ A 200-kg cylinder hung by cables AB and AC attached to top of vertical wall. Hor
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/56.png}
+  \qpic{/56.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q47}
@@ -3345,10 +3148,8 @@ Collars A and B connected by a 250-mm wire; may slide on frictionless rods. Dete
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/48a.png}
+  \qpic{/48a.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q52}
@@ -3356,10 +3157,8 @@ A and B weigh 40\,kg and 30\,kg, resting on smooth planes, connected by a cord o
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/50.png}
+  \qpic{/50.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q43}
@@ -3367,10 +3166,8 @@ Tension in cable AB\,$= 570$\,N. Determine moment about each coordinate axis of 
 \yr{2003--04}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/57.png}
+  \qpic{/57.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q44}
@@ -3378,10 +3175,8 @@ Container of weight $W = 400$\,N supported by cables AB and AC at ring A. With $
 \yr{2003--04}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/58.png}
+  \qpic{/58.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q45}
@@ -3389,10 +3184,8 @@ Rod AB supported by pin and bracket at A, rests against frictionless peg at C. A
 \yr{2003--04}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/59.png}
+  \qpic{/59.png}
 \end{center}
-
-
 
 
 
@@ -3413,10 +3206,54 @@ Rod AB supported by pin and bracket at A, rests against frictionless peg at C. A
 Determine the components of the reactions at A and B: (i) if the 100-lb load is applied as shown, (ii) if the 100-lb load is moved along its line of action to point F. \mk{15}
 \yr{2023--24}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/114.jpeg}
-\end{center}
+\begin{tikzpicture}[x=0.52cm,y=0.52cm,>=Stealth,
+    linkout/.style={line width=11pt, color=cyan!45!blue!70, line cap=round, line join=round},
+    linkin/.style={line width=8.6pt, color=cyan!20!blue!20, line cap=round, line join=round},
+    pin/.style={circle, draw=black!80, fill=white, line width=0.8pt, minimum size=2.6mm, inner sep=0pt},
+    pinB/.style={circle, draw=black!80, fill=black!55, line width=0.8pt, minimum size=2.8mm, inner sep=0pt},
+    dim/.style={<->, line width=0.5pt},
+    lab/.style={font=\small\itshape}]
 
-
+  % ceiling
+  \fill[black!18] (-2,0.9) rectangle (12,2.2);
+  \draw[black!50,line width=0.6pt] (-2,0.9) -- (12,0.9);
+  % clevis at A and B
+  \foreach \x in {0,10}{
+    \draw[fill=black!35, draw=black!70, rounded corners=2pt] (\x-0.7,0.9) rectangle (\x+0.7,-0.8);
+  }
+  % links: A-F-C (L shape) and B-C-D-E
+  \draw[linkout] (0,0) -- (0,-5) -- (10,-5);
+  \draw[linkin]  (0,0) -- (0,-5) -- (10,-5);
+  \draw[linkout] (10,0) -- (10,-10) -- (6,-10);
+  \draw[linkin]  (10,0) -- (10,-10) -- (6,-10);
+  % pins
+  \node[pinB] at (0,0) {};  \node[pinB] at (10,0) {};
+  \node[pinB] at (10,-5) {};
+  \node[pin] (F) at (6,-5) {};
+  \node[pin] (E) at (6,-10) {};
+  % labels
+  \node[lab,anchor=east] at (-0.8,0) {$A$};
+  \node[lab,anchor=east] at (9.2,0.2) {$B$};
+  \node[lab,anchor=west] at (11.0,-5) {$C$};
+  \node[lab,anchor=west] at (10.9,-10.5) {$D$};
+  \node[lab,anchor=south] at (6,-4.2) {$F$};
+  \node[lab,anchor=east] at (5.2,-10) {$E$};
+  % dashed F--E
+  \draw[dashed,line width=0.7pt] (6,-5.4) -- (6,-9.6);
+  % dimensions
+  \draw[dim] (0,3.2) -- (10,3.2) node[midway,fill=white,inner sep=1.5pt]{10 in.};
+  \draw[line width=0.4pt] (0,2.4) -- (0,3.6); \draw[line width=0.4pt] (10,2.4) -- (10,3.6);
+  \draw[line width=0.4pt] (11.4,0) -- (14.3,0);
+  \draw[line width=0.4pt] (11.9,-5) -- (14.3,-5);
+  \draw[line width=0.4pt] (11.9,-10) -- (14.3,-10);
+  \draw[dim] (13.8,0) -- (13.8,-5)   node[midway,right=3pt]{5 in.};
+  \draw[dim] (13.8,-5) -- (13.8,-10) node[midway,right=3pt]{5 in.};
+  \draw[dim] (6,-11.6) -- (10,-11.6) node[midway,above=0pt,font=\small]{4 in.};
+  \draw[line width=0.4pt] (6,-10.7) -- (6,-11.9); \draw[line width=0.4pt] (10,-10.9) -- (10,-11.9);
+  % load
+  \draw[->, line width=2.2pt, color=red!60!pink!85] (6,-10.3) -- (6,-14);
+  \node[font=\small,text=red!60!pink!85!black,anchor=east] at (5.5,-13.4) {100 lb};
+\end{tikzpicture}\end{center}
 
 
 
@@ -3426,10 +3263,8 @@ A 3-ft-diameter pipe supported every 16\,ft by a frame. Combined weight of pipe 
 \yr{2023--24}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/115.jpeg}
+  \qpic{/115.jpeg}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q1}
@@ -3437,10 +3272,8 @@ A stadium roof truss is loaded as shown. Determine the force in members AE, EF, 
 \yr{2023--24}
 
 \begin{center}
-  \includegraphics[height=0.35\textheight,width=0.75\textwidth,keepaspectratio]{/118.png}
+  \qpic{/118.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q2}
@@ -3448,17 +3281,13 @@ A stadium roof truss is loaded as shown. Determine the force in members AB, AG, 
 \yr{2023--24} \variant{B2-Q1 same truss, different members}
 
 
-
-
 \item \label{qlabel:B2-Q6}
 Determine the force in members CE, EF, and FH for the truss. Also determine reactions at A and B. \mk{17}
 \yr{2021--22 , 2017--18}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/34.png}
+  \qpic{/34.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q7}
@@ -3466,30 +3295,24 @@ For the frame and loading, determine the components of all forces acting on memb
 \yr{2021--22}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/148a.png}
+  \qpic{/148a.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q4}
 A pitched flat roof truss. Determine force in members EG, GH, and HJ. \mk{17}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/c.png}
+  \qpic{/c.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q5}
 For the frame and loading, determine the components of forces acting on member DABC at B and D. \mk{18}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/d.jpeg}
+  \qpic{/d.jpeg}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q3}
@@ -3499,7 +3322,7 @@ For the frame and loading, determine the components of all forces acting on memb
 \yr{2019--20}
 
 \begin{center}
-  \includegraphics[height=0.35\textheight,width=0.75\textwidth,keepaspectratio]{/136.png}
+  \qpic[S]{/136.png}
 \end{center}
 
 \item \label{qlabel:B2-Q10}
@@ -3507,20 +3330,16 @@ Determine force in members CD, CJ, and GJ. State tension or compression. \mk{17}
 \yr{2018--19}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/85.png}
+  \qpic{/85.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q8}
 The frame supports a 400-kg load. Radius of pulley F\,$= 0.5$\,m. Neglect member weights. Compute all forces on each member. \mk{15}
 \yr{2016--17}
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/x.png}
+  \qpic{/x.png}
 \end{center}
-
-
 
 
 
@@ -3529,10 +3348,8 @@ For the frame and loading, determine the components of all forces acting on memb
 \yr{2015--16}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/38.png}
+  \qpic{/38.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q12}
@@ -3541,10 +3358,8 @@ Determine force in members CD and DF by method of sections. State tension or com
 
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/34.png}
+  \qpic[S]{/34.png}
 \end{center}
-
-
 
 
 
@@ -3553,10 +3368,8 @@ For the frame and loading, determine the reactions at C and D. \mk{15}
 \yr{2015--16}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/33.png}
+  \qpic{/33.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q17}
@@ -3564,10 +3377,8 @@ Determine forces in members CF, CD, and GF of the truss. State tension or compre
 \yr{2014--15}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/104.png}
+  \qpic[S]{/104.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q25}
@@ -3575,10 +3386,8 @@ Determine components of all forces acting on member ABD. \mk{20}
 \yr{2014--15, 2008--09}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/45.png}
+  \qpic{/45.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q14}
@@ -3586,10 +3395,8 @@ Member ABC supported by pin bracket at B and inextensible cord over frictionless
 \yr{2013--14}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/79.png}
+  \qpic{/79.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q15}
@@ -3597,10 +3404,8 @@ Using method of joints, determine force in each member of the truss. State tensi
 \yr{2013--14, 2008--09}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/44.jpeg}
+  \qpic{/44.jpeg}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q16}
@@ -3608,10 +3413,8 @@ Determine force in member BD and component of reaction at C. \mk{15}
 \yr{2013--14}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/81.png}
+  \qpic{/81.png}
 \end{center}
-
-
 
 
 
@@ -3621,10 +3424,8 @@ Determine force in members DE and DC for the inverted Howe roof truss. State ten
 
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/9.png}
+  \qpic{/9.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q24}
@@ -3633,7 +3434,7 @@ For the frame and loading, determine components of all forces acting on member G
 
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/5.png}
+  \qpic{/5.png}
 \end{center}
 
 \item \label{qlabel:B2-Q21}
@@ -3641,10 +3442,8 @@ Find forces in members CD and DB by method of sections. State tension or compres
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/14.png}
+  \qpic{/14.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q22}
@@ -3652,10 +3451,8 @@ Members ACE and BCD connected by pin at C and link DE. Determine force in link D
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/15.png}
+  \qpic{/15.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q19}
@@ -3663,10 +3460,8 @@ A parallel chord Pratt truss is loaded. Determine force in members CE, DE, and D
 \yr{2010--11}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/68.png}
+  \qpic{/68.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q20}
@@ -3674,10 +3469,8 @@ The pulley has radius 50\,mm. Determine components of reactions at B and E. \mk{
 \yr{2010--11}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/69.png}
+  \qpic{/69.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q26}
@@ -3685,10 +3478,8 @@ A roof truss. Determine force in members FH, GH, and GI. \mk{25}
 \yr{2006--07}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/94.png}
+  \qpic{/94.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B2-Q27}
@@ -3697,20 +3488,16 @@ Simplified model of winch and mast-crutch frame. Calculate forces at points A, B
 
 
 \begin{center}
-  \includegraphics[height=0.5\textheight,width=0.75\textwidth, keepaspectratio]{/95.png}
+  \qpic{/95.png}
 \end{center}
-
-
 
 \item \label{qlabel:B2-Q28}
 Determine force in members DG and FH of the truss. \mk{17}
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/21.png}
+  \qpic{/21.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B1-Q51}
@@ -3718,10 +3505,8 @@ The cable is hoisting a 2000-kg mass W. Determine forces in AC and BD assuming c
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/49.png}
+  \qpic{/49.png}
 \end{center}
-
-
 
 
 
@@ -3731,10 +3516,8 @@ Determine force in members AC and BE of the truss. \mk{18}
 
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/60.png}
+  \qpic{/60.png}
 \end{center}
-
-
 
 
 
@@ -3758,10 +3541,8 @@ At the bottom of a loop in the vertical plane, an airplane has horizontal veloci
 \yr{2023--24}
 
 \begin{center}
-  \includegraphics[height=0.5\textheight,width=0.75\textwidth,keepaspectratio]{/119.png}
+  \qpic{/119.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q2}
@@ -3769,20 +3550,16 @@ Collar A starts from rest and moves upward with constant acceleration. After 8\,
 \yr{2023--24}
 
 \begin{center}
-  \includegraphics[height=0.30\textheight,width=0.75\textwidth,keepaspectratio]{/120.png}
+  \qpic{/120.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q3}
 Coal discharged from tailgate A of dump truck with initial velocity $v_A = 2$\,m/s at 50\textdegree. Determine radius of curvature of trajectory: (i) at A, (ii) at 1\,m below A. \mk{15}
 \yr{2023--24}
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/121.png}
+  \qpic{/121.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q7}
@@ -3790,30 +3567,24 @@ Collar A starts from rest at $t=0$, moves downward at 7\,in./s$^2$. Collar B mov
 \yr{2021--22}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/144.png}
+  \qpic{/144.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q5}
 Slider block B moves with constant acceleration; speed\,$= 150$\,mm/s. After block A moves 240\,mm right, velocity\,$= 60$\,mm/s. Determine: (i) accelerations of A and B, (ii) acceleration of cable portion D, (iii) velocity and position of B after 4\,s. \mk{17}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/e.png}
+  \qpic{/e.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q6}
 Cars A and B travel at 40\,m/s and 30\,m/s. B increasing speed at 2\,m/s$^2$; A constant speed. Radius of curvature at B: $\rho = 200$\,m. Determine velocity and acceleration of B w.r.t.\ A. \mk{18}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/f.png}
+  \qpic{/f.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q4}
@@ -3822,7 +3593,7 @@ Car B travels along curved road at $x$\,m/s decelerating at $y$\,m/s$^2$. Car C 
 \yr{2019--20}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/137.png}
+  \qpic{/137.png}
 \end{center}
 
 
@@ -3837,10 +3608,8 @@ change in position of block A after 5 s.\mk{17}
 
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/86.png}
+  \qpic{/86.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q10}
@@ -3855,10 +3624,8 @@ for the positions shown, (a) the velocity of B relative to A,
 \yr{2017--18}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/p.png}
+  \qpic{/p.png}
 \end{center}
-
-
 
 
 
@@ -3871,10 +3638,8 @@ change in position of block D after 5 s.\mk{20}
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/y.png}
+  \qpic{/y.png}
 \end{center}
-
-
 
 
 
@@ -3883,10 +3648,8 @@ A 1-kg collar slides on a horizontal rod free to rotate about a vertical shaft. 
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/z.png}
+  \qpic{/z.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q14}
@@ -3895,10 +3658,8 @@ A golfer hits a ball at 50\,m/s at 25\textdegree\ above horizontal. Fairway slop
 
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/36.png}
+  \qpic{/36.png}
 \end{center}
-
-
 
 
 
@@ -3909,10 +3670,8 @@ Block B starts from rest and moves downward with constant acceleration. After sl
 
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/106.png}
+  \qpic{/106.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B5-Q13}
@@ -3921,10 +3680,8 @@ Rod OA rotates about O in a horizontal plane. Motion of 0.5-lb collar B: $r = 10
 
 
 \begin{center}
-  \includegraphics[height=0.25\textheight ,width=0.75\textwidth,keepaspectratio]{/108.png}
+  \qpic{/108.png}
 \end{center}
-
-
 
 
 
@@ -3934,10 +3691,8 @@ Elevator moves downward at constant velocity 4\,m/s. Determine: (i) velocity of 
 
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/82.png}
+  \qpic{/82.png}
 \end{center}
-
-
 
 
 
@@ -3947,10 +3702,8 @@ Airplane A flies horizontally with speed increasing at 6\,m/s$^2$. Airplane B ro
 
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/2.png}
+  \qpic{/2.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q21}
@@ -3958,10 +3711,8 @@ At $t=0$, wedge A starts moving right at 100\,mm/s$^2$ and block B starts moving
 \yr{2006--07}
 
 \begin{center}
-  \includegraphics[height=0.2\textheight,width=0.75\textwidth, keepaspectratio]{/96.png}
+  \qpic{/96.png}
 \end{center}
-
-
 
 
 
@@ -3973,10 +3724,8 @@ The 0.9-m arm OA rotates as $\theta = 0.15t^2$. Collar B slides along arm so tha
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/23.png}
+  \qpic{/23.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q20}
@@ -3984,10 +3733,8 @@ Assembly A has velocity 225\,mm/s and acceleration 375\,mm/s$^2$, both downward.
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/51.png}
+  \qpic{/51.png}
 \end{center}
-
-
 
 
 
@@ -4009,10 +3756,8 @@ The roller-coaster track is in a vertical plane. Track between A and B is straig
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,,width=0.75\textwidth,keepaspectratio]{/145.png}
+  \qpic{/145.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B4-Q5}
@@ -4021,20 +3766,16 @@ The roller-coaster track is in a vertical plane. Track between A and B is straig
 
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/146.png}
+  \qpic{/146.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B4-Q2}
 Block B of mass 10\,kg rests on upper surface of 22-kg wedge A. System released from rest. Neglecting friction, determine acceleration of B. \mk{18}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth,keepaspectratio]{/g.png}
+  \qpic{/g.png}
 \end{center}
-
-
 
 
 
@@ -4042,10 +3783,8 @@ Block B of mass 10\,kg rests on upper surface of 22-kg wedge A. System released 
 Arm rotating at $\dot{\theta} = 4$\,rad/s when $\ddot{\theta} = 3$\,rad/s$^2$ and $\theta = 180$\textdegree. Determine force arm must exert on 0.5-kg smooth cylinder confined to a slotted path in a horizontal plane. \mk{17}
 \yr{2020--21}
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/h.png}
+  \qpic{/h.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B4-Q1}
@@ -4054,7 +3793,7 @@ Determine constant force F applied to cord to cause block A ($x$\,kg) to have sp
 \yr{2019--20}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/138.png}
+  \qpic{/138.png}
 \end{center}
 
 \item \label{qlabel:B4-Q8}
@@ -4063,10 +3802,8 @@ Two wires AC and BC tied at C to a sphere revolving at constant speed $v$ in a h
 
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/87.png}
+  \qpic{/87.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B4-Q7}
@@ -4074,10 +3811,8 @@ Two wires AC and BC tied at C to a sphere revolving at constant speed $v$ in a h
 \yr{2017--18}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/q.png}
+  \qpic{/q.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B4-Q6}
@@ -4085,10 +3820,8 @@ Block A ($m = 40$\,kg), block B ($m = 8$\,kg), $\mu_s = 0.2$, $\mu_k = 0.15$. Wi
 \yr{2016--17}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/1.png}
+  \qpic{/1.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B4-Q9}
@@ -4097,10 +3830,8 @@ $m_A = 5$\,kg, $m_B = 10$\,kg, $m_C = 10$\,kg, $\mu_s = 0.24$, $\mu_k = 0.20$. D
 
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/37.png}
+  \qpic{/37.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B4-Q12}
@@ -4108,10 +3839,8 @@ Two blocks initially at rest. Neglecting pulley masses and friction, determine: 
 \yr{2012--13, 2005--06}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{4.png}
+  \qpic{4.png}
 \end{center}
-
-
 
 
 
@@ -4120,10 +3849,8 @@ Two blocks initially at rest. Neglecting pulley masses and friction, determine: 
 \yr{2010--11}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/72.png}
+  \qpic{/72.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B4-Q13}
@@ -4132,10 +3859,8 @@ Two blocks originally at rest. $m_A = 50$\,kg, $m_B = 100$\,kg, $\mu_s = 0.25$, 
 
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/97.png}
+  \qpic{/97.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B4-Q14}
@@ -4144,10 +3869,8 @@ Single wire ACB passes through ring at C attached to sphere revolving at constan
 
 
 \begin{center}
-  \includegraphics[height=0.35\textheight,width=0.75\textwidth, keepaspectratio]{/98.png}
+  \qpic{/98.png}
 \end{center}
-
-
 
 
 
@@ -4156,10 +3879,8 @@ Block A ($m = 25$\,kg), block B ($m = 15$\,kg), $\mu_s = 0.20$, $\mu_k = 0.15$, 
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/52.png}
+  \qpic{/52.png}
 \end{center}
-
-
 
 
 
@@ -4169,10 +3890,8 @@ Block A ($m = 25$\,kg), block B ($m = 15$\,kg), $\mu_s = 0.20$, $\mu_k = 0.15$, 
 
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/64.png}
+  \qpic{/64.png}
 \end{center}
-
-
 
 
 
@@ -4193,10 +3912,8 @@ Collar B moves downward to the left at constant velocity 1.6\,m/s. At $\theta = 
 \yr{2023--24}
 
 \begin{center}
-  \includegraphics[height=0.35\textheight,width=0.75\textwidth,keepaspectratio]{/122.png}
+  \qpic{/122.png}
 \end{center}
-
-
 
 
 
@@ -4208,18 +3925,14 @@ Collar B moves downward to the left at constant velocity 1.6\,m/s. At $\theta = 
 
 
 
-
-
 \item \label{qlabel:B5-Q6}
 Crank AB clockwise at 1000\,rpm, $l = 160$\,mm, $b = 60$\,mm. At $\theta = 60$\textdegree, determine velocity of piston P and angular velocity of connecting rod BD .
 \mk{20}
 \yr{2018--19}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/88.png}
+  \qpic{/88.png}
 \end{center}
-
-
 
 
 
@@ -4228,10 +3941,8 @@ A plastic film moves over two drums. During 4\,s, film speed increases uniformly
 \yr{2015--16}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth,keepaspectratio]{/35.png}
+  \qpic{/35.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B5-Q12}
@@ -4240,10 +3951,8 @@ Double gear rolls on stationary left rack R. Right rack has constant velocity 2\
 
 
 \begin{center}
-  \includegraphics[height=0.25\textheight,width=0.75\textwidth,keepaspectratio]{/107.png}
+  \qpic{/107.png}
 \end{center}
-
-
 
 
 
@@ -4254,10 +3963,8 @@ Crank AB rotates at 900\,rpm clockwise about Point $A$. Determine acceleration o
 
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/83.png}
+  \qpic{/83.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B5-Q3}
@@ -4265,10 +3972,8 @@ In an engine system, crank AB rotates clockwise at 2000\,rpm. Determine: (i) ang
 \yr{2012--13}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/3.png}
+  \qpic{/3.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B5-Q7}
@@ -4276,10 +3981,8 @@ Bar AB has constant angular velocity 5\,rad/s counter-clockwise. Determine angul
 \yr{2011--12}
 
 \begin{center}
-  \includegraphics[height=0.35\textheight,width=0.75\textwidth, keepaspectratio]{/17.png}
+  \qpic{/17.png}
 \end{center}
-
-
 
 
 
@@ -4288,10 +3991,8 @@ Bar AB has angular velocity 4\,rad/s clockwise. Determine angular velocities of 
 \yr{2010--11} \variant{B5-Q7 same linkage, different $\omega$}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/73.png}
+  \qpic{/73.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q15}
@@ -4300,10 +4001,8 @@ A pulley starts from rest at $t=0$, accelerated at 2.4\,rad/s$^2$ clockwise. At 
 
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth,keepaspectratio]{/70.png}
+  \qpic{/70.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B5-Q9}
@@ -4311,10 +4010,8 @@ Find angular velocity of arm DC if limb AB rotates at 2000\,rpm counter-clockwis
 \yr{2008--09}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/46.png}
+  \qpic{/46.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B5-Q10}
@@ -4323,10 +4020,8 @@ Crank AB at 200\,rpm counter-clockwise. Determine angular velocity of rod BD and
 
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/99.png}
+  \qpic{/99.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B5-Q4}
@@ -4334,10 +4029,8 @@ Engine: $l = 200$\,mm, $b = 50$\,mm, crank AB at 2000\,rpm clockwise. At $\theta
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/24.png}
+  \qpic{/24.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B5-Q11}
@@ -4345,10 +4038,8 @@ Link AB rotates at 3\,rad/s clockwise. Determine angular velocities of links BC 
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[height=0.35\textheight,width=0.75\textwidth, keepaspectratio]{/25.png}
+  \qpic{/25.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B5-Q14}
@@ -4356,10 +4047,8 @@ Collar A moves right at constant velocity 900\,mm/s. At $\theta = 30$\textdegree
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight ,width=0.75\textwidth, keepaspectratio]{/53.png}
+  \qpic{/53.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B5-Q15}
@@ -4367,10 +4056,8 @@ Derive expression for angular acceleration of rod AB in terms of $v_A$, $\theta$
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[height=0.25\textheight,width=0.75\textwidth, keepaspectratio]{/54.png}
+  \qpic{/54.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q22}
@@ -4378,10 +4065,8 @@ Double pulley and two loads connected by inextensible cords. Load A: constant ac
 \yr{2003--04}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/62.png}
+  \qpic{/62.png}
 \end{center}
-
-
 
 
 \item \label{qlabel:B3-Q23}
@@ -4389,10 +4074,8 @@ Velocity of collar D is 1.8\,m/s upward. Determine velocity of point A. \mk{17}
 \yr{2003--04}
 
 \begin{center}
-  \includegraphics[height=0.4\textheight,width=0.75\textwidth, keepaspectratio]{/63.png}
+  \qpic{/63.png}
 \end{center}
-
-
 
 
 
@@ -4416,8 +4099,6 @@ Velocity of collar D is 1.8\,m/s upward. Determine velocity of point A. \mk{17}
 \yr{2021--22}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% C1-Q3
 %%────────────────────────────────────────────────────────────
@@ -4426,8 +4107,6 @@ Velocity of collar D is 1.8\,m/s upward. Determine velocity of point A. \mk{17}
 (b) Classify grippers. Draw a schematic diagram of a common two-finger mechanical gripper. \mk{12}\\
 (c) In a production chain, a manipulator drills a hole. If the next sheet is placed at twice the distance, how will a parallel manipulator react? How would a serial one react? \mk{8}
 \yr{2020--21}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -4439,8 +4118,6 @@ Velocity of collar D is 1.8\,m/s upward. Determine velocity of point A. \mk{17}
 \yr{2019--20}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% C1-Q4
 %%────────────────────────────────────────────────────────────
@@ -4448,8 +4125,6 @@ Velocity of collar D is 1.8\,m/s upward. Determine velocity of point A. \mk{17}
 (a) Define payload. Briefly classify robots according to the Japanese Industrial Robot Association (JIRA). \mk{10}\\
 (b) With schematic diagram, classify and explain different types of actuators. \mk{10}
 \yr{2018--19}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -4463,8 +4138,6 @@ Velocity of collar D is 1.8\,m/s upward. Determine velocity of point A. \mk{17}
 \yr{2017--18}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% C1-Q6
 %%────────────────────────────────────────────────────────────
@@ -4472,8 +4145,6 @@ Velocity of collar D is 1.8\,m/s upward. Determine velocity of point A. \mk{17}
 (a) What is a Robot? Mention the names and functions of robot accessories. \mk{10}\\
 (b) How are robot manipulators classified? Discuss the anthropomorphic type with a suitable notation and sketch. \mk{10}
 \yr{2016--17}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -4485,13 +4156,9 @@ Define payload. Briefly classify robots according to JIRA. \mk{8}
 
 
 
-
-
 \item \label{qlabel:C1-Q7}
 Briefly classify robots according to the Robotics Institute of America (RIA). \mk{8}
 \yr{2013--14}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -4502,16 +4169,12 @@ Briefly define any two of the following: (i) Payload, (ii) Reach, (iii) Precisio
 \yr{2013--14}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% C1-Q9
 %%────────────────────────────────────────────────────────────
 \item \label{qlabel:C1-Q9}
 What do you understand by the term ``Robot''? Define Payload, Reach, Precision, and Repeatability from the point of view of robot specification. \mk{10}
 \yr{2012--13}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -4523,8 +4186,6 @@ What do you understand by the term ``Robot''? Define Payload, Reach, Precision, 
 \yr{2011--12}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% C1-Q12
 %%────────────────────────────────────────────────────────────
@@ -4532,8 +4193,6 @@ What do you understand by the term ``Robot''? Define Payload, Reach, Precision, 
 (a) Describe the different parameters used to depict the specification of a robot. \mk{15}\\
 (b) Mention some notable applications of robots. \mk{8}
 \yr{2010--11}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -4545,16 +4204,12 @@ What do you understand by the term ``Robot''? Define Payload, Reach, Precision, 
 \yr{2008--09}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% C1-Q13
 %%────────────────────────────────────────────────────────────
 \item \label{qlabel:C1-Q13}
 What do you mean by cylindrical coordinate robot? Draw top and side views of workspace for this type. \mk{5}
 \yr{2006--07}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -4565,8 +4220,6 @@ What do you mean by cylindrical coordinate robot? Draw top and side views of wor
 \yr{2004--05, 2005--06}
 
 
-
-
 %%────────────────────────────────────────────────────────────
 %% C1-Q15
 %%────────────────────────────────────────────────────────────
@@ -4575,8 +4228,6 @@ What do you mean by cylindrical coordinate robot? Draw top and side views of wor
 (b) How do you compare end effectors and manipulator? \mk{7}\\
 (c) Based on the task to be accomplished, how do you recommend the use of hydraulic vs electric drive systems? \mk{8}
 \yr{2003--04}
-
-
 
 
 %%────────────────────────────────────────────────────────────
@@ -4622,8 +4273,6 @@ variables. \mk{15}
 \yr{2023--24}
 
 
-
-
 %% ─────────────────────────────────────────────────────────────────────
 %% C2-Q2
 %% ─────────────────────────────────────────────────────────────────────
@@ -4641,8 +4290,6 @@ n-axis, then 90\textdegree\ about y-axis.\\
 \mk{15}
 \yr{2023--24}
 
-
-
 %% ─────────────────────────────────────────────────────────────────────
 %% C2-Q3
 %% ─────────────────────────────────────────────────────────────────────
@@ -4650,8 +4297,6 @@ n-axis, then 90\textdegree\ about y-axis.\\
 Derive the matrix that represents a pure rotation about the y-axis of
 the reference frame. \mk{10}
 \yr{2016--17, 2021--22, 2023--24}
-
-
 
 
 %% ─────────────────────────────────────────────────────────────────────
@@ -4680,8 +4325,6 @@ general axis $k$. \mk{10}\\
 \]
 \mk{10}
 \yr{2017--18}
-
-
 
 
 %% ─────────────────────────────────────────────────────────────────────
@@ -4719,8 +4362,6 @@ In a robotic setup, a camera is attached to the fifth link of a robot with six d
 \]
 
 
-
-
 %% ─────────────────────────────────────────────────────────────────────
 %% C2-Q5
 %% ─────────────────────────────────────────────────────────────────────
@@ -4730,16 +4371,12 @@ the reference frame. \mk{15}
 \yr{2014--15}
 
 
-
-
 %% ─────────────────────────────────────────────────────────────────────
 %% C2-Q8
 %% ─────────────────────────────────────────────────────────────────────
 \item \label{qlabel:C2-Q6}
 Prove that a rotation matrix is a unitary matrix. \mk{12}
 \yr{2013--14}
-
-
 
 
 %% ─────────────────────────────────────────────────────────────────────
@@ -4753,8 +4390,6 @@ find $\bar{R}$ if OUVW is rotated by angle $\phi$ about OY. \mk{10}\\
 30\textdegree\ about OZ, (iv) translation 3 units along $-X$. Write
 the combined transformation equation. \mk{10}
 \yr{2006--07}
-
-
 
 
 %% ─────────────────────────────────────────────────────────────────────
@@ -4772,8 +4407,6 @@ OX. \mk{20}
 \yr{2004--05}
 
 
-
-
 %% ─────────────────────────────────────────────────────────────────────
 %% C2-Q11
 %% ─────────────────────────────────────────────────────────────────────
@@ -4782,8 +4415,6 @@ Determine $P_{xyz}$ given:
 $P_{xyz} = [R_{z,45\textdegree}\;R_{y,-30\textdegree}\;T_{z,5}]\,P_{uvw}$,
 where $P_{uvw}$ is given. \mk{8}
 \yr{2004--05}
-
-
 
 
 \item \label{qlabel:C2-Q9}
@@ -4795,8 +4426,6 @@ about OZ, then CW rotation $\phi$ about OY. \mk{25}\\
 CCW rotation 45\textdegree\ about OX, then translation 5 units along
 OZ. \mk{10}
 \yr{2003--04}
-
-
 
 
 %% ─────────────────────────────────────────────────────────────────────
@@ -4823,8 +4452,6 @@ OZ. \mk{10}
 \yr{2023--24}
 
 
-
-
 %%────────────────────────────────────────────────────────────────────
 %% C3-Q2
 %%────────────────────────────────────────────────────────────────────
@@ -4832,8 +4459,6 @@ OZ. \mk{10}
 \item \label{qlabel:C3-Q2}
 A cylindrical robot has three DOF: move along x-axis, rotate about z-axis, move along z-axis. Determine the $4\times4$ transformation matrix and hence find joint variables to place hand frame origin at $[6,\;-3,\;-4]^T$. \mk{15}
 \yr{2021--22} \variant{C3-Q1 same concept, different target}
-
-
 
 
 
@@ -4845,8 +4470,6 @@ Briefly classify robots according to various robot coordinates. Derive
 the single matrix $T_{\mathrm{cyl}}(r,\alpha,l)$ for the cylindrical
 coordinate system. \mk{12}
 \yr{2015--16, 2021--22}
-
-
 
 
 %%────────────────────────────────────────────────────────────────────
@@ -4861,8 +4484,6 @@ origin at $T$, calculate joint variables. \mk{10+5}
 \yr{2017--18}
 
 
-
-
 %%────────────────────────────────────────────────────────────────────
 %% C3-Q6 — SKIP (image-based workspace diagram)
 %%────────────────────────────────────────────────────────────────────
@@ -4871,7 +4492,7 @@ The robotic manipulator is a spherical robot (two revolute + one prismatic joint
 \yr{2005--06}
 
 \begin{center}
-  \includegraphics[height=0.3\textheight,width=0.75\textwidth, keepaspectratio]{/26.png}
+  \qpic{/26.png}
 \end{center}
 
 % [Answer involves workspace sketch — see diagram in question paper]
@@ -4888,8 +4509,6 @@ designed to follow a predefined path? Discuss. \mk{6}
 \yr{2004--05}
 
 
-
-
 %%────────────────────────────────────────────────────────────────────
 %% C3-Q8 — SKIP (image-based workspace diagram)
 %%────────────────────────────────────────────────────────────────────
@@ -4903,7 +4522,7 @@ Link 4: $0 \leq$ Rotation about O$''$Z$'' \leq 45$\textdegree. \mk{18}
 \yr{2004--05}
 
 \begin{center}
-  \includegraphics[width=0.75\textwidth, keepaspectratio]{/55.png}
+  \qpic{/55.png}
 \end{center}
 % [Answer involves workspace sketch — see diagram in question paper]
 
@@ -4932,8 +4551,6 @@ are $[4\;4\;2]^T$. Find possible transformation variables. \mk{15}
 \variant{C2-Q1(c) — identical problem}
 
 
-
-
 %%────────────────────────────────────────────────────────────────────
 %% C4-Q8 — SKIP (image-based workspace diagram)
 %%────────────────────────────────────────────────────────────────────
@@ -4942,8 +4559,6 @@ Point $P(7,3,2)^T$ subjected to: (i) rotation 90\textdegree\ about
 z-axis, (ii) translation $[4,-3,7]$, (iii) rotation 90\textdegree\
 about y-axis. Find final coordinates. \mk{15}
 \yr{2018--19}
-
-
 
 
 %%────────────────────────────────────────────────────────────────────
@@ -4956,8 +4571,6 @@ $[-1,4,3]$. Find coordinates. \mk{15}
 \yr{2015--16}
 
 
-
-
 %%────────────────────────────────────────────────────────────────────
 %% C4-Q5
 %%────────────────────────────────────────────────────────────────────
@@ -4968,8 +4581,6 @@ about y-axis. Find final coordinates. \mk{20}
 \yr{2014--15}
 
 
-
-
 %%────────────────────────────────────────────────────────────────────
 %% C4-Q4
 %%────────────────────────────────────────────────────────────────────
@@ -4978,8 +4589,6 @@ Point $P(4,5,3)^T$ subjected to: (i) rotation 90\textdegree\ about
 z-axis, (ii) translation $[3,-2,1]$. Find coordinates relative to
 reference frame. \mk{15}
 \yr{2013--14}
-
-
 
 
 %%────────────────────────────────────────────────────────────────────
@@ -4994,8 +4603,6 @@ coordinates. \mk{25}
 \yr{2012--13}
 
 
-
-
 %%────────────────────────────────────────────────────────────────────
 %% C4-Q2
 %%────────────────────────────────────────────────────────────────────
@@ -5004,8 +4611,6 @@ Point $P(3,3,0)^T$ subjected to: (i) CW rotation 45\textdegree\ about
 Y, (ii) CCW rotation 45\textdegree\ about X, (iii) translation
 $[C,\;2,\;2]$. Find coordinates relative to OXYZ. \mk{20}
 \yr{2005--06}
-
-
 
 
 %%────────────────────────────────────────────────────────────────────
@@ -5018,7 +4623,7 @@ with the given link restrictions. \mk{11}
 
 
 \begin{center}
-  \includegraphics[height=0.25\textheight,width=0.75\textwidth, keepaspectratio]{/65.png}
+  \qpic{/65.png}
 \end{center}
 
 % [Answer involves workspace sketch — see diagram in question paper]

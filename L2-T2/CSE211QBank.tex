@@ -1,0 +1,2623 @@
+\documentclass[12pt]{article}
+
+%% ── Packages ──────────────────────────────────────────────────────────
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black]{hyperref}
+\usepackage{bookmark}
+\bookmarksetup{open=true,depth=2}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage[strings]{underscore}
+\usepackage{array,booktabs}
+\usepackage{tikz}
+\usepackage{multirow}
+\usepackage{graphicx}
+
+\usetikzlibrary{automata,positioning,calc,arrows.meta}
+\tikzset{every picture/.append style={thick}}
+
+\tcbuselibrary{skins,breakable}
+\geometry{a3paper,margin=2.5cm,headheight=20pt,top=3cm,bottom=3cm}
+
+\hbadness=10000
+\hfuzz=40pt
+
+%% ── Colors ────────────────────────────────────────────────────────────
+\definecolor{pblue}{RGB}{13,71,161}
+\definecolor{dgray}{RGB}{66,66,66}
+\definecolor{cA}{RGB}{183,28,28}
+\definecolor{cB}{RGB}{1,87,155}
+\definecolor{cC}{RGB}{27,94,32}
+\definecolor{cD}{RGB}{106,27,154}
+
+%% ── Section headings ──────────────────────────────────────────────────
+\titleformat{\section}{\large\bfseries\color{pblue}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+
+%% ── Header / Footer ───────────────────────────────────────────────────
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{\small\textcolor{pblue}{\textbf{BUET $|$ CSE 211 Question Bank}}}
+\fancyhead[R]{\small\textcolor{dgray}{\textit{\nouppercase{\leftmark}}}}
+\fancyfoot[C]{\small\thepage}
+
+%% ── Utility macros ────────────────────────────────────────────────────
+\newcommand{\yr}[1]{\hfill\textcolor{gray}{\small\textbf{[#1]}}}
+\newcommand{\mk}[1]{\textcolor{orange!70!black}{\small\textbf{(#1 marks)}}}
+\newcommand{\variant}[1]{\par\vspace{1pt}\textcolor{blue!50!black}%
+  {\footnotesize\textit{$\hookrightarrow$ Similar: #1}}}
+\newcommand{\figmissing}[1]{%
+  \begin{center}\begin{tcolorbox}[colback=yellow!10,colframe=orange!80!black,
+    boxrule=0.8pt,width=0.7\linewidth,sharp corners]
+    \centering\small\textbf{[Figure to be inserted]}\\ #1
+  \end{tcolorbox}\end{center}}
+\newcommand{\circled}[1]{\tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=1.5pt] (char) {#1};}}
+
+%% ── AUTOMATIC QUESTION COUNTER (shown in the Table of Contents) ───────
+%%  a question = a top-level \item of a level-1 enumerate; recompile (2 runs)
+%%  after adding/removing questions. A NEW subtopic needs one \tocsub line.
+\makeatletter
+\newcounter{subtopicbm}
+\newcount\qb@n
+\def\qb@cursub{0}\def\qb@cursec{0}
+\newif\ifqb@changed
+\def\qb@countitem{\if@nmbrlist\ifnum\@enumdepth=\@ne\global\advance\qb@n\@ne\fi\fi}
+\AtBeginDocument{\let\qb@origitem\@item\def\@item{\qb@countitem\qb@origitem}}
+\def\qb@setcnt#1#2#3{%
+  \global\@namedef{qb@c@#1}{#2}%
+  \ifcsname qb@s@#3\endcsname
+    \expandafter\xdef\csname qb@s@#3\endcsname{\the\numexpr\csname qb@s@#3\endcsname+#2\relax}%
+  \else
+    \global\@namedef{qb@s@#3}{#2}%
+  \fi
+  \ifcsname qb@total\endcsname
+    \xdef\qb@total{\the\numexpr\qb@total+#2\relax}%
+  \else
+    \xdef\qb@total{#2}%
+  \fi}
+\def\qb@flush{%
+  \ifnum\qb@cursub>\z@
+    \ifcsname qb@c@\qb@cursub\endcsname
+      \ifnum\csname qb@c@\qb@cursub\endcsname=\qb@n\else\global\qb@changedtrue\fi
+    \else
+      \global\qb@changedtrue
+    \fi
+    \immediate\write\@auxout{\string\qb@setcnt{\qb@cursub}{\the\qb@n}{\qb@cursec}}%
+  \fi}
+\def\qbStart{%
+  \qb@flush
+  \refstepcounter{subtopicbm}%
+  \xdef\qb@cursub{\thesubtopicbm}\xdef\qb@cursec{\thesection}%
+  \global\qb@n\z@}
+\AtEndDocument{\qb@flush
+  \ifqb@changed
+    \@latex@warning@no@line{Label(s) may have changed. Rerun to get cross-references right.}%
+  \fi}
+\def\qb@subkey#1{\ifcsname r@#1\endcsname
+  \expandafter\ifx\csname r@#1\endcsname\relax 0\else
+    \expandafter\expandafter\expandafter\@car\csname r@#1\endcsname\@nil
+  \fi
+\else 0\fi}
+\def\qb@one{1}
+\newcommand{\qb@show}[2]{%
+  \edef\qb@val{\ifcsname qb@#1@#2\endcsname\csname qb@#1@#2\endcsname\else ?\fi}%
+  {\color{gray!70}\dotfill}\ \textbf{\qb@val}\,\ifx\qb@val\qb@one Q\else Qs\fi}
+\newcommand{\tocsub}[2]{\hyperref[#1]{#2}\qb@show{c}{\qb@subkey{#1}}}
+\newcommand{\tocsec}[2]{\hyperref[#1]{#2}\qb@show{s}{\qb@subkey{#1}}}
+\newcommand{\qbTotal}{\ifcsname qb@total\endcsname\qb@total\else ?\fi}
+\makeatother
+
+%% ── Subtopic heading macro ────────────────────────────────────────────
+\newcommand{\subtopic}[2]{%
+  \qbStart%
+  \pdfbookmark[2]{#2}{subtopicbmk.\thesubtopicbm}%
+  \vspace{10pt}
+  \noindent\begin{tcolorbox}[colback=#1!8,colframe=#1,boxrule=0.6pt,arc=4pt,
+    left=6pt,right=6pt,top=4pt,bottom=4pt]
+    \small\bfseries\textcolor{#1}{#2}
+  \end{tcolorbox}
+  \vspace{2pt}
+}
+
+%% ── Section divider page ──────────────────────────────────────────────
+\newcommand{\secdivider}[4]{%
+  \newpage\thispagestyle{empty}%
+  \vspace*{\fill}%
+  \begin{tcolorbox}[enhanced,colback=#4!7,colframe=#3,boxrule=1.5pt,arc=8pt,
+    left=20pt,right=20pt,top=22pt,bottom=22pt,
+    shadow={3pt}{-3pt}{0pt}{black!15}]
+    \centering
+    {\large\textcolor{gray}{\textbf{BUET $\cdot$ CSE 211 $\cdot$ Theory of Computation}}}\\[8pt]
+    {\fontsize{26}{32}\selectfont\bfseries\textcolor{#3}{Theory of Computation}}\\[6pt]
+    {\fontsize{15}{19}\selectfont\textcolor{dgray}{#1}}\\[12pt]
+    \textcolor{#3!60}{\rule{0.5\textwidth}{0.5pt}}\\[6pt]
+    {\small\textcolor{gray}{#2}}
+  \end{tcolorbox}%
+  \vspace*{\fill}\newpage%
+}
+
+%% ── List styles ───────────────────────────────────────────────────────
+\setlist[enumerate,1]{label=\textbf{Q\arabic*.},leftmargin=*,itemsep=14pt,parsep=2pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=3pt}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.5em,itemsep=2pt}
+
+\IfFileExists{NewStyle.tex}{\input{NewStyle}}{}
+
+\begin{document}
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  COVER PAGE
+%% ══════════════════════════════════════════════════════════════════════
+\thispagestyle{empty}
+\begin{tcolorbox}[enhanced,colback=pblue!5,colframe=pblue,boxrule=1.5pt,arc=6pt,
+  top=28pt,bottom=28pt,left=22pt,right=22pt,
+  shadow={4pt}{-4pt}{0pt}{black!20}]
+  \centering
+
+  \includegraphics[height=2.5cm]{images/buet_logo.png}\\[8pt]
+
+  {\Large\bfseries\textcolor{pblue}{Bangladesh University of Engineering and Technology}}\\[4pt]
+  {\normalsize\textcolor{dgray}{Department of Computer Science \& Engineering}}\\[18pt]
+  \textcolor{pblue}{\rule{\textwidth}{1pt}}\\[14pt]
+
+  {\fontsize{22}{28}\selectfont\bfseries\textcolor{pblue}{Theory of Computation Question Bank}}\\[8pt]
+  {\fontsize{14}{18}\selectfont\textcolor{dgray}{CSE 211 $\cdot$ Theory of Computation}}\\[4pt]
+  \textcolor{pblue}{\rule{\textwidth}{0.5pt}}\\[14pt]
+
+  {\small\textcolor{dgray}{Year Coverage:\;2006--07 to 2017--18, 2019--20 to 2023--24 \; (work in progress)\\Topics:\;Finite Automata, Regular Expressions, Context-Free Languages, Pushdown Automata,\\
+  Turing Machines, Computability \& Decidability, Complexity}}\\[16pt]
+
+  {\small\bfseries\textcolor{dgray}{Authors \& Contributors}}\\[6pt]
+  \begin{tabular}{rl}
+    \textcolor{dgray}{\textbf{Md Ratul Hasan}} \textcolor{dgray}{\small(2405009)} & --- Question Curation \& Organisation\\
+    & --- \LaTeX\ Typesetting\\[3pt]
+    \textbf{NotebookLM} & --- Research \& Extraction\\[3pt]
+    \textbf{Claude AI} & --- \LaTeX\ Typesetting\\[3pt]
+    \textbf{Gemini} & --- Diagram Generation\\[3pt]
+  \end{tabular}
+
+\end{tcolorbox}
+\newpage
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  TABLE OF CONTENTS
+%% ══════════════════════════════════════════════════════════════════════
+\thispagestyle{fancy}\markboth{Table of Contents}{}
+\begin{center}
+  {\LARGE\bfseries\textcolor{pblue}{Table of Contents}}\\[6pt]
+  \textcolor{pblue}{\rule{0.6\textwidth}{0.8pt}}\\[4pt]
+  {\small\textcolor{dgray}{\textbf{\qbTotal} questions in total}}
+\end{center}
+\vspace{6pt}
+
+%% Part I
+\begin{tcolorbox}[breakable,colback=cA!5,colframe=cA,boxrule=1pt,arc=5pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,before skip=4pt]
+  {\large\bfseries\textcolor{cA}{Part I --- Introduction, Regular Languages \& Finite Automata}}\\[5pt]
+  \textcolor{cA!40}{\rule{\textwidth}{0.4pt}}\\[3pt]
+  \small\begin{itemize}[leftmargin=1.2em,itemsep=1pt,label={\textcolor{cA}{$\triangleright$}}]
+    \item \tocsec{sec:S1}{\textbf{S1.} Introduction \& Applications of Theory of Computation}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cA}{$\cdot$}}]
+        \item \tocsub{sub:s1-intro}{Central Areas, Cryptography \& Computational Hardness}
+      \end{itemize}
+    \item \tocsec{sec:S2}{\textbf{S2.} Finite Automata (DFA \& NFA)}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cA}{$\cdot$}}]
+        \item \tocsub{sub:s2-basics}{Basics: Transition Tables, Functions \& Language Operations}
+        \item \tocsub{sub:s2-dfa}{DFA Design}
+        \item \tocsub{sub:s2-nfa}{NFA Design}
+        \item \tocsub{sub:s2-analysis}{DFA Analysis, Flaw Identification \& Informal Description}
+        \item \tocsub{sub:s2-nfa-dfa}{NFA to DFA Conversion}
+        \item \tocsub{sub:s2-closure}{Closure Constructions (Union, Star, Complement)}
+        \item \tocsub{sub:s2-state}{State Diagrams \& State-Transition Models}
+      \end{itemize}
+    \item \tocsec{sec:S3}{\textbf{S3.} Regular Expressions}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cA}{$\cdot$}}]
+        \item \tocsub{sub:s3-identities}{Properties \& Identities of Regular Expressions}
+        \item \tocsub{sub:s3-re-nfa}{Regular Expression to NFA Conversion}
+        \item \tocsub{sub:s3-equiv}{Regular Expression Equivalence}
+        \item \tocsub{sub:s3-design}{Regular Expression Design \& Interpretation}
+        \item \tocsub{sub:s3-fa-re}{Finite Automaton $\leftrightarrow$ Regular Expression Conversion}
+      \end{itemize}
+    \item \tocsec{sec:S4}{\textbf{S4.} Nonregular Languages}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cA}{$\cdot$}}]
+        \item \tocsub{sub:s4-pl}{Pumping Lemma for Regular Languages}
+      \end{itemize}
+  \end{itemize}
+\end{tcolorbox}
+
+%% Part II
+\begin{tcolorbox}[breakable,colback=cB!5,colframe=cB,boxrule=1pt,arc=5pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,before skip=4pt]
+  {\large\bfseries\textcolor{cB}{Part II --- Context-Free Languages \& Pushdown Automata}}\\[5pt]
+  \textcolor{cB!40}{\rule{\textwidth}{0.4pt}}\\[3pt]
+  \small\begin{itemize}[leftmargin=1.2em,itemsep=1pt,label={\textcolor{cB}{$\triangleright$}}]
+    \item \tocsec{sec:S5}{\textbf{S5.} Context-Free Grammars \& Languages}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cB}{$\cdot$}}]
+        \item \tocsub{sub:s5-design}{CFG Design}
+        \item \tocsub{sub:s5-ambiguity}{Ambiguity}
+        \item \tocsub{sub:s5-props}{CFG Properties \& Flaw Analysis}
+        \item \tocsub{sub:s5-parse}{Parse Trees, Derivations \& Recursive Inference}
+        \item \tocsub{sub:s5-simplify}{Simplification of Context-Free Grammars}
+        \item \tocsub{sub:s5-cnf}{Chomsky Normal Form (CNF)}
+        \item \tocsub{sub:s5-cyk}{CYK Algorithm}
+        \item \tocsub{sub:s5-pl}{Pumping Lemma for Context-Free Languages}
+      \end{itemize}
+    \item \tocsec{sec:S6}{\textbf{S6.} Pushdown Automata}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cB}{$\cdot$}}]
+        \item \tocsub{sub:s6-design}{PDA Design}
+        \item \tocsub{sub:s6-cfg}{CFG to PDA Conversion \& Acceptance Modes}
+        \item \tocsub{sub:s6-def}{PDA Definition \& Instantaneous Description}
+      \end{itemize}
+  \end{itemize}
+\end{tcolorbox}
+
+%% Part III
+\begin{tcolorbox}[breakable,colback=cC!5,colframe=cC,boxrule=1pt,arc=5pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,before skip=4pt]
+  {\large\bfseries\textcolor{cC}{Part III --- Turing Machines, Computability \& Decidability}}\\[5pt]
+  \textcolor{cC!40}{\rule{\textwidth}{0.4pt}}\\[3pt]
+  \small\begin{itemize}[leftmargin=1.2em,itemsep=1pt,label={\textcolor{cC}{$\triangleright$}}]
+    \item \tocsec{sec:S7}{\textbf{S7.} Turing Machines}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cC}{$\cdot$}}]
+        \item \tocsub{sub:s7-basic}{Basic Turing Machines \& Language of a TM}
+        \item \tocsub{sub:s7-compute}{Computing with Turing Machines}
+        \item \tocsub{sub:s7-variants}{Variants of Turing Machines \& Simulation}
+      \end{itemize}
+    \item \tocsec{sec:S8}{\textbf{S8.} Computability \& Decidability}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cC}{$\cdot$}}]
+        \item \tocsub{sub:s8-diag}{Diagonalization, Halting Problem \& Undecidability}
+        \item \tocsub{sub:s8-dec}{Decidable Languages \& Closure Properties of RE Languages}
+        \item \tocsub{sub:s8-enc}{Enumeration, Countability \& Encoding of Turing Machines}
+      \end{itemize}
+  \end{itemize}
+\end{tcolorbox}
+
+%% Part IV
+\begin{tcolorbox}[breakable,colback=cD!5,colframe=cD,boxrule=1pt,arc=5pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,before skip=4pt]
+  {\large\bfseries\textcolor{cD}{Part IV --- Complexity Theory}}\\[5pt]
+  \textcolor{cD!40}{\rule{\textwidth}{0.4pt}}\\[3pt]
+  \small\begin{itemize}[leftmargin=1.2em,itemsep=1pt,label={\textcolor{cD}{$\triangleright$}}]
+    \item \tocsec{sec:S9}{\textbf{S9.} Time \& Space Complexity}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cD}{$\cdot$}}]
+        \item \tocsub{sub:s9-time}{Time Complexity \& TM Simulation}
+        \item \tocsub{sub:s9-cook}{Cook's Theorem \& NP-Completeness}
+        \item \tocsub{sub:s9-npc}{NP-Completeness Proofs \& Reductions}
+        \item \tocsub{sub:s9-space}{Space Complexity \& Savitch's Theorem}
+      \end{itemize}
+  \end{itemize}
+\end{tcolorbox}
+
+\newpage
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  SECTION 1: INTRODUCTION
+%% ══════════════════════════════════════════════════════════════════════
+\secdivider{Introduction \& Applications}{Central Areas of Theory of Computation, Cryptography}{cA}{cA}
+
+\markboth{S1: Introduction \& Applications}{S1: Introduction \& Applications}
+\titleformat{\section}{\large\bfseries\color{cA}}{}{0em}{}[\titlerule]
+\section{S1 \quad Introduction \& Applications of Theory of Computation}
+\label{sec:S1}
+
+\subtopic{cA}{Central Areas, Cryptography \& Computational Hardness}
+\label{sub:s1-intro}
+
+\begin{enumerate}
+
+\item What are the options that I have when I confront a problem that appears to be computationally hard?
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item Elucidate the role of public and private keys in asymmetric cryptography. Assess how they work together to ensure secure communication between two parties. Analyze the role played by the field of Theory of Computation in this scenario.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2022--23}
+
+\item In the password-protected login system of a computer, which of the three traditionally central areas of the Theory of Computation has been applied? Explain clearly.
+\mk{4} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item ``Cryptography specifically requires computational problems that are hard, rather than easy.'' Justify with the necessary explanations.
+\mk{3/7} \yr{CSE 211 | L-2/T-2 | 2020--21, 2019--20}
+\variant{2019--20: describe one scenario which specifically requires computational problems that are hard, rather than easy}
+
+\end{enumerate}
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  SECTION 2: FINITE AUTOMATA
+%% ══════════════════════════════════════════════════════════════════════
+\secdivider{Finite Automata (DFA \& NFA)}{Design, Conversion, Closure Constructions}{cA}{cA}
+
+\markboth{S2: Finite Automata}{S2: Finite Automata}
+\titleformat{\section}{\large\bfseries\color{cA}}{}{0em}{}[\titlerule]
+\section{S2 \quad Finite Automata (DFA \& NFA)}
+\label{sec:S2}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Basics: Transition Tables, Functions \& Language Operations}
+\label{sub:s2-basics}
+
+\begin{enumerate}
+
+\item Does the number of final states in a deterministic finite automaton (DFA) have any effect on the number of rows and columns in the transition table for the DFA in any manner? Explain.
+\mk{3/5} \yr{CSE 211 | L-2/T-2 | 2023--24, 2020--21}
+\variant{2023--24 asks the same with ``accepting states'' in place of ``final states''}
+
+\item ``Deterministic and nondeterministic finite automata recognize the same class of languages. Such equivalence is both surprising and useful.'' Why is this equivalence both surprising and useful?
+\mk{4} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Consider the languages given below for an alphabet $\{a, b\}$:
+\[ L_1 = \{a, aa, aaa\},\quad L_2 = \{a, ab, aab, aabb\},\quad L_3 = \{\text{number of } b\text{'s is a multiple of } 3\} \]
+Now, comment on the size (finite/infinite) for each of the following languages. You must state the reason in each case.
+\begin{enumerate}
+  \item $L_1 \circ L_2$
+  \item $L_1 \cap (L_2 \cup L_3)$
+  \item $L_2 \circ L_3$
+\end{enumerate}
+\mk{6} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Write down the mathematical representations for transition functions both for deterministic finite automaton (DFA) and nondeterministic finite automaton (NFA). Explain each part of these transition functions.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item
+\begin{enumerate}
+  \item Formally define a Finite State Machine (FSM). Formally describe the FSM $F_1$ of Figure 1.a. \hfill [8\,1/3]
+     \begin{center}
+      \begin{tikzpicture}[
+    >=Stealth,
+    node distance=2.2cm and 3.0cm,
+    on grid,
+    auto,
+    every state/.style={thick, minimum size=0.95cm}
+]
+
+  % States
+  \node[state, initial, initial text={}]          (a) {$a$};
+  \node[state, above right=1.8cm and 2.8cm of a]  (b) {$b$};
+  \node[state, accepting, right=3.2cm of b]       (c) {$c$};
+  \node[state, below right=1.8cm and 2.8cm of a]  (d) {$d$};
+  \node[state, accepting, right=3.2cm of d]       (e) {$e$};
+
+  % Transitions
+  \path[->]
+    (a) edge[bend left=10]  node[above left]  {$0$} (b)
+    (b) edge[loop above]    node[right]       {$0$} (b)
+    (b) edge                node[above]       {$1$} (c)
+    (a) edge[bend right=10] node[below left]  {$1$} (d)
+    (d) edge                node[above]       {$0$} (e);
+
+\end{tikzpicture}
+     \end{center}
+
+  \item What language does $F_1$ recognize? \hfill [4]
+  \item Suppose your friend slightly changes $\delta$ of $F_1$ by only adding the transition $\delta(d,1) = d$. If the resulting FSM is $F_2$, then what language does $F_2$ recognize? \hfill [4]
+  \item Another friend of yours slightly changes $F_1$ without changing the number of states and the number of transitions. Now he calmly claims that the resulting FSM, $F_3$, is such that $|L(F_3)| = |L(F_1)| + 1$, i.e., the cardinality of the language of $F_3$ increases by exactly 1 (because of the change made on $F_1$). Do you think this is possible? Justify your answer. \hfill [4]
+  \item Suppose the cardinality of the language represented by the RE $R_1$ is 5. Now you have designed a DFA $D_1$ equivalent to $R_1$ and have written a C program implementing $D_1$. Subsequently, you have tested the program against 1000 random different strings and for each of those strings your program returns ``Accept'', indicating that the DFA accepts that string. Assuming that your C implementation is correct, your genius little brother claims that your DFA is wrong. Do you agree with him? Justify your answer. \hfill [3]
+\end{enumerate}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item Show a counter-example to disprove the following statement: Every subset of a regular language is also regular.
+\mk{6} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Give three differences between DFA and NFA with examples.
+\mk{5/6} \yr{CSE 211 | L-2/T-2 | 2012--13, 2011--12}
+
+\item ``Nondeterminism is an inessential feature of finite automata'' --- explain.
+\mk{10/5\,1/2} \yr{CSE 211 | L-2/T-2 | 2009--10, 2007--08}
+
+\item Explain how set-formers can be used to define a language.
+\mk{5\,1/3} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\item Describe the most important role played by states in an automaton. Is it possible to make this role with infinite capacity? Why?
+\mk{5\,1/3} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\item ``$\phi$, $\varepsilon$ are languages over any alphabet'' --- explain. Can these two be called equivalent? Why?
+\mk{5\,1/3} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\item ``One way to think of a nondeterministic computation is as a tree of possibilities'' --- elaborate this statement with necessary example.
+\mk{5\,1/3} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{DFA Design}
+\label{sub:s2-dfa}
+
+\begin{enumerate}
+
+\item A run in a string is a substring of length at least two, as long as possible, and consisting entirely of the same symbol. For instance, the string $abbbaab$ contains a run of $b$'s of length three and a run of $a$'s of length two. Find deterministic finite automata (DFAs) for the language over the alphabet $\{a, b\}$: $L = \{w \mid \text{there are at most two runs of } a\text{'s of length exactly three}\}$. Show only the state diagram for this DFA.
+\mk{17} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item Show that the language $L = \{awa \mid w \in \{a,b\}^*\}$ is regular by constructing a deterministic finite automaton (DFA) for it.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item Construct a deterministic finite automaton accepting the language $\{w \mid w \in \{a,b\}^* \text{ and } w \text{ has neither } aa \text{ nor } bb \text{ as a substring}\}$. Providing the transition table representation is required.
+\mk{13} \yr{CSE 211 | L-2/T-2 | 2022--23}
+
+\item Construct a deterministic finite automaton that accepts all and only the binary strings such that none of their runs of 0s have an even length $\ge 2$. A ``run'' of 0s is a string of consecutive 0s. ``00'' contains exactly one run of 0s (of length 2). ``000010'' contains two runs of 0s (one of length 4, the other of length 1). For example, ``0001100'' is not accepted because the last two characters are an even-length run of 0s. But ``01110001'' is accepted because the first run of 0s has length 1, and the second run of 0s has length 3. ``11111'' is also accepted because it contains no run of 0s. Providing only the state diagram will suffice but you need to provide your design ideas.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2022--23}
+
+\item Design a deterministic finite automaton (DFA) with not more than five states for the alphabet $\Sigma = \{a, b\}$, which accepts the strings that begin with $a$ but do not contain the substring $aab$. Showing only the state diagram for this DFA should suffice.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Design a deterministic finite automaton (DFA) with not more than four states which accepts the binary strings which contain neither $00$ nor $11$ as substrings. Showing only the state diagram for this DFA should suffice.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item Design a deterministic finite automaton (DFA) with not more than four states for the language $L_n = \{w \in \{a,b\}^* \mid w = a^n b,\ n \ge 0 \text{ is divisible by } 3\}$. Showing only the state diagram for this DFA should suffice.
+\mk{13} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item Design a deterministic finite automaton (DFA) which accepts the base-3 (symbols $0$, $1$, and $2$) numbers which are not divisible by $4$. Showing only the state diagram should suffice.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item Give DFAs (draw state diagrams only) accepting the following languages over the alphabet $\{0,1\}$:
+\begin{enumerate}
+  \item The set of all strings beginning with a 1 that, when interpreted as a binary integer, is a multiple of 5. For example, strings $101$, $1010$ and $1111$ are in the language; $0$, $100$, $0101$ and $111$ are not.
+  \item The set of all strings beginning with a 1 that, when interpreted as a binary integer, is a power of 2.
+\end{enumerate}
+\mk{17} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\item The DFA $D_1$ has the alphabet $\Sigma = \{a,b,1,2\}$, containing both letters and digits. $D_1$ accepts all and only the strings which have the number of $a$'s divisible by 3 and an even sum of the digits. Strings like $\varepsilon$, $aab12a1$, $aab1bbaaba2a1$, $aaba$ and $121$ are accepted; strings like $aaab12a1$, $aab11bbaaba2a1$, $aaaba$ and $1121$ are rejected. Draw the state diagram for $D_1$.
+\mk{17} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item  \begin{enumerate}
+ 
+\item Design a DFA $M$ with alphabet $\Sigma = \{0,1,2,3,R\}$, which recognizes the language $A$. The language $A$ is the set of all strings where the sum of the numbers is a multiple of 3, except that the sum is reset to 0 whenever the symbol $R$ appears. Only a diagrammatic description of $M$ should suffice.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2014--15}
+
+\item For the DFA, we change the alphabet to $\Sigma = \{0,1,2,R\}$, and you decide to use the states to remember the actual sums of the numbers. Show diagrammatically how this DFA can be constructed. What is the problem with this DFA? Explain clearly.
+\mk{13\,1/3} \yr{CSE 211 | L-2/T-2 | 2014--15}
+
+\end{enumerate}
+
+\item Design a DFA which accepts all and only the binary number strings divisible by 4. Explain how the DFA works.
+\mk{13\,1/3} \yr{CSE 211 | L-2/T-2 | 2014--15}
+\variant{2015--16: binary strings NOT divisible by 3 --- discuss the intuition/idea behind the design and explain how it works (drawing the DFA only does not guarantee full marks); e.g.\ $M$ rejects $1111$ (15) and accepts $111$ (7) \mk{8\,1/3}}
+
+\item Construct a DFA to recognize the following language $L$: $L = \{w \in \{a,b\}^* \mid w = a^p b^q,\ p + q \text{ is even}\}$.
+\mk{10\,1/3} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Design a DFA to accept the language $L = \{w \mid w \text{ is a binary string having a decimal value that is a multiple of five}\}$.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2012--13}
+\variant{2008--09 Q6(a): multiple of three}
+
+\item Give the state diagram of a DFA that recognizes the language $\{w \mid \text{the length of } w \text{ is at most } 5\}$ where $\Sigma = \{0,1\}$.
+\mk{5\,1/3} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item Design a deterministic finite automaton which accepts the language consisting of strings from $\{a,b\}^*$ and $n \bmod 3 = 1$, where $n$ is the number of $a$'s in the string. Depict the automaton using transition diagram as well as mathematical representation.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2010--11}
+
+\item Design a deterministic finite automaton which accepts the language consisting of strings from $\{0,1\}^*$ and the language does not contain the substring $110$. Now, show the regular expression for this language.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2010--11}
+
+\item Design a deterministic finite automaton which accepts the language which consists of strings from $\{a,b\}^*$ and does not contain the character anywhere in the string consecutively three times which started the string. So, $abaab$, $baaabba$ are accepted, but $abaaab$, $bbbaa$ are rejected. Depict the automaton using transition diagram.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item Design a deterministic finite automaton which accepts the language which consists of strings from $\{a, b\}^*$ and each $a$ is followed by at least one $b$. You need to mention the design steps. The designed automaton is to be depicted using transition diagram as well as transition table.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\item Design a DFA accepting the set of all strings which start with 0 and have odd length, or start with 1 and have even length. Depict the designed automaton using transition diagram as well as transition table.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\item Design a DFA to accept the language $L = \{w \mid w \text{ has an even number of 0s and an odd number of 1s}\}$. Verify that your DFA works by finding out $\hat{\delta}(q_0, 11010)$, where $q_0$ is the start state.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{NFA Design}
+\label{sub:s2-nfa}
+
+\begin{enumerate}
+
+\item Find a Nondeterministic Finite Automaton (NFA) with three states that accepts the language $L = \{a^n \mid n \ge 1\} \cup \{b^m a^k \mid m \ge 0,\ k \ge 0\}$. Showing only the state diagram for this NFA should suffice. Do you think that the above language can be accepted by an NFA with fewer than three states? Elaborate your response.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item Find a Nondeterministic Finite Automaton (NFA) that accepts $\{a\}^*$ and is such that if in its transition graph a single edge is removed (without any other changes), the resulting automaton accepts $\{a\}$. Showing only the state diagram for this NFA should suffice.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item Construct a nondeterministic finite automaton (NFA) that accepts all and only the binary strings that begin and end with different symbols, and have odd lengths. Showing only the state diagram for this NFA should suffice.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2022--23}
+
+\item Design a nondeterministic finite automaton (NFA) which accepts binary numbers which contain at least two 0s, or exactly two 1s. Showing only the state diagram for this NFA should suffice.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Design a nondeterministic finite automaton (NFA) with not more than six states which accepts the strings $\{aab\}^*\{a, aba\}^*$ for the alphabet $\{a, b\}$. Showing only the state diagram for this NFA should suffice.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item Design an NFA for the language $L = \{a^n b^n \mid w \text{ has an equal number of } a\text{'s and } b\text{'s},\ n \le 3\}$, with the alphabet $\Sigma = \{a, b\}$. Showing only the state diagram will suffice. You may be penalized for using more states than the required minimum.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item Design an NFA which accepts all and only the set of strings over the alphabet $\{0,1\}$ such that there are at least two 0's with a nonzero number of characters between these two 0's and that (number of characters) is a multiple of 4. In addition to these pairs of 0's, there may be other 0's in the string. Some of the strings accepted by this NFA are $00000$, $101111010$, $01000010111011$. Some of the strings not accepted are $00$, $10101010$. Show the NFA using a state diagram as well as a transition table.
+\mk{18} \yr{CSE 211 | L-2/T-2 | 2017--18}
+\variant{2016--17: ``multiple of 4'' version where 0 is an allowable multiple (see above)}
+
+\item Draw state diagrams of NFAs to accept the following languages.
+\begin{enumerate}
+  \item The set of strings over alphabet $\{0,1,\dots,9\}$ such that the final digit has appeared before.
+  \item The set of strings over alphabet $\{0,1,\dots,9\}$ such that the final digit has not appeared before.
+  \item The set of strings of 0's and 1's such that there are at least two 0's separated by a number of positions that is a multiple of 4. In addition to the aforementioned pair of 0's, there may be other 0's in the string. Note that 0 is an allowable multiple of 4. Some of the strings accepted by this NFA are $00$, $10111010$, $01010111011$.
+\end{enumerate}
+\mk{20} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item Design an NFA over the alphabet $\Sigma = \{a,b\}$ which accepts all and only the strings of nonzero length having a nonzero even number of $a$'s at the end. Thus this NFA will accept $aa$, $aaaa$, $abbaa$, $abaababaaaa$, but will reject $aaa$, $ab$, $b$, $abbaaa$ and $abaabbbb$.
+\mk{13\,1/3} \yr{CSE 211 | L-2/T-2 | 2014--15}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{DFA Analysis, Flaw Identification \& Informal Description}
+\label{sub:s2-analysis}
+
+\begin{enumerate}
+
+\item An automaton with an alphabet $\Sigma = \{R, 0, 1, 2\}$ keeps a running count of the sum of the numerical input symbols it reads, modulo 3. Every time it receives the $R$ symbol, it resets the count to 0. It accepts if the sum is 0 modulo 3, or in other words, if the sum is a multiple of 3. Since it keeps track of the sum modulo 3, you designed the automaton with three states. However, your classmate Null Pointer suggested that an alternative design can be carried out using only two states, one for remainder 0, another for remainder nonzero. Comment analytically in detail on this claim.
+\mk{12/15} \yr{CSE 211 | L-2/T-2 | 2022--23, 2019--20}
+\variant{2019--20 \mk{15}: alphabet $\{0,1,2,R\}$; $R$ resets the sum to $0$; accepts if the sum is $1$ modulo $5$ or $2$ modulo $5$; state diagram only}
+
+\item Describe informally the languages accepted by each of the following finite state automata:
+\begin{center}
+  % --- Row 1: Figure 1 & Figure 2 ---
+  \begin{minipage}[c]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      >=Stealth,
+      node distance=2.2cm and 2.5cm,
+      on grid,
+      auto,
+      every state/.style={thick, minimum size=0.35cm, inner sep=0pt}
+    ]
+      % States (unlabeled)
+      \node[state, initial, initial text={}]          (s0) {};
+      \node[state, accepting, above right=of s0]      (s1) {};
+      \node[state, below right=of s1]                (s2) {};
+      \node[state, below right=of s0]                (s3) {};
+
+      % Transitions
+      \path[->]
+        (s0) edge[bend left=20]  node[above left]  {$a$}   (s1)
+        (s1) edge[bend left=20]  node[below right] {$b$}   (s0)
+        (s1) edge                node[above right] {$a$}   (s2)
+        (s2) edge                node[below right] {$a,b$} (s3)
+        (s0) edge                node[below left]  {$b$}   (s3)
+        (s3) edge[loop below]    node[below]       {$a,b$} (s3);
+    \end{tikzpicture}
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}[c]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      >=Stealth,
+      node distance=2.2cm and 4.5cm,
+      on grid,
+      auto,
+      every state/.style={thick, minimum size=0.35cm, inner sep=0pt}
+    ]
+      % States (unlabeled)
+      \node[state, initial, initial text={}]          (s0) {};
+      \node[state, above right=2cm and 2.2cm of s0]   (s1) {};
+      \node[state, below right=2cm and 2.2cm of s0]   (s2) {};
+      \node[state, accepting, right=of s1]           (s3) {};
+      \node[state, right=of s2]                      (s4) {};
+
+      % Transitions
+      \path[->]
+        (s0) edge                node[above left]  {$a$}   (s1)
+        (s0) edge                node[below left]  {$b$}   (s2)
+        (s1) edge[loop above]    node[above]       {$a$}   (s1)
+        (s1) edge                node[above]       {$b$}   (s3)
+        (s2) edge                node[below]       {$a,b$} (s4)
+        (s3) edge                node[right]       {$a,b$} (s4)
+        (s4) edge[loop right]    node[right]       {$a,b$} (s4);
+    \end{tikzpicture}
+  \end{minipage}
+
+  \vspace{1.2cm}
+
+  % --- Row 2: Figure 3 & Figure 4 ---
+  \begin{minipage}[c]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      >=Stealth,
+      node distance=2.6cm,
+      on grid,
+      auto,
+      every state/.style={thick, minimum size=0.35cm, inner sep=0pt}
+    ]
+      % States
+      \node[state, initial, accepting, initial text={}] (s0) {};
+      \node[state, right=of s0]                         (s1) {};
+      \node[state, right=of s1]                         (s2) {};
+      \node[state, below right=2.6cm and 1.3cm of s0]   (s3) {};
+
+      % Transitions
+      \path[->]
+        (s0) edge[bend left=22]  node[above]       {$a$}   (s1)
+        (s1) edge[bend left=22]  node[below]       {$b$}   (s0)
+        (s1) edge[bend left=22]  node[above]       {$a$}   (s2)
+        (s2) edge[bend left=22]  node[below]       {$b$}   (s1)
+        (s0) edge                node[below left]  {$b$}   (s3)
+        (s2) edge                node[right]       {$a$}   (s3)
+        (s3) edge[loop below]    node[below]       {$a,b$} (s3);
+    \end{tikzpicture}
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}[c]{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      >=Stealth,
+      node distance=2.6cm,
+      on grid,
+      auto,
+      every state/.style={thick, minimum size=0.35cm, inner sep=0pt}
+    ]
+      % States (middle state is both initial and accepting)
+      \node[state, initial, accepting, initial text={}, initial where=above] (s1) {};
+      \node[state, left=of s1]                                               (s0) {};
+      \node[state, right=of s1]                                              (s2) {};
+      \node[state, below=2.6cm of s1]                                        (s3) {};
+
+      % Transitions
+      \path[->]
+        (s1) edge[bend right=22] node[above]       {$b$}   (s0)
+        (s0) edge[bend right=22] node[below]       {$a$}   (s1)
+        (s1) edge[bend left=22]  node[above]       {$a$}   (s2)
+        (s2) edge[bend left=22]  node[below]       {$b$}   (s1)
+        (s0) edge                node[below left]  {$b$}   (s3)
+        (s2) edge                node[below right] {$a$}   (s3)
+        (s3) edge[loop below]    node[below]       {$a,b$} (s3);
+    \end{tikzpicture}
+  \end{minipage}
+
+  \vspace{1.2cm}
+
+  % --- Row 3: Figure 5 ---
+  \begin{minipage}[c]{0.55\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      >=Stealth,
+      node distance=2.6cm and 3.0cm,
+      on grid,
+      auto,
+      every state/.style={thick, minimum size=0.35cm, inner sep=0pt}
+    ]
+      % Top row
+      \node[state, initial, initial text={}, initial where=above left] (tl) {};
+      \node[state, right=of tl]                                       (tm) {};
+      \node[state, right=4.0cm of tm]                                 (tr) {};
+
+      % Middle-left & bottom row
+      \node[state, below=of tl]                                       (ml) {};
+      \node[state, below=4.0cm of ml]                                 (bl) {};
+      \node[state, accepting, right=4.0cm of bl]                      (br) {};
+
+      % Transitions
+      \path[->]
+        (tl) edge                node[above]       {$b$}   (tm)
+        (tm) edge                node[above]       {$b$}   (tr)
+        (tr) edge[loop above]    node[above]       {$b$}   (tr)
+        (tr) edge                node[right]       {$a$}   (br)
+        (tl) edge                node[left]        {$a$}   (ml)
+        (tm) edge[bend left=22]  node[above left]  {$a$}   (ml)
+        (ml) edge[bend left=22]  node[above]       {$b$}   (tm)
+        (ml) edge                node[left]        {$a$}   (bl)
+        (bl) edge[loop below]    node[below]       {$a$}   (bl)
+        (bl) edge                node[below]       {$b$}   (br)
+        (br) edge[loop below]    node[below]       {$a,b$} (br);
+    \end{tikzpicture}
+  \end{minipage}
+\end{center}
+
+\mk{20} \yr{CSE 211 | L-2/T-2 | 2022--23}
+
+\item To design a deterministic finite automaton (DFA) which accepts the binary numbers with sum of the digits divisible by 3, Fleeter came up with a DFA with individual states for each sum, like $0, 1, 2, 3, 4, 5, 6, \ldots$ and then designated the states for $0, 3, 6, \ldots$ as the accepting states and the rest as the non-accepting states. Identify and explain any flaw in the aforementioned design. Propose another design for this DFA which alleviates this flaw.
+\mk{12} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item
+\begin{enumerate}
+  \item State informally the language accepted by the DFA shown in the figure. \hfill [7]
+  \begin{center}
+    \begin{tikzpicture}[
+    >=Stealth,
+    node distance=2.6cm and 3.0cm,
+    on grid,
+    auto,
+    every state/.style={thick, minimum size=0.95cm}
+]
+
+  % States
+  \node[state, initial, initial text={}]          (q0) {$q_0$};
+  \node[state, above right=1.8cm and 2.5cm of q0] (q1) {$q_1$};
+  \node[state, below right=1.8cm and 2.5cm of q0] (q2) {$q_2$};
+  \node[state, accepting, right=3.2cm of q1]      (q3) {$q_3$};
+  \node[state, accepting, right=3.2cm of q2]      (q4) {$q_4$};
+
+  % Transitions
+  \path[->]
+    (q0) edge[bend left=22]  node[above left]        {$0$} (q1)
+    (q0) edge[bend right=22] node[below left]        {$1$} (q2)
+    (q1) edge[bend left=18]  node[left]              {$1$} (q2)
+    (q2) edge[bend left=18]  node[left]              {$0$} (q1)
+    (q1) edge[bend left=20]  node[above]             {$0$} (q3)
+    (q2) edge[bend right=20] node[below]             {$1$} (q4)
+    (q3) edge[loop right]    node[right]             {$0$} (q3)
+    (q4) edge[loop right]    node[right]             {$1$} (q4)
+    (q3) edge                node[below right, pos=0.3] {$1$} (q2)
+    (q4) edge                node[above right, pos=0.3] {$0$} (q1);
+
+\end{tikzpicture}
+  \end{center}
+  \item For the DFA in part (a), draw the equivalent NFA for the corresponding language. \hfill [13]
+  \item For the DFA in part (a), write down the regular expression for the strings that do not belong to the corresponding language. \hfill [10]
+\end{enumerate}
+\mk{30} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020)}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{NFA to DFA Conversion}
+\label{sub:s2-nfa-dfa}
+
+\begin{enumerate}
+
+\item Convert the following non-deterministic finite automaton (NFA) into an equivalent deterministic finite automaton (DFA). You don't need to show the calculations. Showing only the state diagram for the DFA should be sufficient.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|c|c|c}
+   & $a$ & $b$ & $\varepsilon$ \\ \hline
+$q_1$ & $\{q_3\}$ & $\emptyset$ & $\{q_2\}$ \\
+$q_2$ & $\{q_1\}$ & $\emptyset$ & $\emptyset$ \\
+$q_3$ & $\{q_2\}$ & $\{q_2, q_3\}$ & $\emptyset$ \\
+\end{tabular}
+\end{center}
+\mk{9} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Convert the nondeterministic finite automaton (NFA) shown below to an equivalent deterministic finite automaton (DFA). Showing the detailed steps is optional.
+
+\begin{center}
+\begin{tikzpicture}[
+    >=Stealth,
+    node distance=2.2cm and 2.5cm,
+    on grid,
+    auto,
+    every state/.style={thick, minimum size=0.9cm}
+]
+
+  % States
+  \node[state, initial, initial text={}] (q0) {$0$};
+  \node[state, above right=of q0]          (q1) {$1$};
+  \node[state, below right=of q0]          (q2) {$2$};
+  \node[state, accepting, below right=of q1] (q3) {$3$};
+
+  % Transitions
+  \path[->]
+    (q0) edge node[above left] {$a$} (q1)
+    (q1) edge node[above right] {$a$} (q3)
+    (q3) edge node[transform canvas={yshift=-2.5pt}]{$b$} (q0)
+    (q0) edge node[below left] {$a$} (q2)
+    (q2) edge node[below right] {$\epsilon$} (q3);
+
+\end{tikzpicture}
+\end{center}
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item Consider the NFA given below (transition table):
+\[ \begin{array}{c|cccc}
+ & a & b & c & \varepsilon \\ \hline
+\to p & \{p\} & \{q\} & \{r\} & \emptyset \\
+q & \{q\} & \{r\} & \emptyset & \{p\} \\
+{*}r & \{r\} & \emptyset & \{p\} & \{q\}
+\end{array} \]
+\begin{enumerate}
+  \item Give, with necessary explanations, general forms of all the strings of length three or less accepted by the automaton.
+  \item Convert the automaton to an equivalent DFA. Showing the detailed computations is optional.
+\end{enumerate}
+\mk{12/15} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020), 2017--18}
+\variant{2019--20 (Jan 2020) \mk{12}: only part (i)}
+
+\item Convert the NFA shown in the figure to an equivalent DFA. Show the computations.
+\begin{center}
+\begin{tikzpicture}[
+    >=Stealth,
+    shorten >=1pt,
+    auto,
+    node distance=2cm,
+    every state/.style={minimum size=0.9cm, inner sep=1pt}
+]
+
+% States
+\node[state, initial, initial text=] (q0) at (0,0)    {$q_0$};
+\node[state] (q1) at (2,0)    {$q_1$};
+\node[state] (q2) at (4,1.2)  {$q_2$};
+\node[state] (q3) at (6,1.2)  {$q_3$};
+\node[state] (q4) at (4,-1.2) {$q_4$};
+\node[state] (q5) at (6,-1.2) {$q_5$};
+\node[state] (q6) at (8,0)    {$q_6$};
+\node[state] (q7) at (10,0)   {$q_7$};
+\node[state] (q8) at (12,0)   {$q_8$};
+\node[state] (q9) at (14,0)   {$q_9$};
+\node[state, accepting] (q10) at (16,0) {$q_{10}$};
+
+% Transitions
+\path[->]
+    (q0) edge node {$\epsilon$} (q1)
+    (q1) edge node[above left]  {$\epsilon$} (q2)
+         edge node[below left]  {$\epsilon$} (q4)
+    (q2) edge node {$0$} (q3)
+    (q4) edge node[below] {$1$} (q5)
+    (q3) edge node[above right] {$\epsilon$} (q6)
+    (q5) edge node[below right] {$\epsilon$} (q6)
+    (q6) edge node {$\epsilon$} (q7)
+    (q7) edge node {$0$} (q8)
+    (q8) edge node {$1$} (q9)
+    (q9) edge node {$1$} (q10);
+
+% Loop-back arc: q6 -> q1 (over the top)
+\draw[->] (q6) to[out=90, in=90, looseness=1.6]
+    node[above] {$\epsilon$} (q1);
+
+% Skip arc: q0 -> q7 (under the bottom)
+\draw[->] (q0) to[out=-90, in=-90, looseness=0.55]
+    node[below] {$\epsilon$} (q7);
+
+\end{tikzpicture}
+\end{center}
+\mk{20} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020)}
+
+\item When an NFA with five states is converted to an equivalent DFA, what is the minimum and maximum number of possible states in the DFA? Answer with necessary justifications.
+\mk{5} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item Convert the NFA shown in the following figure to an equivalent DFA. Showing the detailed computations is optional.
+\begin{center}
+  \begin{tikzpicture}[
+    >=Stealth,
+    node distance=3.0cm,
+    on grid,
+    auto,
+    every state/.style={thick, minimum size=0.95cm}
+]
+
+  % States
+  \node[state, initial, initial text={}] (p) {$p$};
+  \node[state, accepting, right=of p]   (q) {$q$};
+  \node[state, below=of p]              (s) {$s$};
+  \node[state, below=of q]              (r) {$r$};
+
+  % Transitions
+  \path[->]
+    (p) edge                node[above]       {$0$}           (q)
+    (p) edge                node[above right] {$\epsilon$}    (r)
+    (q) edge[loop above]    node[above]       {$0$}           (q)
+    (q) edge[bend left=22]  node[right]       {$\epsilon$}    (r)
+    (r) edge[bend left=22]  node[left]        {$1$}           (q)
+    (r) edge[bend left=22]  node[below]       {$\epsilon$}    (s)
+    (s) edge[bend left=22]  node[above]       {$0$}           (r)
+    (s) edge                node[left]        {$0$}           (p);
+
+\end{tikzpicture}
+```[cite: 16]
+\end{center}
+
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item Construct an NFA over the alphabet $\Sigma = \{0,1\}$ that accepts the set of strings that contain an even number of occurrences of the substring $01$. Then convert this NFA to an equivalent DFA. Give only the portion of the DFA that is reachable from the start state.
+\mk{11\,1/3} \yr{CSE 211 | L-2/T-2 | 2014--15}
+
+\item Eliminate all empty ($\varepsilon$) transitions from the following NFA:
+\begin{center}
+  \begin{tikzpicture}[
+    >=Stealth,
+    node distance=2.6cm and 3.0cm,
+    on grid,
+    auto,
+    every state/.style={thick, minimum size=0.95cm}
+]
+
+  % States
+  \node[state, initial, initial text={}, initial where=above left] (q0) {q0};
+  \node[state, right=3.2cm of q0]                                  (q1) {q1};
+  \node[state, accepting, right=3.0cm of q1]                       (q2) {q2};
+  \node[state, below left=2.5cm and 0.6cm of q1]                   (q4) {q4};
+  \node[state, below left=2.5cm and 0.5cm of q2]                   (q3) {q3};
+
+  % Transitions
+  \path[->]
+    (q0) edge                node[below]       {a}            (q1)
+    (q0) edge                node[below left]  {$\varepsilon$} (q4)
+    (q1) edge                node[below]       {$\varepsilon$} (q2)
+    (q2) edge[bend right=25] node[above]       {a}            (q1)
+    (q4) edge                node[above left]  {b}            (q1)
+    (q4) edge                node[below]       {a}            (q3)
+    (q3) edge                node[below left]  {b}            (q1)
+    (q3) edge                node[right]       {$\varepsilon$} (q2);
+
+\end{tikzpicture}
+\end{center}
+
+\mk{9} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Prove that every NFA has an equivalent DFA.
+\mk{10\,1/3} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Convert the NFA that recognizes $(01 \cup 001 \cup 010)^*$ (see the RE to NFA question of 2011--12) into an equivalent DFA. Give the state diagram of this DFA with only states reachable from the start state.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item You have designed a deterministic finite automaton (DFA) for a certain language from another nondeterministic finite automaton (NFA) using the subset construction method. Do you think that the new DFA will accept/reject the same strings as the original NFA? Explain with necessary justification.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2010--11}
+
+\item Convert the NFA shown below into an equivalent DFA using lazy evaluation.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|c|c}
+   & $0$ & $1$ \\ \hline
+$\to p$ & $\{p, q\}$ & $\{p\}$ \\
+$q$ & $\{r, s\}$ & $\{r\}$ \\
+$r$ & $\{p, r\}$ & $\{t\}$ \\
+$*s$ & $\emptyset$ & $\emptyset$ \\
+$*t$ & $\emptyset$ & $\emptyset$ \\
+\end{tabular}
+\end{center}
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2010--11}
+
+\item Convert the NFA shown in the figure into an equivalent DFA using lazy evaluation.
+
+\begin{center}
+  \begin{tikzpicture}[
+    >=Stealth,
+    node distance=2.5cm,
+    on grid,
+    auto,
+    every state/.style={thick, minimum size=0.95cm}
+]
+
+  % States
+  \node[state, initial, initial text={}]          (q1) {$q_1$};
+  \node[state, above right=2.0cm and 1.6cm of q1] (q2) {$q_2$};
+  \node[state, right=3.0cm of q2]                 (q3) {$q_3$};
+  \node[state, below right=2.6cm and 1.6cm of q2] (q4) {$q_4$};
+  \node[state, accepting, below right=1.3cm and 2.8cm of q3] (q5) {$q_5$};
+
+  % Transitions
+  \path[->]
+    (q1) edge                node[above left]  {$\varepsilon$} (q2)
+    (q2) edge[bend left=15]  node[above]       {$a$}           (q3)
+    (q3) edge[bend left=15]  node[below]       {$a$}           (q2)
+    (q3) edge[loop above]    node[above]       {$b$}           (q3)
+    (q2) edge[bend left=15]  node[above right] {$b$}           (q4)
+    (q4) edge[bend left=15]  node[below left]  {$b$}           (q2)
+    (q4) edge                node[below right] {$a$}           (q3)
+    (q3) edge                node[above right] {$\varepsilon$} (q5)
+    (q4) edge                node[below right] {$\varepsilon$} (q5);
+
+\end{tikzpicture}
+\end{center}
+
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item
+\begin{enumerate}
+  \item Design a DFA to accept the language $L = \{w \mid w \text{ is a binary string having a decimal value that is a multiple of three}\}$.
+  \item Give an illustrative example of an NFA with $n+1$ states, which has no equivalent DFA with fewer than $2^n$ states.
+  \item Consider the following $\varepsilon$-NFA:
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{c|c|c|c|c}
+     & $\varepsilon$ & $a$ & $b$ & $c$ \\ \hline
+  $\to p$ & $\emptyset$ & $\{p\}$ & $\{q\}$ & $\{r\}$ \\
+  $q$ & $\{p\}$ & $\{q\}$ & $\{r\}$ & $\emptyset$ \\
+  $*r$ & $\{q\}$ & $\{r\}$ & $\emptyset$ & $\{p\}$ \\
+  \end{tabular}
+  \end{center}
+  \begin{enumerate}
+    \item Compute the $\varepsilon$-closure of each state.
+    \item Convert the automaton to a DFA.
+  \end{enumerate}
+\end{enumerate}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2008--09}
+
+\item Prove the theorem: ``If $D = (Q_D, \Sigma, \delta_D, \{q_0\}, F_D)$ is the DFA constructed from NFA $N = (Q_N, \Sigma, \delta_N, q_0, F_N)$ by the subset construction, then $L(D) = L(N)$''.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2007--08, 2006--07}
+
+\item Describe the steps in detail in finding the equivalent DFA of an $\varepsilon$-NFA using lazy evaluation.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Closure Constructions (Union, Star, Complement)}
+\label{sub:s2-closure}
+
+\begin{enumerate}
+
+\item Draw the state diagrams of Nondeterministic Finite Automata (NFAs) recognizing the concatenation of the languages over the alphabet $\{0,1\}$: (i) $\{w \mid w \text{ contains at least three 1s}\}$, (ii) the empty set. You will start with the individual NFAs for each of the languages and then use the technique used in the proof of the theorem related to closure of regular languages under the concatenation operation.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item We are proving the theorem related to closure of regular languages under the star operation. Someone suggested making the original start state the accepting state without adding any additional state as the new start state (to be used as one of the accepting states as well), while keeping the rest of the construction the same. Argue carefully to explain why this is a bad idea. Give a counterexample to show that the newly proposed construction fails.
+\mk{13} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item Consider the two deterministic finite automata (DFA) $D_1$ and $D_2$ shown in the following diagrams. We want to construct a DFA $D$ using basic principles which accepts $L(D_1) \cup L(D_2)$.
+\begin{enumerate}
+  \item What is $L(D_1)$ in plain English?
+  \item For DFA $D$, draw the start state and two states reachable from the start state.
+\end{enumerate}
+
+\begin{center}
+  % --- D_1 ---
+  \begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      >=Stealth,
+      node distance=2.5cm,
+      on grid,
+      auto,
+      every state/.style={thick, minimum size=0.9cm}
+    ]
+      % States
+      \node[state, initial, accepting, initial text={}] (s0) {$s_0$};
+      \node[state, right=of s0]                         (s1) {$s_1$};
+
+      % Transitions
+      \path[->]
+        (s0) edge             node[above] {$0,1$} (s1)
+        (s1) edge[loop above] node[above] {$0,1$} (s1);
+
+      % Caption below D_1
+      \node[below=1.3cm] at ($(s0)!0.5!(s1)$) {$D_1$};
+    \end{tikzpicture}
+  \end{minipage}%
+  \hfill%
+  % --- D_2 ---
+  \begin{minipage}[c]{0.54\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      >=Stealth,
+      node distance=2.5cm,
+      on grid,
+      auto,
+      every state/.style={thick, minimum size=0.9cm}
+    ]
+      % States
+      \node[state, initial, initial text={}] (q1) {$q_1$};
+      \node[state, accepting, right=of q1]   (q2) {$q_2$};
+      \node[state, accepting, right=of q2]   (q3) {$q_3$};
+
+      % Transitions
+      \path[->]
+        (q1) edge[loop above]    node[above] {$0$}   (q1)
+        (q1) edge[bend left=22]  node[above] {$1$}   (q2)
+        (q2) edge[loop above]    node[above] {$1$}   (q2)
+        (q2) edge[bend left=22]  node[above] {$0$}   (q3)
+        (q3) edge[bend left=22]  node[below] {$0,1$} (q2);
+
+      % Caption below D_2
+      \node[below=1.3cm] at (q2) {$D_2$};
+    \end{tikzpicture}
+  \end{minipage}
+\end{center}
+
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2022--23}
+
+\item Let $N_1 = (Q_1, \Sigma, \delta_1, q_1, F_1)$ recognize $L_1$, and $N_2 = (Q_2, \Sigma, \delta_2, q_2, F_2)$ recognize $L_2$. We want to construct $N = (Q, \Sigma, \delta, q_0, F)$ to recognize $L_1 \cup L_2$. Now answer clearly the following with detailed explanations (must include the reason behind an action):
+\begin{enumerate}
+  \item How do we get the start state for $N$?
+  \item How do we get the set of accept states for $N$?
+  \item When we are considering the transitions originating from the start state of $N$, what are the cases that need to be considered? Why? What are the possible destination states in each case?
+\end{enumerate}
+\mk{12} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item If $M$ is a deterministic finite automaton (DFA) that recognizes the language $C$, swapping the accepting and non-accepting states in $M$ yields a DFA that recognizes $\overline{C}$. Explain why this technique works. Does this method work for non-deterministic finite automata (NFA) as well? Why? Give examples.
+\mk{9} \yr{CSE 211 | L-2/T-2 | 2021--22}
+\variant{2022--23: ``Does this always work for the NFA as well? Answer by giving an example.'' \mk{12}}
+
+\item You have got two deterministic finite automata (DFAs) $D_1$ and $D_2$ for the languages $L_1$ and $L_2$ respectively. You want to construct a DFA $D$ which accepts $L(D_1) \cup L(D_2)$. Explain clearly with the necessary justifications how exactly the states and transitions in $D$ are found.
+\mk{12} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item The nondeterministic finite automaton (NFA) $N_1 = (Q_1, \Sigma, \delta_1, q_1, F_1)$ recognizes the language $L_1$. You want to construct $N = (Q, \Sigma, \delta, q_0, F)$ to recognize $L_1^*$. Write down the expression for $\delta$ and explain in detail each part of the expression with the necessary diagrams.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item We have an NFA $N_1 = (Q,\Sigma,\delta_1,q_1,F_1)$ which recognizes the language $L_1$. We want to construct $N = (Q,\Sigma,\delta,q_0,F)$ to recognize $L_1^*$. In this process we define $\delta$ for $N$ such that for any $q \in Q$ and any $a \in \Sigma$,
+\[ \delta(q,a) = \begin{cases}
+\delta_1(q,a) & \text{if } q \in Q \text{ and } q \notin F_1 \\
+\delta_1(q,a) & \text{if } q \in F_1 \text{ and } a \ne \varepsilon \\
+\delta_1(q,a) \cup \{q_1\} & \text{if } q \in F_1 \text{ and } a = \varepsilon \\
+\{q_1\} & \text{if } q = q_0 \text{ and } a = \varepsilon \\
+\emptyset & \text{if } q = q_0 \text{ and } a \ne \varepsilon
+\end{cases} \]
+Explain clearly in plain English (stressing the purpose) each of the conditions in the above transition function.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020)}
+
+\item The NFAs $N_1 = (Q_1,\Sigma,\delta_1,q_1,F_1)$ and $N_2 = (Q_2,\Sigma,\delta_2,q_2,F_2)$ recognize the languages $L_1$ and $L_2$. You want to construct $N = (Q,\Sigma,\delta,q_0,F)$ to recognize $L_1 \cup L_2$. Write down the expression for $\delta$ and explain in detail each part of the expression with necessary justifications.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item Let us say that we have a DFA $D$ for a certain language $L$ over an alphabet $\Sigma$. How can you readily find the DFA from $D$ for the language $\Sigma^* - L$? Explain why your proposed method works. Is there any scenario for which this will not work? Does your proposed method work for NFAs as well? Explain.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2017--18}
+\variant{2015--16: example showing that swapping accept/non-accept states of an NFA does not yield the complement}
+
+\item We have the NFA $N_1$ accepting the language $A$. When constructing an NFA $N_1'$ from $N_1$ to accept $A^*$, we add an additional state and make this state the new start state as well as an accepting state (together with the other added edges). Hastif Hasty came up with the (apparently) brilliant idea of not adding the new state and instead making the original start state an accepting state, leaving the newly added edges unchanged when applicable. However, eventually a flaw was detected in this proposed design by Nutty Nitpicker. Explain clearly under which situations the idea proposed by Hasty will not work.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item Prove that ``the class of regular languages is closed under the concatenation operation''.
+\mk{13} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item Prove that the class of regular languages is closed under the regular operations (union, concatenation and star).
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item Your teacher has proved that if $M$ is a DFA that recognizes language $B$, swapping the accept and non-accept states in $M$ yields a new DFA recognizing the complement of $B$. Now your genius brother comes up with an example that if $M_1$ is an NFA that recognizes language $C$, swapping the accept and non-accept states in $M_1$ does not necessarily yield a new NFA that recognizes the complement of $C$. Can you find such an example?
+\mk{5\,1/3} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item Prove that regular languages are closed under the minus ($-$) operation, where the minus operation is defined as $L_1 - L_2 = \{w \mid w \in L_1 \text{ but } w \notin L_2\}$.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Suppose $L_1$ and $L_2$ are two regular languages. Let $M_1 = \langle \Sigma, Q_1, q_0^1, \delta_1, F_1\rangle$ and $M_2 = \langle \Sigma, Q_2, q_0^2, \delta_2, F_2\rangle$ be two DFAs that recognize $L_1$ and $L_2$ respectively. Describe the steps to construct a DFA that recognizes the language $L_1 \cup L_2$.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Define regular language. Prove that the class of regular languages is closed under the following operations: (i) star operation, (ii) concatenation operation.
+\mk{10/12} \yr{CSE 211 | L-2/T-2 | 2012--13, 2011--12}
+
+\end{enumerate}
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  SECTION 3: REGULAR EXPRESSIONS
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{State Diagrams \& State-Transition Models}
+\label{sub:s2-state}
+
+\begin{enumerate}
+
+\item What is the role of a state in a finite automaton? Explain briefly.
+\mk{5} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item In a faraway strange planet Xustaeter, there are three colors of stones: red, green, and blue. When two different colored stones get in contact with each other: (i) these two stones are destroyed, (ii) two more stones of the third color are created. The planet fails if, at some point, all stones are of the same color. Then no more stone creation can take place. We want to represent the planet using a state diagram, where a state label is a sequence of three integers: the numbers of stones of color red, green and blue. In the state diagram, an $R$-event occurs when stones of color green and blue touch and are replaced by two red stones. Analogously we define $G$-events and $B$-events.
+\begin{enumerate}
+  \item Represent Xustaeter when there are 3 stones in total. Identify the states in/from which the planet must fail. Similarly, identify the can't-fail and might-fail states. \hfill [5]
+  \item Represent Xustaeter using state diagrams when there are 4 stones in total. Again, identify the must-fail, can't-fail and might-fail states. \hfill [10]
+  \item From the diagrams in (b), find the symmetries in the state diagrams which will enable us to reduce the diagram sizes. Propose a reduced state diagram scheme based on this. \hfill [6]
+  \item Using the scheme proposed in (c), draw the state diagram for Xustaeter when there are 6 stones in total. Identify the must-fail, can't-fail and might-fail states. \hfill [14]
+\end{enumerate}
+\mk{35} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\end{enumerate}
+
+%% ══════════════════════════════════════════════════════════════════════
+\secdivider{Regular Expressions}{Identities, RE $\leftrightarrow$ Finite Automata, Equivalence}{cA}{cA}
+
+\markboth{S3: Regular Expressions}{S3: Regular Expressions}
+\titleformat{\section}{\large\bfseries\color{cA}}{}{0em}{}[\titlerule]
+\section{S3 \quad Regular Expressions}
+\label{sec:S3}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Properties \& Identities of Regular Expressions}
+\label{sub:s3-identities}
+
+\begin{enumerate}
+
+\item Why is the Kleene star of a null set an empty string? (2022--23 version: discuss in detail.)
+\mk{4/8/10} \yr{CSE 211 | L-2/T-2 | 2022--23, 2021--22, 2016--17}
+
+\item Explain and justify each of the following results.
+\begin{enumerate}
+  \item $\emptyset^* = \{\varepsilon\}$.
+  \item $A \circ \emptyset = \emptyset$.
+  \item $R \cup \emptyset = R$.
+\end{enumerate}
+\mk{9} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item Evaluate the following regular expressions. Show the detailed computations.
+\begin{enumerate}
+  \item[i.]   $\emptyset^* \emptyset^* \emptyset^* \emptyset^*$
+  \item[ii.]  $\emptyset^* \cup \{\epsilon\}$
+  \item[iii.] $(\emptyset^* \cup 1)\{0, 1\}$
+  \item[iv.]  $(11)^* \emptyset (00)^*$
+  \item[v.]   $(\emptyset^* \cup 0)\{0, 1, 11\}$
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020)}
+
+\item Rewrite, with necessary explanations, each of the following regular expressions as a simpler expression representing the same set.
+\begin{enumerate}
+  \item $\emptyset^* \cup a^* \cup b^* \cup (a \cup b)^*$
+  \item $\left((a^* b^*)^* (b^* a^*)^*\right)^*$
+  \item $(a^* b)^* \cup (b^* a)^*$
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item Show a counter-example to disprove the following statement: If $R_1$ and $R_2$ are two regular expressions, then $(R_1 \cup R_2)^* = R_1^* \cup R_2^*$.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Regular Expression to NFA Conversion}
+\label{sub:s3-re-nfa}
+
+\begin{enumerate}
+
+\item Using the basic principles convert the regular expression $(((00)^*(11)) \cup 01)^*$ into a nondeterministic finite automaton (NFA).
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Construct the non-deterministic finite automaton (NFA) for the regular expression $((a^*)a)^*$ using the basic principles.
+\mk{5} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item Using the techniques of proving closure properties of regular languages, draw the NFA for the regular expression $(a \cup b)^* aba$.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\item Construct an NFA that recognizes the language $(01 \cup 001 \cup 010)^*$.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item
+\begin{enumerate}
+  \item Prove that if $L = L(A)$ for some DFA $A$, then there is a regular expression $R$ such that $L = L(R)$.
+  \item Write regular expressions for the following languages:
+  \begin{enumerate}
+    \item The set of strings over alphabet $\{a,b,c\}$ containing at least one $a$ and at least one $c$.
+    \item The set of binary strings with no two consecutive 0's or no two consecutive 1's.
+  \end{enumerate}
+  \item Convert the regular expression $(0+1)^*1(0+1)$ to an $\varepsilon$-NFA.
+\end{enumerate}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2008--09}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Regular Expression Equivalence}
+\label{sub:s3-equiv}
+
+\begin{enumerate}
+
+\item We are trying to find a regular expression corresponding to the language of all and only the strings over the alphabet $\{a, b\}$ that contain no more than one occurrence of the string $aa$. We are presented with the following options:
+\begin{enumerate}[label=\textbf{\Alph*.}]
+  \item $(b + ab)^*(\varepsilon + a + aa)(b + ab)^*$
+  \item $(b + ab)^*(\varepsilon + a + aa)(b + ba)^*$
+  \item $(b + ab)^*(\varepsilon + a)(b + ba)^*$
+  \item $(b + ba)^*(\varepsilon + a + aa)(b + ba)^*$
+\end{enumerate}
+Find out which of the option(s) is/are correct. You must state the reasons in each case.
+\mk{12} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item Which of the regular expressions given below the figure represents the following deterministic finite automaton (DFA)? You need to provide explanations for each of the options as to why that particular option is correct or incorrect. These explanations are mandatory for your selection(s) to be acceptable.
+\begin{enumerate}[label=\textbf{\Alph*.}]
+  \item $0^*1(1 + 00^*1)^*$
+  \item $0^*1^*1 + 11^*0^*1$
+  \item $(0 + 1)^*1$
+\end{enumerate}
+
+\begin{center}
+  \begin{tikzpicture}[
+    >=Stealth,
+    node distance=2.5cm,
+    on grid,
+    auto,
+    every state/.style={thick, minimum size=0.9cm}
+]
+
+  % States
+  \node[state, initial, initial text={}] (q0) {$q_0$};
+  \node[state, accepting, right=of q0]   (q1) {$q_1$};
+
+  % Transitions
+  \path[->]
+    (q0) edge[loop above]    node[above] {$0$} (q0)
+    (q0) edge[bend left=22]  node[above] {$1$} (q1)
+    (q1) edge[loop above]    node[above] {$1$} (q1)
+    (q1) edge[bend left=22]  node[below] {$0$} (q0);
+
+\end{tikzpicture}
+\end{center}
+
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2022--23}
+
+\item Which one of the following regular expressions represents the language: the set of all binary strings having two consecutive 0s as well as two consecutive 1s? You need to provide the necessary explanation regarding why your choice is correct while the others are not. Your answer will not be accepted without proper explanations.
+\begin{enumerate}[label=\textbf{\Alph*.}]
+  \item $(0+1)^*\,0011\,(0+1)^* + (0+1)^*\,1100\,(0+1)^*$
+  \item $(0+1)^*\,(00\,(0+1)^*\,11 + 11\,(0+1)^*\,00)\,(0+1)^*$
+  \item $(0+1)^*\,00\,(0+1)^* + (0+1)^*\,11\,(0+1)^*$
+  \item $00\,(0+1)^*\,11 + 11\,(0+1)^*\,00$
+\end{enumerate}
+\mk{12} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\end{enumerate}
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  SECTION 4: NONREGULAR LANGUAGES
+%% ══════════════════════════════════════════════════════════════════════
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Regular Expression Design \& Interpretation}
+\label{sub:s3-design}
+
+\begin{enumerate}
+
+\item Give a description in English of the language of the regular expression $(1 + \varepsilon)(00^*1)^* 0^*$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020)}
+
+\item For $\Sigma = \{a,b\}$, write regular expressions for the following sets.
+\begin{enumerate}
+  \item All strings in $\Sigma^*$ whose number of $a$'s is divisible by three.
+  \item All strings in $\Sigma^*$ with no more than three $a$'s.
+  \item All strings in $\Sigma^*$ with exactly one occurrence of the substring $aaa$.
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item Find regular expressions for each of the following languages:
+\begin{enumerate}
+  \item $\Sigma = \{a,b,c\}$, $L = \{w \in \Sigma^* \mid w \text{ contains at least one occurrence of each symbol in } \Sigma\}$
+  \item $\Sigma = \{a,b\}$, $L = \{a^n b^m \mid n \ge 3,\ m \text{ is odd}\}$
+  \item $\Sigma = \{a,b\}$, $L = \{a^n b^m \mid (n+m) \text{ is odd}\}$
+  \item $\Sigma = \{a,b\}$, $L = \{vwv \mid v,w \in \Sigma^*,\ |v| = 2\}$
+  \item $\Sigma = \{a,b\}$, $L = \{w \mid w \in \Sigma^*,\ n_a(w) \bmod 3 = 0\}$, where $n_a(w)$ denotes the number of $a$'s in $w$
+\end{enumerate}
+\mk{20} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\item Write down regular expressions for the following:
+\begin{enumerate}
+  \item The set of strings that consist of alternating 0's and 1's.
+  \item The set of strings over alphabet $\{a,b,c\}$ containing at least one $a$ and at least one $b$.
+  \item The set of all strings of 0's and 1's such that every pair of adjacent 0's appears before any pair of adjacent 1's.
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item Compute DFA and regular expressions for the following languages:
+\begin{enumerate}
+  \item $L = \{w \mid w \text{ begins with a 1 and ends with a 0}\}$.
+  \item $L = \{w \mid w \text{ has length at least 3 and its third symbol is a 0}\}$.
+  \item $L = \{w \mid w \text{ contains an even number of 0's or exactly two 1's}\}$.
+  \item $L = \{w \mid w \text{ is any string except } 11 \text{ and } 111\}$.
+  \item $L = \{w \mid w \text{ contains at least 2 0's and at most one 1}\}$.
+\end{enumerate}
+\mk{18} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item Provide regular expressions generating the following languages:
+\begin{enumerate}
+  \item $\Sigma = \{0,1,\dots,9\}$. The members of this language are numbers divisible by 5. A number cannot start with a 0 except for standalone 0s.
+  \item Binary strings consisting of either an odd number of 0s (and any number of 1s) or an odd number of 1s (and any number of 0s).
+  \item Binary strings that do not contain the sequence $101$ embedded anywhere.
+\end{enumerate}
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2014--15}
+
+\item Write a regular expression for the following language: strings of 0's and 1's having even parity, that is, an even number of 1's.
+\mk{3} \yr{CSE 211 | L-2/T-2 | 2012--13}
+
+\item We have two languages, $L_1 = 1(1+0)^*000$ and $L_2 = (1(01)0)$. Find out whether each of the following belongs to $L_1 \circ L_2$ with necessary reasoning.
+\begin{enumerate}
+  \item $1000$
+  \item $1000101010$
+  \item $10000111000100000$
+\end{enumerate}
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item If $\Sigma = \{0,1\}$, which language is represented by $(0 \cup 1)^*$? Which language is represented by $(0\Sigma^*) \cup (\Sigma^*1)$?
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\item ``Regular expressions can define exactly the same languages that the various forms of automata describe'' --- then why do we need regular expressions?
+\mk{5\,1/2} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\item Develop a regular expression for the set of strings that consist of alternating 0s and 1s.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\item Describe the languages which each of the following regular expressions represents. You may assume that the alphabet $\Sigma$ is $\{0,1\}$.
+\begin{enumerate}[label=\roman*.]
+  \item $0^* + 0^*$
+  \item $\Sigma^* \cup \Sigma^*$
+  \item $1^*(01^*)^*$
+  \item $(\Sigma\Sigma\Sigma)^*$
+  \item $0\Sigma^*0 \cup 1\Sigma^*1 \cup 0 \cup 1$
+  \item $01 \cup 10$
+  \item $(0 \cup \varepsilon)^*$
+  \item $(01 \cup 010)^*$
+\end{enumerate}
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Finite Automaton $\leftrightarrow$ Regular Expression Conversion}
+\label{sub:s3-fa-re}
+
+\begin{enumerate}
+
+\item Construct a regular expression from the following NFA:
+\begin{center}
+  \begin{tikzpicture}[
+    >=Stealth,
+    node distance=2.6cm and 3.2cm,
+    on grid,
+    auto,
+    every state/.style={thick, minimum size=1.0cm}
+]
+
+  % States
+  \node[state, initial, accepting, initial text={}, initial where=above left] (q0) {q0};
+  \node[state, right=of q0]                                                   (q1) {q1};
+  \node[state, below right=2.6cm and 1.6cm of q0]                             (q2) {q2};
+
+  % Transitions
+  \path[->]
+    (q0) edge[bend left=25]  node[above]       {a} (q1)
+    (q1) edge[bend left=18]  node[above]       {b} (q0)
+    (q1) edge[bend left=22]  node[below right] {a} (q2)
+    (q2) edge[bend left=22]  node[above right] {b} (q0)
+    (q2) edge[loop below]    node[above]       {a} (q2);
+
+\end{tikzpicture}
+\end{center}
+
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Convert the following DFA into a regular expression.
+\begin{center}
+  \begin{tikzpicture}[
+    >=Stealth,
+    node distance=2.6cm and 2.8cm,
+    on grid,
+    auto,
+    every state/.style={thick, minimum size=0.95cm}
+]
+
+  % States
+  \node[state, initial, initial text={}]                      (q1) {$1$};
+  \node[state, accepting, right=of q1]                        (q2) {$2$};
+  \node[state, accepting, below right=2.6cm and 1.4cm of q1]  (q3) {$3$};
+
+  % Transitions
+  \path[->]
+    (q1) edge[bend left=15]  node[above]       {$a$} (q2)
+    (q2) edge[bend left=15]  node[below]       {$a$} (q1)
+    (q2) edge[loop above]    node[above]       {$b$} (q2)
+    (q1) edge[bend left=18]  node[above right] {$b$} (q3)
+    (q3) edge[bend left=18]  node[below left]  {$b$} (q1)
+    (q3) edge                node[below right] {$a$} (q2);
+
+\end{tikzpicture}
+\end{center}
+
+\mk{7\,1/3} \yr{CSE 211 | L-2/T-2 | 2012--13}
+
+\item Prove that a set is regular if and only if it can be described by a regular expression.
+\mk{12\,1/3} \yr{CSE 211 | L-2/T-2 | 2012--13}
+
+\item The state diagram of a finite automaton is given below. Derive the regular expression for it.
+
+\begin{center}
+  \begin{tikzpicture}[
+    >=Stealth,
+    node distance=2.6cm and 2.8cm,
+    on grid,
+    auto,
+    every state/.style={thick, minimum size=0.95cm}
+]
+
+  % States
+  \node[state, initial, accepting, initial text={}] (q1) {$1$};
+  \node[state, right=of q1]                         (q2) {$2$};
+  \node[state, accepting, below right=2.6cm and 1.4cm of q1] (q3) {$3$};
+
+  % Transitions
+  \path[->]
+    (q1) edge                node[above]       {$a,b$} (q2)
+    (q2) edge[loop right]    node[above]       {$a$}   (q2)
+    (q2) edge[bend left=18]  node[below right] {$b$}   (q3)
+    (q3) edge[bend left=18]  node[above left]  {$b$}   (q2)
+    (q3) edge                node[below left]  {$a$}   (q1);
+
+\end{tikzpicture}
+\end{center}
+
+\mk{7\,1/3} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\end{enumerate}
+
+\secdivider{Nonregular Languages}{Pumping Lemma for Regular Languages}{cA}{cA}
+
+\markboth{S4: Nonregular Languages}{S4: Nonregular Languages}
+\titleformat{\section}{\large\bfseries\color{cA}}{}{0em}{}[\titlerule]
+\section{S4 \quad Nonregular Languages}
+\label{sec:S4}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Pumping Lemma for Regular Languages}
+\label{sub:s4-pl}
+
+\begin{enumerate}
+
+\item Justify why, in the pumping lemma for regular languages, the decomposition $w = xyz$ must satisfy the condition $|xy| \le p$. Explain clearly with an example language and corresponding finite automaton.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item Use the pumping lemma for regular languages to show that the language $L = \{a^{n^2} \mid n \ge 1\}$ is not regular.
+\mk{13/10/5\,1/3} \yr{CSE 211 | L-2/T-2 | 2023--24, 2014--15, 2012--13}
+\variant{2014--15: prove $\{1^{n^2} \mid n \ge 0\}$ is not regular}
+\variant{2012--13: prove $\{0^n \mid n \text{ is a perfect square}\}$ is not regular}
+
+\item For $\Sigma = \{a, b\}$, let us consider the regular language $L = \{w \mid w = a^{2+3k} \text{ or } w = b^{10+12k},\ k \ge 0\}$. Argue carefully, with clear reference to the pumping lemma for regular languages, whether 3, 5, 9, or 24 can be a pumping length for $L$. Also, find out, with a detailed analysis, the minimum pumping length for the given language.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2022--23}
+
+\item Comment on the acceptability of the following arguments by B L Perfunctory (BLP) related to the pumping lemma for regular languages:
+\begin{enumerate}
+  \item Consider the set of palindromes over $\{0,1\}$. BLP supposed that the set of palindromes is regular. Let $p$ be the pumping length. Consider the string $w = 0^p 1 0^p$. Clearly $w$ is a palindrome. By the pumping lemma, there must exist strings $x$, $y$, and $z$ satisfying the constraints of the pumping lemma. $xy$ is entirely contained in the $0^p$ at the start of $w$. So $x$ and $y$ consist entirely of zeros. Now, consider $xz$. By the pumping lemma, $xz$ must be in the language. But $xz$ can't be a palindrome. This means that the set of palindromes doesn't satisfy the pumping lemma and, thus, the set of palindromes cannot be regular.
+  \item Consider the language $\{w \mid w \text{ has an equal number of 0s and 1s}\}$. BLP supposed that the language is regular. If $p$ is the pumping length, let $w$ be the string $0^p 1^p$. $w = xyz$, where for any $i \ge 0$ the string $xy^iz$ is in the language. $y$ will be entirely contained in the first 0s. For any length of $y$ in the permissible range, $xy^iz$ will have an unequal number of 0s and 1s and hence not in the given language. Thus BLP concluded that the given language cannot be regular.
+  \item Consider the language $\{0^{2n} \mid n \ge 0\}$. BLP supposed that the language is regular. If $p$ is the pumping length, let $w$ be the string $w = 0^{2p}$, $w = xyz$, where for any $i \ge 0$, the string $xy^iz$ is in the language. If $x = \varepsilon$, $y = 0$, $z = 0^{2p-1}$, taking $i = 0$, we get $xy^0z = 0^{2p-1}$, which isn't in the language because its length is odd. So, the language isn't regular after all.
+\end{enumerate}
+\mk{9} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Why is it said that the pumping lemma for regular languages is useful for ``negative proofs'' only?
+\mk{4} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Use the pumping lemma for regular languages to prove that the following language is not regular: $L_n = \{0^n 1^m 0^n \mid m, n \ge 0\}$.
+\mk{13/6/10} \yr{CSE 211 | L-2/T-2 | 2020--21, 2012--13, 2010--11}
+\variant{2012--13: prove $\{0^n 1 0^n \mid n > 1\}$ is not regular}
+
+\item After learning the pumping lemma (difficult to understand, easy to go astray when applying it), Surcharged Skye got very excited and came up with very personal opinions regarding a number of languages as follows:
+\begin{enumerate}
+  \item For $L_1 = \{ww \mid w \in \{0,1\}^*\}$, we choose the string $0^p 0^p$, take $x = \varepsilon$, $y = (00)^k$, $k \le p/2$. Now, since $\forall i \ge 0$, $xy^iz \in L_1$, $L_1$ is regular.
+  \item For $\Sigma = \{0,1\}$, $L_2 = \{w \in \Sigma^* \mid n_a(w) = 2 n_b(w)\}$ ($n_a(w)$ denotes the number of $a$'s in $w$), we choose the string $0^p 1^p$, take $y = 01$. Since $\forall i \ge 0$, $xy^iz \in L_2$, we have failed to demonstrate that $L_2$ contradicts the pumping lemma.
+  \item For $L_3 = \{0^n 1^n 0^n \mid n \ge 0\}$, we chose the string $0^k 1^k 0^k$, where $k = \lfloor p/3 \rfloor$. Now, since $\forall i \ge 0$, $xy^iz \notin L_3$ for all possible $y$'s, $L_3$ is not regular.
+\end{enumerate}
+Explain clearly whether you find anything wrong in each of the opinions expressed by Skye. Symbols used have their usual meanings used in class.
+\mk{12/17} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020), 2017--18}
+\variant{2019--20 (Jan 2020): only (i) and (ii); in (ii) $n_a(w) = 3 n_b(w)$ and $y = 0001$}
+
+\item Using the pumping lemma for regular languages we want to show that the language $L = \{a^n \mid n \text{ is a prime number}\}$ is not regular. We start our argument with, ``Given $p$, let $w = a^p \dots$'', where $p$ is the pumping length. Comment on the acceptability of this.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item Using the pumping lemma for regular languages, prove that the language $L = \{a^{2n}b^{3n}a^n \mid n \ge 0\}$ is not regular.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item Use the pumping lemma to prove whether the language consisting of all strings of 1's whose lengths are prime is a regular language or not.
+\mk{12/10/10} \yr{CSE 211 | L-2/T-2 | 2016--17, 2009--10, 2007--08}
+
+\item Use the pumping lemma to prove that the languages $A = \{0^n 1^n 2^n \mid n \ge 0\}$ and $B = \{0^i 1^j \mid i > j\}$ are not regular.
+\mk{6} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item State and prove the pumping lemma (for regular languages).
+\mk{12/7\,1/3/10} \yr{CSE 211 | L-2/T-2 | 2014--15, 2013--14, 2010--11}
+
+\item Let $\Sigma = \{(, )\}$ and let $L$ be the language consisting of all strings of properly nested parentheses. For example, $L$ contains ``( )'', ``( ( ( ) ) )'', ``( ( ) ( ( ) ) )'', and $\varepsilon$, but not ``) ('' and ``( ( ( ( ''. Using the pumping lemma show that $L$ is not regular.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Is there any technique to test whether a given language $L$ is regular or not? State and prove it.
+\mk{12\,1/3/13\,1/3} \yr{CSE 211 | L-2/T-2 | 2012--13, 2011--12}
+
+\item Prove that the following languages are not regular: (i) $L_1 = \{www \mid w \in \{0,1\}^*\}$, (ii) $L_2 = \{1^{n^2} \mid n \ge 0\}$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item
+\begin{enumerate}
+  \item Let $L$ be a regular language. Prove that there exists a constant $n$ (which depends on $L$) such that for every string $w$ in $L$, $|w| \ge n$, we can break $w$ into three strings, $w = xyz$, such that: (i) $|y| > 0$; (ii) $|xy| \le n$; (iii) for all $k \ge 0$, the string $xy^kz$ is in $L$.
+  \item Prove that $\{0^n 1 0^n \mid n \ge 1\}$ is not a regular language.
+  \item Define a deterministic finite automaton and a nondeterministic finite automaton.
+\end{enumerate}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2008--09}
+
+\item Using the pumping lemma show that the language consisting of all strings with an equal number of 0's and 1's (not in any particular order) is not a regular language.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  SECTION 5: CONTEXT-FREE LANGUAGES
+%% ══════════════════════════════════════════════════════════════════════
+\secdivider{Context-Free Grammars \& Languages}{CFG Design, Ambiguity, CNF, CYK, Pumping Lemma}{cB}{cB}
+
+\markboth{S5: Context-Free Grammars \& Languages}{S5: Context-Free Grammars \& Languages}
+\titleformat{\section}{\large\bfseries\color{cB}}{}{0em}{}[\titlerule]
+\section{S5 \quad Context-Free Grammars \& Languages}
+\label{sec:S5}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{CFG Design}
+\label{sub:s5-design}
+
+\begin{enumerate}
+
+\item Design a context-free grammar that generates the language $L = \{a^i b^j c^k \mid (i = j \text{ or } i = k),\ i \ge 1,\ j \ge 1,\ k \ge 1\}$. Show that the grammar you designed is ambiguous by giving two different parse trees for some string in the language.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item Find context-free grammars that generate the following languages:
+\begin{enumerate}
+  \item The set of all strings of balanced parentheses over the alphabet $\{(, )\}$. For example, $(())$, $((()))$, $\varepsilon$ are in the language but $((())$, $())$), $)()($ are not in the language.
+  \item $\{w \mid w \text{ contains at least two 1s}\}$ where the alphabet is $\{0, 1\}$.
+\end{enumerate}
+\mk{15/15} \yr{CSE 211 | L-2/T-2 | 2022--23, 2019--20}
+\variant{2019--20 \mk{15}: (i) the set of all strings of balanced parentheses over $\{(, )\}$, e.g.\ $(()())$, $((()))$, $\epsilon$ are in the language whereas $((())$, $())$), $)()($ are not; (ii) the set of all strings with an equal number of $0$s and $1$s}
+
+\item Find a context-free grammar that generates the language $L = \{a^n b^m c^m d^n \mid n \ge 1, m \ge 1\} \cup \{a^n b^m c^n d^m \mid n \ge 1, m \ge 1\}$. Show that the grammar you designed is ambiguous by giving two different parse trees for some string in the language.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2022--23}
+
+\item Design a context free grammar for the language $\{a^i b^j c^k \mid i \ne j + k,\ \text{where } i,j,k \ge 0\}$. Merely putting forth the production rules shall not suffice. You need to explain your design idea first for your answer to be acceptable.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Design a context free grammar for the language with the alphabet $\{a, b\}$, where the $a$'s (if any) appear in groups of multiple of three. As such, $b$, $baaabbb$, $baaabbaaaaaab$, and $aaaaaa$ belong to this language. While $baaabbaab$, $babbaaaaaab$, and $aabaaaa$ do not belong to this language. You need to explain the design steps.
+\mk{14} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item Design a context-free grammar for the alphabet $\Sigma = \{a,b,c,d\}$ that generates the language $L = \{a^n b^n c^m d^m \mid n \ge 1, m \ge 1\} \cup \{a^n b^m c^m d^n \mid n \ge 1, m \ge 1\}$.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020)}
+
+\item Provide context-free grammars that generate the following languages (the alphabet $\Sigma$ is $\{0,1\}$): (a) the set of all strings with an equal number of 0s and 1s, (b) $\{w \mid w \text{ contains at least three 1s}\}$.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2017--18}
+\variant{2019--20 (Jan 2020) \mk{15}: (1) $\{w \mid w \text{ contains at least one 0 and at least one 1}\}$, (2) the set of all strings with an equal number of 0s and 1s}
+
+\item Give context-free grammars that generate the following languages. In all parts, the alphabet $\Sigma$ is $\{0,1\}$. You only need to write the production rules using conventional notation. (i) $\{w \mid \text{the length of } w \text{ is odd}\}$, (ii) $\{w \mid w \text{ contains at least three 1s}\}$, (iii) $\{w \mid \text{the length of } w \text{ is odd and its middle symbol is a } 0\}$.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item Design a context-free grammar (CFG) for $A = \{w \in \{0,1\}^* \mid w = w^R \text{ and the length of } w \text{ is divisible by } 4\}$. You only need to write the production rules using conventional notation.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item Find context-free grammars for the following languages: (i) the set of binary strings containing at least three 1's, (ii) the set of odd-length binary strings having 0 at the middle, (iii) the set of binary strings having more 0's than 1's, (iv) $L = \{w \# x \mid w^R \text{ is a substring of } x \text{ for } w, x \in \{0,1\}^*\}$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item Construct context-free grammars to accept the following languages over $\Sigma = \{0,1\}$: (i) $\{w \mid w \text{ starts and ends with the same symbol}\}$, (ii) $\{w \mid |w| \text{ is odd and its middle symbol is } 0\}$.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2014--15}
+
+\item Construct a context-free grammar to recognize the following language $L$: $L = \{w \in \{a,b,c\}^* \mid w = a^i b^j c^k,\ i,j,k \ge 0\}$. Draw a parse tree for the string $ab^2c^3$ according to your grammar.
+\mk{8\,1/3} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Design a context-free grammar $G$ to generate the language of regular expression $0^*1(0+1)^*$. Using $G$, give leftmost and rightmost derivations of the string $00101$.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2012--13}
+
+\item Design a context-free grammar for each of the following languages:\\ 
+(i) $\{0^n 1^n \cup 1^n 0^n \mid n \ge 0\}$,\\ 
+(ii) $\{w \mid w \in \{0,1\}^* \text{ and } w \text{ contains at least three 1's}\}$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item Consider the alphabet $\Sigma = \{a, b, (, ), \cup, *, \emptyset\}$. Use the rules (basic and inductive) for building regular expressions to construct a context-free grammar that generates all strings in $\Sigma^*$ that are regular expressions over $\{a, b\}$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2010--11}
+
+\item Give a context-free grammar for each of the following languages.
+\begin{enumerate}
+  \item $L_1 = \{0^n 1^m 0^n 1^m \mid n, m \ge 0\}$
+  \item $L_2 = \{a^n b^m c^k \mid n, m, k \ge 0 \text{ and } n = m + k\}$
+  \item $L_3 = \{a^n b^m c^k \mid n, m, k \ge 0 \text{ and } n = 2m + 3k\}$
+  \item $L_4 = \{a^n b^m \mid 0 \le n \le m \le 2n\}$
+\end{enumerate}
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2010--11}
+
+\item Describe the grammar which represents the set of palindromes over $\{0,1\}$. Then use induction techniques to prove the validity of this grammar.
+\mk{10/10} \yr{CSE 211 | L-2/T-2 | 2009--10, 2007--08}
+\variant{2009--10 \mk{10}: how do you modify the grammar when the alphabet changes to $\{0,1,a\}$ and the length is restricted to even length only?}
+
+\item Consider the language $L = \{w \in \{a, b\}^* : w \text{ contains equal numbers of } a\text{'s and } b\text{'s}\}$. Write a context-free grammar $G$ for $L$. Show a leftmost derivation for the string $aabbab$ using $G$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item Define context-free grammar. Design a context-free grammar for the language $\{a^m b^n \mid m > n,\ n \ge 1\}$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{Ambiguity}
+\label{sub:s5-ambiguity}
+
+\begin{enumerate}
+
+\item We have a certain grammar for an infinite language. For a string $s$ in that language, comment with reasons on the ambiguity of $s$ and the grammar for each of the following scenarios.
+\begin{enumerate}
+  \item The grammar generates only one parse tree for $s$ but generates more than one parse trees for other strings in the language.
+  \item The grammar generates only one parse tree for $s$ as well as for other strings in the language.
+  \item The grammar generates more than one leftmost derivations for $s$.
+\end{enumerate}
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item What is an ambiguous grammar and an inherently ambiguous language? Determine whether the following grammar is ambiguous or not:
+\[ S \to AB \mid C,\quad A \to aAb \mid ab,\quad B \to cB \mid c,\quad C \to aCc \mid aDc,\quad D \to bD \mid b \]
+\mk{15/15} \yr{CSE 211 | L-2/T-2 | 2021--22, 2019--20}
+\variant{2019--20 \mk{15}: define ambiguous grammar and inherently ambiguous language (5); show that the grammar is ambiguous (10)}
+
+\item For a certain context free grammar we got two different derivations for a string. Can we call the grammar or the string to be ambiguous? Explain.
+\mk{3} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item (a) Show that the following grammar is ambiguous by giving two different parse trees for some string: $E \to E - E \mid E \times E \mid (E) \mid a$. (b) Remove the ambiguity from the grammar given above.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\item Explain why the context-free grammar below is ambiguous: $S \to 0A \mid 1B$, $A \to 0AA \mid 1S \mid 1$, $B \to 1BB \mid 0S \mid 0$.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2014--15}
+
+\item Consider the grammar $E \to E + E \mid E * E \mid (E) \mid a$. Is this grammar ambiguous? Explain with respect to $a + a * a$.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2012--13}
+
+\item Let $L = \{a^n b^n c^m \mid n \ge 1, m \ge 1\} \cup \{a^n b^m c^m \mid n \ge 1, m \ge 1\}$ be a context-free language. Explain that all grammars for $L$ are ambiguous.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2012--13}
+
+\item Formally define context-free grammar. What is an ambiguous grammar? Give an example.
+\mk{6} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item
+\begin{enumerate}
+  \item Let $L = \{a^n b^n c^m d^m \mid n \ge 1, m \ge 1\} \cup \{a^n b^m c^m d^n \mid n \ge 1, m \ge 1\}$ be a context-free language. Explain that all grammars for $L$ are ambiguous.
+  \item Design a context-free grammar $G$ to generate the language of regular expression $0^*1(0+1)^*$. Using $G$, give leftmost and rightmost derivations of the string $00101$.
+  \item Consider the grammar $S \to aS \mid aSbS \mid \varepsilon$. Show in particular that the string $aab$ has two: (i) parse trees, (ii) leftmost derivations, (iii) rightmost derivations.
+\end{enumerate}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2008--09}
+
+\item What is meant by ambiguity in grammars? How do we remove ambiguity from grammars? What is inherent ambiguity?
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\item Show that the following grammar is ambiguous:
+\[ E \to E + E \mid E * E \mid (E) \mid I,\qquad I \to a \mid b \mid Ia \mid Ib \mid I0 \mid I1 \]
+Remove ambiguity from the above grammar.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{CFG Properties \& Flaw Analysis}
+\label{sub:s5-props}
+
+\begin{enumerate}
+
+\item Why are context free grammars called ``context free''? (2023--24 version: explain with necessary examples.)
+\mk{3/7} \yr{CSE 211 | L-2/T-2 | 2023--24, 2021--22}
+
+\item To design a context free grammar (CFG) for the language $\{a^i b^j c^k \mid i = j \text{ or } j = k,\ \text{where } i,j,k > 0\}$, A B Sloppy produced the following solutions:
+\begin{enumerate}
+  \item $S \to aSb \mid bSc \mid aS \mid Sc \mid \varepsilon$
+  \item $S_0 \to S_1 \mid S_3$,\ $S_1 \to aS_1bS_2c \mid \varepsilon$,\ $S_2 \to S_2c \mid \varepsilon$,\ $S_3 \to aS_3bS_4c \mid \varepsilon$,\ $S_4 \to aS_4 \mid \varepsilon$
+\end{enumerate}
+Do you find any flaw in the above solutions? Explain clearly.
+\mk{9} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Consider the following context-free grammar $G$: $R \to XRX \mid S$, $S \to aTb \mid bTa$, $T \to XTX \mid X \mid \varepsilon$, $X \to a \mid b$. Now answer all the following questions:
+\begin{enumerate}
+  \item What are the variables of $G$?
+  \item What are the terminals of $G$?
+  \item Which is the start variable of $G$?
+  \item Give three strings in $L(G)$.
+  \item Give three strings not in $L(G)$.
+  \item Give a description of $L(G)$.
+  \item Write True or False for the following statements ($S_1$--$S_9$):\\
+  $S_1$: $T \Rightarrow aba$;\\
+  $S_2$: $T \Rightarrow^* aba$;\\ 
+  $S_3$: $T \Rightarrow T$;\\ 
+  $S_4$: $T \Rightarrow^* T$;\\ 
+  $S_5$: $XXX \Rightarrow^* aba$;\\ 
+  $S_6$: $X \Rightarrow^* aba$;\\ 
+  $S_7$: $T \Rightarrow^* XX$; \\
+  $S_8$: $T \Rightarrow^* XXX$;\\ 
+  $S_9$: $S \Rightarrow^* \varepsilon$.
+\end{enumerate}
+\mk{7\,1/3} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item Consider the following context-free grammar: $S \to abScB \mid \varepsilon$, $B \to bB \mid b$. What language does it generate?
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2014--15}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{Parse Trees, Derivations \& Recursive Inference}
+\label{sub:s5-parse}
+
+\begin{enumerate}
+
+\item Give a context-free grammar that generates the following parse tree. You only need to write the production rules using conventional notation.
+\begin{center}
+  \begin{tikzpicture}[
+    every node/.style={font=\small, inner sep=2pt},
+    thick
+]
+
+  % Top root
+  \node (e1) at (2.8, 5.2) {$\langle\text{EXPR}\rangle$};
+
+  % Left subtree
+  \node (e2) at (1.3, 4.1) {$\langle\text{EXPR}\rangle$};
+  \node (t1) at (0.7, 3.0) {$\langle\text{TERM}\rangle$};
+  \node (f1) at (0.2, 1.9) {$\langle\text{FACTOR}\rangle$};
+
+  % Right subtree
+  \node (t2) at (4.4, 3.8) {$\langle\text{TERM}\rangle$};
+  \node (t3) at (3.5, 2.7) {$\langle\text{TERM}\rangle$};
+  \node (f2) at (3.0, 1.6) {$\langle\text{FACTOR}\rangle$};
+  \node (f3) at (5.6, 2.2) {$\langle\text{FACTOR}\rangle$};
+
+  % Bottom terminal row (a + a x a)
+  \node (a1)   at (0.2, 0) {$\texttt{a}$};
+  \node (plus) at (1.5, 0) {$+$};
+  \node (a2)   at (2.8, 0) {$\texttt{a}$};
+  \node (mult) at (4.1, 0) {$\times$};
+  \node (a3)   at (5.4, 0) {$\texttt{a}$};
+
+  % Internal straight edges
+  \draw (e1) -- (e2);
+  \draw (e2) -- (t1);
+  \draw (t1) -- (f1);
+
+  \draw (e1) to[bend left=12] (t2);
+  \draw (t2) -- (t3);
+  \draw (t3) -- (f2);
+  \draw (t2) to[bend left=12] (f3);
+
+  % Curved branches down to terminals
+  \draw (f1) to[bend right=8]  (a1);
+  \draw (e1) to[bend right=12] (plus);
+  \draw (f2) to[bend right=8]  (a2);
+  \draw (t2) to[bend left=8]   (mult);
+  \draw (f3) to[bend left=10]  (a3);
+
+\end{tikzpicture}
+\end{center}
+
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item The set of rules $R$ of a context-free grammar $(\{E,T,F\}, \{a,b,+,*,(,)\}, R, E)$ is given below:
+\[ E \to E + T \mid T,\qquad T \to E * F \mid F,\qquad F \to (E) \mid a \mid b \]
+Show the steps of derivation of the expression $((a + b) * b)$. Also, show the parse tree for it.
+\mk{7\,1/3} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item Consider the grammar $G = (V, \Sigma, P, S)$, where $V = \{a, b, S, A\}$, $\Sigma = \{a, b\}$, $P = \{S \to AA,\ A \to AAA,\ A \to a,\ A \to bA,\ A \to Ab\}$. For any $m, n, p > 0$, describe with necessary explanation a derivation in $G$ of the string $b^m a b^n a b^p$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2010--11}
+
+\item Consider the grammar given below.
+\begin{align*}
+  \langle pop \rangle  &\rightarrow [\langle bop \rangle, \langle pop \rangle] \mid \langle bop \rangle \\
+  \langle bop \rangle  &\rightarrow \langle boop \rangle \mid (\langle pop \rangle) \\
+  \langle boop \rangle &\rightarrow x \mid y \mid z
+\end{align*}
+
+\begin{enumerate}
+  \item[(a)] What are the nonterminal and terminal symbols?
+  \item[(b)] What is the start symbol? Why?
+  \item[(c)] Draw a parse tree for the sentence $(x)$.
+\end{enumerate}
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item Describe with necessary examples the differences and similarities between recursive inference and derivation with respect to context free grammars.
+\mk{10/8} \yr{CSE 211 | L-2/T-2 | 2009--10, 2007--08}
+
+\item Explain the properties of parse trees with necessary examples.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\item Define parse tree for a grammar. What is the yield of a parse tree? Consider the grammar with start symbol $D$ given by the following productions:
+\[ D \to TL,\quad T \to \text{bin\_},\quad L \to L,V \mid V,\quad V \to I \mid I = N,\quad I \to a \mid b \mid Ia \mid Ib \mid I0 \mid I1,\quad N \to 1 \mid N1 \mid N0 \]
+Derive: (i) $\text{bin\_}\ ab00 = 101,\ b1,\ b1$ using leftmost derivation; (ii) $\text{bin\_}\ a = 10,\ b = 1$ using rightmost derivation.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{Simplification of Context-Free Grammars}
+\label{sub:s5-simplify}
+
+\begin{enumerate}
+
+\item For the following grammar $S \to ASB \mid \varepsilon,\quad A \to aAS \mid a,\quad B \to SbS \mid A \mid bb$:
+\begin{enumerate}
+  \item Eliminate $\varepsilon$-productions.
+  \item Eliminate any unit productions.
+  \item Eliminate any useless symbols.
+\end{enumerate}
+\mk{23\,1/2} \yr{CSE 211 | L-2/T-2 | 2008--09}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{Chomsky Normal Form (CNF)}
+\label{sub:s5-cnf}
+
+\begin{enumerate}
+
+\item Convert the following context-free grammar into an equivalent grammar in Chomsky normal form (CNF). Show the steps of your conversion.
+\[ S \to A1A \mid B,\qquad A \to 0A \mid 1A \mid \varepsilon,\qquad D \to 1 \]
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Convert the following context free grammar (CFG) into an equivalent CFG in Chomsky normal form. You need to show the detailed steps.
+\[ A \to BAB \mid B \mid \varepsilon,\qquad B \to 00 \mid \varepsilon \]
+\mk{15/10/9\,1/3} \yr{CSE 211 | L-2/T-2 | 2020--21, 2016--17, 2014--15}
+\variant{2014--15: also define Chomsky normal form}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{CYK Algorithm}
+\label{sub:s5-cyk}
+
+\begin{enumerate}
+
+\item The following are the productions of a grammar $G$ in Chomsky Normal Form (CNF):
+\[ S \to BZ \mid CY \mid ZZ \mid YY,\quad B \to ZA,\quad C \to YA,\quad A \to ZA \mid YA \mid 0 \mid 1,\quad Z \to 0,\quad Y \to 1 \]
+\begin{enumerate}
+  \item Determine whether $0010$ is in $L(G)$ using the CYK algorithm (you need to show the corresponding table).
+  \item Describe the language generated by the grammar $G$ in simple English.
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item The following are the productions of a grammar $G$ in Chomsky Normal Form:
+\[ S \to AB \mid AY \mid YA \mid 1,\quad A \to ZA \mid YA \mid 0 \mid 1,\quad B \to YA,\quad Z \to 0,\quad Y \to 1 \]
+Determine whether $0100$ is in $L(G)$ using the CYK algorithm (you need to show the table).
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2022--23, 2020--21}
+
+\item The following are the productions of a grammar $G$ in Chomsky Normal Form (CNF):
+\[ S \to BZ \mid CY \mid ZZ \mid YY,\quad B \to ZA,\quad C \to YA,\quad A \to ZA \mid YA \mid 0 \mid 1,\quad Z \to 0,\quad Y \to 1 \]
+Determine whether $10011$ is in $L(G)$ using the CYK algorithm (you need to show the corresponding table).
+\mk{15}\yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020)}
+
+\item The following are the productions of a grammar $G$ in Chomsky normal form ($S$ is the start symbol): $S \to BZ \mid CY \mid ZZ \mid YY$, $B \to ZA$, $C \to YA$, $A \to ZA \mid YA \mid 0 \mid 1$, $Z \to 0$, $Y \to 1$. Determine whether $01100$ is in $L(G)$ using the CYK algorithm (you need to show the table). Describe the language generated by the above grammar informally.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item (a) Convert the following context-free grammar into an equivalent grammar in Chomsky normal form. Show the steps of your conversion. Here 0 and 1 are the terminals: $S \to A1A \mid B$, $A \to 0A \mid 1A \mid \varepsilon$, $D \to 00$. (b) Determine whether $01101$ is in the language of the grammar thus found, using the CYK algorithm.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\item What is Chomsky Normal Form (CNF) of a grammar? The following are the productions of a CNF grammar $G$:
+\[ S \to AB \mid BC,\quad A \to BA \mid a,\quad B \to CC \mid b,\quad C \to AB \mid a \]
+Use the CYK algorithm to determine whether the string $abaab$ is in $L(G)$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{Pumping Lemma for Context-Free Languages}
+\label{sub:s5-pl}
+
+\begin{enumerate}
+
+\item Provide an example of a language which is not context-free. Show that the language you provided is not context-free using the pumping lemma for context-free languages.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2023--24, 2021--22, 2020--21}
+
+\item State and prove the pumping lemma for context-free languages. You can use the theorem that states that if the yield of a parse tree according to a grammar in Chomsky Normal Form is a terminal string $w$ and the length of the longest path in the tree is $n$, then $|w| \le 2^{n-1}$.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2022--23}
+
+\item Give a formal definition of the pumping lemma for context-free languages (CFL). Use the pumping lemma for CFL to show that the language $L = \{a^n b^n c^n \mid n \ge 0\}$ is not a CFL.
+\mk{10/13\,1/3} \yr{CSE 211 | L-2/T-2 | 2016--17, 2012--13}
+\variant{2016--17: use the pumping lemma to show $B = \{a^n b^n c^n \mid n \ge 0\}$ is not context free}
+
+\item Show that the following language over $\Sigma = \{a,b,c\}$ is not context free: $L = \{a^n b^j c^k : k = jn\}$.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2014--15}
+
+\item Use the pumping lemma to show that the following languages are not context free: (i) $L = \{0^n 1^n 0^n 1^n \mid n \ge 0\}$, (ii) $L = \{0^n \# 0^{2n} \# 0^{3n} \mid n \ge 0\}$.
+\mk{9\,1/3} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Show that the following language $L$ is not context free: $L = \{w \in \{a,b,c\}^* \mid w = a^n b^{2n} c^{3n},\ n \ge 0\}$.
+\mk{6} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\end{enumerate}
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  SECTION 6: PUSHDOWN AUTOMATA
+%% ══════════════════════════════════════════════════════════════════════
+\secdivider{Pushdown Automata}{PDA Design, CFG $\leftrightarrow$ PDA, Acceptance by Empty Stack / Final State}{cB}{cB}
+
+\markboth{S6: Pushdown Automata}{S6: Pushdown Automata}
+\titleformat{\section}{\large\bfseries\color{cB}}{}{0em}{}[\titlerule]
+\section{S6 \quad Pushdown Automata}
+\label{sec:S6}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{PDA Design}
+\label{sub:s6-design}
+
+\begin{enumerate}
+
+\item Design a pushdown automaton (PDA) that recognizes the language $L = \{a^n b^m c^m d^n \mid n \ge 1,\ m \ge 1\}$. Draw its transition diagram.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item Design a pushdown automaton (PDA) that recognizes the language $L = \{a^i b^j c^k \mid i \ge 0,\ j \ge 0,\ k \ge 0 \text{ and } (i = j \text{ or } i = k)\}$. Draw its transition diagram. Recall that, PDAs are non-deterministic.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2022--23, 2020--21, 2019--20 (Jan 2020)}
+
+\item Let $\Sigma = \{a, +, *, (, )\}$ and consider the language $\text{ARITH} = \{w \in \Sigma^* \mid w \text{ is a legal arithmetic expression}\}$. Construct a pushdown automaton (PDA) that recognizes the language ARITH. Show its transition diagram. For example: $a+a*a$ and $((a+a)*(a+a))+(a)$ are legal expressions whereas $aa*a$ (two consecutive variables without an operator), $a++a$ (two consecutive operators), $+a$ (starts with an operator) and $(a+a))$ (imbalanced parentheses) are not.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2021--22, 2019--20}
+
+\item Design a PDA that recognizes the language $L = \{a^n b^n c^m a^m \mid n \ge 1, m \ge 1\}$. Draw its transition diagram.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\item Design a PDA to accept the language $L = \{0^n 1^m \mid n \le m \le 2n\}$. Provide the transition diagram of your designed PDA (no need to write the transition function). Also show that your PDA accepts $00111$ and that it rejects $0011111$.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item Give a PDA that recognizes the language $\{WW^R \mid W \in \{0,1\}^*\}$. Here $W^R$ means $W$ written backwards.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item Define a PDA that accepts the language $\{w \in \{a,b\}^* : w \text{ has the same number of } a\text{'s and } b\text{'s}\}$.
+\mk{13} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item Construct the state diagram of a pushdown automaton that recognizes the language $L = \{w c w^R \mid w \in \{a,b\}^* \text{ and } w^R \text{ is the reverse of } w\}$. Trace the computation that accepts ``$bbcbb$'' by configuration.
+\mk{9\,1/3} \yr{CSE 211 | L-2/T-2 | 2014--15}
+
+\item Construct the state diagram of a pushdown automaton that recognizes the following language: $L = \{a^i b^j c^k : i = j \text{ or } j = k \text{ where } i,j,k \ge 0\}$.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2013--14}
+\variant{2022--23, 2020--21: $i = j$ or $i = k$}
+
+\item Construct the state diagram of a pushdown automaton that accepts the following language:\\ 
+$L = \{w : w \in \{a,b\}^* \text{ and the length of } w \text{ is odd with middle symbol } a\}$. Example strings in the language $L$ are: $aaa$, $bbabb$, $baaba$.
+\mk{8\,1/3/7} \yr{CSE 211 | L-2/T-2 | 2012--13, 2011--12}
+
+\item Construct the state diagram of a pushdown automaton that recognizes the following language: $L = \{a^i b^j c^k : i + j = k\}$.
+\mk{8/7} \yr{CSE 211 | L-2/T-2 | 2012--13, 2011--12}
+
+\item
+\begin{enumerate}
+  \item Formally describe a PDA that recognizes the language $L = \{w \in \{0,1\}^* \mid w = w^R\}$.
+  \item Convert the PDA derived in part (a) into an equivalent CFG following standard rules of conversion.
+  \item Automate the following PDA for the input $1001$ and $0101$ separately. What does the PDA do?
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[->,>=stealth,auto,thick,node distance=3.6cm]
+  \node[state,initial] (q1) {$q_1$};
+  \node[state] (q2) [right of=q1] {$q_2$};
+  \node[state] (q3) [right of=q2] {$q_3$};
+  \node[state,accepting] (q4) [right of=q3] {$q_4$};
+  \path (q1) edge node {$\varepsilon,\varepsilon\to\$$} (q2)
+        (q2) edge node {$\varepsilon,\varepsilon\to\varepsilon$} (q3)
+        (q3) edge node {$\varepsilon,\$\to\varepsilon$} (q4)
+        (q2) edge[loop above] node[align=center] {$0,\varepsilon\to0$\\$1,\varepsilon\to1$} (q2)
+        (q3) edge[loop above] node[align=center] {$0,0\to\varepsilon$\\$1,1\to\varepsilon$} (q3);
+\end{tikzpicture}
+\end{center}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2010--11}
+
+\item Formally define pushdown automata (PDA). Design a PDA to accept each of the following languages.
+\begin{enumerate}
+  \item $\{0^n 1^n \mid n \ge 1\}$
+  \item The set of all strings of $0$'s and $1$'s with an equal number of $0$'s and $1$'s
+  \item The set of all palindromes of $0$'s and $1$'s
+\end{enumerate}
+\mk{14} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item For the following languages, either design a pushdown automaton that accepts them or prove that it is impossible to do so:
+\begin{enumerate}
+  \item $L = \{a^n b^{2n} \mid n > 0\}$
+  \item $L = \{a^n b^{2n} c^n \mid n > 0\}$
+\end{enumerate}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2008--09}
+
+\item Draw the transition diagram of a pushdown automaton to accept the language $L = \{a^i c^k (bc)^i \mid i, k \ge 0\}$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\item Draw the transition diagram of a pushdown automaton to accept palindromes of all lengths over the alphabet $\{0,1\}$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{CFG to PDA Conversion \& Acceptance Modes}
+\label{sub:s6-cfg}
+
+\begin{enumerate}
+
+\item
+\begin{enumerate}
+  \item Construct a pushdown automaton (PDA) that accepts by empty stack the same language as the following context-free grammar:
+  \[ P \to 1P1 \mid 0P0 \mid 1 \mid 0 \mid \varepsilon \]
+  \item Now convert the PDA you constructed in part (a) to a PDA that accepts the same language by final state.
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item ``A language $L$ has a pushdown automaton (PDA) that accepts it by final state if and only if $L$ has a PDA that accepts it by empty stack'' --- justify the statement.
+\mk{8/10} \yr{CSE 211 | L-2/T-2 | 2019--20, 2007--08}
+\variant{2019--20 \mk{8}: show that the set of languages accepted by final state by some PDA is the same as the set of languages accepted by empty stack by some PDA}
+
+\item Prove that for any pushdown automaton $P$, there exists a context free grammar $G$ such that $L(P) = L(G)$.
+\mk{7/9\,1/3} \yr{CSE 211 | L-2/T-2 | 2014--15, 2013--14}
+
+\item Convert the following context free grammar into an equivalent pushdown automaton: $E \to E + T \mid T$, $T \to T \times F \mid T/F \mid F$, $F \to (E) \mid a$.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Give the formal definition of pushdown automata. Construct a pushdown automaton that recognizes the same language as recognized by the following context free grammar: $S \to BS \mid A$, $A \to 0A \mid \varepsilon$, $B \to BB1 \mid 2$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2012--13}
+
+\item Prove that a language is context free (CFL) if and only if there exists a pushdown automaton (PDA) accepting it.
+\mk{13\,1/3} \yr{CSE 211 | L-2/T-2 | 2012--13}
+
+\item Consider the following context free grammar: $CFG = (V, \Sigma, R, S)$, where $V = \{S,T,X\}$, $\Sigma = \{a,b\}$, the start non-terminal is $S$, and the rules in $R$ are: $S \to aTXb$, $T \to XTS \mid \varepsilon$, $X \to a \mid b$. Convert the CFG to an equivalent pushdown automaton.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item
+\begin{enumerate}
+  \item What is the difference between Turing-decidable and Turing-recognizable languages? What are the three conditions that must be met by a Turing machine $M$ if it is to recognize a string $w$ of a language $L$?
+  \item What does the following Turing machine do? Do the Turing machines $LR$ and $RL$ always automate the same way? Explain.
+  \[
+> R \xrightarrow{a \neq \sqcup} R \xrightarrow{b \neq \sqcup} R_{\sqcup} a R_{\sqcup} b
+\]
+  \item Prove that if a PDA recognizes some language $L$, then $L$ is context free.
+  \item Give an informal description and state diagram for the PDA that recognizes the following CFG, where the starting symbol is $S$:
+  \[ S \to TX,\quad T \to 0T0 \mid 1T1 \mid \#X,\quad X \to 0X \mid 1X \mid \varepsilon \]
+\end{enumerate}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2010--11}
+
+\item Suppose the PDA $P = (\{p, q\}, \{0, 1\}, \{Z, X\}, \delta, q, Z, \{p\})$ has the following transition functions:
+\begin{align*}
+  \delta(q, 0, Z) &= \{(q, XZ)\} \\
+  \delta(q, 0, X) &= \{(q, XX)\} \\
+  \delta(q, 1, X) &= \{(q, X)\} \\
+  \delta(q, \epsilon, X) &= \{(p, \epsilon)\} \\
+  \delta(p, \epsilon, X) &= \{(p, \epsilon)\} \\
+  \delta(p, 1, X) &= \{(p, XX)\} \\
+  \delta(p, 1, Z) &= \{(p, \epsilon)\}
+\end{align*}
+\begin{enumerate}
+  \item Represent the PDA $P$ by a transition diagram.
+  \item Convert $P$ to another PDA $P_1$ that accepts by empty stack the same language that $P$ accepts by final state.
+\end{enumerate}
+\mk{9\,1/3} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item Convert the following grammar to a PDA that accepts the same language by empty stack.
+\begin{align*}
+  S &\rightarrow AS \mid A \\
+  A &\rightarrow 0A \mid 1B \mid 1 \\
+  B &\rightarrow 0B \mid 0
+\end{align*}
+\mk{5} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item Suppose the PDA $P = (\{p, q\}, \{0, 1\}, \{Z, X\}, \delta, q, Z)$ has the following transition functions:
+\begin{align*}
+  \delta(q, 1, Z) &= \{(q, XZ)\} \\
+  \delta(q, 0, X) &= \{(p, X)\} \\
+  \delta(p, 1, X) &= \{(p, \epsilon)\}
+\end{align*}
+Convert the PDA $P$ to a context-free grammar.
+\mk{13} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\end{enumerate}
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  SECTION 7: TURING MACHINES
+%% ══════════════════════════════════════════════════════════════════════
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cB}{PDA Definition \& Instantaneous Description}
+\label{sub:s6-def}
+
+\begin{enumerate}
+
+\item Suppose the PDA $P = (\{q,p\}, \{0,1\}, \{Z_0,X\}, \delta, q, Z_0, \{p\})$ has the following transition function:
+\[ \begin{array}{ll}
+\text{(i)}\ \delta(q,0,Z_0) = \{(q,XZ_0)\} & \text{(ii)}\ \delta(q,0,X) = \{(q,XX)\} \\
+\text{(iii)}\ \delta(q,1,X) = \{(q,X)\} & \text{(iv)}\ \delta(q,\varepsilon,X) = \{(p,\varepsilon)\} \\
+\text{(v)}\ \delta(p,\varepsilon,X) = \{(p,\varepsilon)\} & \text{(vi)}\ \delta(p,1,X) = \{(p,XX)\} \\
+\text{(vii)}\ \delta(p,1,Z_0) = \{(p,\varepsilon)\} &
+\end{array} \]
+\begin{enumerate}
+  \item Draw the transition diagram for this PDA. \hfill [8\,1/3]
+  \item Starting from the initial ID $(q, w, Z_0)$, show all the reachable IDs when the input $w$ is (i) $0011$, (ii) $0101$, (iii) $1010$. \hfill [15]
+\end{enumerate}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item Consider a PDA $P_F$ that accepts a language $L$ by final state. Is it always possible to construct another PDA $P_N$ that accepts the same language $L$ by empty stack? If possible, show how the construction is done. Provide the definition of both $P_F$ and $P_N$. If it is not possible, justify why.
+\mk{10\,1/3} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item Briefly describe deterministic pushdown automata (DPDA) with an appropriate example.
+\mk{5\,1/3} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item Define pushdown automata (PDA) with an example. What is the instantaneous description (ID) of a PDA?
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+\secdivider{Turing Machines}{Computing with Turing Machines, Variants, Simulation}{cC}{cC}
+
+\markboth{S7: Turing Machines}{S7: Turing Machines}
+\titleformat{\section}{\large\bfseries\color{cC}}{}{0em}{}[\titlerule]
+\section{S7 \quad Turing Machines}
+\label{sec:S7}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Basic Turing Machines \& Language of a TM}
+\label{sub:s7-basic}
+
+\begin{enumerate}
+
+\item Design a Turing machine for the language $\{a^n b^n c^n \mid n \ge 1\}$. Also briefly describe its working principle.
+\mk{13} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item Build a Turing machine to recognize the language $L = \{0^N 1^N 0^N \mid N \ge 0\}$.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item How can we recognize the left end of the tape of a Turing machine? Explain.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Answer the following questions, and explain your reasoning: (i) Can a Turing machine ever write the blank symbol on its tape? (ii) Can the tape alphabet $\Gamma$ be the same as the input alphabet $\Sigma$? (iii) Can a Turing machine's head ever be in the same location in two successive steps? (iv) Can a Turing machine contain just a single state?
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Give the formal definition of a Turing machine. Write out in full a Turing machine that scans to the right until it finds two consecutive $a$'s and then halts. The alphabet of the Turing machine should be $\{a, b, \sqcup, \triangleright\}$.
+\mk{5} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item Design a Turing machine that decides the language $L = \{a^n c^n b^n d^n : n \ge 0\}$.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item ``The operation of a Turing machine may never stop'' --- do you agree? Justify your answer with an appropriate example.
+\mk{4} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item Design a Turing machine to decide the language $\{0^n 1^n \mid n \ge 1\}$. Draw the transition diagram of this Turing machine.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2007--08, 2006--07}
+\variant{2007--08: depict it using a transition table and show the instantaneous descriptions (IDs) of the TM if the input tape contains $0011$}
+
+\item What are recursive, recursively enumerable (RE) and non-RE languages? Consider the Turing machine\\ 
+$M = (\{q_0,q_1,q_f\}, \{0,1\}, \{0,1,B\}, \delta, q_0, B, \{q_f\})$.\\ 
+Describe the language $L(M)$ if $\delta$ consists of the following set of rules:\\ 
+$\delta(q_0,0) = (q_0,B,R)$; $\delta(q_0,1) = (q_1,B,R)$; $\delta(q_1,1) = (q_1,B,R)$; $\delta(q_1,B) = (q_f,B,R)$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\item What is meant by the language of a Turing machine? Define recursive language. Consider the Turing machine\\ 
+$M = (\{q_0,q_1,q_f\}, \{0,1\}, \{0,1,B\}, \delta, q_0, B, \{q_f\})$.\\ 
+Describe the language $L(M)$ if $\delta$ consists of the following set of rules:\\ 
+$\delta(q_0,0) = (q_1,1,R)$; $\delta(q_0,B) = (q_2,B,R)$; $\delta(q_1,1) = (q_0,0,R)$; $\delta(q_1,B) = (q_6,B,R)$.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Computing with Turing Machines}
+\label{sub:s7-compute}
+
+\begin{enumerate}
+
+\item Design a Turing machine (TM) that takes as input two numbers, $w_1$ and $w_2$, in binary, and determines whether the numbers are equal or not. The tape initially contains $w_1 c w_2 c$ where $c$ is a tape symbol that is used as a separator. Your TM should compare $w_1$ and $w_2$, write 0 after the second $c$ if they are equal, and write 1 after the second $c$ otherwise. (You can assume that the numbers are of the same length, and use multiple tracks and storage in the state if you wish.)
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item Design a Turing machine (TM) that takes as input a number $w$ in binary and computes the logical NOT of the number. The tape initially contains $wc$ where $c$ is a tape symbol that is used as a separator. Your TM should insert the NOT of the number in binary after the $c$ and then terminate. (You can use multiple tracks and storage in the state if you wish.)
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2022--23}
+
+\item Construct a Turing machine that takes as input a number $w$ in signed magnitude form and computes the 2's complement of the number. Initially the tape contains a number in binary, MSB being the leftmost bit. If the MSB is 0, the number will remain the same. However, if the MSB is 1, $w$ needs to be converted to its two's complement. Recall that you can convert a number to its two's complement by working from the least significant bit (LSB) towards the most significant bit (MSB), copying all the zeros until the first 1 is reached; then copy that 1, and flipping all the remaining bits (leave the MSB as 1). Your TM should terminate with only the two's complement of the number on the tape. (You can use multiple tracks, storages in the state if you wish.)
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Design a Turing machine (TM) that takes as input a number $w$ in binary and computes the 2's complement of the number. The tape initially contains $wc$ where the leftmost bit is the LSB and $c$ is a tape symbol that is used as the separator. Your TM should terminate with the 2's complement of $w$ in binary after the $c$. (You can use multiple tracks and storage in the state if you wish. Recall that you can form the two's complement of a number by copying bits from the left, in this case, until the first 1 and then by flipping the remaining bits.)
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item Construct a Turing machine of any kind to compute the exclusive OR (XOR) of two binary numbers of equal length. When the machine is started, its tape contains two binary numbers separated by a `,' (comma). The machine computes the exclusive OR of the two numbers and replaces the second number by it.
+\mk{15/10} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020), 2006--07}
+\variant{2019--20 (Jan 2020) \mk{15}: tape initially contains $w_1 c w_2 c$ where $c$ is a separator; the TM should terminate with the XOR of the two numbers after the second $c$ (multiple tracks and storage in the state allowed)}
+
+\item Design a Turing machine (TM) that takes as input two numbers of equal lengths in binary, $w_1$ and $w_2$, and computes the logical AND of the two numbers. The tape initially contains $w_1 c w_2 c$ where `$c$' is a tape symbol that is used as the separator. Your TM should terminate with the AND of the two numbers in binary after the second $c$. (You can use multiple tracks and storage in states if you wish.)
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item Design a Turing machine (TM) that takes as input two numbers $N_1$ and $N_2$ of equal length in binary and computes the logical OR of the two numbers. The tape initially contains $N_1\#N_2\#$, where `\#' is a tape symbol used as the separator. Your TM should terminate with the OR of the two numbers in binary after the second \#. (You can use multiple tracks, storage in the state if you wish.)
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\item Design a Turing machine (TM) that takes as input a number $N$ in binary and adds 1 to it. Initially the tape will contain (in its leftmost portion) a \# followed by the number $N$ in binary (e.g., \#101), and the tape head will be on \#. Your TM should halt after converting $N$ into $N+1$. You may replace the \# with 0 or 1 if you need. Also briefly explain the working principle of the TM (for example, by drawing a flow chart or pseudo code).
+\mk{20} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item Define a Turing machine for the set of strings with an equal number of 0's and 1's.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item Design a Turing machine that computes the function $a \mathbin{\dot-} b = \max(b - a, 0)$. Initially the tape contains $a$, followed by $b$. Both $a$ and $b$ are represented by consecutive 1's separated by the symbol 0. After computation, the tape will contain only the output $a \mathbin{\dot-} b$, represented by consecutive 1's and surrounded by infinite blanks. Provide a brief description of the working principle of your designed Turing machine.
+\mk{13} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item Let $L = \{w\text{-}w \mid w \in \{a,b\}^*\}$ be a language. Draw a state diagram of a Turing machine that decides $L$.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2014--15}
+\variant{2012--13: $\{w\text{-}w\text{-}w\}$ version in the item above}
+
+\item Give the state diagram of a Turing machine $M$ that does the following on input string $\#w$ where $w \in \{0,1\}^*$. Let $n = |w|$. If $n$ is even, then $M$ converts string $\#w$ to the string $\#0^n$ (symbol 0 is repeated $n$ times). If $n$ is odd, then $M$ converts $\#w$ to the string $\#1^n$. The machine should enter the accept state after the conversion. We don't care where you leave the head at the end of the conversion. Your state diagram does not need to explicitly show the reject state or the transitions into it.
+\mk{8\,1/3} \yr{CSE 211 | L-2/T-2 | 2012--13, 2011--12}
+
+\item Let $\Sigma = \{-, a, b\}$ and $L = \{w\text{-}w\text{-}w \mid w \in \{a,b\}^*\}$. Give a high level description of a Turing machine $M$ that decides $L$. Draw a state diagram for $M$. You may assume $M$ has a doubly infinite tape.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2012--13}
+
+\item Construct the state transition diagram for a Turing machine to compute the following subtract function: $f(x,y) = x - y$, where $x \ge y$. Assume that the numbers are represented in a modified version of the unary number system where each number $N$ is represented by repeating the symbol `1' $N+1$ times. For example, the number 1 is represented as 11, the number 2 as 111 and the number 0 as 1. The Turing machine should enter the accept state after the computation. We don't care where you leave the head at the end of the computation. Your state diagram does not need to explicitly show the reject state or the transitions into it.
+\mk{8\,1/3} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item Give a three-tape Turing machine which, when started with two binary integers separated by a `;' on its first tape, computes their subtraction. Consider that, of the two integers, the first integer is greater than or equal to the second integer.
+\mk{11\,1/3} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item
+\begin{enumerate}
+  \item Describe the formal notation of the Turing machine.
+  \item Design a Turing machine that computes the bitwise XOR of two binary strings having the same length. For example, if the input is $0010\,\#\,1011$, then the output should be $1001$. (Here, $\#$ is the separator symbol. Make necessary assumptions.)
+  \item Simulate your Turing machine of part (b) for the input $1011\,\#\,0010$.
+\end{enumerate}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2008--09}
+
+\item Construct a Turing machine (TM) of any kind to add two binary numbers of equal lengths. When the machine is started, its tape contains two numbers separated by a `,' (comma). The machine adds the two numbers and ends with only the sum on the tape.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Variants of Turing Machines \& Simulation}
+\label{sub:s7-variants}
+
+\begin{enumerate}
+
+\item What is a multi-tape Turing machine? Explain how a one-tape Turing machine with multiple tracks and storage in the state can simulate a multi-tape Turing machine.
+\mk{15/7} \yr{CSE 211 | L-2/T-2 | 2023--24, 2019--20}
+\variant{2019--20 \mk{7}: explain how a one-tape Turing machine with multiple tracks and storage in the state can simulate a multi-tape Turing machine}
+
+\item Justify whether the following statements are true or false:
+\begin{enumerate}
+  \item A one-tape Turing machine with multiple tracks can simulate a multi-tape Turing machine.
+  \item A conventional computer can simulate $n$ moves of a non-deterministic Turing machine in $P(n)$ moves, where $P(n)$ is some polynomial in $n$.
+\end{enumerate}
+\mk{15/15} \yr{CSE 211 | L-2/T-2 | 2021--22, 2019--20 (Jan 2020)}
+\variant{2019--20 (Jan 2020) \mk{7+8}: (ii) a deterministic Turing machine can simulate $n$ steps of a conventional computer in $P(n)$ steps, where $P(n)$ is some polynomial in $n$}
+
+\item Describe how multiple tracks and multiple tapes extend the basic Turing machine. Briefly discuss the difference between these extensions.
+\mk{10\,1/3} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item Show that every nondeterministic Turing machine has an equivalent deterministic Turing machine.
+\mk{9\,1/3/9\,1/3/7} \yr{CSE 211 | L-2/T-2 | 2014--15, 2013--14, 2012--13}
+
+\item Prove that every multi-tape Turing machine has an equivalent single-tape Turing machine.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2012--13}
+
+\item Give the proof idea of the following statement: ``Every Turing machine with multiple tracks in its tape has an equivalent single track Turing machine''.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item Construct the state transition diagram of a 2-tape Turing machine to decide the following language: $L = \{wcw^R : w \in \{a,b\}^* \text{ and } w^R \text{ is the reverse string of } w\}$. Your state diagram should be as simple as possible and it must use both tapes of the Turing machine. Your state diagram does not need to explicitly show the reject state or the transitions into it.
+\mk{8\,1/3} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item Show that a language is recognized by a Turing machine with a two-way infinite tape if and only if it is recognized by a Turing machine with a one-way infinite tape.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item
+\begin{enumerate}
+  \item Describe equivalent single tape Turing machines that can be used to completely simulate the following variants of Turing machines: (i) multi-tape Turing machine, (ii) non-deterministic Turing machine with a single tape, (iii) Turing machine with a two-dimensional tape stretched to infinity in all directions.
+  \item Describe a Turing machine that decides the language $L = \{a^{2^n} b \mid n \ge 0\}$. Show the state diagram of the machine. Show the sequence of configurations of the machine for the input string $aaab$.
+\end{enumerate}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2010--11}
+
+\item Write short notes on the following: (i) Multitape Turing machine, (ii) Multistack machine.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\item Describe how a Turing machine can simulate a computer.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2007--08}
+
+\item What are multitape Turing machines and nondeterministic Turing machines (NTM)? Do they accept any language not accepted by basic Turing machines?
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  SECTION 8: COMPUTABILITY & DECIDABILITY
+%% ══════════════════════════════════════════════════════════════════════
+\secdivider{Computability \& Decidability}{Diagonalization, Universal Language, Halting Problem}{cC}{cC}
+
+\markboth{S8: Computability \& Decidability}{S8: Computability \& Decidability}
+\titleformat{\section}{\large\bfseries\color{cC}}{}{0em}{}[\titlerule]
+\section{S8 \quad Computability \& Decidability}
+\label{sec:S8}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Diagonalization, Halting Problem \& Undecidability}
+\label{sub:s8-diag}
+
+\begin{enumerate}
+
+\item Provide an example of a language which is not recursively enumerable. Devise a proof to show that the Halting problem is not recursive. (You can assume that the Universal language is known to be not recursive.)
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item What is the Diagonalization language? Devise a proof to show that the Diagonalization language is not recursively enumerable.
+\mk{15/10} \yr{CSE 211 | L-2/T-2 | 2022--23, 2007--08, 2006--07}
+
+\item What is (i) the Diagonalization language, and (ii) the Universal language? Show that the Halting problem is not recursive.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Provide an example of a language which is not recursively enumerable. Prove that the Universal language is not recursive.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item What is the halting problem? Prove that the halting problem is recursively enumerable (RE) but not recursive.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item Define the following: (i) Diagonalization language, (ii) Universal language, (iii) Halting problem. Show that one of the above is not recursively enumerable (RE).
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\item Prove that $A_{TM} = \{\langle M, w\rangle \mid M \text{ is a Turing machine accepting } w\}$ is not decidable.
+\mk{15/9\,1/3/9\,1/3} \yr{CSE 211 | L-2/T-2 | 2016--17, 2014--15, 2013--14}
+
+\item Suppose you know a particular problem $P$ is undecidable. You want to prove another problem $Q$ is undecidable too. Utilize $P$ and the concept of reduction to prove $Q$ is undecidable.
+\mk{10\,1/3} \yr{CSE 211 | L-2/T-2 | 2015--16}
+
+\item What is the difference between Turing recognizable and decidable languages? Explain. The halting problem can be described by the following language: $L = \{\langle M, w\rangle : M \text{ is a Turing machine and } M \text{ halts on input string } w\}$. Show that the language $L$ is Turing-acceptable.
+\mk{10} \yr{CSE 211 | L-2/T-2 | 2012--13}
+\variant{2011--12 \mk{7}: only the ``Show that $L$ is Turing-acceptable'' part}
+
+\item
+\begin{enumerate}
+  \item Show that the set of all infinite binary sequences is uncountable.
+  \item Using the findings of part (a), prove that some languages are not Turing-recognizable.
+  \item Prove that a language is decidable if and only if both the language and its complement are Turing-recognizable.
+  \item Give a formal description of the halting problem. Give an example of a language that is not Turing-recognizable.
+\end{enumerate}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2010--11}
+
+\item Explain the ``Halting Problem'' with an appropriate example.
+\mk{4\,1/3} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item
+\begin{enumerate}
+  \item Describe and sketch a proof of Rice's theorem.
+  \item Argue whether the following problem is decidable: ``whether the language accepted by a Turing machine is palindromic.''
+  \item Give an example of a language that is recursively enumerable but not recursive.
+  \item Prove that if both $L$ and $\overline{L}$ are recursively enumerable then both $L$ and $\overline{L}$ are recursive.
+\end{enumerate}
+\mk{23\,1/3} \yr{CSE 211 | L-2/T-2 | 2008--09}
+
+\end{enumerate}
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  SECTION 9: COMPLEXITY
+%% ══════════════════════════════════════════════════════════════════════
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Decidable Languages \& Closure Properties of RE Languages}
+\label{sub:s8-dec}
+
+\begin{enumerate}
+
+\item Define recursively enumerable (RE) languages and recursive languages. Give one example (with definitions) of each of the following: (i) a language that is not recursively enumerable, (ii) a language that is RE but not recursive.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020)}
+
+\item Give one example from each of the following sets of languages:
+\begin{enumerate}
+  \item Regular languages
+  \item Languages that are context-free but not regular
+  \item Languages that are recursive but not context-free
+  \item Languages that are recursively enumerable but not recursive
+  \item Languages that are not recursively enumerable
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item Let $A$ be the language of strings representing undirected connected graphs, i.e., $A = \{\langle G\rangle \mid G \text{ is a connected undirected graph}\}$. Is it possible to design a Turing machine that can decide $A$? If no, why? If yes, briefly discuss your design and demonstrate with a suitable example.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2016--17}
+
+\item What do you mean by decidable, Turing recognizable, and undecidable languages?
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2014--15}
+
+\item Let $A$ be the language containing only the single string $s$, where
+\[ s = \begin{cases} 0 & \text{if life never will be found on Mars} \\ 1 & \text{if life will be found on Mars someday} \end{cases} \]
+Is $A$ decidable? Why or why not? For the purposes of this problem, assume that the question of whether life will be found on Mars has an unambiguous YES or NO answer.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Consider the language $A_{DFA} = \{\langle B, w\rangle \mid B \text{ is a DFA accepting } w\}$. Prove that $A_{DFA}$ is decidable.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Prove the following statement: ``The union of two recursively enumerable languages is also recursively enumerable''.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item Show that the following language $L$ is decidable: $L = \{\langle A, B, C\rangle : A, B, C \text{ are DFAs over the same alphabet } \Sigma \text{ and } L(C) = L(A) \cup L(B)\}$.
+\mk{8\,1/3} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item Prove that if $L$ is a recursive language, then its complement $\overline{L}$ is also recursive.
+\mk{4} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cC}{Enumeration, Countability \& Encoding of Turing Machines}
+\label{sub:s8-enc}
+
+\begin{enumerate}
+
+\item Prove that the set of infinite binary sequences is not countable.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2014--15}
+\variant{2010--11 Q10(a): ``show that the set of all infinite binary sequences is uncountable'' (part of the Diagonalization composite question)}
+
+\item Prove that the set of rational numbers is countable.
+\mk{7} \yr{CSE 211 | L-2/T-2 | 2013--14}
+
+\item Briefly explain an encoding technique for Turing machines. With the help of this encoding technique, show that the number of Turing machines is countable.
+\mk{8} \yr{CSE 211 | L-2/T-2 | 2011--12}
+
+\item Briefly describe the Universal Turing Machine with an appropriate example.
+\mk{11} \yr{CSE 211 | L-2/T-2 | 2009--10}
+
+\item What is meant by enumeration of binary strings? Find out the 13th binary string.
+\mk{5\,1/3} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\item Encode the Turing machine $M = (\{q_1,q_2,q_3\}, \{0,1\}, \{0,1,B\}, \delta, q_1, B, \{q_2\})$, where $\delta$ is given by: $\delta(q_1,1) = (q_3,0,R)$, $\delta(q_3,0) = (q_1,1,R)$, $\delta(q_3,1) = (q_2,0,R)$, $\delta(q_3,B) = (q_3,1,L)$.
+\mk{5\,1/3} \yr{CSE 211 | L-2/T-2 | 2006--07}
+
+\end{enumerate}
+
+\secdivider{Time \& Space Complexity}{P, NP, NP-Completeness, Cook's Theorem, PSPACE, Savitch's Theorem}{cD}{cD}
+
+\markboth{S9: Time \& Space Complexity}{S9: Time \& Space Complexity}
+\titleformat{\section}{\large\bfseries\color{cD}}{}{0em}{}[\titlerule]
+\section{S9 \quad Time \& Space Complexity}
+\label{sec:S9}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cD}{Time Complexity \& TM Simulation}
+\label{sub:s9-time}
+
+\begin{enumerate}
+
+\item Justify whether the following statements are true or false:
+\begin{enumerate}
+  \item A deterministic Turing machine can simulate $n$ moves of a conventional computer in $P(n)$ moves, where $P(n)$ is some polynomial in $n$.
+  \item A conventional computer can simulate $n$ moves of a non-deterministic Turing machine in $P(n)$ moves, where $P(n)$ is some polynomial in $n$.
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2022--23}
+
+\item Argue whether the following statements are true or false:
+\begin{enumerate}
+  \item A deterministic Turing machine is known to be able to simulate $n$ moves of a non-deterministic Turing machine in $P(n)$ moves, where $P(n)$ is some polynomial in $n$.
+  \item A deterministic Turing machine can simulate $n$ moves of a conventional computer in $P(n)$ moves, where $P(n)$ is some polynomial in $n$.
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2020--21}
+
+\item Briefly explain whether the following statements are true or false:
+\begin{enumerate}
+  \item A one-tape Turing machine with multiple tracks can simulate a multi-tape Turing machine.
+  \item A deterministic Turing machine can simulate $n$ moves of a non-deterministic Turing machine in $P(n)$ moves, where $P(n)$ is some polynomial in $n$.
+  \item A deterministic Turing machine can simulate $n$ moves of a conventional computer in $P(n)$ moves, where $P(n)$ is some polynomial in $n$.
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cD}{Cook's Theorem \& NP-Completeness}
+\label{sub:s9-cook}
+
+\begin{enumerate}
+
+\item Briefly explain how Cook's theorem shows that all problems in NP are reducible to the satisfiability problem in polynomial time. Suppose, a non-deterministic Turing machine has a transition rule $\delta(q,t) = \{(q_1,t_1,L),\,(q_2,t_2,R)\}$ where symbols have their usual meanings. Construct the corresponding rule in the Boolean satisfiability formula according to Cook's construction if the tape head is at the $i$-th cell in the $j$-th step. (You can assume that the tape head is not at the leftmost or rightmost non-blank cells.)
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2023--24, 2020--21}
+\variant{2023--24: transition rule $\delta(q,t) = \{(q_1,t_1,R),(q_2,t_2,L)\}$ (directions swapped)}
+
+\item
+\begin{enumerate}
+  \item Briefly explain how Cook's theorem shows that all problems in NP are reducible to the satisfiability problem in polynomial time.
+  \item Explain how finding a polynomial time algorithm for any NP-complete problem implies $P = NP$.
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2021--22} \variant{2022--23 Q13(i) (part (a) only, combined with PSPACE vs NPSPACE)}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cD}{NP-Completeness Proofs \& Reductions}
+\label{sub:s9-npc}
+
+\begin{enumerate}
+
+\item Given an instance of the Dominating Set problem, describe how the certificate can determine whether the Dominating Set problem is in NP.
+\mk{6} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020)}
+
+\item State Cook's theorem. Explain why finding a polynomial time algorithm for an NP-complete problem implies $P = NP$.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020)}
+
+\item Define the Boolean Satisfiability Problem with necessary examples.
+\mk{6} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\item With the knowledge that the 3-SAT problem is NP-complete, prove that graph 3-colorability is NP-complete.
+\mk{20} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\item Using the graph framework of the 3-colorability proof, show how the final 3-colorability graph for the 3-SAT instance $(x_1 \vee x_2 \vee \overline{x_3}) \wedge (x_1 \vee x_3 \vee x_4)$ will look like.
+\mk{9} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\item The subgraph isomorphism problem is: given graphs $G_1$ and $G_2$, does $G_1$ contain a copy of $G_2$ as a subgraph? That is, can we find a subset of the nodes of $G_1$ that, together with the edges among them in $G_1$, forms an exact copy of $G_2$, when we choose the one-to-one correspondence between nodes of $G_2$ and nodes of the subgraph of $G_1$ properly? Prove that the subgraph isomorphism problem is NP-complete.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cD}{Space Complexity \& Savitch's Theorem}
+\label{sub:s9-space}
+
+\begin{enumerate}
+
+\item
+\begin{enumerate}
+  \item Draw a Venn diagram showing the widely believed relationship among the classes of languages P, NP, NP-complete, recursive, and recursively enumerable.
+  \item What is the relationship between the classes PSPACE and NPSPACE? Justify your answer briefly.
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2023--24}
+
+\item For each of the following pairs of classes of languages, what is the widely believed relationship between the classes (whether they are equal or which one is a subset of the other)? Briefly justify your answer.
+\begin{enumerate}
+  \item P and NP
+  \item P and PSPACE
+  \item PSPACE and NPSPACE
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2021--22}
+
+\item Define the classes of languages PSPACE and NPSPACE. Prove that $\mathrm{PSPACE} = \mathrm{NPSPACE}$.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2020--21}
+\variant{2022--23 Q13(ii): ``What is the relationship between the classes PSPACE and NPSPACE? Justify your answer.''}
+
+\item Draw the Venn diagram showing the widely believed relationships (whether they are equal or which one is a subset of the other) among the classes of problems P, NP, PSPACE, NPSPACE and EXPTIME. Briefly justify your answer.
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20 (Jan 2020)}
+
+\item Briefly explain whether the following are true or false:
+\begin{enumerate}
+  \item If the satisfiability problem (SAT) can be solved in polynomial time, then $P = NP$.
+  \item The set of languages decided by polynomial time non-deterministic Turing machines is a superset of the set of languages decided by polynomial space deterministic Turing machines.
+  \item The set of languages decided by polynomial space deterministic Turing machines is the same as the set of languages decided by polynomial space non-deterministic Turing machines.
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2019--20}
+
+\item
+\begin{enumerate}
+  \item Define the following classes of languages: (i) P, (ii) NP, (iii) PSPACE, (iv) NPSPACE.
+  \item For each of the following pairs of classes of languages, what is the widely believed relationship between the classes (whether they are equal or which one is a subset of the other)? Briefly justify your answer. (i) P and NP, (ii) PSPACE and NPSPACE, (iii) NP and PSPACE.
+\end{enumerate}
+\mk{15} \yr{CSE 211 | L-2/T-2 | 2017--18}
+
+\end{enumerate}
+
+\end{document}

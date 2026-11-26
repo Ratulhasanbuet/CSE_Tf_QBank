@@ -234,6 +234,8 @@
 \setlist[enumerate,3]{label=(\roman*),leftmargin=2.5em,itemsep=2pt}
 
 
+\input{NewStyle}
+
 \begin{document}
 
 %% -- COVER -------------------------------------------------------------
@@ -7388,7 +7390,7 @@ $d^{(3)}=d^{(2)}$, so the algorithm has converged: $\delta(s,a)=3$ (via $s\to b\
 \begin{enumerate}
 
     %% Q — 2024-25
-  \item Consider a directed weighted graph with vertices $\{A, B, C, D\}$ and edges $A \to B\ (3)$, $B \to C\ (2)$, $C \to D\ (2)$, $D \to B\ (-8)$, $A \to D\ (10)$, $B \to D\ (5)$. Determine whether the graph contains a negative weight cycle by applying the Floyd-Warshall algorithm. If a negative cycle exists, identify the vertex (or vertices) involved in the cycle.
+\item Consider a directed weighted graph with vertices $\{A, B, C, D\}$ and edges $A \to B\ (3)$, $B \to C\ (2)$, $C \to D\ (2)$, $D \to B\ (-8)$, $A \to D\ (10)$, $B \to D\ (5)$. Determine whether the graph contains a negative weight cycle by applying the Floyd-Warshall algorithm. If a negative cycle exists, identify the vertex (or vertices) involved in the cycle.
     \mk{15} \yr{CSE 207 | L-2/T-1 | 2024--25}
     \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cA]
 
@@ -7401,9 +7403,8 @@ $d^{(3)}=d^{(2)}$, so the algorithm has converged: $\delta(s,a)=3$ (via $s\to b\
 
       \begin{center}
         \begin{tikzpicture}[
-            vertex/.style={circle, draw=cA, fill=cA!10, minimum size=26pt, font=\bfseries, text=cA}, % \color{cA} পরিবর্তন করে text=cA করা হয়েছে
-            edge/.style={->, >=stealth, thick, color=black},
-            loopedge/.style={->, >=stealth, thick, color=red!80!black}
+            vertex/.style={circle, draw=cA, fill=cA!10, minimum size=26pt, font=\bfseries, text=cA},
+            edge/.style={->, >=stealth, thick, color=black}
           ]
           % Vertices positioned in a diamond layout to avoid overlaps
           \node[vertex] (A) at (0, 2) {A};
@@ -7417,13 +7418,11 @@ $d^{(3)}=d^{(2)}$, so the algorithm has converged: $\delta(s,a)=3$ (via $s\to b\
           \draw[edge] (C) -- node[below right] {2} (D);
           \draw[edge] (A) -- node[below left] {10} (D);
 
-          % Bi-directional paths with distinct curves to preserve visibility
+          % Opposite-direction edges with distinct curves to preserve visibility
           \draw[edge] (B) to[bend left=20] node[right] {5} (D);
           \draw[edge] (D) to[bend left=20] node[left] {-8} (B);
         \end{tikzpicture}
       \end{center}
-
-      \vspace{0.3cm}
 
       \vspace{0.3cm}
 
@@ -7437,11 +7436,11 @@ $d^{(3)}=d^{(2)}$, so the algorithm has converged: $\delta(s,a)=3$ (via $s\to b\
       \]
 
       \subsubsection*{Intuition Behind Negative Cycle Detection}
-      \textit{In a graph without negative cycles, the shortest path from any vertex $i$ to itself ($D[i][i]$) must always be $0$. If there exists a negative cycle reachable from vertex $i$, the algorithm will discover a path through the cycle that improves the self-distance, rendering $D^{(n)}[i][i] < 0$. Therefore, a negative diagonal entry at the end of the execution serves as a definitive proof of a negative weight cycle.}
+      \textit{In a graph without negative cycles, the shortest path from any vertex $i$ to itself ($D[i][i]$) is always $0$. If vertex $i$ lies on a negative weight cycle, the algorithm finds a closed walk through $i$ with negative total weight, so $D^{(n)}[i][i] < 0$. Therefore, a negative diagonal entry at the end of the execution proves that a negative weight cycle exists, and it identifies the vertices lying on such a cycle.}
 
       \vspace{0.3cm}
-      % সংশোধন: ফ্লট বাদ দিয়ে সরাসরি ডিজাইন করা অ্যালগরিদম ব্লক
-      \begin{tcolorbox}[colback=cA, colback=white, colframe=cA!50, arc=3pt, title=\textbf{Algorithm: Floyd-Warshall with Cycle Validation}]
+
+      \begin{tcolorbox}[colback=white, colframe=cA!50, arc=3pt, title=\textbf{Algorithm: Floyd-Warshall with Cycle Validation}]
         \begin{algorithmic}[1]
           \State Initialize $D^{(0)}$ of size $n \times n$ using given edge weights
           \For{$k = 1 \to n$}
@@ -7451,10 +7450,13 @@ $d^{(3)}=d^{(2)}$, so the algorithm has converged: $\delta(s,a)=3$ (via $s\to b\
           \EndFor
           \EndFor
           \EndFor
+          \For{$i = 1 \to n$}
+          \If{$D^{(n)}[i][i] < 0$}
+          \State report a negative cycle through vertex $i$
+          \EndIf
+          \EndFor
         \end{algorithmic}
       \end{tcolorbox}
-
-      \vspace{0.3cm}
 
       \vspace{0.3cm}
 
@@ -7473,7 +7475,7 @@ $d^{(3)}=d^{(2)}$, so the algorithm has converged: $\delta(s,a)=3$ (via $s\to b\
       \]
 
       \subsubsection*{Step 1: Intermediate Vertex $k = 1$ (Vertex $A$)}
-      We evaluate paths passing through intermediate node $A$. Since no other vertices can reach $A$ (Column 1 contains only $\infty$ except for $D[1][1]$), no shorter paths can be formed.
+      We evaluate paths passing through intermediate node $A$. Since no other vertex can reach $A$ (Column 1 contains only $\infty$ except for $D[1][1]$), no shorter paths can be formed.
       \[
         D^{(1)} = D^{(0)} =
         \begin{pmatrix}
@@ -7520,35 +7522,37 @@ $d^{(3)}=d^{(2)}$, so the algorithm has converged: $\delta(s,a)=3$ (via $s\to b\
       \]
 
       \subsubsection*{Step 4: Intermediate Vertex $k = 4$ (Vertex $D$)}
-      We evaluate paths passing through intermediate node $D$. The updating computations are:
+      We evaluate paths passing through intermediate node $D$. All values on the right-hand side are taken from $D^{(3)}$. The updating computations are:
       \begin{itemize}
         \item $D^{(4)}[1][2] = \min(3, D^{(3)}[1][4] + D^{(3)}[4][2]) = \min(3, 7 + (-8)) = -1$
         \item $D^{(4)}[1][3] = \min(5, D^{(3)}[1][4] + D^{(3)}[4][3]) = \min(5, 7 + (-6)) = 1$
+        \item $D^{(4)}[1][4] = \min(7, D^{(3)}[1][4] + D^{(3)}[4][4]) = \min(7, 7 + (-4)) = 3$
         \item $D^{(4)}[2][2] = \min(0, D^{(3)}[2][4] + D^{(3)}[4][2]) = \min(0, 4 + (-8)) = -4$
         \item $D^{(4)}[2][3] = \min(2, D^{(3)}[2][4] + D^{(3)}[4][3]) = \min(2, 4 + (-6)) = -2$
+        \item $D^{(4)}[2][4] = \min(4, D^{(3)}[2][4] + D^{(3)}[4][4]) = \min(4, 4 + (-4)) = 0$
         \item $D^{(4)}[3][2] = \min(\infty, D^{(3)}[3][4] + D^{(3)}[4][2]) = \min(\infty, 2 + (-8)) = -6$
         \item $D^{(4)}[3][3] = \min(0, D^{(3)}[3][4] + D^{(3)}[4][3]) = \min(0, 2 + (-6)) = -4$
+        \item $D^{(4)}[3][4] = \min(2, D^{(3)}[3][4] + D^{(3)}[4][4]) = \min(2, 2 + (-4)) = -2$
         \item $D^{(4)}[4][2] = \min(-8, D^{(3)}[4][4] + D^{(3)}[4][2]) = \min(-8, -4 + (-8)) = -12$
         \item $D^{(4)}[4][3] = \min(-6, D^{(3)}[4][4] + D^{(3)}[4][3]) = \min(-6, -4 + (-6)) = -10$
         \item $D^{(4)}[4][4] = \min(-4, D^{(3)}[4][4] + D^{(3)}[4][4]) = \min(-4, -4 + (-4)) = -8$
       \end{itemize}
+      Column 1 stays $\infty$ (except $D[1][1]$), since $D^{(3)}[4][1] = \infty$.
       \[
         D^{(4)} =
         \begin{pmatrix}
-          0 & -1 & 1 & 7 \\
-          \infty & -4 & -2 & 4 \\
-          \infty & -6 & -4 & 2 \\
+          0 & -1 & 1 & 3 \\
+          \infty & -4 & -2 & 0 \\
+          \infty & -6 & -4 & -2 \\
           \infty & -12 & -10 & -8
         \end{pmatrix}
       \]
 
       \vspace{0.3cm}
 
-      \vspace{0.3cm}
-
       \subsection*{4. Conclusion and Identification of Cycle Vertices}
 
-      By scanning the primary main diagonal of the final matrix $D^{(4)}$, we observe the following values:
+      By scanning the main diagonal of the final matrix $D^{(4)}$, we observe the following values:
       \begin{itemize}
         \item $D^{(4)}[1][1] = D^{(4)}[A][A] = 0$
         \item $D^{(4)}[2][2] = D^{(4)}[B][B] = -4 \quad \mathbf{( < 0 )}$
@@ -7556,21 +7560,21 @@ $d^{(3)}=d^{(2)}$, so the algorithm has converged: $\delta(s,a)=3$ (via $s\to b\
         \item $D^{(4)}[4][4] = D^{(4)}[D][D] = -8 \quad \mathbf{( < 0 )}$
       \end{itemize}
 
-      Since multiple diagonal elements contain negative values, \textbf{the graph definitively contains a negative weight cycle}.
+      Since some diagonal elements are negative, \textbf{the graph contains a negative weight cycle}.
 
       \subsubsection*{Vertices Involved in the Negative Cycle:}
-      The vertices whose diagonal values dropped below zero are \textbf{$B$, $C$, and $D$}.
+      The vertices whose diagonal values dropped below zero are \textbf{$B$, $C$, and $D$}. Vertex $A$ can reach the cycle but does not lie on it, so $D^{(4)}[A][A]$ remains $0$.
 
-      We can track and cross-verify the specific sequence of this negative cycle directly from our graph structure:
+      We can cross-verify the specific sequence of this negative cycle directly from the graph:
       \[ B \xrightarrow{2} C \xrightarrow{2} D \xrightarrow{-8} B \]
-      The cumulative total weight of this directed cycle loop is:
+      The total weight of this directed cycle is:
       \[ \text{Total Cycle Weight} = 2 + 2 + (-8) = -4 \]
-      As the net path distance sum is $-4 < 0$, it forms an infinite looping optimization vector, which mathematically confirms our automated Floyd-Warshall matrix outcome.
+      Since the total weight is $-4 < 0$, the cycle can be traversed repeatedly to decrease path costs without bound, which confirms the result obtained from the Floyd-Warshall matrix.
 
       \subsection*{5. Complexity Analysis}
       \begin{itemize}
-        \item \textbf{Worst-Case Time Complexity:} $\mathcal{O}(V^3)$ due to the three nested structural loops iterating over the four vertices.
-        \item \textbf{Space Complexity:} $\mathcal{O}(V^2)$ needed to maintain state tables across steps.
+        \item \textbf{Worst-Case Time Complexity:} $\mathcal{O}(V^3)$ due to the three nested loops over the $V$ vertices.
+        \item \textbf{Space Complexity:} $\mathcal{O}(V^2)$ needed to store the distance matrix.
       \end{itemize}
 
     \end{tcolorbox}
@@ -17802,242 +17806,202 @@ edge from parent/.style={draw=black, thick}
 \yr{CSE 203 | L-2/T-1 | 2013--14}
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cB]
-
 \tikzset{
-treenode/.style = {circle, draw=black, align=center, inner sep=0pt, text centered, font=\sffamily\bfseries, minimum size=24pt},
-R/.style = {treenode, text=white, fill=red!80!black, draw=red!90!black, thick},
-B/.style = {treenode, text=white, fill=black!80, draw=black, thick},
-edge from parent/.style={draw, thick, -stealth}
+  rbR/.style={circle,draw=red!60!black,fill=red!75!black,text=white,font=\sffamily\bfseries\small,minimum size=8mm,inner sep=0pt,thick},
+  rbB/.style={circle,draw=black,fill=black!80,text=white,font=\sffamily\bfseries\small,minimum size=8mm,inner sep=0pt,thick},
+  rbnew/.style={draw=blue!80!black,line width=1.6pt},
+  rbhl/.style={draw=orange!90!black,line width=1.6pt},
+  rbe/.style={thick,black!70},
 }
-
-\textbf{Part 1: Insertion of 11}
-
-\textbf{Step 1: Standard BST Insertion} \\
-We insert 11 following the standard Binary Search Tree properties: $11 < 23$ (go left), $11 > 8$ (go right), $11 < 15$ (go left), $11 < 13$ (go left). The new node 11 is inserted as the left child of 13 and is initially colored \textcolor{red}{\textbf{RED}}.
-\begin{itemize}
-\item \textbf{Violation:} Node 13 is \textcolor{red}{\textbf{RED}} and Node 11 is \textcolor{red}{\textbf{RED}} (Adjacent Red nodes).
-\end{itemize}
-
-\begin{center}
-\begin{tikzpicture}[level 1/.style={sibling distance=4.5cm, level distance=1.2cm},
-    level 2/.style={sibling distance=2.5cm, level distance=1.2cm},
-    level 3/.style={sibling distance=1.5cm, level distance=1.2cm},
-  level 4/.style={sibling distance=1.2cm, level distance=1.2cm}]
-  \node [B] {23}
-  child {node [R] {8}
-    child {node [B] {6}}
-    child {node [B] {15}
-      child {node [R] {13}
-        child {node [R, draw=blue, very thick] {11}} % Inserted node
-        child[missing] {}
-      }
-      child {node [R] {19}}
-    }
-  }
-  child {node [B] {27}
-    child[missing] {}
-    child {node [R] {29}}
-  };
-\end{tikzpicture}
-\end{center}
-
-\vspace{0.5em}
-\textbf{Step 2: Fix Violation (Case 1 -- Uncle is RED)} \\
-The parent of 11 is 13 (\textcolor{red}{\textbf{RED}}). The grandparent is 15 (\textbf{BLACK}). The uncle is 19 (\textcolor{red}{\textbf{RED}}).
-Since the uncle is \textcolor{red}{\textbf{RED}}, we apply \textbf{Case 1}:
-\begin{itemize}
-\item Recolor the parent (13) and uncle (19) to \textbf{BLACK}.
-\item Recolor the grandparent (15) to \textcolor{red}{\textbf{RED}}.
-\item The current node moves up to the grandparent (15) to check for new violations.
-\end{itemize}
-\textbf{New Violation:} Node 8 is \textcolor{red}{\textbf{RED}} and Node 15 is \textcolor{red}{\textbf{RED}}.
-
-\begin{center}
-\begin{tikzpicture}[level 1/.style={sibling distance=4.5cm, level distance=1.2cm},
-    level 2/.style={sibling distance=2.5cm, level distance=1.2cm},
-    level 3/.style={sibling distance=1.5cm, level distance=1.2cm},
-  level 4/.style={sibling distance=1.2cm, level distance=1.2cm}]
-  \node [B] {23}
-  child {node [R] {8}
-    child {node [B] {6}}
-    child {node [R, draw=blue, very thick] {15}
-      child {node [B] {13}
-        child {node [R] {11}}
-        child[missing] {}
-      }
-      child {node [B] {19}}
-    }
-  }
-  child {node [B] {27}
-    child[missing] {}
-    child {node [R] {29}}
-  };
-\end{tikzpicture}
-\end{center}
-
-\vspace{0.5em}
-\textbf{Step 3: Fix Violation (Case 2 -- Uncle is BLACK, Left-Right Case)} \\
-For the current node 15, its parent is 8 (\textcolor{red}{\textbf{RED}}), grandparent is 23 (\textbf{BLACK}), and uncle is 27 (\textbf{BLACK}).
-Node 15 is a right child, and its parent 8 is a left child. We apply \textbf{Case 2}:
-\begin{itemize}
-\item Perform a \textbf{Left Rotation} around the parent (8).
-\item Node 15 moves up, and Node 8 becomes its left child. The left child of 15 (Node 13) becomes the right child of 8.
-\end{itemize}
-\textbf{New Violation:} Node 15 (\textcolor{red}{\textbf{RED}}) and Node 8 (\textcolor{red}{\textbf{RED}}) are adjacent.
-
-\begin{center}
-\begin{tikzpicture}[level 1/.style={sibling distance=4.5cm, level distance=1.2cm},
-    level 2/.style={sibling distance=2.5cm, level distance=1.2cm},
-    level 3/.style={sibling distance=1.5cm, level distance=1.2cm},
-  level 4/.style={sibling distance=1.2cm, level distance=1.2cm}]
-  \node [B] {23}
-  child {node [R] {15}
-    child {node [R, draw=blue, very thick] {8}
-      child {node [B] {6}}
-      child {node [B] {13}
-        child {node [R] {11}}
-        child[missing] {}
-      }
-    }
-    child {node [B] {19}}
-  }
-  child {node [B] {27}
-    child[missing] {}
-    child {node [R] {29}}
-  };
-\end{tikzpicture}
-\end{center}
-
-\vspace{0.5em}
-\textbf{Step 4: Fix Violation (Case 3 -- Uncle is BLACK, Left-Left Case) \& Final Tree} \\
-Now, Node 8 is a left child, and its parent 15 is also a left child. This is \textbf{Case 3}:
-\begin{itemize}
-\item Perform a \textbf{Right Rotation} around the grandparent (23). Node 15 becomes the new root.
-\item Node 23 becomes the right child of 15. The right child of 15 (Node 19) becomes the left child of 23.
-\item \textbf{Recolor:} Change the original parent (15) to \textbf{BLACK} and the original grandparent (23) to \textcolor{red}{\textbf{RED}}.
-\end{itemize}
-The tree now fully satisfies all Red-Black properties.
-
-\begin{center}
-\begin{tikzpicture}[level 1/.style={sibling distance=5cm, level distance=1.2cm},
-    level 2/.style={sibling distance=2.5cm, level distance=1.2cm},
-  level 3/.style={sibling distance=1.5cm, level distance=1.2cm}]
-  \node [B] {15}
-  child {node [R] {8}
-    child {node [B] {6}}
-    child {node [B] {13}
-      child {node [R] {11}}
-      child[missing] {}
-    }
-  }
-  child {node [R] {23}
-    child {node [B] {19}}
-    child {node [B] {27}
-      child[missing] {}
-      child {node [R] {29}}
-    }
-  };
-\end{tikzpicture}
-\end{center}
-
-\vspace{1em}
-
-\vspace{1em}
-
-\textbf{Part 2: Properties \& Successive Insertions}
-
-\subsection*{Properties of a Red-Black Tree}
-A Red-Black Tree is a Binary Search Tree that satisfies the following five properties:
+\textbf{Properties of a red-black tree.} A red-black tree is a binary search tree in which every node carries one extra bit (colour) such that:
 \begin{enumerate}
-\item Every node is colored either \textbf{Red} or \textbf{Black}.
-\item The root of the tree is always \textbf{Black}.
-\item Every leaf (\texttt{NIL} pointer) is considered \textbf{Black}.
-\item If a node is \textbf{Red}, then both of its children must be \textbf{Black} (i.e., no two adjacent Red nodes exist on any path).
-\item For any node, all simple paths from that node to its descendant leaves contain the same number of \textbf{Black} nodes (this is called the \textit{black-height}).
+  \item Every node is either \textbf{red} or \textbf{black}.
+  \item The \textbf{root} is black.
+  \item Every leaf (\texttt{NIL}) is black.
+  \item A \textbf{red} node has only \textbf{black} children (no two consecutive reds on any path).
+  \item Every path from a node down to its descendant \texttt{NIL} leaves contains the \textbf{same number of black nodes} (the black-height).
 \end{enumerate}
+As a consequence $h \le 2\log_2(n+1)$.
 
-\subsection*{Successive Insertions: 51, 46, 41, 22, 29, 18}
-
-\textbf{1. Insert 51:} Inserted as Red. Since it is the root, it is recolored to Black.
-\begin{center}
-\begin{tikzpicture}
-  \node [B] {51};
-\end{tikzpicture}
-\end{center}
-
-\textbf{2. Insert 46:} Inserted as Red left child of 51. No violations.
-\begin{center}
-\begin{tikzpicture}[level 1/.style={sibling distance=2cm, level distance=1cm}]
-  \node [B] {51}
-  child {node [R] {46}}
-  child[missing] {};
-\end{tikzpicture}
-\end{center}
-
-\textbf{3. Insert 41:} Inserted as Red left child of 46. \\
-\textbf{Violation:} 46 and 41 are both Red. Uncle is NIL (Black). This is a \textit{Left-Left Case}. \\
-\textbf{Fix:} Right rotate around 51. Recolor 46 to Black and 51 to Red.
-\begin{center}
-\begin{tikzpicture}[level 1/.style={sibling distance=3cm, level distance=1.2cm}]
-  \node [B] {46}
-  child {node [R] {41}}
-  child {node [R] {51}};
-\end{tikzpicture}
-\end{center}
-
-\textbf{4. Insert 22:} Inserted as Red left child of 41. \\
-\textbf{Violation:} 41 and 22 are both Red. Uncle is 51 (Red). This is \textit{Case 1 (Red Uncle)}. \\
-\textbf{Fix:} Recolor parent (41) and uncle (51) to Black, and grandparent (46) to Red. Since 46 is the root, it is recolored back to Black.
-\begin{center}
-\begin{tikzpicture}[level 1/.style={sibling distance=3cm, level distance=1.2cm},
-  level 2/.style={sibling distance=1.5cm, level distance=1.2cm}]
-  \node [B] {46}
-  child {node [B] {41}
-    child {node [R] {22}}
-    child[missing] {}
-  }
-  child {node [B] {51}};
-\end{tikzpicture}
-\end{center}
-
-\textbf{5. Insert 29:} Inserted as Red right child of 22. \\
-\textbf{Violation:} 22 and 29 are both Red. Uncle is NIL (Black). This is a \textit{Left-Right Case}. \\
-\textbf{Fix:}
+\medskip
+\textbf{Insertion rule.} Insert as in a BST, colour the new node \textbf{red}, then fix a red--red conflict (parent $p$ red, grandparent $g$ black) by looking at the uncle $u$:
 \begin{itemize}
-\item Left rotate around 22 to convert to Left-Left case (29 moves up, 22 becomes its left child).
-\item Right rotate around 41. 29 becomes the left child of 46, and 41 becomes the right child of 29.
-\item Recolor 29 to Black and 41 to Red.
+  \item \textbf{Case 1 -- $u$ red:} recolour $p,u \to$ black, $g \to$ red, and continue from $g$ (root is finally made black).
+  \item \textbf{Case 2/3 -- $u$ black (or NIL):} rotate. If the new node is an inner grandchild (LR / RL) first rotate at $p$ (Case 2), then rotate at $g$ and swap colours of $p$ and $g$ (Case 3). This ends the fixing.
 \end{itemize}
-\begin{center}
-\begin{tikzpicture}[level 1/.style={sibling distance=3.5cm, level distance=1.2cm},
-  level 2/.style={sibling distance=2cm, level distance=1.2cm}]
-  \node [B] {46}
-  child {node [B] {29}
-    child {node [R] {22}}
-    child {node [R] {41}}
-  }
-  child {node [B] {51}};
-\end{tikzpicture}
-\end{center}
+\textit{Legend:} blue ring = newly inserted node, orange ring = node being examined next / recoloured.
 
-\textbf{6. Insert 18:} Inserted as Red left child of 22. \\
-\textbf{Violation:} 22 and 18 are both Red. Uncle is 41 (Red). This is \textit{Case 1 (Red Uncle)}. \\
-\textbf{Fix:} Recolor parent (22) and uncle (41) to Black. Recolor grandparent (29) to Red. No further violations since 29's parent (46) is Black.
+\medskip
+\begin{minipage}{\linewidth}\textbf{1. Insert 51 --- root, recolour black}
 \begin{center}
-\begin{tikzpicture}[level 1/.style={sibling distance=4cm, level distance=1.2cm},
-    level 2/.style={sibling distance=2.5cm, level distance=1.2cm},
-  level 3/.style={sibling distance=1.5cm, level distance=1.2cm}]
-  \node [B] {46}
-  child {node [R] {29}
-    child {node [B] {22}
-      child {node [R] {18}}
-      child[missing] {}
-    }
-    child {node [B] {41}}
-  }
-  child {node [B] {51}};
-\end{tikzpicture}
+\scalebox{1.0}{\begin{tikzpicture}[>=Stealth]
+\begin{scope}[xshift=0cm]
+\node[font=\small\bfseries,align=center] at (0,0.95) {Insert 51};
+\node[rbB,rbnew] at (0,0) {51};
+\node[font=\scriptsize,align=center,text=gray!40!black] at (0,-0.85) {root $\Rightarrow$ black};
+\end{scope}
+\end{tikzpicture}}
 \end{center}
+\end{minipage}
+
+\begin{minipage}{\linewidth}\textbf{2. Insert 46}
+\begin{center}
+\scalebox{1.0}{\begin{tikzpicture}[>=Stealth]
+\begin{scope}[xshift=0cm]
+\node[font=\small\bfseries,align=center] at (0,0.95) {Insert 46};
+\draw[rbe] (0,0) -- (-0.9,-1.1);
+\node[rbB] at (0,0) {51};
+\node[rbR,rbnew] at (-0.9,-1.1) {46};
+\node[font=\scriptsize,align=center,text=gray!40!black] at (0,-1.9500000000000002) {parent 51 is black $\Rightarrow$ no violation};
+\end{scope}
+\end{tikzpicture}}
+\end{center}
+\end{minipage}
+
+\begin{minipage}{\linewidth}\textbf{3. Insert 41 --- uncle black (NIL), Left-Left}
+\begin{center}
+\scalebox{1.0}{\begin{tikzpicture}[>=Stealth]
+\begin{scope}[xshift=0cm]
+\node[font=\small\bfseries,align=center] at (0,0.95) {Insert 41};
+\draw[rbe] (0,0) -- (-0.9,-1.1);
+\draw[rbe] (-0.9,-1.1) -- (-1.8,-2.2);
+\node[rbB] at (0,0) {51};
+\node[rbR] at (-0.9,-1.1) {46};
+\node[rbR,rbnew] at (-1.8,-2.2) {41};
+\node[font=\scriptsize,align=center,text=gray!40!black] at (0,-3.0500000000000003) {46, 41 both red; uncle = NIL (black)\\LL case};
+\end{scope}
+\begin{scope}[xshift=6.5cm]
+\node[font=\small\bfseries,align=center] at (0,0.95) {Right-rotate(51), recolour};
+\draw[rbe] (0,0) -- (-0.9,-1.1);
+\draw[rbe] (0,0) -- (0.9,-1.1);
+\node[rbB,rbhl] at (0,0) {46};
+\node[rbR] at (-0.9,-1.1) {41};
+\node[rbR] at (0.9,-1.1) {51};
+\node[font=\scriptsize,align=center,text=gray!40!black] at (0,-1.9500000000000002) {46 $\to$ black, 51 $\to$ red};
+\end{scope}
+\draw[->,very thick,cB] (2.75,-1.3) -- (3.75,-1.3) node[midway,above,font=\scriptsize,align=center]{rotate\\right};
+\end{tikzpicture}}
+\end{center}
+\end{minipage}
+
+\begin{minipage}{\linewidth}\textbf{4. Insert 22 --- uncle red, recolour (Case 1)}
+\begin{center}
+\scalebox{1.0}{\begin{tikzpicture}[>=Stealth]
+\begin{scope}[xshift=0cm]
+\node[font=\small\bfseries,align=center] at (0,0.95) {Insert 22};
+\draw[rbe] (0,0) -- (-1,-1.1);
+\draw[rbe] (0,0) -- (1,-1.1);
+\draw[rbe] (-1,-1.1) -- (-1.7,-2.2);
+\node[rbB] at (0,0) {46};
+\node[rbR] at (-1,-1.1) {41};
+\node[rbR] at (1,-1.1) {51};
+\node[rbR,rbnew] at (-1.7,-2.2) {22};
+\node[font=\scriptsize,align=center,text=gray!40!black] at (0,-3.0500000000000003) {parent 41, uncle 51 both red};
+\end{scope}
+\begin{scope}[xshift=6.5cm]
+\node[font=\small\bfseries,align=center] at (0,0.95) {Recolour};
+\draw[rbe] (0,0) -- (-1,-1.1);
+\draw[rbe] (0,0) -- (1,-1.1);
+\draw[rbe] (-1,-1.1) -- (-1.7,-2.2);
+\node[rbB,rbhl] at (0,0) {46};
+\node[rbB] at (-1,-1.1) {41};
+\node[rbB] at (1,-1.1) {51};
+\node[rbR] at (-1.7,-2.2) {22};
+\node[font=\scriptsize,align=center,text=gray!40!black] at (0,-3.0500000000000003) {41, 51 $\to$ black; 46 $\to$ red,\\root $\Rightarrow$ black again};
+\end{scope}
+\draw[->,very thick,cB] (2.75,-1.3) -- (3.75,-1.3) node[midway,above,font=\scriptsize,align=center]{Case 1};
+\end{tikzpicture}}
+\end{center}
+\end{minipage}
+
+\begin{minipage}{\linewidth}\textbf{5. Insert 29 --- uncle black (NIL), Left-Right (double rotation)}
+\begin{center}
+\scalebox{0.95}{\begin{tikzpicture}[>=Stealth]
+\begin{scope}[xshift=0cm]
+\node[font=\small\bfseries,align=center] at (0,0.95) {Insert 29};
+\draw[rbe] (0,0) -- (-1.2,-1.1);
+\draw[rbe] (0,0) -- (1.2,-1.1);
+\draw[rbe] (-1.2,-1.1) -- (-2.0,-2.2);
+\draw[rbe] (-2.0,-2.2) -- (-1.2,-3.3);
+\node[rbB] at (0,0) {46};
+\node[rbB] at (-1.2,-1.1) {41};
+\node[rbB] at (1.2,-1.1) {51};
+\node[rbR] at (-2.0,-2.2) {22};
+\node[rbR,rbnew] at (-1.2,-3.3) {29};
+\node[font=\scriptsize,align=center,text=gray!40!black] at (0,-4.1499999999999995) {22, 29 both red; uncle = NIL (black)\\LR case};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\node[font=\small\bfseries,align=center] at (0,0.95) {Left-rotate(22)};
+\draw[rbe] (0,0) -- (-1.2,-1.1);
+\draw[rbe] (0,0) -- (1.2,-1.1);
+\draw[rbe] (-1.2,-1.1) -- (-2.0,-2.2);
+\draw[rbe] (-2.0,-2.2) -- (-2.8,-3.3);
+\node[rbB] at (0,0) {46};
+\node[rbB] at (-1.2,-1.1) {41};
+\node[rbB] at (1.2,-1.1) {51};
+\node[rbR,rbhl] at (-2.0,-2.2) {29};
+\node[rbR] at (-2.8,-3.3) {22};
+\node[font=\scriptsize,align=center,text=gray!40!black] at (0,-4.1499999999999995) {now LL};
+\end{scope}
+\begin{scope}[xshift=12.4cm]
+\node[font=\small\bfseries,align=center] at (0,0.95) {Right-rotate(41), recolour};
+\draw[rbe] (0,0) -- (-1.2,-1.1);
+\draw[rbe] (0,0) -- (1.2,-1.1);
+\draw[rbe] (-1.2,-1.1) -- (-2.0,-2.2);
+\draw[rbe] (-1.2,-1.1) -- (-0.4,-2.2);
+\node[rbB] at (0,0) {46};
+\node[rbB] at (-1.2,-1.1) {29};
+\node[rbB] at (1.2,-1.1) {51};
+\node[rbR] at (-2.0,-2.2) {22};
+\node[rbR] at (-0.4,-2.2) {41};
+\node[font=\scriptsize,align=center,text=gray!40!black] at (0,-3.0500000000000003) {29 $\to$ black, 41 $\to$ red};
+\end{scope}
+\draw[->,very thick,cB] (2.6,-1.6) -- (3.6,-1.6) node[midway,above,font=\scriptsize,align=center]{rotate\\left};
+\draw[->,very thick,cB] (8.8,-1.6) -- (9.8,-1.6) node[midway,above,font=\scriptsize,align=center]{rotate\\right};
+\end{tikzpicture}}
+\end{center}
+\end{minipage}
+
+\begin{minipage}{\linewidth}\textbf{6. Insert 18 --- uncle red, recolour (Case 1)}
+\begin{center}
+\scalebox{1.0}{\begin{tikzpicture}[>=Stealth]
+\begin{scope}[xshift=0cm]
+\node[font=\small\bfseries,align=center] at (0,0.95) {Insert 18};
+\draw[rbe] (0,0) -- (-1.3,-1.1);
+\draw[rbe] (0,0) -- (1.3,-1.1);
+\draw[rbe] (-1.3,-1.1) -- (-2.2,-2.2);
+\draw[rbe] (-1.3,-1.1) -- (-0.4,-2.2);
+\draw[rbe] (-2.2,-2.2) -- (-3.0,-3.3);
+\node[rbB] at (0,0) {46};
+\node[rbB] at (-1.3,-1.1) {29};
+\node[rbB] at (1.3,-1.1) {51};
+\node[rbR] at (-2.2,-2.2) {22};
+\node[rbR] at (-0.4,-2.2) {41};
+\node[rbR,rbnew] at (-3.0,-3.3) {18};
+\node[font=\scriptsize,align=center,text=gray!40!black] at (0,-4.1499999999999995) {parent 22, uncle 41 both red};
+\end{scope}
+\begin{scope}[xshift=7cm]
+\node[font=\small\bfseries,align=center] at (0,0.95) {Recolour (final tree)};
+\draw[rbe] (0,0) -- (-1.3,-1.1);
+\draw[rbe] (0,0) -- (1.3,-1.1);
+\draw[rbe] (-1.3,-1.1) -- (-2.2,-2.2);
+\draw[rbe] (-1.3,-1.1) -- (-0.4,-2.2);
+\draw[rbe] (-2.2,-2.2) -- (-3.0,-3.3);
+\node[rbB] at (0,0) {46};
+\node[rbR,rbhl] at (-1.3,-1.1) {29};
+\node[rbB] at (1.3,-1.1) {51};
+\node[rbB] at (-2.2,-2.2) {22};
+\node[rbB] at (-0.4,-2.2) {41};
+\node[rbR] at (-3.0,-3.3) {18};
+\node[font=\scriptsize,align=center,text=gray!40!black] at (0,-4.1499999999999995) {22, 41 $\to$ black; 29 $\to$ red\\29's parent 46 is black $\Rightarrow$ stop};
+\end{scope}
+\draw[->,very thick,cB] (3.0,-1.3) -- (4.0,-1.3) node[midway,above,font=\scriptsize,align=center]{Case 1};
+\end{tikzpicture}}
+\end{center}
+\end{minipage}
+
+\medskip
+\textbf{Final tree and check.} Root 46 (black) with children 29 (red) and 51 (black); 29 has children 22 (black, left child 18 red) and 41 (black). Every root-to-NIL path contains exactly 2 black nodes besides NIL (46--51, 46--29--41, 46--29--22 [--18]), and no red node has a red child, so all five properties hold.
 
 \end{tcolorbox}
 

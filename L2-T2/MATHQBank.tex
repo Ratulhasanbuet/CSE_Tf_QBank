@@ -1,0 +1,3273 @@
+\documentclass[12pt,a3paper]{article}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{diagbox}
+
+%% ── Packages ──────────────────────────────────────────────────────────
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black]{hyperref}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage[strings]{underscore}
+\usepackage{array,booktabs}
+\usepackage{tikz}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{longtable}
+\usepackage{bookmark}
+\bookmarksetup{open=true, depth=2}
+\usetikzlibrary{patterns}
+
+\usetikzlibrary{positioning, calc, arrows.meta, decorations.pathreplacing}
+
+\tcbuselibrary{skins,breakable}
+\geometry{margin=2.5cm,headheight=20pt,top=3cm,bottom=3cm}
+
+%% ── Colors ────────────────────────────────────────────────────────────
+\definecolor{pblue}{RGB}{13,71,161}
+\definecolor{dgray}{RGB}{66,66,66}
+\definecolor{cA}{RGB}{183,28,28}
+\definecolor{cB}{RGB}{1,87,155}   
+\definecolor{cC}{RGB}{27,94,32} 
+\definecolor{cD}{RGB}{106,27,154} 
+\definecolor{cE}{RGB}{230,81,0}     
+\definecolor{cF}{RGB}{0,96,100}     
+\definecolor{cG}{RGB}{62,39,35}     
+\definecolor{cH}{RGB}{40,53,147}    
+\definecolor{cI}{RGB}{136,14,79}     
+
+%% ── Section headings ──────────────────────────────────────────────────
+\titleformat{\section}{\large\bfseries\color{pblue}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+
+%% ── Header / Footer ───────────────────────────────────────────────────
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{\small\textcolor{pblue}{\textbf{BUET $|$ Mathematics Question Bank}}}
+\fancyhead[R]{\small\textcolor{dgray}{\itshape\nouppercase{\leftmark}}}
+\fancyfoot[C]{\small\thepage}
+
+%% ── Utility macros ────────────────────────────────────────────────────
+\newcommand{\yr}[1]{\hfill\textcolor{gray}{\small\textbf{[#1]}}}
+\newcommand{\mk}[1]{\textcolor{orange!70!black}{\small\textbf{(#1 marks)}}}
+\newcommand{\course}[1]{\textcolor{pblue!70}{\footnotesize\textbf{[#1]}}}
+\newcommand{\variant}[1]{\par\vspace{1pt}\textcolor{blue!50!black}%
+  {\footnotesize\itshape$\hookrightarrow$ Similar: #1}}
+\newcommand{\diagram}{\par\vspace{4pt}\textcolor{gray!55}{\small\itshape[Diagram to be added manually]}}
+
+%% ── Subtopic heading macro ────────────────────────────────────────────
+
+
+%% ── Subtopic heading macro ────────────────────────────────────────────
+%% ── AUTOMATIC QUESTION COUNTER (shown in the Table of Contents) ───────
+%%  Nothing to maintain by hand:
+%%   * a question = a top-level \item of a level-1 enumerate (the Q1., Q2., ...
+%%     list); sub-parts (a),(b) and bullet lists inside answers are NOT counted;
+%%   * every \subtopic counts its questions; the numbers are saved in the
+%%     .aux file and printed by \tocsub / \tocsec / \qbTotal in the TOC;
+%%   * add / delete / move a question, then just recompile
+%%     (plain pdflatex needs 2 runs like any TOC; latexmk / Overleaf rerun alone).
+%%   * a NEW subtopic still needs one \tocsub{<label>}{<title>} line in the TOC.
+\makeatletter
+
+
+
+\newcounter{subtopicbm}
+\newcount\qb@n
+\def\qb@cursub{0}\def\qb@cursec{0}
+\newif\ifqb@changed
+\def\qb@countitem{\if@nmbrlist\ifnum\@enumdepth=\@ne\global\advance\qb@n\@ne\fi\fi}
+\AtBeginDocument{\let\qb@origitem\@item\def\@item{\qb@countitem\qb@origitem}}
+% read back from .aux: subtopic #1 has #2 questions and lies in section #3
+\def\qb@setcnt#1#2#3{%
+  \global\@namedef{qb@c@#1}{#2}%
+  \ifcsname qb@s@#3\endcsname
+    \expandafter\xdef\csname qb@s@#3\endcsname{\the\numexpr\csname qb@s@#3\endcsname+#2\relax}%
+  \else
+    \global\@namedef{qb@s@#3}{#2}%
+  \fi
+  \ifcsname qb@total\endcsname
+    \xdef\qb@total{\the\numexpr\qb@total+#2\relax}%
+  \else
+    \xdef\qb@total{#2}%
+  \fi}
+% write the count of the subtopic that just ended; remember if it changed
+\def\qb@flush{%
+  \ifnum\qb@cursub>\z@
+    \ifcsname qb@c@\qb@cursub\endcsname
+      \ifnum\csname qb@c@\qb@cursub\endcsname=\qb@n\else\global\qb@changedtrue\fi
+    \else
+      \global\qb@changedtrue
+    \fi
+    \immediate\write\@auxout{\string\qb@setcnt{\qb@cursub}{\the\qb@n}{\qb@cursec}}%
+  \fi}
+\def\qbStart{%
+  \qb@flush
+  \refstepcounter{subtopicbm}%
+  \xdef\qb@cursub{\thesubtopicbm}\xdef\qb@cursec{\thesection}%
+  \global\qb@n\z@}
+\AtEndDocument{\qb@flush
+  \ifqb@changed
+    \@latex@warning@no@line{Label(s) may have changed. Rerun to get cross-references right.}%
+  \fi}
+% --- used inside the Table of Contents ---
+\def\qb@subkey#1{\ifcsname r@#1\endcsname
+  \expandafter\ifx\csname r@#1\endcsname\relax 0\else
+    \expandafter\expandafter\expandafter\@car\csname r@#1\endcsname\@nil
+  \fi
+\else 0\fi}
+\def\qb@one{1}
+\newcommand{\qb@show}[2]{%
+  \edef\qb@val{\ifcsname qb@#1@#2\endcsname\csname qb@#1@#2\endcsname\else ?\fi}%
+  {\color{gray!70}\dotfill}\ \textbf{\qb@val}\,\ifx\qb@val\qb@one Q\else Qs\fi}
+\newcommand{\tocsub}[2]{\hyperref[#1]{#2}\qb@show{c}{\qb@subkey{#1}}}
+\newcommand{\tocsec}[2]{\hyperref[#1]{#2}\qb@show{s}{\qb@subkey{#1}}}
+\newcommand{\qbTotal}{\ifcsname qb@total\endcsname\qb@total\else ?\fi}
+\makeatother
+
+\newcommand{\subtopic}[2]{%
+   \qbStart%
+  \pdfbookmark[2]{#2}{subtopicbmk.\thesubtopicbm}%
+  \vspace{10pt}
+  \noindent\begin{tcolorbox}[colback=#1!8,colframe=#1,boxrule=0.6pt,arc=4pt,
+    left=6pt,right=6pt,top=4pt,bottom=4pt]
+    \small\bfseries\textcolor{#1}{#2}
+  \end{tcolorbox}
+  \vspace{2pt}
+}
+
+%% ── Section divider page ──────────────────────────────────────────────
+\newcommand{\secdivider}[3]{%
+  \newpage\thispagestyle{empty}%
+  \vspace*{\fill}%
+  \begin{tcolorbox}[enhanced,colback=#3!6,colframe=#3,boxrule=1.5pt,arc=8pt,
+    left=20pt,right=20pt,top=22pt,bottom=22pt,
+    shadow={3pt}{-3pt}{0pt}{black!15}]
+    \centering
+    {\large\textcolor{gray}{\textbf{BUET $\cdot$ Mathematics Question Bank}}}\\[8pt]
+    {\fontsize{26}{32}\selectfont\bfseries\textcolor{#3}{#1}}\\[6pt]
+    {\fontsize{15}{19}\selectfont\textcolor{dgray}{#2}}\\[12pt]
+    \textcolor{#3!60}{\rule{0.5\textwidth}{0.5pt}}
+  \end{tcolorbox}%
+  \vspace*{\fill}\newpage%
+}
+
+%% ── List styles ───────────────────────────────────────────────────────
+\setlist[enumerate,1]{label=\textbf{Q\arabic*.},leftmargin=*,itemsep=14pt,parsep=2pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2em,itemsep=3pt}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.5em,itemsep=2pt}
+
+\input{NewStyle}
+
+\begin{document}
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  COVER PAGE
+%% ══════════════════════════════════════════════════════════════════════
+\thispagestyle{empty}
+\begin{tcolorbox}[enhanced,colback=pblue!5,colframe=pblue,boxrule=1.5pt,arc=6pt,
+  top=28pt,bottom=28pt,left=22pt,right=22pt,
+  shadow={4pt}{-4pt}{0pt}{black!20}]
+  \centering
+  
+  % --- BUET Logo Added Here ---
+  \includegraphics[height=2.5cm]{images/buet_logo.png}\\[8pt]
+
+
+  {\Large\bfseries\textcolor{pblue}{Bangladesh University of Engineering and Technology}}\\[4pt]
+  {\normalsize\textcolor{dgray}{Department of Computer Science \& Engineering}}\\[18pt]
+  \textcolor{pblue}{\rule{\textwidth}{1pt}}\\[14pt]
+  {\fontsize{22}{28}\selectfont\bfseries\textcolor{pblue}{Probability \& Statistics Question Bank}}\\[8pt]
+  {\fontsize{13}{17}\selectfont\textcolor{dgray}{Probability \& Statistics}}\\[4pt]
+  \textcolor{pblue}{\rule{\textwidth}{0.5pt}}\\[14pt]
+
+  \begin{center}
+    {\small\bfseries\textcolor{dgray}{Authors \& Contributors}}\\[6pt]
+    \begin{tabular}{rl}
+      \textcolor{dgray}{\textbf{Md Ratul Hasan}} \textcolor{dgray}{\small(2405009)}
+        & --- Question Curation \& Organisation\\
+        & --- \LaTeX\ Typesetting\\[3pt]
+            \textbf{NotebookLM} & --- Research \& Extraction\\[3pt]
+            \textbf{Claude AI} & --- \LaTeX\ Typesetting \& Formatting\\
+      \textbf{Gemini} & --- Diagram Generation\\[3pt]
+    \end{tabular}
+    \end{center}
+\end{tcolorbox}
+\newpage
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  TABLE OF CONTENTS
+%% ══════════════════════════════════════════════════════════════════════
+\thispagestyle{fancy}\markboth{Table of Contents}{}
+\begin{center}
+  {\LARGE\bfseries\textcolor{pblue}{Table of Contents}}\\[6pt]
+  \textcolor{pblue}{\rule{0.6\textwidth}{0.8pt}}\\[4pt]
+  {\small\textcolor{dgray}{\textbf{\qbTotal} questions in total}}
+\end{center}
+\vspace{6pt}
+
+
+%% Part VII
+\begin{tcolorbox}[breakable,colback=cA!5,colframe=cA,boxrule=1pt,arc=5pt,
+  left=8pt,right=8pt,top=8pt,bottom=8pt,before skip=4pt]
+  {\large\bfseries\textcolor{cA}{Part VII --- Probability \& Statistics}}\par\vspace{5pt}
+  \textcolor{cA!40}{\rule{\linewidth}{0.4pt}}\par\vspace{3pt}
+  \small\begin{itemize}[leftmargin=1.2em,itemsep=1pt,label={\textcolor{cA}{$\triangleright$}}]
+    \item \tocsec{sec:S7}{\textbf{S7.} Descriptive Statistics}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cA}{$\cdot$}}]
+        \item \tocsub{sub:s7-central}{Measures of Central Tendency \& Dispersion}
+        \item \tocsub{sub:s7-measures}{Measures of Location and Variability}
+        \item \tocsub{sub:s7-moments}{Skewness and Kurtosis}
+        \item \tocsub{sub:s7-graphs}{Graphical Representation of Data}
+      \end{itemize}
+    \item \tocsec{sec:S8}{\textbf{S8.} Probability Theory}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cA}{$\cdot$}}]
+        \item \tocsub{sub:s8-basic}{Sample Space, Events \& Rules of Probability}
+        \item \tocsub{sub:s8-cond}{Conditional Probability \& Bayes' Rule}
+        \item \tocsub{sub:s8-rv}{Random Variables \& Distributions}
+        \item \tocsub{sub:s8-expect}{Expectation, Variance \& Chebyshev's Theorem}
+        \item \tocsub{sub:s8-discrete}{Discrete Distributions}
+        \item \tocsub{sub:s8-continuous}{Continuous Distributions}
+      \end{itemize}
+    \item \tocsec{sec:S9}{\textbf{S9.} Statistical Inference}
+      \begin{itemize}[leftmargin=1.5em,itemsep=0pt,label={\textcolor{cA}{$\cdot$}}]
+        \item \tocsub{sub:s9-sampling}{Sampling Distributions \& CLT}
+        \item \tocsub{sub:s9-estimation}{Parameter Estimation \& Confidence Intervals}
+        \item \tocsub{sub:s9-hypothesis}{Tests of Hypothesis}
+        \item \tocsub{sub:s9-regression}{Regression \& Correlation}
+        \item \tocsub{sub:s9-anova}{Analysis of Variance (ANOVA)}
+      \end{itemize}
+  \end{itemize}
+\end{tcolorbox}
+
+\vspace{6pt}
+
+\newpage
+
+
+%% ══════════════════════════════════════════════════════════════════════
+%%  PART VII — PROBABILITY & STATISTICS
+%% ══════════════════════════════════════════════════════════════════════
+\secdivider{Probability \& Statistics}{Descriptive Statistics, Probability Theory, Statistical Inference}{cA}
+
+\section{S7. Descriptive Statistics}
+\label{sec:S7}
+\markboth{S7. Descriptive Statistics}{}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Measures of Central Tendency \& Dispersion}
+\label{sub:s7-central}
+
+\begin{enumerate}\item Draw a suitable diagram for the following distribution. Read the median from the graph and verify by formula. Find how many workers earned between 2000 and 2170 Tk. Monthly wages (1900--2400) with given frequencies.
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.4} % Provides padding to match the clear spacing of the image
+  \begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\begin{tabular}{@{}c@{}}Monthly \\ wages\end{tabular} & 
+\begin{tabular}{@{}c@{}}No. of \\ workers\end{tabular} & 
+\begin{tabular}{@{}c@{}}Monthly \\ wages\end{tabular} & 
+Workers & 
+\begin{tabular}{@{}c@{}}Monthly \\ wages\end{tabular} & 
+Workers \\ \hline
+1900-1950 & 6  & 2050-2100 & 30 & 2200-2400 & 15 \\ \hline
+1950-2000 & 10 & 2100-2150 & 16 &           &    \\ \hline
+2000-2050 & 22 & 2150-2200 & 12 &           &    \\ \hline
+\end{tabular}
+\end{center}
+
+\mk{18} \yr{MATH 245 | L-2/T-1 | 2021--22}
+
+\item (i) A sample of 34 observations ranging from 201 to 337: use 7 classes of width 20 beginning at 199.5; find class limits and class marks. (ii) Two distributions have the same mean, SD and skewness. Find their kurtosis and comment.
+\mk{17} \yr{MATH 245 | L-2/T-1 | 2021--22}
+
+\item A survey on daily wages paid to workers of two factories A and B yielded the following data:
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Daily Wages} & 20--30 & 30--40 & 40--50 & 50--60 & 60--70 & 70--80 & 80--90 \\
+\midrule
+Factory A & 15 & 30 & 44 & 60 & 30 & 14 & 7 \\
+Factory B & 25 & 40 & 60 & 35 & 20 & 15 & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item Which factory pays higher average wages?
+  \item Which factory has greater variability about paying wages?
+\end{enumerate}
+\mk{10} \yr{MATH 245 | L-2/T-1 | 2020--21}
+
+\item Calculate the coefficient of variance for: 
+\begin{center}
+  \renewcommand{\arraystretch}{1.4} % Provides padding to match the clear spacing of the image
+    \begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+        \hline
+        \textbf{Profits} & 20-30 & 30-40 & 40-50 & 50-60 & 60-70 & 70-80 & 80-90 & 90-100 \\ \hline
+        \textbf{\begin{tabular}[c]{@{}l@{}}No. of\\ Companies\end{tabular}} & 4 & 8 & 18 & 30 & 15 & 10 & 8 & 7 \\ \hline
+    \end{tabular}
+\end{center}
+\mk{10} \yr{MATH 245 | L-2/T-1 | 2019--20}
+
+\item The Shareholder Research Bureau conducted a study on the price behaviour of three industrial shares:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Share} & \textbf{Avg.\ price (Tk)} & \textbf{Std.\ Dev.\ (Tk)} & \textbf{Current price (Tk)} \\
+\midrule
+A & 18.00 & 5.40 & 36.00 \\
+B & 22.50 & 4.50 & 34.75 \\
+C & 24.00 & 6.00 & 39.00 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item Which share appears to be more stable in value?
+  \item If you are the holder of all three shares, which one would you dispose of at present and why?
+\end{enumerate}
+\mk{15} \yr{MATH 245 | L-2/T-1 | 2018--19}
+
+\item For the following incomplete frequency distribution with total frequency 1000 and median 415, estimate the missing frequencies and find the modal value. Comment on the shape of the distribution.
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+\textbf{Variable} & \textbf{Frequency} \\
+\midrule
+300--325 & 5 \\ 325--350 & 17 \\ 350--375 & 80 \\ 375--400 & ? \\ 400--425 & 326 \\ 425--450 & ? \\ 450--475 & 88 \\ 475--500 & 9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\variant{2014-15 | median =413.11}
+\mk{18} \yr{MATH 241 | L-2/T-1 | 2015--16}
+
+\item Marks scored by two students X and Y during 10 weeks of a session:
+\begin{center}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & \multicolumn{10}{c}{\textbf{Weeks}} \\
+\midrule
+X & 58 & 59 & 60 & 54 & 65 & 66 & 52 & 75 & 69 & 52 \\
+Y & 87 & 89 & 78 & 71 & 73 & 84 & 65 & 66 & 56 & 46 \\
+\bottomrule
+\end{tabular}
+\end{center}
+(i) Who is the better scorer? (ii) Who is more consistent?
+\mk{17} \yr{MATH 241 | L-2/T-1 | 2015--16}
+
+\item The lives of two models of refrigerators in a survey are given below. Which model has greater uniformity?
+\begin{center}
+  \renewcommand{\arraystretch}{1.3} % Table er row gulo ektu spasho korar jonno
+\begin{tabular}{|l|l|c|c|c|c|c|c|}
+\hline
+\multicolumn{2}{|c|}{\textbf{Life (No. of years)}} & \textbf{0-2} & \textbf{2-4} & \textbf{4-6} & \textbf{6-8} & \textbf{8-10} & \textbf{10-12} \\ \hline
+\textbf{No. of} & Model A & 5 & 16 & 13 & 7 & 5 & 4 \\ \cline{2-8} 
+\textbf{refrigerators} & Model B & 2 & 7 & 12 & 19 & 9 & 1 \\ \hline
+\end{tabular}
+\end{center}
+\mk{15} \yr{MATH 241 | L-2/T-1 | 2013--14}
+
+
+
+\item A time study was conducted in a factory with two samples A and B, each consisting of 7 workers. State which sample is more variable and which takes less time on average.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Time (min)} & \multicolumn{7}{c}{Workers} \\
+\midrule
+Sample A & 130 & 124 & 119 & 134 & 142 & 130 & 141 \\
+Sample B & 132 & 144 & 136 & 143 & 132 & 133 & 140 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{15} \yr{MATH 241 | L-2/T-1 | 2011--12}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Measures of Location and Variability}
+\label{sub:s7-measures}
+
+\begin{enumerate}\item The mean and standard deviation of 200 items are found to be 60 and 20, respectively. If at the time of calculation, two items are wrongly taken as 3 and 67 instead of 13 and 17, find the correct mean and standard deviation. What is the correct coefficient of variation?
+\mk{12} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item A purchasing agent obtained samples of 60-watt bulbs from two companies. He/She had the samples tested in his own laboratory for length of life with the following results:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Length of life (hours)} & \textbf{Company A} & \textbf{Company B} \\
+\midrule
+1700 and under 1900 & 10 & 3 \\
+1900 and under 2100 & 16 & 40 \\
+2100 and under 2300 & 20 & 12 \\
+2300 and under 2500 & 8 & 3 \\
+2500 and under 2700 & 6 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+If prices of both types are the same, select which company's bulbs you will prefer to collect. Justify your preference.
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Skewness and Kurtosis}
+\label{sub:s7-moments}
+
+\begin{enumerate}\item Calculate the first four moments about the mean and also find the value of $\beta_{1}$ and $\beta_{2}$ from the following data. Hence, comment on the nature of the distribution.
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Marks} & 0--10 & 10--20 & 20--30 & 30--40 & 40--50 & 50--60 & 60--70 \\
+\midrule
+\textbf{No.\ of students} & 8 & 12 & 20 & 30 & 15 & 10 & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{13} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item Define and illustrate with examples: (i) Standard deviation, (ii) Variance, (iii) Skewness, (iv) Kurtosis and (v) Moments.
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item An analysis of companies resulted in the following distribution:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Profit (Lakhs)} & 10--20 & 20--30 & 30--40 & 40--50 & 50--60 \\
+\midrule
+\textbf{No.\ of companies} & 18 & 20 & 30 & 22 & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Calculate the first four moments about an assumed mean. Convert the result into moments about the mean. Compute the value of $\gamma_{1}$ and $\gamma_{2}$ and comment on the result.
+\mk{15} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item An analysis of weight distribution resulted in the following table:
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Weight}    & 30--40 & 40--50 & 50--60 & 60--70 & 70--80 & 80--90 \\
+\midrule
+\textbf{Frequency} & 18 & 37 & 45 & 27 & 15 & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Calculate Bowley's coefficient of skewness and Kelly's coefficient of skewness. Interpret your results by discussing the advantages and drawbacks of the methods.
+\mk{15} \yr{MATH 245 | L-2/T-1 | 2020--21}
+
+\item For the following distribution of workers' earnings, calculate the first four moments about an assumed mean, convert to moments about the mean, and calculate $\gamma_{1}$ and $\gamma_{2}$.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Earnings (Tk.)} & 50--70 & 70--90 & 90--110 & 110--130 & 130--150 & 150--170 & 170--190 \\
+\midrule
+\textbf{Employees} & 4 & 8 & 12 & 20 & 6 & 7 & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{25} \yr{MATH 245 | L-2/T-1 | 2019--20}
+
+
+\item What is Skewness and Kurtosis? Calculate $\gamma_{1}$ and $\gamma_{2}$ from the following data and interpret them:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Class interval} & 10--20 & 20--30 & 30--40 & 40--50 & 50--60 \\
+\midrule
+\textbf{Frequency} & 18 & 20 & 30 & 22 & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{20} \yr{MATH 245 | L-2/T-1 | 2018--19}
+
+\item Define Skewness and Kurtosis with classifications. Using moments, calculate the coefficients of Skewness and Kurtosis from the following distribution and comment on the result:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Profits (Tk)} & 10--20 & 20--30 & 30--40 & 40--50 & 50--60 \\
+\midrule
+\textbf{No.\ of companies} & 18 & 20 & 30 & 22 & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{17} \yr{MATH 245 | L-2/T-1 | 2016--17}
+
+\item Calculate coefficient of skewness and kurtosis from the table below. Comment on the nature of the distribution.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Class} & 10--20 & 20--30 & 30--40 & 40--50 & 50--60 \\
+\midrule
+\textbf{Frequency} & 174 & 86 & 32 & 181 & 27 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{18} \yr{MATH 241 | L-2/T-1 | 2015--16}
+
+\item Calculate the coefficient of skewness by Karl Pearson's method and find $\beta_{1}$ and $\beta_{2}$ from the following data:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Class interval} & 10--20 & 20--30 & 30--40 & 40--50 & 50--60 \\
+\midrule
+\textbf{Frequency} & 18 & 20 & 30 & 22 & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{18} \yr{MATH 241 | L-2/T-1 | 2014--15}
+
+\item Calculate the coefficient of skewness and kurtosis from the table given below and comment on the nature of the distribution.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Class} & 10--20 & 20--30 & 30--40 & 40--50 & 50--60 \\
+\midrule
+\textbf{Frequency} & 174 & 86 & 32 & 181 & 27 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{20} \yr{MATH 241 | L-2/T-1 | 2013--14}
+
+\item The runs obtained by two players A and B in 10 matches are as follows:\\[4pt]
+Runs by A: 55, 80, 78, 49, 52, 76, 78, 76, 62, 76\\
+Runs by B: 54, 78, 55, 66, 63, 69, 74, 64, 59, 85\\[4pt]
+Compute:
+\begin{enumerate}
+  \item Pearson's coefficient of skewness and kurtosis, and Bowley's coefficient of skewness for player B only. Comment on the shape of the distribution.
+  \item If consistency of performance is the criterion for awarding a prize, who should get the prize?
+\end{enumerate}
+\mk{15} \yr{MATH 241 | L-2/T-1 | 2012--13}
+
+\item From the data given below, calculate Pearson's first coefficient of skewness and kurtosis. Comment on the nature of the distribution.
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Age (years)} & 21--26 & 27--32 & 33--38 & 39--44 & 45--50 & 51--56 \\
+\midrule
+\textbf{No.\ of persons} & 83 & 75 & 176 & 130 & 92 & 54 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{20} \yr{MATH 241 | L-2/T-1 | 2011--12}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Graphical Representation of Data}
+\label{sub:s7-graphs}
+
+\begin{enumerate}\item What do you mean by Stem-and-Leaf plots? How to create Stem-and-Leaf plots? Explain with examples.
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item Explain the scatter plot with an example briefly. Prices (in dollars) and the ratings (out of 5 stars) of 5 different restaurants are recorded and plotted in a scatter plot. Interpret the scatter plot to determine if there is any relationship between price and rating.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Restaurant} & A & B & C & D & E \\
+\midrule
+\textbf{Prices} & 22 & 29 & 15 & 18 & 23 \\
+\textbf{Ratings} & 3.5 & 4.0 & 3.0 & 4.0 & 3.5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{13} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item What do you mean by statistical data? How are they produced? Why do you need statistical data at all? What are the usual sources of statistical data in Bangladesh?
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item A random sample was taken of the thickness of insulation in transformer windings, and the following thicknesses (in millimeters) were recorded:\\[4pt]
+18, 21, 22, 29, 25, 31, 37, 38, 41, 39, 44, 48, 54, 56, 56, 57, 47, 38, 35, 36, 29, 37, 32, 42, 43, 40, 48, 36, 37, 37, 36, 38, 40, 41, 44, 39, 38, 34, 24, 32, 39, 44, 42, 30, 37, 30, 42, 37, 34, 37, 32, 24, 42, 36, 49, 39, 23, 34, 36, 40
+\begin{enumerate}
+  \item Represent a frequency table for the data using Sturges' rule $K = 1 + 3.322\log N$, where $K$ is the number of classes and $N$ is the total frequency.
+  \item Draw a frequency histogram and a cumulative frequency graph.
+\end{enumerate}
+\mk{15} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item The following data represent the length in centimeters (cm) of 12 pencils:\\[4pt]
+17.2, 16.4, 18.6, 17.4, 17.5, 19.0, 17.4, 16.8, 19.0, 17.8, 18.8, 18.7\\[4pt]
+Use a stem and leaf plot to display the data. Hence find the median, mode and range of pencil length.
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\end{enumerate}
+
+
+\section{S8. Probability Theory}
+\label{sec:S8}
+\markboth{S8. Probability Theory}{}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Sample Space, Events \& Rules of Probability}
+\label{sub:s8-basic}
+
+\begin{enumerate}\item Can two events be mutually exclusive and independent simultaneously? Justify your answer.
+\mk{6} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item A group of 20 students went on a picnic. Among them 5 got sunburnt, 8 got bitten by mosquitoes and 10 returned home safely. Find the probability that:
+\begin{enumerate}
+  \item a boy who got sunburnt was ignored by mosquitoes.
+  \item a mosquito-bitten boy also got sunburnt.
+\end{enumerate}
+\mk{15} \yr{MATH 245 | L-2/T-1 | 2018--19}
+
+\item The circuit operates if and only if there is a path of functional devices from left to right. Assume devices fail independently. The failure probabilities are 0.02, 0.01, 0.01, 0.01, 0.01, and 0.02. What is the probability that the circuit does not operate?
+\begin{center}
+  \begin{tikzpicture}[
+        thick,
+        block/.style={
+            rectangle, 
+            draw, 
+            fill=gray!40, 
+            minimum width=1.2cm, 
+            minimum height=1.2cm, 
+            font=\large
+        }
+    ]
+
+        % Input and Output lines
+        \draw (-1.5, 0) -- (0, 0);
+        \draw (5, 0) -- (6.5, 0);
+
+        % Left and Right vertical connection lines
+        \draw (0, 2.5) -- (0, -2.5);
+        \draw (5, 2.5) -- (5, -2.5);
+
+        % Top Branch
+        \node[block] (b1) at (2.5, 2.5) {0.02};
+        \draw (0, 2.5) -- (b1.west);
+        \draw (b1.east) -- (5, 2.5);
+
+        % Second Branch (from top)
+        \node[block] (b2a) at (1.5, 0.8) {0.01};
+        \node[block] (b2b) at (3.5, 0.8) {0.01};
+        \draw (0, 0.8) -- (b2a.west);
+        \draw (b2a.east) -- (b2b.west);
+        \draw (b2b.east) -- (5, 0.8);
+
+        % Third Branch (from top)
+        \node[block] (b3a) at (1.5, -0.8) {0.01};
+        \node[block] (b3b) at (3.5, -0.8) {0.01};
+        \draw (0, -0.8) -- (b3a.west);
+        \draw (b3a.east) -- (b3b.west);
+        \draw (b3b.east) -- (5, -0.8);
+
+        % Bottom Branch
+        \node[block] (b4) at (2.5, -2.5) {0.02};
+        \draw (0, -2.5) -- (b4.west);
+        \draw (b4.east) -- (5, -2.5);
+
+    \end{tikzpicture}
+\end{center}
+\mk{10} \yr{MATH 245 | L-2/T-1 | 2016--17}
+
+\item A box contains 8 red, 3 white and 9 blue balls. If three balls are drawn at random, determine the probability that:
+\begin{enumerate}
+  \item all 3 are red.
+  \item 2 are red and 1 is white.
+  \item at least 1 is white.
+\end{enumerate}
+\mk{12} \yr{MATH 241 | L-2/T-1 | 2014--15}
+
+\item Three cards are drawn from a deck of 52 cards one after another without replacement. Find the probability that they will come from different suits.
+\mk{7} \yr{MATH 241 | L-2/T-1 | 2013--14}
+
+\item The probability that A can solve a problem is $\tfrac{3}{7}$, that B can solve it is $\tfrac{2}{3}$, and that C can solve it is $\tfrac{4}{5}$. If all three try independently, find the probability that the problem will be solved.
+\mk{8} \yr{MATH 241 | L-2/T-1 | 2011--12}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Conditional Probability \& Bayes' Rule}
+\label{sub:s8-cond}
+
+\begin{enumerate}\item Define multiplication law of probability. Suppose that we have two boxes A and B. The first box contains 5 white balls and 7 red balls, while the second box contains 3 white balls and 8 red balls. One ball is transferred from the first box to the second box unseen and then a ball is drawn from the second box. What is the probability that this ball is red?
+\mk{12} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item An opinion poll in a city shows that 45 percent of the city dwellers support party A, 40 percent support party B and the remaining 15 percent support other parties C. Previous records reveal that in city elections, 65 percent of A, 80 percent of B and 50 percent of the other party supporters turned up to cast their votes. A person in the city is chosen at random and it is learned that he did not cast his vote in the last election. What is the probability that he is a supporter of A? B? C?
+\mk{17} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item One bag contains 4 white balls and 3 black balls, and a second bag contains 3 white balls and 5 black balls. One ball is drawn from the first bag and placed unseen in the second bag. What is the probability that a ball now drawn from the second bag is black?
+\mk{8} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item In a certain assembly plant, three machines $B_1$, $B_2$ and $B_3$ make 30\%, 45\% and 25\%, respectively, of the products. It is known from past experience that 2\%, 3\% and 2\% of the products made by each machine, respectively, are defective. Now, suppose that a finished product is randomly selected and it is defective. What is the probability that this product was made by machine $B_i$, $i=1,2,3$?
+\mk{15} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item 500 lottery tickets are sold; 200 pay off at least the cost of the ticket. You buy 5 tickets. Find the probability that you will win back at least the cost of 3 tickets.
+\mk{10} \yr{MATH 245 | L-2/T-1 | 2021--22}
+
+\item Delegates arrived by air (0.4), bus (0.2), automobile (0.3), or train (0.1). Among 9 randomly selected delegates, find the probability that 3 arrived by air, 3 by bus, 1 by automobile, and 2 by train.
+\mk{10} \yr{MATH 245 | L-2/T-1 | 2021--22}
+
+\item A truth serum has the property that 90\% of the guilty suspects are properly judged while, of course, 10\% of the guilty suspects are improperly found innocent. On the other hand, innocent suspects are misjudged 1\% of the time. If the suspect was selected from a group of suspects of which only 5\%
+ have ever committed a crime, and the serum indicates that he is guilty, what is the probability that he is innocent?
+\mk{17} \yr{MATH 245 | L-2/T-1 | 2019--20}
+
+\item The probability that a married man watches a TV show is 0.25 and a married woman 0.35. The probability that a man watches given his wife does is 0.8. Find: (i) the probability a married couple watches; (ii) the probability a husband watches given his wife does not.
+\mk{13} \yr{MATH 241 | L-2/T-1 | 2015--16}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Random Variables \& Probability Distributions}
+\label{sub:s8-rv}
+
+\begin{enumerate}\item The waiting time, in hours, between successive speeders spotted by a radar unit is a continuous random variable $X$ with cumulative distribution function
+\[
+F(x) = \begin{cases} 1 - e^{-8x}, & x \ge 0 \\ 0, & \text{otherwise} \end{cases}
+\]
+Find the probability of waiting less than 12 minutes between successive speeders, using the cumulative distribution function of $X$ and the probability density function of $X$.
+\mk{15} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item From a bag of pens containing three red pens, two blue pens and three black pens, a random sample of two pens is selected. If $X$ is the number of red pens and $Y$ is the number of blue pens in the sample, then work on the following:
+\begin{enumerate}
+  \item Plot $f(x,y)$ versus $(x,y)$, where $f(x,y)$ denotes the joint distribution.
+  \item $P[(X,Y)\in A]$, where $A=\{(x,y) : x+y\le 1\}$.
+  \item Marginal distributions of $X$ and $Y$.
+  \item Variance of $X$.
+  \item Covariance between $X$ and $Y$.
+\end{enumerate}
+\mk{20} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item The time to failure in hours of an important piece of electronic equipment used in a manufactured DVD player has the density function
+\[
+f(x) = \begin{cases} \dfrac{1}{2000}e^{-x/2000}, & x \ge 0 \\ 0, & x < 0 \end{cases}
+\]
+\begin{enumerate}
+  \item Find the cumulative distribution function for $f(x)$.
+  \item Determine the probability that the component (and thus the DVD player) lasts more than 1000 hours before the component needs to be replaced.
+  \item Determine the probability that the component fails before 2000 hours.
+\end{enumerate}
+\mk{12} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item The joint density for the random variables $(X,Y)$, where $X$ is the unit temperature change and $Y$ is the proportion of spectrum shift that a certain atomic particle produces, is
+\[
+f(x,y) = \begin{cases} 10xy^{2}, & 0<x<y<1 \\ 0, & \text{elsewhere} \end{cases}
+\]
+\begin{enumerate}
+  \item Find marginal densities $g(x)$, $h(y)$, and conditional density $f(y\mid x)$.
+  \item Find the probability that the spectrum shifts more than half of the total observations, given that the temperature is increased by $0.25$ unit.
+\end{enumerate}
+\mk{15} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item An overseas shipment of 5 automobiles contains 2 with slight paint blemishes. An agency receives 3. Find the probability distribution and $F(x)$ of the number of automobiles with paint blemishes.
+\mk{15} \yr{MATH 245 | L-2/T-1 | 2021--22}
+
+\item Each rear tire on an experimental airplane is supposed to be filled to a pressure of 40 psi. Let $X$ and $Y$ denote the actual air pressure for the right and left tires respectively, with joint density function:
+\[
+f(x,y) = \begin{cases} k(x^{2}+y^{2}), & 30 \le x < 50,\; 30 \le y < 50 \\ 0, & \text{elsewhere} \end{cases}
+\]
+\begin{enumerate}
+  \item Find the value of $k$.
+  \item Find $P(30 \le X \le 40 \text{ and } 40 \le Y < 50)$.
+  \item Find the probability that both tires are underfilled.
+\end{enumerate}
+\mk{10} \yr{MATH 245 | L-2/T-1 | 2020--21}
+
+\item The measurement error $X$ of a certain physical quantity has density function:
+\[
+f(x) = \begin{cases} k(3-x)^{2}, & -1 \le x \le 1 \\ 0, & \text{elsewhere} \end{cases}
+\]
+\begin{enumerate}
+  \item Determine $k$ that renders $f(x)$ a valid density function.
+  \item Find the probability that a random error is less than $\tfrac{1}{2}$.
+  \item What is the probability that the magnitude of the error exceeds $0.8$?
+\end{enumerate}
+\mk{10} \yr{MATH 245 | L-2/T-1 | 2020--21}
+
+\item The hospitalization period in days for patients following treatment for a kidney disorder is $Y=X+4$, where $X$ has density:
+\[
+f(x) = \begin{cases} \dfrac{32}{(x+4)^{3}}, & x > 0 \\ 0, & \text{elsewhere} \end{cases}
+\]
+Find the average number of days a person is hospitalized following treatment.
+\mk{10} \yr{MATH 245 | L-2/T-1 | 2020--21}
+
+\item A continuous random variable $X$ has density $f(x)=e^{-x}$ for $x>0$, $0$ otherwise. Find the expected value of $g(X)=e^{2X/3}$.
+\mk{18} \yr{MATH 245 | L-2/T-1 | 2019--20}
+
+\item What is a density function? What conditions must it satisfy? Suppose the distribution function of $X$ is:
+\[
+F(x)=\begin{cases} 0, & x\le 0 \\ x/8, & 0<x<2 \\ x^{2}/16, & 2\le x<4 \\ 1, & x\ge 4 \end{cases}
+\]
+\begin{enumerate}
+  \item Find the probability density function of $X$.
+  \item Find $P(X\ge 1.5)$ and $P(X\ge 1\mid X\le 3)$.
+\end{enumerate}
+\mk{20} \yr{MATH 245 | L-2/T-1 | 2018--19}
+
+\item A lot containing 7 components is sampled by a quality inspector. The lot contains 4 good and 3 defective components. A sample of 3 is taken. Find the expected value of the number of good components in this sample.
+\mk{15} \yr{MATH 245 | L-2/T-1 | 2018--19}
+
+\item A new factory installed 1000 tube lights with a mean life of 120 days and standard deviation 20 days (normally distributed).
+\begin{enumerate}
+  \item How many tube lights will expire in less than 90 days?
+  \item What interval should be allowed between replacements if not more than 10\% should expire before replacement?
+\end{enumerate}
+\mk{18} \yr{MATH 245 | L-2/T-1 | 2018--19}
+
+
+% ================= DIAGRAM =================
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+    % Draw baseline
+    \draw (-3.5,0) -- (3.5,0);
+    
+    % Draw curve
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Shaded Area from -infinity to z
+    \fill[gray!30, domain=-3.5:1.0, samples=100] plot (\x, {exp(-0.5*\x*\x)}) -- (1.0,0) -- (-3.5,0) -- cycle;
+    
+    % Redraw curve over shading
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Draw center dashed line and z line
+    \draw[dashed, thick] (0,0) -- (0,1);
+    \draw[dashed, thick] (1.0,0) -- (1.0,{exp(-0.5*1.0*1.0)});
+    
+    % Add labels
+    \node[below] at (0,0) {0};
+    \node[below] at (1.0,0) {$z$};
+    \node at (-0.2, 0.4) {\textbf{Area}};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+\noindent\textbf{Table A.3} Areas under the Normal Curve
+\vspace{0.2cm}
+
+% ================= COMBINED CONTINUOUS TABLE =================
+\begin{center}
+\small
+\begin{longtable}{ccccccccccc}
+\toprule\toprule
+$z$ & .00 & .01 & .02 & .03 & .04 & .05 & .06 & .07 & .08 & .09 \\
+\midrule
+\endhead % This header repeats on every new page
+
+\midrule
+\multicolumn{11}{r}{{Continued on next page}} \\
+\bottomrule
+\endfoot
+
+\bottomrule\bottomrule
+\endlastfoot
+
+% --- Negative Z-Scores ---
+-3.4 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0002 \\
+-3.3 & 0.0005 & 0.0005 & 0.0005 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0003 \\
+-3.2 & 0.0007 & 0.0007 & 0.0006 & 0.0006 & 0.0006 & 0.0006 & 0.0006 & 0.0005 & 0.0005 & 0.0005 \\
+-3.1 & 0.0010 & 0.0009 & 0.0009 & 0.0009 & 0.0008 & 0.0008 & 0.0008 & 0.0008 & 0.0007 & 0.0007 \\
+-3.0 & 0.0013 & 0.0013 & 0.0013 & 0.0012 & 0.0012 & 0.0011 & 0.0011 & 0.0011 & 0.0010 & 0.0010 \\
+\addlinespace
+-2.9 & 0.0019 & 0.0018 & 0.0017 & 0.0017 & 0.0016 & 0.0016 & 0.0015 & 0.0015 & 0.0014 & 0.0014 \\
+-2.8 & 0.0026 & 0.0025 & 0.0024 & 0.0023 & 0.0023 & 0.0022 & 0.0021 & 0.0021 & 0.0020 & 0.0019 \\
+-2.7 & 0.0035 & 0.0034 & 0.0033 & 0.0032 & 0.0031 & 0.0030 & 0.0029 & 0.0028 & 0.0027 & 0.0026 \\
+-2.6 & 0.0047 & 0.0045 & 0.0044 & 0.0043 & 0.0041 & 0.0040 & 0.0039 & 0.0038 & 0.0037 & 0.0036 \\
+-2.5 & 0.0062 & 0.0060 & 0.0059 & 0.0057 & 0.0055 & 0.0054 & 0.0052 & 0.0051 & 0.0049 & 0.0048 \\
+\addlinespace
+-2.4 & 0.0082 & 0.0080 & 0.0078 & 0.0075 & 0.0073 & 0.0071 & 0.0069 & 0.0068 & 0.0066 & 0.0064 \\
+-2.3 & 0.0107 & 0.0104 & 0.0102 & 0.0099 & 0.0096 & 0.0094 & 0.0091 & 0.0089 & 0.0087 & 0.0084 \\
+-2.2 & 0.0139 & 0.0136 & 0.0132 & 0.0129 & 0.0125 & 0.0122 & 0.0119 & 0.0116 & 0.0113 & 0.0110 \\
+-2.1 & 0.0179 & 0.0174 & 0.0170 & 0.0166 & 0.0162 & 0.0158 & 0.0154 & 0.0150 & 0.0146 & 0.0143 \\
+-2.0 & 0.0228 & 0.0222 & 0.0217 & 0.0212 & 0.0207 & 0.0202 & 0.0197 & 0.0192 & 0.0188 & 0.0183 \\
+\addlinespace
+-1.9 & 0.0287 & 0.0281 & 0.0274 & 0.0268 & 0.0262 & 0.0256 & 0.0250 & 0.0244 & 0.0239 & 0.0233 \\
+-1.8 & 0.0359 & 0.0352 & 0.0344 & 0.0336 & 0.0329 & 0.0322 & 0.0314 & 0.0307 & 0.0301 & 0.0294 \\
+-1.7 & 0.0446 & 0.0436 & 0.0427 & 0.0418 & 0.0409 & 0.0401 & 0.0392 & 0.0384 & 0.0375 & 0.0367 \\
+-1.6 & 0.0548 & 0.0537 & 0.0526 & 0.0516 & 0.0505 & 0.0495 & 0.0485 & 0.0475 & 0.0465 & 0.0455 \\
+-1.5 & 0.0668 & 0.0655 & 0.0643 & 0.0630 & 0.0618 & 0.0606 & 0.0594 & 0.0582 & 0.0571 & 0.0559 \\
+\addlinespace
+-1.4 & 0.0808 & 0.0793 & 0.0778 & 0.0764 & 0.0749 & 0.0735 & 0.0722 & 0.0708 & 0.0694 & 0.0681 \\
+-1.3 & 0.0968 & 0.0951 & 0.0934 & 0.0918 & 0.0901 & 0.0885 & 0.0869 & 0.0853 & 0.0838 & 0.0823 \\
+-1.2 & 0.1151 & 0.1131 & 0.1112 & 0.1093 & 0.1075 & 0.1056 & 0.1038 & 0.1020 & 0.1003 & 0.0985 \\
+-1.1 & 0.1357 & 0.1335 & 0.1314 & 0.1292 & 0.1271 & 0.1251 & 0.1230 & 0.1210 & 0.1190 & 0.1170 \\
+-1.0 & 0.1587 & 0.1562 & 0.1539 & 0.1515 & 0.1492 & 0.1469 & 0.1446 & 0.1423 & 0.1401 & 0.1379 \\
+\addlinespace
+-0.9 & 0.1841 & 0.1814 & 0.1788 & 0.1762 & 0.1736 & 0.1711 & 0.1685 & 0.1660 & 0.1635 & 0.1611 \\
+-0.8 & 0.2119 & 0.2090 & 0.2061 & 0.2033 & 0.2005 & 0.1977 & 0.1949 & 0.1922 & 0.1894 & 0.1867 \\
+-0.7 & 0.2420 & 0.2389 & 0.2358 & 0.2327 & 0.2296 & 0.2266 & 0.2236 & 0.2206 & 0.2177 & 0.2148 \\
+-0.6 & 0.2743 & 0.2709 & 0.2676 & 0.2643 & 0.2611 & 0.2578 & 0.2546 & 0.2514 & 0.2483 & 0.2451 \\
+-0.5 & 0.3085 & 0.3050 & 0.3015 & 0.2981 & 0.2946 & 0.2912 & 0.2877 & 0.2843 & 0.2810 & 0.2776 \\
+\addlinespace
+-0.4 & 0.3446 & 0.3409 & 0.3372 & 0.3336 & 0.3300 & 0.3264 & 0.3228 & 0.3192 & 0.3156 & 0.3121 \\
+-0.3 & 0.3821 & 0.3783 & 0.3745 & 0.3707 & 0.3669 & 0.3632 & 0.3594 & 0.3557 & 0.3520 & 0.3483 \\
+-0.2 & 0.4207 & 0.4168 & 0.4129 & 0.4090 & 0.4052 & 0.4013 & 0.3974 & 0.3936 & 0.3897 & 0.3859 \\
+-0.1 & 0.4602 & 0.4562 & 0.4522 & 0.4483 & 0.4443 & 0.4404 & 0.4364 & 0.4325 & 0.4286 & 0.4247 \\
+-0.0 & 0.5000 & 0.4960 & 0.4920 & 0.4880 & 0.4840 & 0.4801 & 0.4761 & 0.4721 & 0.4681 & 0.4641 \\
+\midrule
+% --- Positive Z-Scores ---
+0.0 & 0.5000 & 0.5040 & 0.5080 & 0.5120 & 0.5160 & 0.5199 & 0.5239 & 0.5279 & 0.5319 & 0.5359 \\
+0.1 & 0.5398 & 0.5438 & 0.5478 & 0.5517 & 0.5557 & 0.5596 & 0.5636 & 0.5675 & 0.5714 & 0.5753 \\
+0.2 & 0.5793 & 0.5832 & 0.5871 & 0.5910 & 0.5948 & 0.5987 & 0.6026 & 0.6064 & 0.6103 & 0.6141 \\
+0.3 & 0.6179 & 0.6217 & 0.6255 & 0.6293 & 0.6331 & 0.6368 & 0.6406 & 0.6443 & 0.6480 & 0.6517 \\
+0.4 & 0.6554 & 0.6591 & 0.6628 & 0.6664 & 0.6700 & 0.6736 & 0.6772 & 0.6808 & 0.6844 & 0.6879 \\
+\addlinespace
+0.5 & 0.6915 & 0.6950 & 0.6985 & 0.7019 & 0.7054 & 0.7088 & 0.7123 & 0.7157 & 0.7190 & 0.7224 \\
+0.6 & 0.7257 & 0.7291 & 0.7324 & 0.7357 & 0.7389 & 0.7422 & 0.7454 & 0.7486 & 0.7517 & 0.7549 \\
+0.7 & 0.7580 & 0.7611 & 0.7642 & 0.7673 & 0.7704 & 0.7734 & 0.7764 & 0.7794 & 0.7823 & 0.7852 \\
+0.8 & 0.7881 & 0.7910 & 0.7939 & 0.7967 & 0.7995 & 0.8023 & 0.8051 & 0.8078 & 0.8106 & 0.8133 \\
+0.9 & 0.8159 & 0.8186 & 0.8212 & 0.8238 & 0.8264 & 0.8289 & 0.8315 & 0.8340 & 0.8365 & 0.8389 \\
+\addlinespace
+1.0 & 0.8413 & 0.8438 & 0.8461 & 0.8485 & 0.8508 & 0.8531 & 0.8554 & 0.8577 & 0.8599 & 0.8621 \\
+1.1 & 0.8643 & 0.8665 & 0.8686 & 0.8708 & 0.8729 & 0.8749 & 0.8770 & 0.8790 & 0.8810 & 0.8830 \\
+1.2 & 0.8849 & 0.8869 & 0.8888 & 0.8907 & 0.8925 & 0.8944 & 0.8962 & 0.8980 & 0.8997 & 0.9015 \\
+1.3 & 0.9032 & 0.9049 & 0.9066 & 0.9082 & 0.9099 & 0.9115 & 0.9131 & 0.9147 & 0.9162 & 0.9177 \\
+1.4 & 0.9192 & 0.9207 & 0.9222 & 0.9236 & 0.9251 & 0.9265 & 0.9278 & 0.9292 & 0.9306 & 0.9319 \\
+\addlinespace
+1.5 & 0.9332 & 0.9345 & 0.9357 & 0.9370 & 0.9382 & 0.9394 & 0.9406 & 0.9418 & 0.9429 & 0.9441 \\
+1.6 & 0.9452 & 0.9463 & 0.9474 & 0.9484 & 0.9495 & 0.9505 & 0.9515 & 0.9525 & 0.9535 & 0.9545 \\
+1.7 & 0.9554 & 0.9564 & 0.9573 & 0.9582 & 0.9591 & 0.9599 & 0.9608 & 0.9616 & 0.9625 & 0.9633 \\
+1.8 & 0.9641 & 0.9649 & 0.9656 & 0.9664 & 0.9671 & 0.9678 & 0.9686 & 0.9693 & 0.9699 & 0.9706 \\
+1.9 & 0.9713 & 0.9719 & 0.9726 & 0.9732 & 0.9738 & 0.9744 & 0.9750 & 0.9756 & 0.9761 & 0.9767 \\
+\addlinespace
+2.0 & 0.9772 & 0.9778 & 0.9783 & 0.9788 & 0.9793 & 0.9798 & 0.9803 & 0.9808 & 0.9812 & 0.9817 \\
+2.1 & 0.9821 & 0.9826 & 0.9830 & 0.9834 & 0.9838 & 0.9842 & 0.9846 & 0.9850 & 0.9854 & 0.9857 \\
+2.2 & 0.9861 & 0.9864 & 0.9868 & 0.9871 & 0.9875 & 0.9878 & 0.9881 & 0.9884 & 0.9887 & 0.9890 \\
+2.3 & 0.9893 & 0.9896 & 0.9898 & 0.9901 & 0.9904 & 0.9906 & 0.9909 & 0.9911 & 0.9913 & 0.9916 \\
+2.4 & 0.9918 & 0.9920 & 0.9922 & 0.9925 & 0.9927 & 0.9929 & 0.9931 & 0.9932 & 0.9934 & 0.9936 \\
+\addlinespace
+2.5 & 0.9938 & 0.9940 & 0.9941 & 0.9943 & 0.9945 & 0.9946 & 0.9948 & 0.9949 & 0.9951 & 0.9952 \\
+2.6 & 0.9953 & 0.9955 & 0.9956 & 0.9957 & 0.9959 & 0.9960 & 0.9961 & 0.9962 & 0.9963 & 0.9964 \\
+2.7 & 0.9965 & 0.9966 & 0.9967 & 0.9968 & 0.9969 & 0.9970 & 0.9971 & 0.9972 & 0.9973 & 0.9974 \\
+2.8 & 0.9974 & 0.9975 & 0.9976 & 0.9977 & 0.9977 & 0.9978 & 0.9979 & 0.9979 & 0.9980 & 0.9981 \\
+2.9 & 0.9981 & 0.9982 & 0.9982 & 0.9983 & 0.9984 & 0.9984 & 0.9985 & 0.9985 & 0.9986 & 0.9986 \\
+\addlinespace
+3.0 & 0.9987 & 0.9987 & 0.9987 & 0.9987 & 0.9988 & 0.9988 & 0.9989 & 0.9989 & 0.9990 & 0.9990 \\
+3.1 & 0.9990 & 0.9991 & 0.9991 & 0.9991 & 0.9992 & 0.9992 & 0.9992 & 0.9992 & 0.9993 & 0.9993 \\
+3.2 & 0.9993 & 0.9993 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9995 & 0.9995 & 0.9995 \\
+3.3 & 0.9995 & 0.9995 & 0.9995 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9997 \\
+3.4 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9998 \\
+\end{longtable}
+\end{center}
+
+\item A U-shaped component is formed from three parts A, B, and C. The length of A is normally distributed with mean 10 mm and standard deviation 0.1 mm. The thickness of parts B and C is normally distributed with mean 2 mm and standard deviation 0.05 mm. Assume all dimensions are independent.
+\begin{enumerate}
+  \item Determine the mean and standard deviation of the length of the gap $D$.
+  \item What is the probability that the gap $D$ is less than 5.9 mm?(Necessary table attached)
+\end{enumerate}
+\begin{center}
+  \begin{tikzpicture}[
+        thick,
+        component/.style={
+            draw, 
+            pattern=crosshatch dots, 
+            pattern color=gray!80,
+            text=black
+        }
+    ]
+
+        % Draw the three rectangular blocks
+        % Bottom block
+        \draw[component] (0,0) rectangle (6,2);
+        \node[fill=white, inner sep=1pt, rounded corners] at (3, 1) {\large A};
+        
+        % Left vertical arm
+        \draw[component] (0,2) rectangle (1,5);
+        \node[fill=white, inner sep=1pt, rounded corners] at (0.5, 3.5) {\large B};
+        
+        % Right vertical arm
+        \draw[component] (5,2) rectangle (6,5);
+        \node[fill=white, inner sep=1pt, rounded corners] at (5.5, 3.5) {\large C};
+
+        % Dimension lines
+        
+        % Dimension A (Bottom)
+        \draw (0, -0.2) -- (0, -0.8);
+        \draw (6, -0.2) -- (6, -0.8);
+        \draw[latex-latex] (0, -0.5) -- (6, -0.5) node[midway, fill=white, inner sep=2pt] {A};
+        
+        % Dimension B (Top Left)
+        \draw (0, 5.2) -- (0, 5.8);
+        \draw (1, 5.2) -- (1, 5.8);
+        \draw[-latex] (-0.7, 5.5) -- (0, 5.5);
+        \draw[-latex] (1.7, 5.5) -- (1, 5.5);
+        \node at (0.5, 5.5) {B};
+        
+        % Dimension C (Top Right)
+        \draw (5, 5.2) -- (5, 5.8);
+        \draw (6, 5.2) -- (6, 5.8);
+        \draw[-latex] (4.3, 5.5) -- (5, 5.5);
+        \draw[-latex] (6.7, 5.5) -- (6, 5.5);
+        \node at (5.5, 5.5) {C};
+        
+        % Dimension D (Inner width)
+        \draw[latex-latex] (1, 4.5) -- (5, 4.5) node[midway, fill=white, inner sep=2pt] {D};
+
+        % Figure Caption
+        \node at (3, -1.3) {Figure: The U-shaped component.};
+
+    \end{tikzpicture}
+\end{center}
+\mk{10} \yr{MATH 245 | L-2/T-1 | 2016--17}
+
+
+% ================= NORMAL DISTRIBUTION DIAGRAM =================
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+    % Draw baseline
+    \draw (-3.5,0) -- (3.5,0);
+    
+    % Draw curve
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Shaded Area from -infinity to z (positive z side)
+    \fill[gray!30, domain=-3.5:1.0, samples=100] plot (\x, {exp(-0.5*\x*\x)}) -- (1.0,0) -- (-3.5,0) -- cycle;
+    
+    % Redraw curve over shading to keep the line crisp
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Draw center dashed line and z line
+    \draw[dashed, thick] (0,0) -- (0,1);
+    \draw[dashed, thick] (1.0,0) -- (1.0,{exp(-0.5*1.0*1.0)});
+    
+    % Add labels
+    \node[below] at (0,0) {0};
+    \node[below] at (1.0,0) {$z$};
+    \node at (-0.2, 0.4) {\textbf{Area}};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+\noindent\textbf{Table A.3 (continued)} Areas under the Normal Curve
+\vspace{0.2cm}
+
+% ================= DATA TABLE =================
+\begin{center}
+\small
+\begin{longtable}{ccccccccccc}
+\toprule\toprule
+$z$ & .00 & .01 & .02 & .03 & .04 & .05 & .06 & .07 & .08 & .09 \\
+\midrule
+\endhead
+\bottomrule\bottomrule
+\endfoot
+0.0 & 0.5000 & 0.5040 & 0.5080 & 0.5120 & 0.5160 & 0.5199 & 0.5239 & 0.5279 & 0.5319 & 0.5359 \\
+0.1 & 0.5398 & 0.5438 & 0.5478 & 0.5517 & 0.5557 & 0.5596 & 0.5636 & 0.5675 & 0.5714 & 0.5753 \\
+0.2 & 0.5793 & 0.5832 & 0.5871 & 0.5910 & 0.5948 & 0.5987 & 0.6026 & 0.6064 & 0.6103 & 0.6141 \\
+0.3 & 0.6179 & 0.6217 & 0.6255 & 0.6293 & 0.6331 & 0.6368 & 0.6406 & 0.6443 & 0.6480 & 0.6517 \\
+0.4 & 0.6554 & 0.6591 & 0.6628 & 0.6664 & 0.6700 & 0.6736 & 0.6772 & 0.6808 & 0.6844 & 0.6879 \\
+0.5 & 0.6915 & 0.6950 & 0.6985 & 0.7019 & 0.7054 & 0.7088 & 0.7123 & 0.7157 & 0.7190 & 0.7224 \\
+0.6 & 0.7257 & 0.7291 & 0.7324 & 0.7357 & 0.7389 & 0.7422 & 0.7454 & 0.7486 & 0.7517 & 0.7549 \\
+0.7 & 0.7580 & 0.7611 & 0.7642 & 0.7673 & 0.7704 & 0.7734 & 0.7764 & 0.7794 & 0.7823 & 0.7852 \\
+0.8 & 0.7881 & 0.7910 & 0.7939 & 0.7967 & 0.7995 & 0.8023 & 0.8051 & 0.8078 & 0.8106 & 0.8133 \\
+0.9 & 0.8159 & 0.8186 & 0.8212 & 0.8238 & 0.8264 & 0.8289 & 0.8315 & 0.8340 & 0.8365 & 0.8389 \\
+1.0 & 0.8413 & 0.8438 & 0.8461 & 0.8485 & 0.8508 & 0.8531 & 0.8554 & 0.8577 & 0.8599 & 0.8621 \\
+1.1 & 0.8643 & 0.8665 & 0.8686 & 0.8708 & 0.8729 & 0.8749 & 0.8770 & 0.8790 & 0.8810 & 0.8830 \\
+1.2 & 0.8849 & 0.8869 & 0.8888 & 0.8907 & 0.8925 & 0.8944 & 0.8962 & 0.8980 & 0.8997 & 0.9015 \\
+1.3 & 0.9032 & 0.9049 & 0.9066 & 0.9082 & 0.9099 & 0.9115 & 0.9131 & 0.9147 & 0.9162 & 0.9177 \\
+1.4 & 0.9192 & 0.9207 & 0.9222 & 0.9236 & 0.9251 & 0.9265 & 0.9278 & 0.9292 & 0.9306 & 0.9319 \\
+1.5 & 0.9332 & 0.9345 & 0.9357 & 0.9370 & 0.9382 & 0.9394 & 0.9406 & 0.9418 & 0.9429 & 0.9441 \\
+1.6 & 0.9452 & 0.9463 & 0.9474 & 0.9484 & 0.9495 & 0.9505 & 0.9515 & 0.9525 & 0.9535 & 0.9545 \\
+1.7 & 0.9554 & 0.9564 & 0.9573 & 0.9582 & 0.9591 & 0.9599 & 0.9608 & 0.9616 & 0.9625 & 0.9633 \\
+1.8 & 0.9641 & 0.9649 & 0.9656 & 0.9664 & 0.9671 & 0.9678 & 0.9686 & 0.9693 & 0.9699 & 0.9706 \\
+1.9 & 0.9713 & 0.9719 & 0.9726 & 0.9732 & 0.9738 & 0.9744 & 0.9750 & 0.9756 & 0.9761 & 0.9767 \\
+2.0 & 0.9772 & 0.9778 & 0.9783 & 0.9788 & 0.9793 & 0.9798 & 0.9803 & 0.9808 & 0.9812 & 0.9817 \\
+2.1 & 0.9821 & 0.9826 & 0.9830 & 0.9834 & 0.9838 & 0.9842 & 0.9846 & 0.9850 & 0.9854 & 0.9857 \\
+2.2 & 0.9861 & 0.9864 & 0.9868 & 0.9871 & 0.9875 & 0.9878 & 0.9881 & 0.9884 & 0.9887 & 0.9890 \\
+2.3 & 0.9893 & 0.9896 & 0.9898 & 0.9901 & 0.9904 & 0.9906 & 0.9909 & 0.9911 & 0.9913 & 0.9916 \\
+2.4 & 0.9918 & 0.9920 & 0.9922 & 0.9925 & 0.9927 & 0.9929 & 0.9931 & 0.9932 & 0.9934 & 0.9936 \\
+2.5 & 0.9938 & 0.9940 & 0.9941 & 0.9943 & 0.9945 & 0.9946 & 0.9948 & 0.9949 & 0.9951 & 0.9952 \\
+2.6 & 0.9953 & 0.9955 & 0.9956 & 0.9957 & 0.9959 & 0.9960 & 0.9961 & 0.9962 & 0.9963 & 0.9964 \\
+2.7 & 0.9965 & 0.9966 & 0.9967 & 0.9968 & 0.9969 & 0.9970 & 0.9971 & 0.9972 & 0.9973 & 0.9974 \\
+2.8 & 0.9974 & 0.9975 & 0.9976 & 0.9977 & 0.9977 & 0.9978 & 0.9979 & 0.9979 & 0.9980 & 0.9981 \\
+2.9 & 0.9981 & 0.9982 & 0.9982 & 0.9983 & 0.9984 & 0.9984 & 0.9985 & 0.9985 & 0.9986 & 0.9986 \\
+3.0 & 0.9987 & 0.9987 & 0.9987 & 0.9987 & 0.9988 & 0.9988 & 0.9989 & 0.9989 & 0.9990 & 0.9990 \\
+3.1 & 0.9990 & 0.9991 & 0.9991 & 0.9991 & 0.9992 & 0.9992 & 0.9992 & 0.9992 & 0.9993 & 0.9993 \\
+3.2 & 0.9993 & 0.9993 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9995 & 0.9995 & 0.9995 \\
+3.3 & 0.9995 & 0.9995 & 0.9995 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9997 \\
+3.4 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9998 \\
+\end{longtable}
+\end{center}
+
+\item The probability that an entering college student will graduate is $0.4$. Determine the probability that out of 5 students:
+\begin{enumerate}
+  \item none will graduate.
+  \item at least 1 will graduate.
+  \item all will graduate.
+\end{enumerate}
+\mk{12} \yr{MATH 241 | L-2/T-1 | 2014--15}
+
+\item A workshop produces 2000 units per day. The average weight of units is 130 kg with a standard deviation of 10 kg. Assuming normal distribution, how many units are expected to weigh less than 142 kg?
+\mk{11} \yr{MATH 241 | L-2/T-1 | 2014--15}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+    % Draw baseline
+    \draw (-3.5,0) -- (3.5,0);
+    
+    % Draw curve
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Shaded Area from -infinity to z
+    \fill[gray!30, domain=-3.5:1.0, samples=100] plot (\x, {exp(-0.5*\x*\x)}) -- (1.0,0) -- (-3.5,0) -- cycle;
+    
+    % Redraw curve over shading
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Draw center dashed line and z line
+    \draw[dashed, thick] (0,0) -- (0,1);
+    \draw[dashed, thick] (1.0,0) -- (1.0,{exp(-0.5*1.0*1.0)});
+    
+    % Add labels
+    \node[below] at (0,0) {0};
+    \node[below] at (1.0,0) {$z$};
+    \node at (-0.2, 0.4) {\textbf{Area}};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+\noindent\textbf{Table A.3} Areas under the Normal Curve
+\vspace{0.2cm}
+
+% ================= COMBINED CONTINUOUS TABLE =================
+\begin{center}
+\small
+\begin{longtable}{ccccccccccc}
+\toprule\toprule
+$z$ & .00 & .01 & .02 & .03 & .04 & .05 & .06 & .07 & .08 & .09 \\
+\midrule
+\endhead % This header repeats on every new page
+
+\midrule
+\multicolumn{11}{r}{{Continued on next page}} \\
+\bottomrule
+\endfoot
+
+\bottomrule\bottomrule
+\endlastfoot
+
+% --- Negative Z-Scores ---
+-3.4 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0002 \\
+-3.3 & 0.0005 & 0.0005 & 0.0005 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0003 \\
+-3.2 & 0.0007 & 0.0007 & 0.0006 & 0.0006 & 0.0006 & 0.0006 & 0.0006 & 0.0005 & 0.0005 & 0.0005 \\
+-3.1 & 0.0010 & 0.0009 & 0.0009 & 0.0009 & 0.0008 & 0.0008 & 0.0008 & 0.0008 & 0.0007 & 0.0007 \\
+-3.0 & 0.0013 & 0.0013 & 0.0013 & 0.0012 & 0.0012 & 0.0011 & 0.0011 & 0.0011 & 0.0010 & 0.0010 \\
+\addlinespace
+-2.9 & 0.0019 & 0.0018 & 0.0017 & 0.0017 & 0.0016 & 0.0016 & 0.0015 & 0.0015 & 0.0014 & 0.0014 \\
+-2.8 & 0.0026 & 0.0025 & 0.0024 & 0.0023 & 0.0023 & 0.0022 & 0.0021 & 0.0021 & 0.0020 & 0.0019 \\
+-2.7 & 0.0035 & 0.0034 & 0.0033 & 0.0032 & 0.0031 & 0.0030 & 0.0029 & 0.0028 & 0.0027 & 0.0026 \\
+-2.6 & 0.0047 & 0.0045 & 0.0044 & 0.0043 & 0.0041 & 0.0040 & 0.0039 & 0.0038 & 0.0037 & 0.0036 \\
+-2.5 & 0.0062 & 0.0060 & 0.0059 & 0.0057 & 0.0055 & 0.0054 & 0.0052 & 0.0051 & 0.0049 & 0.0048 \\
+\addlinespace
+-2.4 & 0.0082 & 0.0080 & 0.0078 & 0.0075 & 0.0073 & 0.0071 & 0.0069 & 0.0068 & 0.0066 & 0.0064 \\
+-2.3 & 0.0107 & 0.0104 & 0.0102 & 0.0099 & 0.0096 & 0.0094 & 0.0091 & 0.0089 & 0.0087 & 0.0084 \\
+-2.2 & 0.0139 & 0.0136 & 0.0132 & 0.0129 & 0.0125 & 0.0122 & 0.0119 & 0.0116 & 0.0113 & 0.0110 \\
+-2.1 & 0.0179 & 0.0174 & 0.0170 & 0.0166 & 0.0162 & 0.0158 & 0.0154 & 0.0150 & 0.0146 & 0.0143 \\
+-2.0 & 0.0228 & 0.0222 & 0.0217 & 0.0212 & 0.0207 & 0.0202 & 0.0197 & 0.0192 & 0.0188 & 0.0183 \\
+\addlinespace
+-1.9 & 0.0287 & 0.0281 & 0.0274 & 0.0268 & 0.0262 & 0.0256 & 0.0250 & 0.0244 & 0.0239 & 0.0233 \\
+-1.8 & 0.0359 & 0.0352 & 0.0344 & 0.0336 & 0.0329 & 0.0322 & 0.0314 & 0.0307 & 0.0301 & 0.0294 \\
+-1.7 & 0.0446 & 0.0436 & 0.0427 & 0.0418 & 0.0409 & 0.0401 & 0.0392 & 0.0384 & 0.0375 & 0.0367 \\
+-1.6 & 0.0548 & 0.0537 & 0.0526 & 0.0516 & 0.0505 & 0.0495 & 0.0485 & 0.0475 & 0.0465 & 0.0455 \\
+-1.5 & 0.0668 & 0.0655 & 0.0643 & 0.0630 & 0.0618 & 0.0606 & 0.0594 & 0.0582 & 0.0571 & 0.0559 \\
+\addlinespace
+-1.4 & 0.0808 & 0.0793 & 0.0778 & 0.0764 & 0.0749 & 0.0735 & 0.0722 & 0.0708 & 0.0694 & 0.0681 \\
+-1.3 & 0.0968 & 0.0951 & 0.0934 & 0.0918 & 0.0901 & 0.0885 & 0.0869 & 0.0853 & 0.0838 & 0.0823 \\
+-1.2 & 0.1151 & 0.1131 & 0.1112 & 0.1093 & 0.1075 & 0.1056 & 0.1038 & 0.1020 & 0.1003 & 0.0985 \\
+-1.1 & 0.1357 & 0.1335 & 0.1314 & 0.1292 & 0.1271 & 0.1251 & 0.1230 & 0.1210 & 0.1190 & 0.1170 \\
+-1.0 & 0.1587 & 0.1562 & 0.1539 & 0.1515 & 0.1492 & 0.1469 & 0.1446 & 0.1423 & 0.1401 & 0.1379 \\
+\addlinespace
+-0.9 & 0.1841 & 0.1814 & 0.1788 & 0.1762 & 0.1736 & 0.1711 & 0.1685 & 0.1660 & 0.1635 & 0.1611 \\
+-0.8 & 0.2119 & 0.2090 & 0.2061 & 0.2033 & 0.2005 & 0.1977 & 0.1949 & 0.1922 & 0.1894 & 0.1867 \\
+-0.7 & 0.2420 & 0.2389 & 0.2358 & 0.2327 & 0.2296 & 0.2266 & 0.2236 & 0.2206 & 0.2177 & 0.2148 \\
+-0.6 & 0.2743 & 0.2709 & 0.2676 & 0.2643 & 0.2611 & 0.2578 & 0.2546 & 0.2514 & 0.2483 & 0.2451 \\
+-0.5 & 0.3085 & 0.3050 & 0.3015 & 0.2981 & 0.2946 & 0.2912 & 0.2877 & 0.2843 & 0.2810 & 0.2776 \\
+\addlinespace
+-0.4 & 0.3446 & 0.3409 & 0.3372 & 0.3336 & 0.3300 & 0.3264 & 0.3228 & 0.3192 & 0.3156 & 0.3121 \\
+-0.3 & 0.3821 & 0.3783 & 0.3745 & 0.3707 & 0.3669 & 0.3632 & 0.3594 & 0.3557 & 0.3520 & 0.3483 \\
+-0.2 & 0.4207 & 0.4168 & 0.4129 & 0.4090 & 0.4052 & 0.4013 & 0.3974 & 0.3936 & 0.3897 & 0.3859 \\
+-0.1 & 0.4602 & 0.4562 & 0.4522 & 0.4483 & 0.4443 & 0.4404 & 0.4364 & 0.4325 & 0.4286 & 0.4247 \\
+-0.0 & 0.5000 & 0.4960 & 0.4920 & 0.4880 & 0.4840 & 0.4801 & 0.4761 & 0.4721 & 0.4681 & 0.4641 \\
+\midrule
+% --- Positive Z-Scores ---
+0.0 & 0.5000 & 0.5040 & 0.5080 & 0.5120 & 0.5160 & 0.5199 & 0.5239 & 0.5279 & 0.5319 & 0.5359 \\
+0.1 & 0.5398 & 0.5438 & 0.5478 & 0.5517 & 0.5557 & 0.5596 & 0.5636 & 0.5675 & 0.5714 & 0.5753 \\
+0.2 & 0.5793 & 0.5832 & 0.5871 & 0.5910 & 0.5948 & 0.5987 & 0.6026 & 0.6064 & 0.6103 & 0.6141 \\
+0.3 & 0.6179 & 0.6217 & 0.6255 & 0.6293 & 0.6331 & 0.6368 & 0.6406 & 0.6443 & 0.6480 & 0.6517 \\
+0.4 & 0.6554 & 0.6591 & 0.6628 & 0.6664 & 0.6700 & 0.6736 & 0.6772 & 0.6808 & 0.6844 & 0.6879 \\
+\addlinespace
+0.5 & 0.6915 & 0.6950 & 0.6985 & 0.7019 & 0.7054 & 0.7088 & 0.7123 & 0.7157 & 0.7190 & 0.7224 \\
+0.6 & 0.7257 & 0.7291 & 0.7324 & 0.7357 & 0.7389 & 0.7422 & 0.7454 & 0.7486 & 0.7517 & 0.7549 \\
+0.7 & 0.7580 & 0.7611 & 0.7642 & 0.7673 & 0.7704 & 0.7734 & 0.7764 & 0.7794 & 0.7823 & 0.7852 \\
+0.8 & 0.7881 & 0.7910 & 0.7939 & 0.7967 & 0.7995 & 0.8023 & 0.8051 & 0.8078 & 0.8106 & 0.8133 \\
+0.9 & 0.8159 & 0.8186 & 0.8212 & 0.8238 & 0.8264 & 0.8289 & 0.8315 & 0.8340 & 0.8365 & 0.8389 \\
+\addlinespace
+1.0 & 0.8413 & 0.8438 & 0.8461 & 0.8485 & 0.8508 & 0.8531 & 0.8554 & 0.8577 & 0.8599 & 0.8621 \\
+1.1 & 0.8643 & 0.8665 & 0.8686 & 0.8708 & 0.8729 & 0.8749 & 0.8770 & 0.8790 & 0.8810 & 0.8830 \\
+1.2 & 0.8849 & 0.8869 & 0.8888 & 0.8907 & 0.8925 & 0.8944 & 0.8962 & 0.8980 & 0.8997 & 0.9015 \\
+1.3 & 0.9032 & 0.9049 & 0.9066 & 0.9082 & 0.9099 & 0.9115 & 0.9131 & 0.9147 & 0.9162 & 0.9177 \\
+1.4 & 0.9192 & 0.9207 & 0.9222 & 0.9236 & 0.9251 & 0.9265 & 0.9278 & 0.9292 & 0.9306 & 0.9319 \\
+\addlinespace
+1.5 & 0.9332 & 0.9345 & 0.9357 & 0.9370 & 0.9382 & 0.9394 & 0.9406 & 0.9418 & 0.9429 & 0.9441 \\
+1.6 & 0.9452 & 0.9463 & 0.9474 & 0.9484 & 0.9495 & 0.9505 & 0.9515 & 0.9525 & 0.9535 & 0.9545 \\
+1.7 & 0.9554 & 0.9564 & 0.9573 & 0.9582 & 0.9591 & 0.9599 & 0.9608 & 0.9616 & 0.9625 & 0.9633 \\
+1.8 & 0.9641 & 0.9649 & 0.9656 & 0.9664 & 0.9671 & 0.9678 & 0.9686 & 0.9693 & 0.9699 & 0.9706 \\
+1.9 & 0.9713 & 0.9719 & 0.9726 & 0.9732 & 0.9738 & 0.9744 & 0.9750 & 0.9756 & 0.9761 & 0.9767 \\
+\addlinespace
+2.0 & 0.9772 & 0.9778 & 0.9783 & 0.9788 & 0.9793 & 0.9798 & 0.9803 & 0.9808 & 0.9812 & 0.9817 \\
+2.1 & 0.9821 & 0.9826 & 0.9830 & 0.9834 & 0.9838 & 0.9842 & 0.9846 & 0.9850 & 0.9854 & 0.9857 \\
+2.2 & 0.9861 & 0.9864 & 0.9868 & 0.9871 & 0.9875 & 0.9878 & 0.9881 & 0.9884 & 0.9887 & 0.9890 \\
+2.3 & 0.9893 & 0.9896 & 0.9898 & 0.9901 & 0.9904 & 0.9906 & 0.9909 & 0.9911 & 0.9913 & 0.9916 \\
+2.4 & 0.9918 & 0.9920 & 0.9922 & 0.9925 & 0.9927 & 0.9929 & 0.9931 & 0.9932 & 0.9934 & 0.9936 \\
+\addlinespace
+2.5 & 0.9938 & 0.9940 & 0.9941 & 0.9943 & 0.9945 & 0.9946 & 0.9948 & 0.9949 & 0.9951 & 0.9952 \\
+2.6 & 0.9953 & 0.9955 & 0.9956 & 0.9957 & 0.9959 & 0.9960 & 0.9961 & 0.9962 & 0.9963 & 0.9964 \\
+2.7 & 0.9965 & 0.9966 & 0.9967 & 0.9968 & 0.9969 & 0.9970 & 0.9971 & 0.9972 & 0.9973 & 0.9974 \\
+2.8 & 0.9974 & 0.9975 & 0.9976 & 0.9977 & 0.9977 & 0.9978 & 0.9979 & 0.9979 & 0.9980 & 0.9981 \\
+2.9 & 0.9981 & 0.9982 & 0.9982 & 0.9983 & 0.9984 & 0.9984 & 0.9985 & 0.9985 & 0.9986 & 0.9986 \\
+\addlinespace
+3.0 & 0.9987 & 0.9987 & 0.9987 & 0.9987 & 0.9988 & 0.9988 & 0.9989 & 0.9989 & 0.9990 & 0.9990 \\
+3.1 & 0.9990 & 0.9991 & 0.9991 & 0.9991 & 0.9992 & 0.9992 & 0.9992 & 0.9992 & 0.9993 & 0.9993 \\
+3.2 & 0.9993 & 0.9993 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9995 & 0.9995 & 0.9995 \\
+3.3 & 0.9995 & 0.9995 & 0.9995 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9997 \\
+3.4 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9998 \\
+\end{longtable}
+\end{center}
+
+\item If $10\%$ of the instruments produced by a company are defective, find the probability that out of 12 instruments, at least 4 will be defective.
+\mk{8} \yr{MATH 241 | L-2/T-1 | 2013--14}
+
+\item In testing a certain kind of truck tire over rugged terrain, $20\%$ of the trucks fail to complete the test run without a blowout. Of the next 18 trucks tested, find the probability (using both binomial and Poisson distribution) that:
+\begin{enumerate}
+  \item from 4 to 7 have blowouts.
+  \item fewer than 3 have blowouts.
+  \item more than 5 have blowouts.
+\end{enumerate}
+\mk{10} \yr{MATH 241 | L-2/T-1 | 2012--13}
+
+\item Derive the mean and variance of the frequency function for the binomial distribution.
+mk{10} \yr{MATH 241 | L-2/T-1 | 2012--13}
+
+\item For the joint density function:
+\[
+f(x,y) = \begin{cases} \dfrac{6-x-y}{8}, & 0<x<2,\; 2<y<4 \\ 0, & \text{elsewhere} \end{cases}
+\]
+Find $P(1<Y<3\mid X=2)$.
+\mk{18} \yr{MATH 241 | L-2/T-1 | 2012--13}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Expectation, Variance \& Chebyshev's Theorem}
+
+\label{sub:s8-expect}
+
+\begin{enumerate}\item State Chebyshev's theorem. Seventy new jobs are opening up at an automobile manufacturing plant, and 1000 applicants show up for the 70 positions. To select the best 70 from among the applicants, the company gives a test that covers mechanical skill, manual dexterity, and mathematical ability. The mean grade on this test turns out to be 60, and the scores have a standard deviation of 6. Can a person who scores 84 count on getting one of the jobs? Assume that the distribution is symmetric about the mean.
+\mk{11} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item The length of time, in minutes, for an airplane to obtain clearance for takeoff at a certain airport is a random variable $Y=3X-2$, where $X$ has the density function
+\[
+f(x) = \begin{cases} \dfrac{1}{4}e^{-x/4}, & x>0 \\ 0, & \text{elsewhere} \end{cases}
+\]
+Find the mean and variance of the random variable $Y$.
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item Compute $P(\mu-2\sigma < X < \mu+2\sigma)$, where $X$ has the density function
+\[
+f(x) = \begin{cases} 6x(1-x), & 0<x<1 \\ 0, & \text{elsewhere} \end{cases}
+\]
+and compare with the result given in Chebyshev's theorem.
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Discrete Distributions: Bernoulli, Binomial, Poisson}
+\label{sub:s8-discrete}
+
+\begin{enumerate}\item Establish the relation between binomial and Poisson distribution. Suppose that telephone calls arrive at a switchboard at a mean rate of 0.5 calls per minute. Calculate the probability that two calls will arrive in a particular five-minute period.
+\mk{12} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item The probability that a person recovers from a rare blood disease is $0.4$. If 15 people are known to have contracted this disease, what is the probability that
+\begin{enumerate}
+  \item at least 10 people survive?
+  \item from 3 to 8 survive?
+  \item exactly 5 people die?
+\end{enumerate}
+\mk{12} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item Briefly discuss Bernoulli and Poisson process. Derive the Poisson distribution for a Poisson random variable.
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item Calculate the variance for a Poisson random variable. Now, suppose that, on average, 1 person in 1000 makes a numerical error in preparing his or her income tax return. If 10,000 returns are selected at random and examined, find the probability that 6, 7, or 8 of them contain an error.
+\mk{12} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item Imperfections in computer circuit boards and chips lend themselves to statistical treatment. For a particular type of board, the probability of a diode failure is $0.03$ and the board contains $200$ diodes.
+\begin{enumerate}
+  \item What is the mean number of failures among the diodes?
+  \item What is the variance?
+  \item The board will work if there are no defective diodes. What is the probability that a board will work?
+\end{enumerate}
+\mk{17} \yr{MATH 245 | L-2/T-1 | 2020--21}
+
+\item According to a study, about two-thirds of the 20 million persons who take Valium are women. Find the probability that on a given day the fifth prescription written by a doctor for Valium is:
+\begin{enumerate}
+  \item the first prescribing Valium for a woman.
+  \item the third prescribing Valium for a woman.
+\end{enumerate}
+\mk{10} \yr{MATH 245 | L-2/T-1 | 2020--21}
+
+\item If $X$ is a binomial random variable $b(x;n,p)$, prove that as $n\to\infty$, $p\to 0$, $np\to\mu$ (constant), then $b(x;n,p)\to p(x;\mu)$. In a certain industrial facility the probability of an accident on any given day is 0.005 and accidents are independent. Find the probability that:
+\begin{enumerate}
+  \item in any given period of 400 days there will be an accident on exactly one day.
+  \item there are at most three days with an accident in 400 days.
+\end{enumerate}
+\mk{20} \yr{MATH 245 | L-2/T-1 | 2016--17}
+
+\item An insurance company finds that the probability of an individual in a certain age group dying within a year is $0.0005$. If 1000 persons of this age group buy policies, find the probability that the company will receive 5 or more claims during a given year.
+\mk{7} \yr{MATH 241 | L-2/T-1 | 2011--12}
+
+\item Imperfections in computer circuit boards: the probability of a diode failure is 0.03 and the board contains 200 diodes. (i) What is the mean number of failures? (ii) What is the variance? (iii) What is the probability that a board will work (no defective diodes)?
+\mk{17} \yr{MATH 245 | L-2/T-1 |}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Continuous Distributions: Uniform, Normal, Chi-square}
+
+\label{sub:s8-continuous}
+
+\begin{enumerate}\item Show that the mode of the normal distribution is equal to $\mu$, where $\mu$ is the mean of that distribution. Phillips Bangladesh manufactures electric bulbs that have a length of life that is normally distributed with mean equal to 800 hours and standard deviation of 40 hours. Find the probability that a bulb burns between 778 and 834 hours. (Necessary table is attached)
+
+
+\begin{center}
+    % Formula at the top
+    $\displaystyle \Phi(z) = P(Z \le z) = \int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} e^{-\frac{1}{2}u^2}\,du$
+    
+    \vspace{0.3cm}
+    
+    % Normal Distribution Curve using PGFPlots
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=8.5cm,
+            height=3.6cm,
+            axis lines=middle,
+            axis x line=bottom,
+            axis y line=none,
+            xmin=-3.6, xmax=3.6,
+            ymin=0, ymax=0.45,
+            xtick={0, 1.3},
+            xticklabels={$0$, $z$},
+            xtick style={draw=none},
+            every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+            clip=false
+        ]
+            % Shaded area up to z = 1.3
+            \addplot[
+                domain=-3.5:1.3,
+                samples=100,
+                fill=gray!35,
+                draw=none
+            ] {1/sqrt(2*pi)*exp(-x^2/2)} \closedcycle;
+            
+            % Normal distribution curve
+            \addplot[
+                domain=-3.5:3.5,
+                samples=150,
+                thick,
+                black
+            ] {1/sqrt(2*pi)*exp(-x^2/2)};
+            
+            % Vertical line at x = 0
+            \draw[thin, black] (axis cs:0,0) -- (axis cs:0, {1/sqrt(2*pi)});
+            
+            % Vertical line at x = z
+            \draw[thin, black] (axis cs:1.3,0) -- (axis cs:1.3, {1/sqrt(2*pi)*exp(-1.3^2/2)});
+            
+            % Label Phi(z) with arrow pointing to shaded region
+            \node[anchor=west] (phi) at (axis cs:1.5, 0.35) {$\Phi(z)$};
+            \draw[->, >=stealth, thin] (phi.west) -- (axis cs:0.65, 0.22);
+        \end{axis}
+    \end{tikzpicture}
+\end{center}
+
+\vspace{0.2cm}
+
+\noindent \textbf{Cumulative Standard Normal Distribution}
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{4.8pt}
+
+\begin{longtable}{r cccccccccc}
+% প্রথম পেজের হেডার
+\toprule
+\rowcolor{gray!35}
+\textbf{$z$} & \textbf{0.00} & \textbf{0.01} & \textbf{0.02} & \textbf{0.03} & \textbf{0.04} & \textbf{0.05} & \textbf{0.06} & \textbf{0.07} & \textbf{0.08} & \textbf{0.09} \\
+\midrule
+\endfirsthead
+
+% পরবর্তী পেজগুলোর হেডার (টেবিল ভেঙে পরের পেজে গেলে যা দেখাবে)
+\multicolumn{11}{l}{\footnotesize\textit{(Continued from previous page)}} \\
+\toprule
+\rowcolor{gray!35}
+\textbf{$z$} & \textbf{0.00} & \textbf{0.01} & \textbf{0.02} & \textbf{0.03} & \textbf{0.04} & \textbf{0.05} & \textbf{0.06} & \textbf{0.07} & \textbf{0.08} & \textbf{0.09} \\
+\midrule
+\endhead
+
+% প্রতি পেজের নিচে বর্ডার (যেখানে টেবিল ভাঙবে)
+\bottomrule
+\multicolumn{11}{r}{\footnotesize\textit{(Continued on next page)}} \\
+\endfoot
+
+% একদম শেষ পেজের নিচের বর্ডার
+\bottomrule
+\endlastfoot
+
+% টেবিলের ডেটা
+0.0 & 0.500000 & 0.503989 & 0.507978 & 0.511967 & 0.515953 & 0.519939 & 0.532922 & 0.527903 & 0.531881 & 0.535856 \\
+0.1 & 0.539828 & 0.543795 & 0.547758 & 0.551717 & 0.555760 & 0.559618 & 0.563559 & 0.567495 & 0.571424 & 0.575345 \\
+0.2 & 0.579260 & 0.583166 & 0.587064 & 0.590954 & 0.594835 & 0.598706 & 0.602568 & 0.606420 & 0.610261 & 0.614092 \\
+0.3 & 0.617911 & 0.621719 & 0.625516 & 0.629300 & 0.633072 & 0.636831 & 0.640576 & 0.644309 & 0.648027 & 0.651732 \\
+0.4 & 0.655422 & 0.659097 & 0.662757 & 0.666402 & 0.670031 & 0.673645 & 0.677242 & 0.680822 & 0.684386 & 0.687933 \\
+0.5 & 0.691462 & 0.694974 & 0.698468 & 0.701944 & 0.705401 & 0.708840 & 0.712260 & 0.715661 & 0.719043 & 0.722405 \\
+0.6 & 0.725747 & 0.729069 & 0.732371 & 0.735653 & 0.738914 & 0.742154 & 0.745373 & 0.748571 & 0.751748 & 0.754903 \\
+0.7 & 0.758036 & 0.761148 & 0.764238 & 0.767305 & 0.770350 & 0.773373 & 0.776373 & 0.779350 & 0.782305 & 0.785236 \\
+0.8 & 0.788145 & 0.791030 & 0.793892 & 0.796731 & 0.799546 & 0.802338 & 0.805106 & 0.807850 & 0.810570 & 0.813267 \\
+0.9 & 0.815940 & 0.818589 & 0.821214 & 0.823815 & 0.826391 & 0.828944 & 0.831472 & 0.833977 & 0.836457 & 0.838913 \\
+1.0 & 0.841345 & 0.843752 & 0.846136 & 0.848495 & 0.850830 & 0.853141 & 0.855428 & 0.857690 & 0.859929 & 0.862143 \\
+1.1 & 0.864334 & 0.866500 & 0.868643 & 0.870762 & 0.872857 & 0.874928 & 0.876976 & 0.878999 & 0.881000 & 0.882977 \\
+1.2 & 0.884930 & 0.886860 & 0.888767 & 0.890651 & 0.892512 & 0.894350 & 0.896165 & 0.897958 & 0.899727 & 0.901475 \\
+1.3 & 0.903199 & 0.904902 & 0.906582 & 0.908241 & 0.909877 & 0.911492 & 0.913085 & 0.914657 & 0.916207 & 0.917736 \\
+1.4 & 0.919243 & 0.920730 & 0.922196 & 0.923641 & 0.925066 & 0.926471 & 0.927855 & 0.929219 & 0.930563 & 0.931888 \\
+1.5 & 0.933193 & 0.934478 & 0.935744 & 0.936992 & 0.938220 & 0.939429 & 0.940620 & 0.941792 & 0.942947 & 0.944083 \\
+1.6 & 0.945201 & 0.946301 & 0.947384 & 0.948449 & 0.949497 & 0.950529 & 0.951543 & 0.952540 & 0.953521 & 0.954486 \\
+1.7 & 0.955435 & 0.956367 & 0.957284 & 0.958185 & 0.959071 & 0.959941 & 0.960796 & 0.961636 & 0.962462 & 0.963273 \\
+1.8 & 0.964070 & 0.964852 & 0.965621 & 0.966375 & 0.967116 & 0.967843 & 0.968557 & 0.969258 & 0.969946 & 0.970621 \\
+1.9 & 0.971283 & 0.971933 & 0.972571 & 0.973197 & 0.973810 & 0.974412 & 0.975002 & 0.975581 & 0.976148 & 0.976705 \\
+2.0 & 0.977250 & 0.977784 & 0.978308 & 0.978822 & 0.979325 & 0.979818 & 0.980301 & 0.980774 & 0.981237 & 0.981691 \\
+2.1 & 0.982136 & 0.982571 & 0.982997 & 0.983414 & 0.983823 & 0.984222 & 0.984614 & 0.984997 & 0.985371 & 0.985738 \\
+2.2 & 0.986097 & 0.986447 & 0.986791 & 0.987126 & 0.987455 & 0.987776 & 0.988089 & 0.988396 & 0.988696 & 0.988989 \\
+2.3 & 0.989276 & 0.989556 & 0.989830 & 0.990097 & 0.990358 & 0.990613 & 0.990863 & 0.991106 & 0.991344 & 0.991576 \\
+2.4 & 0.991802 & 0.992024 & 0.992240 & 0.992451 & 0.992656 & 0.992857 & 0.993053 & 0.993244 & 0.993431 & 0.993613 \\
+2.5 & 0.993790 & 0.993963 & 0.994132 & 0.994297 & 0.994457 & 0.994614 & 0.994766 & 0.994915 & 0.995060 & 0.995201 \\
+2.6 & 0.995339 & 0.995473 & 0.995604 & 0.995731 & 0.995855 & 0.995975 & 0.996093 & 0.996207 & 0.996319 & 0.996427 \\
+2.7 & 0.996533 & 0.996636 & 0.996736 & 0.996833 & 0.996928 & 0.997020 & 0.997110 & 0.997197 & 0.997282 & 0.997365 \\
+2.8 & 0.997445 & 0.997523 & 0.997599 & 0.997673 & 0.997744 & 0.997814 & 0.997882 & 0.997948 & 0.998012 & 0.998074 \\
+2.9 & 0.998134 & 0.998193 & 0.998250 & 0.998305 & 0.998359 & 0.998411 & 0.998462 & 0.998511 & 0.998559 & 0.998605 \\
+3.0 & 0.998650 & 0.998694 & 0.998736 & 0.998777 & 0.998817 & 0.998856 & 0.998893 & 0.998930 & 0.998965 & 0.998999 \\
+3.1 & 0.999032 & 0.999065 & 0.999096 & 0.999126 & 0.999155 & 0.999184 & 0.999211 & 0.999238 & 0.999264 & 0.999289 \\
+3.2 & 0.999313 & 0.999336 & 0.999359 & 0.999381 & 0.999402 & 0.999423 & 0.999443 & 0.999462 & 0.999481 & 0.999499 \\
+3.3 & 0.999517 & 0.999533 & 0.999550 & 0.999566 & 0.999581 & 0.999596 & 0.999610 & 0.999624 & 0.999638 & 0.999650 \\
+3.4 & 0.999663 & 0.999675 & 0.999687 & 0.999698 & 0.999709 & 0.999720 & 0.999730 & 0.999740 & 0.999749 & 0.999758 \\
+3.5 & 0.999767 & 0.999776 & 0.999784 & 0.999792 & 0.999800 & 0.999807 & 0.999815 & 0.999821 & 0.999828 & 0.999835 \\
+3.6 & 0.999841 & 0.999847 & 0.999853 & 0.999858 & 0.999864 & 0.999869 & 0.999874 & 0.999879 & 0.999883 & 0.999888 \\
+3.7 & 0.999892 & 0.999896 & 0.999900 & 0.999904 & 0.999908 & 0.999912 & 0.999915 & 0.999918 & 0.999922 & 0.999925 \\
+3.8 & 0.999928 & 0.999931 & 0.999933 & 0.999936 & 0.999938 & 0.999941 & 0.999943 & 0.999946 & 0.999948 & 0.999950 \\
+3.9 & 0.999952 & 0.999954 & 0.999956 & 0.999958 & 0.999959 & 0.999961 & 0.999963 & 0.999964 & 0.999966 & 0.999967 \\
+\end{longtable}
+\endgroup
+
+
+\mk{11} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item A lawyer commutes daily from his suburban home to his midtown office. The average time for a one-way trip is 24 minutes, with a standard deviation of 3.8 minutes. Assume the distribution of trip times to be normally distributed. What is the probability that a trip will take at least half an hour?
+\begin{enumerate}
+  \item If the office opens at 9:00 am and the lawyer leaves his house at 8:45 am daily, what percentage of the time is he late for work?
+  \item Find the length of time above which we find the slowest 15\% of the trips.
+  \item Find the probability that 2 of the next 3 trips will take at least half an hour.
+\end{enumerate}
+(Necessary table is attached)
+
+\begin{center}
+% টেবিলের প্রস্থের সাথে মিলিয়ে ডায়াগ্রাম এবং টাইটেল বাম পাশে রাখার জন্য minipage
+\begin{minipage}{16.2cm}
+    % উপরের বক্স করা নরমাল ডিস্ট্রিবিউশন ডায়াগ্রাম
+    \begin{tikzpicture}
+        % বাইরের বর্ডার বক্স
+        \draw[thick] (0,0) rectangle (4.2, 2.7);
+        
+        \begin{axis}[
+            at={(0.2cm, 0.25cm)},
+            width=3.8cm,
+            height=2.2cm,
+            scale only axis,
+            axis x line=bottom,
+            axis y line=none,
+            xmin=-3.4, xmax=3.4,
+            ymin=0, ymax=0.45,
+            xtick={0, 0.65},
+            xticklabels={\textbf{0}, \textbf{z}},
+            xtick style={draw=none},
+            every tick label/.append style={font=\tiny},
+            axis line style={thick},
+            clip=false
+        ]
+            % Shaded area up to z = 0.65
+            \addplot[
+                domain=-3.3:0.65,
+                samples=100,
+                fill=gray!70,
+                draw=none
+            ] {1/sqrt(2*pi)*exp(-x^2/2)} \closedcycle;
+            
+            % Normal distribution curve
+            \addplot[
+                domain=-3.3:3.3,
+                samples=150,
+                thick,
+                black
+            ] {1/sqrt(2*pi)*exp(-x^2/2)};
+            
+            % Vertical line at x = 0
+            \draw[thin, black] (axis cs:0,0) -- (axis cs:0, {1/sqrt(2*pi)});
+            
+            % Vertical line at x = z
+            \draw[thin, black] (axis cs:0.65,0) -- (axis cs:0.65, {1/sqrt(2*pi)*exp(-0.65^2/2)});
+        \end{axis}
+    \end{tikzpicture}
+
+    \vspace{0.35cm}
+
+    % টেবিলের টাইটেল
+    \noindent {\large \textbf{Cumulative probabilities for POSITIVE z-values are in the following table:}}
+    
+    \vspace{0.2cm}
+
+    % মূল টেবিল
+    \normalsize
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{7.2pt}
+    \setlength{\arrayrulewidth}{0.8pt}
+    \begin{tabular}{|c|*{10}{c|}}
+    \hline
+    \textbf{z} & \textbf{.00} & \textbf{.01} & \textbf{.02} & \textbf{.03} & \textbf{.04} & \textbf{.05} & \textbf{.06} & \textbf{.07} & \textbf{.08} & \textbf{.09} \\
+    \hline
+    \textbf{0.0} & .5000 & .5040 & .5080 & .5120 & .5160 & .5199 & .5239 & .5279 & .5319 & .5359 \\
+    \hline
+    \textbf{0.1} & .5398 & .5438 & .5478 & .5517 & .5557 & .5596 & .5636 & .5675 & .5714 & .5753 \\
+    \hline
+    \textbf{0.2} & .5793 & .5832 & .5871 & .5910 & .5948 & .5987 & .6026 & .6064 & .6103 & .6141 \\
+    \hline
+    \textbf{0.3} & .6179 & .6217 & .6255 & .6293 & .6331 & .6368 & .6406 & .6443 & .6480 & .6517 \\
+    \hline
+    \textbf{0.4} & .6554 & .6591 & .6628 & .6664 & .6700 & .6736 & .6772 & .6808 & .6844 & .6879 \\
+    \hline
+    \textbf{0.5} & .6915 & .6950 & .6985 & .7019 & .7054 & .7088 & .7123 & .7157 & .7190 & .7224 \\
+    \hline
+    \textbf{0.6} & .7257 & .7291 & .7324 & .7357 & .7389 & .7422 & .7454 & .7486 & .7517 & .7549 \\
+    \hline
+    \textbf{0.7} & .7580 & .7611 & .7642 & .7673 & .7704 & .7734 & .7764 & .7794 & .7823 & .7852 \\
+    \hline
+    \textbf{0.8} & .7881 & .7910 & .7939 & .7967 & .7995 & .8023 & .8051 & .8078 & .8106 & .8133 \\
+    \hline
+    \textbf{0.9} & .8159 & .8186 & .8212 & .8238 & .8264 & .8289 & .8315 & .8340 & .8365 & .8389 \\
+    \hline
+    \textbf{1.0} & .8413 & .8438 & .8461 & .8485 & .8508 & .8531 & .8554 & .8577 & .8599 & .8621 \\
+    \hline
+    \textbf{1.1} & .8643 & .8665 & .8686 & .8708 & .8729 & .8749 & .8770 & .8790 & .8810 & .8830 \\
+    \hline
+    \textbf{1.2} & .8849 & .8869 & .8888 & .8907 & .8925 & .8944 & .8962 & .8980 & .8997 & .9015 \\
+    \hline
+    \textbf{1.3} & .9032 & .9049 & .9066 & .9082 & .9099 & .9115 & .9131 & .9147 & .9162 & .9177 \\
+    \hline
+    \textbf{1.4} & .9192 & .9207 & .9222 & .9236 & .9251 & .9265 & .9279 & .9292 & .9306 & .9319 \\
+    \hline
+    \textbf{1.5} & .9332 & .9345 & .9357 & .9370 & .9382 & .9394 & .9406 & .9418 & .9429 & .9441 \\
+    \hline
+    \textbf{1.6} & .9452 & .9463 & .9474 & .9484 & .9495 & .9505 & .9515 & .9525 & .9535 & .9545 \\
+    \hline
+    \textbf{1.7} & .9554 & .9564 & .9573 & .9582 & .9591 & .9599 & .9608 & .9616 & .9625 & .9633 \\
+    \hline
+    \textbf{1.8} & .9641 & .9649 & .9656 & .9664 & .9671 & .9678 & .9686 & .9693 & .9699 & .9706 \\
+    \hline
+    \textbf{1.9} & .9713 & .9719 & .9726 & .9732 & .9738 & .9744 & .9750 & .9756 & .9761 & .9767 \\
+    \hline
+    \textbf{2.0} & .9772 & .9778 & .9783 & .9788 & .9793 & .9798 & .9803 & .9808 & .9812 & .9817 \\
+    \hline
+    \textbf{2.1} & .9821 & .9826 & .9830 & .9834 & .9838 & .9842 & .9846 & .9850 & .9854 & .9857 \\
+    \hline
+    \textbf{2.2} & .9861 & .9864 & .9868 & .9871 & .9875 & .9878 & .9881 & .9884 & .9887 & .9890 \\
+    \hline
+    \textbf{2.3} & .9893 & .9896 & .9898 & .9901 & .9904 & .9906 & .9909 & .9911 & .9913 & .9916 \\
+    \hline
+    \textbf{2.4} & .9918 & .9920 & .9922 & .9925 & .9927 & .9929 & .9931 & .9932 & .9934 & .9936 \\
+    \hline
+    \textbf{2.5} & .9938 & .9940 & .9941 & .9943 & .9945 & .9946 & .9948 & .9949 & .9951 & .9952 \\
+    \hline
+    \textbf{2.6} & .9953 & .9955 & .9956 & .9957 & .9959 & .9960 & .9961 & .9962 & .9963 & .9964 \\
+    \hline
+    \textbf{2.7} & .9965 & .9966 & .9967 & .9968 & .9969 & .9970 & .9971 & .9972 & .9973 & .9974 \\
+    \hline
+    \textbf{2.8} & .9974 & .9975 & .9976 & .9977 & .9977 & .9978 & .9979 & .9979 & .9980 & .9981 \\
+    \hline
+    \textbf{2.9} & .9981 & .9982 & .9982 & .9983 & .9984 & .9984 & .9985 & .9985 & .9986 & .9986 \\
+    \hline
+    \textbf{3.0} & .9987 & .9987 & .9987 & .9988 & .9988 & .9989 & .9989 & .9989 & .9990 & .9990 \\
+    \hline
+    \end{tabular}
+\end{minipage}
+\end{center}
+
+\mk{13} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item Write down some properties of the normal curve. Find the mean, mode, and standard deviation of a normal random variable. Hence comment on the mean and variance of the standard normal random variable.
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item The diameter of a ball bearing is normally distributed with mean 3.0 and standard deviation 0.005 cm. Specifications require $3.0\pm0.01$ cm. On average, how many manufactured ball bearings will be scrapped?
+
+
+\begin{flushleft}
+    \textbf{\Large Table 1: Standard normal distribution values ($z \ge 0$)}
+\end{flushleft}
+\vspace{0.2cm}
+
+\begin{center}
+% ==========================================
+% ADJUSTMENTS TO FIT A4 PAPER:
+\small % Reduces font size slightly for the table
+\setlength{\tabcolsep}{4pt} % Reduces horizontal space between columns
+\renewcommand{\arraystretch}{1.2} % Keeps vertical row spacing comfortable
+% ==========================================
+
+\begin{longtable}{c | cccccccccc}
+\toprule
+\textbf{z} & \textbf{0.00} & \textbf{0.01} & \textbf{0.02} & \textbf{0.03} & \textbf{0.04} & \textbf{0.05} & \textbf{0.06} & \textbf{0.07} & \textbf{0.08} & \textbf{0.09} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{z} & \textbf{0.00} & \textbf{0.01} & \textbf{0.02} & \textbf{0.03} & \textbf{0.04} & \textbf{0.05} & \textbf{0.06} & \textbf{0.07} & \textbf{0.08} & \textbf{0.09} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{11}{r}{{Continued on next page}} \\
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+\textbf{0.0} & 0.50000 & 0.50399 & 0.50798 & 0.51197 & 0.51595 & 0.51994 & 0.52392 & 0.52790 & 0.53188 & 0.53586 \\
+\textbf{0.1} & 0.53983 & 0.54380 & 0.54776 & 0.55172 & 0.55567 & 0.55962 & 0.56356 & 0.56749 & 0.57142 & 0.57535 \\
+\textbf{0.2} & 0.57926 & 0.58317 & 0.58706 & 0.59095 & 0.59483 & 0.59871 & 0.60257 & 0.60642 & 0.61026 & 0.61409 \\
+\textbf{0.3} & 0.61791 & 0.62172 & 0.62552 & 0.62930 & 0.63307 & 0.63683 & 0.64058 & 0.64431 & 0.64803 & 0.65173 \\
+\textbf{0.4} & 0.65542 & 0.65910 & 0.66276 & 0.66640 & 0.67003 & 0.67364 & 0.67724 & 0.68082 & 0.68439 & 0.68793 \\
+\textbf{0.5} & 0.69146 & 0.69497 & 0.69847 & 0.70194 & 0.70540 & 0.70884 & 0.71226 & 0.71566 & 0.71904 & 0.72240 \\
+\textbf{0.6} & 0.72575 & 0.72907 & 0.73237 & 0.73565 & 0.73891 & 0.74215 & 0.74537 & 0.74857 & 0.75175 & 0.75490 \\
+\textbf{0.7} & 0.75804 & 0.76115 & 0.76424 & 0.76730 & 0.77035 & 0.77337 & 0.77637 & 0.77935 & 0.78230 & 0.78524 \\
+\textbf{0.8} & 0.78814 & 0.79103 & 0.79389 & 0.79673 & 0.79955 & 0.80234 & 0.80511 & 0.80785 & 0.81057 & 0.81327 \\
+\textbf{0.9} & 0.81594 & 0.81859 & 0.82121 & 0.82381 & 0.82639 & 0.82894 & 0.83147 & 0.83398 & 0.83646 & 0.83891 \\
+\textbf{1.0} & 0.84134 & 0.84375 & 0.84614 & 0.84849 & 0.85083 & 0.85314 & 0.85543 & 0.85769 & 0.85993 & 0.86214 \\
+\textbf{1.1} & 0.86433 & 0.86650 & 0.86864 & 0.87076 & 0.87286 & 0.87493 & 0.87698 & 0.87900 & 0.88100 & 0.88298 \\
+\textbf{1.2} & 0.88493 & 0.88686 & 0.88877 & 0.89065 & 0.89251 & 0.89435 & 0.89617 & 0.89796 & 0.89973 & 0.90147 \\
+\textbf{1.3} & 0.90320 & 0.90490 & 0.90658 & 0.90824 & 0.90988 & 0.91149 & 0.91309 & 0.91466 & 0.91621 & 0.91774 \\
+\textbf{1.4} & 0.91924 & 0.92073 & 0.92220 & 0.92364 & 0.92507 & 0.92647 & 0.92785 & 0.92922 & 0.93056 & 0.93189 \\
+\textbf{1.5} & 0.93319 & 0.93448 & 0.93574 & 0.93699 & 0.93822 & 0.93943 & 0.94062 & 0.94179 & 0.94295 & 0.94408 \\
+\textbf{1.6} & 0.94520 & 0.94630 & 0.94738 & 0.94845 & 0.94950 & 0.95053 & 0.95154 & 0.95254 & 0.95352 & 0.95449 \\
+\textbf{1.7} & 0.95543 & 0.95637 & 0.95728 & 0.95818 & 0.95907 & 0.95994 & 0.96080 & 0.96164 & 0.96246 & 0.96327 \\
+\textbf{1.8} & 0.96407 & 0.96485 & 0.96562 & 0.96638 & 0.96712 & 0.96784 & 0.96856 & 0.96926 & 0.96995 & 0.97062 \\
+\textbf{1.9} & 0.97128 & 0.97193 & 0.97257 & 0.97320 & 0.97381 & 0.97441 & 0.97500 & 0.97558 & 0.97615 & 0.97670 \\
+\textbf{2.0} & 0.97725 & 0.97778 & 0.97831 & 0.97882 & 0.97932 & 0.97982 & 0.98030 & 0.98077 & 0.98124 & 0.98169 \\
+\textbf{2.1} & 0.98214 & 0.98257 & 0.98300 & 0.98341 & 0.98382 & 0.98422 & 0.98461 & 0.98500 & 0.98537 & 0.98574 \\
+\textbf{2.2} & 0.98610 & 0.98645 & 0.98679 & 0.98713 & 0.98745 & 0.98778 & 0.98809 & 0.98840 & 0.98870 & 0.98899 \\
+\textbf{2.3} & 0.98928 & 0.98956 & 0.98983 & 0.99010 & 0.99036 & 0.99061 & 0.99086 & 0.99111 & 0.99134 & 0.99158 \\
+\textbf{2.4} & 0.99180 & 0.99202 & 0.99224 & 0.99245 & 0.99266 & 0.99287 & 0.99305 & 0.99324 & 0.99343 & 0.99361 \\
+\textbf{2.5} & 0.99379 & 0.99396 & 0.99413 & 0.99430 & 0.99446 & 0.99461 & 0.99477 & 0.99492 & 0.99506 & 0.99520 \\
+\textbf{2.6} & 0.99534 & 0.99547 & 0.99560 & 0.99573 & 0.99585 & 0.99598 & 0.99609 & 0.99621 & 0.99632 & 0.99643 \\
+\textbf{2.7} & 0.99653 & 0.99664 & 0.99674 & 0.99683 & 0.99693 & 0.99702 & 0.99711 & 0.99720 & 0.99728 & 0.99736 \\
+\textbf{2.8} & 0.99744 & 0.99752 & 0.99760 & 0.99767 & 0.99774 & 0.99781 & 0.99788 & 0.99795 & 0.99801 & 0.99807 \\
+\textbf{2.9} & 0.99813 & 0.99819 & 0.99825 & 0.99831 & 0.99836 & 0.99841 & 0.99846 & 0.99851 & 0.99856 & 0.99861 \\
+\textbf{3.0} & 0.99865 & 0.99869 & 0.99874 & 0.99878 & 0.99882 & 0.99886 & 0.99889 & 0.99893 & 0.99896 & 0.99900 \\
+\textbf{3.1} & 0.99903 & 0.99906 & 0.99910 & 0.99913 & 0.99916 & 0.99918 & 0.99921 & 0.99924 & 0.99926 & 0.99929 \\
+\textbf{3.2} & 0.99931 & 0.99934 & 0.99936 & 0.99938 & 0.99940 & 0.99942 & 0.99944 & 0.99946 & 0.99948 & 0.99950 \\
+\textbf{3.3} & 0.99952 & 0.99953 & 0.99955 & 0.99957 & 0.99958 & 0.99960 & 0.99961 & 0.99962 & 0.99964 & 0.99965 \\
+\textbf{3.4} & 0.99966 & 0.99968 & 0.99969 & 0.99970 & 0.99971 & 0.99972 & 0.99973 & 0.99974 & 0.99975 & 0.99976 \\
+\textbf{3.5} & 0.99977 & 0.99978 & 0.99978 & 0.99979 & 0.99980 & 0.99981 & 0.99981 & 0.99982 & 0.99983 & 0.99983 \\
+\end{longtable}
+\end{center}
+
+
+\mk{15} \yr{MATH 245 | L-2/T-1 | 2021--22}
+
+
+
+\item A research scientist reports that mice will live an average of 40 months when their diets are sharply restricted and then enriched with vitamins and proteins. Assuming that the lifetimes of such mice are normally distributed with a standard deviation of $6.3$ months, find the probability that a given mouse will live:
+\begin{enumerate}
+  \item more than 32 months.
+  \item between 37 and 49 months.
+\end{enumerate}
+
+
+% ================= DIAGRAM =================
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+    % Draw baseline
+    \draw (-3.5,0) -- (3.5,0);
+    
+    % Draw curve
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Shaded Area from -infinity to z
+    \fill[gray!30, domain=-3.5:1.0, samples=100] plot (\x, {exp(-0.5*\x*\x)}) -- (1.0,0) -- (-3.5,0) -- cycle;
+    
+    % Redraw curve over shading
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Draw center dashed line and z line
+    \draw[dashed, thick] (0,0) -- (0,1);
+    \draw[dashed, thick] (1.0,0) -- (1.0,{exp(-0.5*1.0*1.0)});
+    
+    % Add labels
+    \node[below] at (0,0) {0};
+    \node[below] at (1.0,0) {$z$};
+    \node at (-0.2, 0.4) {\textbf{Area}};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+\noindent\textbf{Table A.3} Areas under the Normal Curve
+\vspace{0.2cm}
+
+% ================= COMBINED CONTINUOUS TABLE =================
+\begin{center}
+\small
+\begin{longtable}{ccccccccccc}
+\toprule\toprule
+$z$ & .00 & .01 & .02 & .03 & .04 & .05 & .06 & .07 & .08 & .09 \\
+\midrule
+\endhead % This header repeats on every new page
+
+\midrule
+\multicolumn{11}{r}{{Continued on next page}} \\
+\bottomrule
+\endfoot
+
+\bottomrule\bottomrule
+\endlastfoot
+
+% --- Negative Z-Scores ---
+-3.4 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0002 \\
+-3.3 & 0.0005 & 0.0005 & 0.0005 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0003 \\
+-3.2 & 0.0007 & 0.0007 & 0.0006 & 0.0006 & 0.0006 & 0.0006 & 0.0006 & 0.0005 & 0.0005 & 0.0005 \\
+-3.1 & 0.0010 & 0.0009 & 0.0009 & 0.0009 & 0.0008 & 0.0008 & 0.0008 & 0.0008 & 0.0007 & 0.0007 \\
+-3.0 & 0.0013 & 0.0013 & 0.0013 & 0.0012 & 0.0012 & 0.0011 & 0.0011 & 0.0011 & 0.0010 & 0.0010 \\
+\addlinespace
+-2.9 & 0.0019 & 0.0018 & 0.0017 & 0.0017 & 0.0016 & 0.0016 & 0.0015 & 0.0015 & 0.0014 & 0.0014 \\
+-2.8 & 0.0026 & 0.0025 & 0.0024 & 0.0023 & 0.0023 & 0.0022 & 0.0021 & 0.0021 & 0.0020 & 0.0019 \\
+-2.7 & 0.0035 & 0.0034 & 0.0033 & 0.0032 & 0.0031 & 0.0030 & 0.0029 & 0.0028 & 0.0027 & 0.0026 \\
+-2.6 & 0.0047 & 0.0045 & 0.0044 & 0.0043 & 0.0041 & 0.0040 & 0.0039 & 0.0038 & 0.0037 & 0.0036 \\
+-2.5 & 0.0062 & 0.0060 & 0.0059 & 0.0057 & 0.0055 & 0.0054 & 0.0052 & 0.0051 & 0.0049 & 0.0048 \\
+\addlinespace
+-2.4 & 0.0082 & 0.0080 & 0.0078 & 0.0075 & 0.0073 & 0.0071 & 0.0069 & 0.0068 & 0.0066 & 0.0064 \\
+-2.3 & 0.0107 & 0.0104 & 0.0102 & 0.0099 & 0.0096 & 0.0094 & 0.0091 & 0.0089 & 0.0087 & 0.0084 \\
+-2.2 & 0.0139 & 0.0136 & 0.0132 & 0.0129 & 0.0125 & 0.0122 & 0.0119 & 0.0116 & 0.0113 & 0.0110 \\
+-2.1 & 0.0179 & 0.0174 & 0.0170 & 0.0166 & 0.0162 & 0.0158 & 0.0154 & 0.0150 & 0.0146 & 0.0143 \\
+-2.0 & 0.0228 & 0.0222 & 0.0217 & 0.0212 & 0.0207 & 0.0202 & 0.0197 & 0.0192 & 0.0188 & 0.0183 \\
+\addlinespace
+-1.9 & 0.0287 & 0.0281 & 0.0274 & 0.0268 & 0.0262 & 0.0256 & 0.0250 & 0.0244 & 0.0239 & 0.0233 \\
+-1.8 & 0.0359 & 0.0352 & 0.0344 & 0.0336 & 0.0329 & 0.0322 & 0.0314 & 0.0307 & 0.0301 & 0.0294 \\
+-1.7 & 0.0446 & 0.0436 & 0.0427 & 0.0418 & 0.0409 & 0.0401 & 0.0392 & 0.0384 & 0.0375 & 0.0367 \\
+-1.6 & 0.0548 & 0.0537 & 0.0526 & 0.0516 & 0.0505 & 0.0495 & 0.0485 & 0.0475 & 0.0465 & 0.0455 \\
+-1.5 & 0.0668 & 0.0655 & 0.0643 & 0.0630 & 0.0618 & 0.0606 & 0.0594 & 0.0582 & 0.0571 & 0.0559 \\
+\addlinespace
+-1.4 & 0.0808 & 0.0793 & 0.0778 & 0.0764 & 0.0749 & 0.0735 & 0.0722 & 0.0708 & 0.0694 & 0.0681 \\
+-1.3 & 0.0968 & 0.0951 & 0.0934 & 0.0918 & 0.0901 & 0.0885 & 0.0869 & 0.0853 & 0.0838 & 0.0823 \\
+-1.2 & 0.1151 & 0.1131 & 0.1112 & 0.1093 & 0.1075 & 0.1056 & 0.1038 & 0.1020 & 0.1003 & 0.0985 \\
+-1.1 & 0.1357 & 0.1335 & 0.1314 & 0.1292 & 0.1271 & 0.1251 & 0.1230 & 0.1210 & 0.1190 & 0.1170 \\
+-1.0 & 0.1587 & 0.1562 & 0.1539 & 0.1515 & 0.1492 & 0.1469 & 0.1446 & 0.1423 & 0.1401 & 0.1379 \\
+\addlinespace
+-0.9 & 0.1841 & 0.1814 & 0.1788 & 0.1762 & 0.1736 & 0.1711 & 0.1685 & 0.1660 & 0.1635 & 0.1611 \\
+-0.8 & 0.2119 & 0.2090 & 0.2061 & 0.2033 & 0.2005 & 0.1977 & 0.1949 & 0.1922 & 0.1894 & 0.1867 \\
+-0.7 & 0.2420 & 0.2389 & 0.2358 & 0.2327 & 0.2296 & 0.2266 & 0.2236 & 0.2206 & 0.2177 & 0.2148 \\
+-0.6 & 0.2743 & 0.2709 & 0.2676 & 0.2643 & 0.2611 & 0.2578 & 0.2546 & 0.2514 & 0.2483 & 0.2451 \\
+-0.5 & 0.3085 & 0.3050 & 0.3015 & 0.2981 & 0.2946 & 0.2912 & 0.2877 & 0.2843 & 0.2810 & 0.2776 \\
+\addlinespace
+-0.4 & 0.3446 & 0.3409 & 0.3372 & 0.3336 & 0.3300 & 0.3264 & 0.3228 & 0.3192 & 0.3156 & 0.3121 \\
+-0.3 & 0.3821 & 0.3783 & 0.3745 & 0.3707 & 0.3669 & 0.3632 & 0.3594 & 0.3557 & 0.3520 & 0.3483 \\
+-0.2 & 0.4207 & 0.4168 & 0.4129 & 0.4090 & 0.4052 & 0.4013 & 0.3974 & 0.3936 & 0.3897 & 0.3859 \\
+-0.1 & 0.4602 & 0.4562 & 0.4522 & 0.4483 & 0.4443 & 0.4404 & 0.4364 & 0.4325 & 0.4286 & 0.4247 \\
+-0.0 & 0.5000 & 0.4960 & 0.4920 & 0.4880 & 0.4840 & 0.4801 & 0.4761 & 0.4721 & 0.4681 & 0.4641 \\
+\midrule
+% --- Positive Z-Scores ---
+0.0 & 0.5000 & 0.5040 & 0.5080 & 0.5120 & 0.5160 & 0.5199 & 0.5239 & 0.5279 & 0.5319 & 0.5359 \\
+0.1 & 0.5398 & 0.5438 & 0.5478 & 0.5517 & 0.5557 & 0.5596 & 0.5636 & 0.5675 & 0.5714 & 0.5753 \\
+0.2 & 0.5793 & 0.5832 & 0.5871 & 0.5910 & 0.5948 & 0.5987 & 0.6026 & 0.6064 & 0.6103 & 0.6141 \\
+0.3 & 0.6179 & 0.6217 & 0.6255 & 0.6293 & 0.6331 & 0.6368 & 0.6406 & 0.6443 & 0.6480 & 0.6517 \\
+0.4 & 0.6554 & 0.6591 & 0.6628 & 0.6664 & 0.6700 & 0.6736 & 0.6772 & 0.6808 & 0.6844 & 0.6879 \\
+\addlinespace
+0.5 & 0.6915 & 0.6950 & 0.6985 & 0.7019 & 0.7054 & 0.7088 & 0.7123 & 0.7157 & 0.7190 & 0.7224 \\
+0.6 & 0.7257 & 0.7291 & 0.7324 & 0.7357 & 0.7389 & 0.7422 & 0.7454 & 0.7486 & 0.7517 & 0.7549 \\
+0.7 & 0.7580 & 0.7611 & 0.7642 & 0.7673 & 0.7704 & 0.7734 & 0.7764 & 0.7794 & 0.7823 & 0.7852 \\
+0.8 & 0.7881 & 0.7910 & 0.7939 & 0.7967 & 0.7995 & 0.8023 & 0.8051 & 0.8078 & 0.8106 & 0.8133 \\
+0.9 & 0.8159 & 0.8186 & 0.8212 & 0.8238 & 0.8264 & 0.8289 & 0.8315 & 0.8340 & 0.8365 & 0.8389 \\
+\addlinespace
+1.0 & 0.8413 & 0.8438 & 0.8461 & 0.8485 & 0.8508 & 0.8531 & 0.8554 & 0.8577 & 0.8599 & 0.8621 \\
+1.1 & 0.8643 & 0.8665 & 0.8686 & 0.8708 & 0.8729 & 0.8749 & 0.8770 & 0.8790 & 0.8810 & 0.8830 \\
+1.2 & 0.8849 & 0.8869 & 0.8888 & 0.8907 & 0.8925 & 0.8944 & 0.8962 & 0.8980 & 0.8997 & 0.9015 \\
+1.3 & 0.9032 & 0.9049 & 0.9066 & 0.9082 & 0.9099 & 0.9115 & 0.9131 & 0.9147 & 0.9162 & 0.9177 \\
+1.4 & 0.9192 & 0.9207 & 0.9222 & 0.9236 & 0.9251 & 0.9265 & 0.9278 & 0.9292 & 0.9306 & 0.9319 \\
+\addlinespace
+1.5 & 0.9332 & 0.9345 & 0.9357 & 0.9370 & 0.9382 & 0.9394 & 0.9406 & 0.9418 & 0.9429 & 0.9441 \\
+1.6 & 0.9452 & 0.9463 & 0.9474 & 0.9484 & 0.9495 & 0.9505 & 0.9515 & 0.9525 & 0.9535 & 0.9545 \\
+1.7 & 0.9554 & 0.9564 & 0.9573 & 0.9582 & 0.9591 & 0.9599 & 0.9608 & 0.9616 & 0.9625 & 0.9633 \\
+1.8 & 0.9641 & 0.9649 & 0.9656 & 0.9664 & 0.9671 & 0.9678 & 0.9686 & 0.9693 & 0.9699 & 0.9706 \\
+1.9 & 0.9713 & 0.9719 & 0.9726 & 0.9732 & 0.9738 & 0.9744 & 0.9750 & 0.9756 & 0.9761 & 0.9767 \\
+\addlinespace
+2.0 & 0.9772 & 0.9778 & 0.9783 & 0.9788 & 0.9793 & 0.9798 & 0.9803 & 0.9808 & 0.9812 & 0.9817 \\
+2.1 & 0.9821 & 0.9826 & 0.9830 & 0.9834 & 0.9838 & 0.9842 & 0.9846 & 0.9850 & 0.9854 & 0.9857 \\
+2.2 & 0.9861 & 0.9864 & 0.9868 & 0.9871 & 0.9875 & 0.9878 & 0.9881 & 0.9884 & 0.9887 & 0.9890 \\
+2.3 & 0.9893 & 0.9896 & 0.9898 & 0.9901 & 0.9904 & 0.9906 & 0.9909 & 0.9911 & 0.9913 & 0.9916 \\
+2.4 & 0.9918 & 0.9920 & 0.9922 & 0.9925 & 0.9927 & 0.9929 & 0.9931 & 0.9932 & 0.9934 & 0.9936 \\
+\addlinespace
+2.5 & 0.9938 & 0.9940 & 0.9941 & 0.9943 & 0.9945 & 0.9946 & 0.9948 & 0.9949 & 0.9951 & 0.9952 \\
+2.6 & 0.9953 & 0.9955 & 0.9956 & 0.9957 & 0.9959 & 0.9960 & 0.9961 & 0.9962 & 0.9963 & 0.9964 \\
+2.7 & 0.9965 & 0.9966 & 0.9967 & 0.9968 & 0.9969 & 0.9970 & 0.9971 & 0.9972 & 0.9973 & 0.9974 \\
+2.8 & 0.9974 & 0.9975 & 0.9976 & 0.9977 & 0.9977 & 0.9978 & 0.9979 & 0.9979 & 0.9980 & 0.9981 \\
+2.9 & 0.9981 & 0.9982 & 0.9982 & 0.9983 & 0.9984 & 0.9984 & 0.9985 & 0.9985 & 0.9986 & 0.9986 \\
+\addlinespace
+3.0 & 0.9987 & 0.9987 & 0.9987 & 0.9987 & 0.9988 & 0.9988 & 0.9989 & 0.9989 & 0.9990 & 0.9990 \\
+3.1 & 0.9990 & 0.9991 & 0.9991 & 0.9991 & 0.9992 & 0.9992 & 0.9992 & 0.9992 & 0.9993 & 0.9993 \\
+3.2 & 0.9993 & 0.9993 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9995 & 0.9995 & 0.9995 \\
+3.3 & 0.9995 & 0.9995 & 0.9995 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9997 \\
+3.4 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9998 \\
+\end{longtable}
+\end{center}
+
+
+\mk{18} \yr{MATH 245 | L-2/T-1 | 2020--21}
+
+\item In a manufacturing process, bubbles occur in glass products, on average 1 in every 1000 items produced. What is the probability that a random sample of 8000 will yield fewer than 7 items with bubbles?
+\mk{10} \yr{MATH 245 | L-2/T-1 | 2019--20}
+
+\item The time between emergency calls to a fire station follows an exponential distribution with an average rate of 1.8 calls per day. (i) What is the chance of a call in the next 15 minutes? (ii) What if there has been no call for the entire shift so far? (iii) What is the probability of no calls during a 10-hour shift? (iv) No calls in four successive days? (v) In 10\% of shifts, there's a call in the first $x$ hours; find $x$.
+\mk{25} \yr{MATH 245 | L-2/T-1 | 2019--20}
+
+\item A continuous random variable $X$ has density $f(x)=e^{-x}$ for $x>0$ (and 0 otherwise). Find the expected value of $g(X)=e^{2X/3}$.
+\mk{18} \yr{MATH 245 | L-2/T-1 | 2019--20}
+
+\item The marks in a test are normally distributed. It is known that 10\% of students have marks under 65 and 25\% exceed 75. What percentage have marks between 60 and 74?
+
+% ================= DIAGRAM =================
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+    % Draw baseline
+    \draw (-3.5,0) -- (3.5,0);
+    
+    % Draw curve
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Shaded Area from -infinity to z
+    \fill[gray!30, domain=-3.5:1.0, samples=100] plot (\x, {exp(-0.5*\x*\x)}) -- (1.0,0) -- (-3.5,0) -- cycle;
+    
+    % Redraw curve over shading
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Draw center dashed line and z line
+    \draw[dashed, thick] (0,0) -- (0,1);
+    \draw[dashed, thick] (1.0,0) -- (1.0,{exp(-0.5*1.0*1.0)});
+    
+    % Add labels
+    \node[below] at (0,0) {0};
+    \node[below] at (1.0,0) {$z$};
+    \node at (-0.2, 0.4) {\textbf{Area}};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+\noindent\textbf{Table A.3} Areas under the Normal Curve
+\vspace{0.2cm}
+
+% ================= COMBINED CONTINUOUS TABLE =================
+\begin{center}
+\small
+\begin{longtable}{ccccccccccc}
+\toprule\toprule
+$z$ & .00 & .01 & .02 & .03 & .04 & .05 & .06 & .07 & .08 & .09 \\
+\midrule
+\endhead % This header repeats on every new page
+
+\midrule
+\multicolumn{11}{r}{{Continued on next page}} \\
+\bottomrule
+\endfoot
+
+\bottomrule\bottomrule
+\endlastfoot
+
+% --- Negative Z-Scores ---
+-3.4 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0002 \\
+-3.3 & 0.0005 & 0.0005 & 0.0005 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0004 & 0.0003 \\
+-3.2 & 0.0007 & 0.0007 & 0.0006 & 0.0006 & 0.0006 & 0.0006 & 0.0006 & 0.0005 & 0.0005 & 0.0005 \\
+-3.1 & 0.0010 & 0.0009 & 0.0009 & 0.0009 & 0.0008 & 0.0008 & 0.0008 & 0.0008 & 0.0007 & 0.0007 \\
+-3.0 & 0.0013 & 0.0013 & 0.0013 & 0.0012 & 0.0012 & 0.0011 & 0.0011 & 0.0011 & 0.0010 & 0.0010 \\
+\addlinespace
+-2.9 & 0.0019 & 0.0018 & 0.0017 & 0.0017 & 0.0016 & 0.0016 & 0.0015 & 0.0015 & 0.0014 & 0.0014 \\
+-2.8 & 0.0026 & 0.0025 & 0.0024 & 0.0023 & 0.0023 & 0.0022 & 0.0021 & 0.0021 & 0.0020 & 0.0019 \\
+-2.7 & 0.0035 & 0.0034 & 0.0033 & 0.0032 & 0.0031 & 0.0030 & 0.0029 & 0.0028 & 0.0027 & 0.0026 \\
+-2.6 & 0.0047 & 0.0045 & 0.0044 & 0.0043 & 0.0041 & 0.0040 & 0.0039 & 0.0038 & 0.0037 & 0.0036 \\
+-2.5 & 0.0062 & 0.0060 & 0.0059 & 0.0057 & 0.0055 & 0.0054 & 0.0052 & 0.0051 & 0.0049 & 0.0048 \\
+\addlinespace
+-2.4 & 0.0082 & 0.0080 & 0.0078 & 0.0075 & 0.0073 & 0.0071 & 0.0069 & 0.0068 & 0.0066 & 0.0064 \\
+-2.3 & 0.0107 & 0.0104 & 0.0102 & 0.0099 & 0.0096 & 0.0094 & 0.0091 & 0.0089 & 0.0087 & 0.0084 \\
+-2.2 & 0.0139 & 0.0136 & 0.0132 & 0.0129 & 0.0125 & 0.0122 & 0.0119 & 0.0116 & 0.0113 & 0.0110 \\
+-2.1 & 0.0179 & 0.0174 & 0.0170 & 0.0166 & 0.0162 & 0.0158 & 0.0154 & 0.0150 & 0.0146 & 0.0143 \\
+-2.0 & 0.0228 & 0.0222 & 0.0217 & 0.0212 & 0.0207 & 0.0202 & 0.0197 & 0.0192 & 0.0188 & 0.0183 \\
+\addlinespace
+-1.9 & 0.0287 & 0.0281 & 0.0274 & 0.0268 & 0.0262 & 0.0256 & 0.0250 & 0.0244 & 0.0239 & 0.0233 \\
+-1.8 & 0.0359 & 0.0352 & 0.0344 & 0.0336 & 0.0329 & 0.0322 & 0.0314 & 0.0307 & 0.0301 & 0.0294 \\
+-1.7 & 0.0446 & 0.0436 & 0.0427 & 0.0418 & 0.0409 & 0.0401 & 0.0392 & 0.0384 & 0.0375 & 0.0367 \\
+-1.6 & 0.0548 & 0.0537 & 0.0526 & 0.0516 & 0.0505 & 0.0495 & 0.0485 & 0.0475 & 0.0465 & 0.0455 \\
+-1.5 & 0.0668 & 0.0655 & 0.0643 & 0.0630 & 0.0618 & 0.0606 & 0.0594 & 0.0582 & 0.0571 & 0.0559 \\
+\addlinespace
+-1.4 & 0.0808 & 0.0793 & 0.0778 & 0.0764 & 0.0749 & 0.0735 & 0.0722 & 0.0708 & 0.0694 & 0.0681 \\
+-1.3 & 0.0968 & 0.0951 & 0.0934 & 0.0918 & 0.0901 & 0.0885 & 0.0869 & 0.0853 & 0.0838 & 0.0823 \\
+-1.2 & 0.1151 & 0.1131 & 0.1112 & 0.1093 & 0.1075 & 0.1056 & 0.1038 & 0.1020 & 0.1003 & 0.0985 \\
+-1.1 & 0.1357 & 0.1335 & 0.1314 & 0.1292 & 0.1271 & 0.1251 & 0.1230 & 0.1210 & 0.1190 & 0.1170 \\
+-1.0 & 0.1587 & 0.1562 & 0.1539 & 0.1515 & 0.1492 & 0.1469 & 0.1446 & 0.1423 & 0.1401 & 0.1379 \\
+\addlinespace
+-0.9 & 0.1841 & 0.1814 & 0.1788 & 0.1762 & 0.1736 & 0.1711 & 0.1685 & 0.1660 & 0.1635 & 0.1611 \\
+-0.8 & 0.2119 & 0.2090 & 0.2061 & 0.2033 & 0.2005 & 0.1977 & 0.1949 & 0.1922 & 0.1894 & 0.1867 \\
+-0.7 & 0.2420 & 0.2389 & 0.2358 & 0.2327 & 0.2296 & 0.2266 & 0.2236 & 0.2206 & 0.2177 & 0.2148 \\
+-0.6 & 0.2743 & 0.2709 & 0.2676 & 0.2643 & 0.2611 & 0.2578 & 0.2546 & 0.2514 & 0.2483 & 0.2451 \\
+-0.5 & 0.3085 & 0.3050 & 0.3015 & 0.2981 & 0.2946 & 0.2912 & 0.2877 & 0.2843 & 0.2810 & 0.2776 \\
+\addlinespace
+-0.4 & 0.3446 & 0.3409 & 0.3372 & 0.3336 & 0.3300 & 0.3264 & 0.3228 & 0.3192 & 0.3156 & 0.3121 \\
+-0.3 & 0.3821 & 0.3783 & 0.3745 & 0.3707 & 0.3669 & 0.3632 & 0.3594 & 0.3557 & 0.3520 & 0.3483 \\
+-0.2 & 0.4207 & 0.4168 & 0.4129 & 0.4090 & 0.4052 & 0.4013 & 0.3974 & 0.3936 & 0.3897 & 0.3859 \\
+-0.1 & 0.4602 & 0.4562 & 0.4522 & 0.4483 & 0.4443 & 0.4404 & 0.4364 & 0.4325 & 0.4286 & 0.4247 \\
+-0.0 & 0.5000 & 0.4960 & 0.4920 & 0.4880 & 0.4840 & 0.4801 & 0.4761 & 0.4721 & 0.4681 & 0.4641 \\
+\midrule
+% --- Positive Z-Scores ---
+0.0 & 0.5000 & 0.5040 & 0.5080 & 0.5120 & 0.5160 & 0.5199 & 0.5239 & 0.5279 & 0.5319 & 0.5359 \\
+0.1 & 0.5398 & 0.5438 & 0.5478 & 0.5517 & 0.5557 & 0.5596 & 0.5636 & 0.5675 & 0.5714 & 0.5753 \\
+0.2 & 0.5793 & 0.5832 & 0.5871 & 0.5910 & 0.5948 & 0.5987 & 0.6026 & 0.6064 & 0.6103 & 0.6141 \\
+0.3 & 0.6179 & 0.6217 & 0.6255 & 0.6293 & 0.6331 & 0.6368 & 0.6406 & 0.6443 & 0.6480 & 0.6517 \\
+0.4 & 0.6554 & 0.6591 & 0.6628 & 0.6664 & 0.6700 & 0.6736 & 0.6772 & 0.6808 & 0.6844 & 0.6879 \\
+\addlinespace
+0.5 & 0.6915 & 0.6950 & 0.6985 & 0.7019 & 0.7054 & 0.7088 & 0.7123 & 0.7157 & 0.7190 & 0.7224 \\
+0.6 & 0.7257 & 0.7291 & 0.7324 & 0.7357 & 0.7389 & 0.7422 & 0.7454 & 0.7486 & 0.7517 & 0.7549 \\
+0.7 & 0.7580 & 0.7611 & 0.7642 & 0.7673 & 0.7704 & 0.7734 & 0.7764 & 0.7794 & 0.7823 & 0.7852 \\
+0.8 & 0.7881 & 0.7910 & 0.7939 & 0.7967 & 0.7995 & 0.8023 & 0.8051 & 0.8078 & 0.8106 & 0.8133 \\
+0.9 & 0.8159 & 0.8186 & 0.8212 & 0.8238 & 0.8264 & 0.8289 & 0.8315 & 0.8340 & 0.8365 & 0.8389 \\
+\addlinespace
+1.0 & 0.8413 & 0.8438 & 0.8461 & 0.8485 & 0.8508 & 0.8531 & 0.8554 & 0.8577 & 0.8599 & 0.8621 \\
+1.1 & 0.8643 & 0.8665 & 0.8686 & 0.8708 & 0.8729 & 0.8749 & 0.8770 & 0.8790 & 0.8810 & 0.8830 \\
+1.2 & 0.8849 & 0.8869 & 0.8888 & 0.8907 & 0.8925 & 0.8944 & 0.8962 & 0.8980 & 0.8997 & 0.9015 \\
+1.3 & 0.9032 & 0.9049 & 0.9066 & 0.9082 & 0.9099 & 0.9115 & 0.9131 & 0.9147 & 0.9162 & 0.9177 \\
+1.4 & 0.9192 & 0.9207 & 0.9222 & 0.9236 & 0.9251 & 0.9265 & 0.9278 & 0.9292 & 0.9306 & 0.9319 \\
+\addlinespace
+1.5 & 0.9332 & 0.9345 & 0.9357 & 0.9370 & 0.9382 & 0.9394 & 0.9406 & 0.9418 & 0.9429 & 0.9441 \\
+1.6 & 0.9452 & 0.9463 & 0.9474 & 0.9484 & 0.9495 & 0.9505 & 0.9515 & 0.9525 & 0.9535 & 0.9545 \\
+1.7 & 0.9554 & 0.9564 & 0.9573 & 0.9582 & 0.9591 & 0.9599 & 0.9608 & 0.9616 & 0.9625 & 0.9633 \\
+1.8 & 0.9641 & 0.9649 & 0.9656 & 0.9664 & 0.9671 & 0.9678 & 0.9686 & 0.9693 & 0.9699 & 0.9706 \\
+1.9 & 0.9713 & 0.9719 & 0.9726 & 0.9732 & 0.9738 & 0.9744 & 0.9750 & 0.9756 & 0.9761 & 0.9767 \\
+\addlinespace
+2.0 & 0.9772 & 0.9778 & 0.9783 & 0.9788 & 0.9793 & 0.9798 & 0.9803 & 0.9808 & 0.9812 & 0.9817 \\
+2.1 & 0.9821 & 0.9826 & 0.9830 & 0.9834 & 0.9838 & 0.9842 & 0.9846 & 0.9850 & 0.9854 & 0.9857 \\
+2.2 & 0.9861 & 0.9864 & 0.9868 & 0.9871 & 0.9875 & 0.9878 & 0.9881 & 0.9884 & 0.9887 & 0.9890 \\
+2.3 & 0.9893 & 0.9896 & 0.9898 & 0.9901 & 0.9904 & 0.9906 & 0.9909 & 0.9911 & 0.9913 & 0.9916 \\
+2.4 & 0.9918 & 0.9920 & 0.9922 & 0.9925 & 0.9927 & 0.9929 & 0.9931 & 0.9932 & 0.9934 & 0.9936 \\
+\addlinespace
+2.5 & 0.9938 & 0.9940 & 0.9941 & 0.9943 & 0.9945 & 0.9946 & 0.9948 & 0.9949 & 0.9951 & 0.9952 \\
+2.6 & 0.9953 & 0.9955 & 0.9956 & 0.9957 & 0.9959 & 0.9960 & 0.9961 & 0.9962 & 0.9963 & 0.9964 \\
+2.7 & 0.9965 & 0.9966 & 0.9967 & 0.9968 & 0.9969 & 0.9970 & 0.9971 & 0.9972 & 0.9973 & 0.9974 \\
+2.8 & 0.9974 & 0.9975 & 0.9976 & 0.9977 & 0.9977 & 0.9978 & 0.9979 & 0.9979 & 0.9980 & 0.9981 \\
+2.9 & 0.9981 & 0.9982 & 0.9982 & 0.9983 & 0.9984 & 0.9984 & 0.9985 & 0.9985 & 0.9986 & 0.9986 \\
+\addlinespace
+3.0 & 0.9987 & 0.9987 & 0.9987 & 0.9987 & 0.9988 & 0.9988 & 0.9989 & 0.9989 & 0.9990 & 0.9990 \\
+3.1 & 0.9990 & 0.9991 & 0.9991 & 0.9991 & 0.9992 & 0.9992 & 0.9992 & 0.9992 & 0.9993 & 0.9993 \\
+3.2 & 0.9993 & 0.9993 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9995 & 0.9995 & 0.9995 \\
+3.3 & 0.9995 & 0.9995 & 0.9995 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9997 \\
+3.4 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9998 \\
+\end{longtable}
+\end{center}
+
+\mk{12} \yr{MATH 241 | L-2/T-1 | 2015--16}
+
+\end{enumerate}
+
+
+\section{S9. Statistical Inference}
+\label{sec:S9}
+\markboth{S9. Statistical Inference}{}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Sampling Distributions \& Central Limit Theorem}
+\label{sub:s9-sampling}
+
+\begin{enumerate}\item What do you mean by the central limit theorem in statistics? Write an algorithm to solve problems involving the central limit theorem. Discuss its applications in Computer Science.
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item The masses of 1500 ball bearings are normally distributed with a mean of 22.40 g and a standard deviation of 0.048 g. If 300 random samples of size 36 are drawn, determine the expected mean and standard deviation of the sampling distribution of means (with and without replacement). How many of the random samples would have their means:
+\begin{enumerate}
+  \item between 22.39 and 22.41 g?
+  \item greater than 22.42 g?
+  \item less than 22.38 g or more than 22.41 g?
+\end{enumerate}
+
+% ================= NORMAL DISTRIBUTION DIAGRAM =================
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+    % Draw baseline
+    \draw (-3.5,0) -- (3.5,0);
+    
+    % Draw curve
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Shaded Area from -infinity to z (positive z side)
+    \fill[gray!30, domain=-3.5:1.0, samples=100] plot (\x, {exp(-0.5*\x*\x)}) -- (1.0,0) -- (-3.5,0) -- cycle;
+    
+    % Redraw curve over shading to keep the line crisp
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Draw center dashed line and z line
+    \draw[dashed, thick] (0,0) -- (0,1);
+    \draw[dashed, thick] (1.0,0) -- (1.0,{exp(-0.5*1.0*1.0)});
+    
+    % Add labels
+    \node[below] at (0,0) {0};
+    \node[below] at (1.0,0) {$z$};
+    \node at (-0.2, 0.4) {\textbf{Area}};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+\noindent\textbf{Table A.3 (continued)} Areas under the Normal Curve
+\vspace{0.2cm}
+
+% ================= DATA TABLE =================
+\begin{center}
+\small
+\begin{longtable}{ccccccccccc}
+\toprule\toprule
+$z$ & .00 & .01 & .02 & .03 & .04 & .05 & .06 & .07 & .08 & .09 \\
+\midrule
+\endhead
+\bottomrule\bottomrule
+\endfoot
+0.0 & 0.5000 & 0.5040 & 0.5080 & 0.5120 & 0.5160 & 0.5199 & 0.5239 & 0.5279 & 0.5319 & 0.5359 \\
+0.1 & 0.5398 & 0.5438 & 0.5478 & 0.5517 & 0.5557 & 0.5596 & 0.5636 & 0.5675 & 0.5714 & 0.5753 \\
+0.2 & 0.5793 & 0.5832 & 0.5871 & 0.5910 & 0.5948 & 0.5987 & 0.6026 & 0.6064 & 0.6103 & 0.6141 \\
+0.3 & 0.6179 & 0.6217 & 0.6255 & 0.6293 & 0.6331 & 0.6368 & 0.6406 & 0.6443 & 0.6480 & 0.6517 \\
+0.4 & 0.6554 & 0.6591 & 0.6628 & 0.6664 & 0.6700 & 0.6736 & 0.6772 & 0.6808 & 0.6844 & 0.6879 \\
+0.5 & 0.6915 & 0.6950 & 0.6985 & 0.7019 & 0.7054 & 0.7088 & 0.7123 & 0.7157 & 0.7190 & 0.7224 \\
+0.6 & 0.7257 & 0.7291 & 0.7324 & 0.7357 & 0.7389 & 0.7422 & 0.7454 & 0.7486 & 0.7517 & 0.7549 \\
+0.7 & 0.7580 & 0.7611 & 0.7642 & 0.7673 & 0.7704 & 0.7734 & 0.7764 & 0.7794 & 0.7823 & 0.7852 \\
+0.8 & 0.7881 & 0.7910 & 0.7939 & 0.7967 & 0.7995 & 0.8023 & 0.8051 & 0.8078 & 0.8106 & 0.8133 \\
+0.9 & 0.8159 & 0.8186 & 0.8212 & 0.8238 & 0.8264 & 0.8289 & 0.8315 & 0.8340 & 0.8365 & 0.8389 \\
+1.0 & 0.8413 & 0.8438 & 0.8461 & 0.8485 & 0.8508 & 0.8531 & 0.8554 & 0.8577 & 0.8599 & 0.8621 \\
+1.1 & 0.8643 & 0.8665 & 0.8686 & 0.8708 & 0.8729 & 0.8749 & 0.8770 & 0.8790 & 0.8810 & 0.8830 \\
+1.2 & 0.8849 & 0.8869 & 0.8888 & 0.8907 & 0.8925 & 0.8944 & 0.8962 & 0.8980 & 0.8997 & 0.9015 \\
+1.3 & 0.9032 & 0.9049 & 0.9066 & 0.9082 & 0.9099 & 0.9115 & 0.9131 & 0.9147 & 0.9162 & 0.9177 \\
+1.4 & 0.9192 & 0.9207 & 0.9222 & 0.9236 & 0.9251 & 0.9265 & 0.9278 & 0.9292 & 0.9306 & 0.9319 \\
+1.5 & 0.9332 & 0.9345 & 0.9357 & 0.9370 & 0.9382 & 0.9394 & 0.9406 & 0.9418 & 0.9429 & 0.9441 \\
+1.6 & 0.9452 & 0.9463 & 0.9474 & 0.9484 & 0.9495 & 0.9505 & 0.9515 & 0.9525 & 0.9535 & 0.9545 \\
+1.7 & 0.9554 & 0.9564 & 0.9573 & 0.9582 & 0.9591 & 0.9599 & 0.9608 & 0.9616 & 0.9625 & 0.9633 \\
+1.8 & 0.9641 & 0.9649 & 0.9656 & 0.9664 & 0.9671 & 0.9678 & 0.9686 & 0.9693 & 0.9699 & 0.9706 \\
+1.9 & 0.9713 & 0.9719 & 0.9726 & 0.9732 & 0.9738 & 0.9744 & 0.9750 & 0.9756 & 0.9761 & 0.9767 \\
+2.0 & 0.9772 & 0.9778 & 0.9783 & 0.9788 & 0.9793 & 0.9798 & 0.9803 & 0.9808 & 0.9812 & 0.9817 \\
+2.1 & 0.9821 & 0.9826 & 0.9830 & 0.9834 & 0.9838 & 0.9842 & 0.9846 & 0.9850 & 0.9854 & 0.9857 \\
+2.2 & 0.9861 & 0.9864 & 0.9868 & 0.9871 & 0.9875 & 0.9878 & 0.9881 & 0.9884 & 0.9887 & 0.9890 \\
+2.3 & 0.9893 & 0.9896 & 0.9898 & 0.9901 & 0.9904 & 0.9906 & 0.9909 & 0.9911 & 0.9913 & 0.9916 \\
+2.4 & 0.9918 & 0.9920 & 0.9922 & 0.9925 & 0.9927 & 0.9929 & 0.9931 & 0.9932 & 0.9934 & 0.9936 \\
+2.5 & 0.9938 & 0.9940 & 0.9941 & 0.9943 & 0.9945 & 0.9946 & 0.9948 & 0.9949 & 0.9951 & 0.9952 \\
+2.6 & 0.9953 & 0.9955 & 0.9956 & 0.9957 & 0.9959 & 0.9960 & 0.9961 & 0.9962 & 0.9963 & 0.9964 \\
+2.7 & 0.9965 & 0.9966 & 0.9967 & 0.9968 & 0.9969 & 0.9970 & 0.9971 & 0.9972 & 0.9973 & 0.9974 \\
+2.8 & 0.9974 & 0.9975 & 0.9976 & 0.9977 & 0.9977 & 0.9978 & 0.9979 & 0.9979 & 0.9980 & 0.9981 \\
+2.9 & 0.9981 & 0.9982 & 0.9982 & 0.9983 & 0.9984 & 0.9984 & 0.9985 & 0.9985 & 0.9986 & 0.9986 \\
+3.0 & 0.9987 & 0.9987 & 0.9987 & 0.9987 & 0.9988 & 0.9988 & 0.9989 & 0.9989 & 0.9990 & 0.9990 \\
+3.1 & 0.9990 & 0.9991 & 0.9991 & 0.9991 & 0.9992 & 0.9992 & 0.9992 & 0.9992 & 0.9993 & 0.9993 \\
+3.2 & 0.9993 & 0.9993 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9995 & 0.9995 & 0.9995 \\
+3.3 & 0.9995 & 0.9995 & 0.9995 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9997 \\
+3.4 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9998 \\
+\end{longtable}
+\end{center}
+
+\mk{15} \yr{MATH 245 | L-2/T-1 | 2016--17}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Parameter Estimation \& Confidence Intervals}
+\label{sub:s9-estimation}
+
+\begin{enumerate}\item The mean and standard deviation of GPA scores obtained from a random sample of 40 students of a college were 2.8 and 0.35 respectively. Can we conclude that the sample has come from the entire group of students, which has a mean score of 2.4? Compute a 99 percent confidence interval for the mean score in the population. (Given that at 1\% level of significance, $z=\pm 2.58$.)
+\mk{12} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Tests of Hypothesis}
+\label{sub:s9-hypothesis}
+
+\begin{enumerate}\item Explain with an example, stratified random sampling. An online medicine shop claims that the mean delivery time for medicines is less than 120 minutes with a standard deviation of 30 minutes. Is there enough evidence to support this claim at a 0.05 significance level if 49 orders were examined with a mean of 100 minutes? (Given that $Z=-1.645$ at 5\% level of significance.)
+\mk{12} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item Write short notes on the goodness of fit, one-tailed and two-tailed test, degrees of freedom, and null hypothesis and alternative hypothesis.
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item A machine puts out 16 imperfect articles in a sample of 500. After the machine is overhauled, it puts out 3 imperfect articles in a batch of 100. Has the machine improved at 1\% level of significance? (Given that at 1\% level of significance, $Z=\pm 2.58$.)
+\mk{12} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item Two independent samples of 8 and 7 items, respectively, had the following values of the variable (weight in ounces). Is the difference between the means of the samples significant? Use 5\% level of significance. (Note that for $\nu=13$, $t_{0.05}=2.16$.)
+\begin{center}
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Sample I}  & 9 & 11 & 13 & 11 & 15 & 9 & 12 & 14 \\
+\textbf{Sample II} & 10 & 12 & 10 & 14 & 9 & 8 & 10 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{13} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item A random sample of 200 employees was drawn from a business enterprise to see if there is a relationship between educational attainment and job performance. From the following data, do you find any relationship between educational attainment and the job performance of these employees? Test at 5\% level of significance, where $\chi^{2}_{0.05,4}=9.49$.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Educational attainment}} & \\
+\cmidrule(lr){2-4}
+\textbf{Job performance} & Below Primary & College & University & Total \\
+\midrule
+Excellent & 10 & 40 & 10 & 60 \\
+Good & 30 & 30 & 20 & 80 \\
+Fair & 10 & 30 & 20 & 60 \\
+\midrule
+Total & 50 & 100 & 50 & 200 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{15} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item Differentiate the following pairs of concepts: (i) Statistic and parameter, (ii) Critical region and acceptable region, (iii) Exact and inexact hypothesis, (iv) Unidirectional and non-directional test, (v) Level of significance and $p$-value.
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item The average waiting time at a bank counter to cash a cheque for all customers has been 50 minutes. A new service-providing procedure using modern computer facilities is being tried. If a random sample of 12 customers had an average waiting time of 42 minutes with a standard deviation of 11.9 minutes under the new system, test the hypothesis that the population mean is now less than 50, using a significance level of 5 percent, assuming the waiting time to be normally distributed. (Given that at $\nu=11$, $t_{0.05}=1.796$.)
+\mk{13} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item A certain drug was administered to 500 people out of a total of 800 included in the sample to test its efficacy against typhoid. The results are given below:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & \textbf{Typhoid} & \textbf{No Typhoid} & \textbf{Total} \\
+\midrule
+Drug & 200 & 300 & 500 \\
+No Drug & 280 & 20 & 300 \\
+\midrule
+Total & 480 & 320 & 800 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Based on these data, can it be concluded that the drug is effective in preventing typhoid using 5\% level of significance? (Given that at $\nu=1$, $\chi^{2}_{0.05}=3.84$.)
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item Ten individuals were chosen at random and their heights (inches) found to be 63, 63, 64, 65, 66, 69, 69, 70, 70, 71. Discuss whether the mean height of the universe is 65 inches. ($t_{9}=2.262$ at 5\% significance.)
+\mk{17} \yr{MATH 245 | L-2/T-1 | 2021--22}
+
+\item According to a dietary study, high sodium intake may be related to ulcers, stomach cancer, and migraine headaches. The human requirement for salt is only 220 milligrams per day. A random sample of 20 similar servings of a certain cereal has a mean sodium content of 244 milligrams and a standard deviation of 24.5 milligrams. Does this suggest, at the 0.05 level of significance, that the average sodium content is greater than 220 milligrams?
+
+% ================= STUDENT'S T DISTRIBUTION =================
+\begin{center}
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \textbf{\large Table of the} \\
+    \vspace{0.2cm}
+    \textbf{\large Student's $t$-distribution} \\
+    \vspace{0.4cm}
+    The table gives the values of $t_{\alpha, \nu}$ where \\
+    $\Pr(T_\nu > t_{\alpha, \nu}) = \alpha$, \\
+    with $\nu$ degrees of freedom.
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+        % Draw baseline
+        \draw[->, thick] (-3.5,0) -- (3.5,0) node[right] {$t$};
+        
+        % Draw curve
+        \draw[thick, domain=-3.2:3.2, samples=100] plot (\x, {2.0*exp(-0.5*\x*\x)});
+        
+        % Shaded Area (right tail for alpha)
+        \fill[gray!60, domain=1.2:3.2, samples=100] plot (\x, {2.0*exp(-0.5*\x*\x)}) -- (3.2,0) -- (1.2,0) -- cycle;
+        
+        % Redraw curve over shading
+        \draw[thick, domain=-3.2:3.2, samples=100] plot (\x, {2.0*exp(-0.5*\x*\x)});
+        
+        % Draw center line and t_alpha line
+        \draw[thick] (0,0) -- (0,2.0);
+        \draw[thick] (1.2,0) -- (1.2,{2.0*exp(-0.5*1.2*1.2)});
+        
+        % Add labels
+        \node[below] at (0,0) {0};
+        \node[below] at (1.2,0) {$t_{\alpha, \nu}$};
+        \node at (1.8, 0.25) {$\alpha$};
+    \end{tikzpicture}
+\end{minipage}
+\end{center}
+\vspace{0.5cm}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{c | ccccccc}
+\toprule
+$\nu$ & $\alpha=0.1$ & $0.05$ & $0.025$ & $0.01$ & $0.005$ & $0.001$ & $0.0005$ \\
+\midrule
+\endfirsthead
+
+\toprule
+$\nu$ & $\alpha=0.1$ & $0.05$ & $0.025$ & $0.01$ & $0.005$ & $0.001$ & $0.0005$ \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{8}{r}{{Continued on next page}} \\
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+1 & 3.078 & 6.314 & 12.706 & 31.821 & 63.657 & 318.309 & 636.619 \\
+2 & 1.886 & 2.920 & 4.303 & 6.965 & 9.925 & 22.327 & 31.599 \\
+3 & 1.638 & 2.353 & 3.182 & 4.541 & 5.841 & 10.215 & 12.924 \\
+4 & 1.533 & 2.132 & 2.776 & 3.747 & 4.604 & 7.173 & 8.610 \\
+5 & 1.476 & 2.015 & 2.571 & 3.365 & 4.032 & 5.893 & 6.869 \\
+6 & 1.440 & 1.943 & 2.447 & 3.143 & 3.707 & 5.208 & 5.959 \\
+7 & 1.415 & 1.895 & 2.365 & 2.998 & 3.499 & 4.785 & 5.408 \\
+8 & 1.397 & 1.860 & 2.306 & 2.896 & 3.355 & 4.501 & 5.041 \\
+9 & 1.383 & 1.833 & 2.262 & 2.821 & 3.250 & 4.297 & 4.781 \\
+10 & 1.372 & 1.812 & 2.228 & 2.764 & 3.169 & 4.144 & 4.587 \\
+11 & 1.363 & 1.796 & 2.201 & 2.718 & 3.106 & 4.025 & 4.437 \\
+12 & 1.356 & 1.782 & 2.179 & 2.681 & 3.055 & 3.930 & 4.318 \\
+13 & 1.350 & 1.771 & 2.160 & 2.650 & 3.012 & 3.852 & 4.221 \\
+14 & 1.345 & 1.761 & 2.145 & 2.624 & 2.977 & 3.787 & 4.140 \\
+15 & 1.341 & 1.753 & 2.131 & 2.602 & 2.947 & 3.733 & 4.073 \\
+16 & 1.337 & 1.746 & 2.120 & 2.583 & 2.921 & 3.686 & 4.015 \\
+17 & 1.333 & 1.740 & 2.110 & 2.567 & 2.898 & 3.646 & 3.965 \\
+18 & 1.330 & 1.734 & 2.101 & 2.552 & 2.878 & 3.610 & 3.922 \\
+19 & 1.328 & 1.729 & 2.093 & 2.539 & 2.861 & 3.579 & 3.883 \\
+20 & 1.325 & 1.725 & 2.086 & 2.528 & 2.845 & 3.552 & 3.850 \\
+21 & 1.323 & 1.721 & 2.080 & 2.518 & 2.831 & 3.527 & 3.819 \\
+22 & 1.321 & 1.717 & 2.074 & 2.508 & 2.819 & 3.505 & 3.792 \\
+23 & 1.319 & 1.714 & 2.069 & 2.500 & 2.807 & 3.485 & 3.768 \\
+24 & 1.318 & 1.711 & 2.064 & 2.492 & 2.797 & 3.467 & 3.745 \\
+25 & 1.316 & 1.708 & 2.060 & 2.485 & 2.787 & 3.450 & 3.725 \\
+26 & 1.315 & 1.706 & 2.056 & 2.479 & 2.779 & 3.435 & 3.707 \\
+27 & 1.314 & 1.703 & 2.052 & 2.473 & 2.771 & 3.421 & 3.690 \\
+28 & 1.313 & 1.701 & 2.048 & 2.467 & 2.763 & 3.408 & 3.674 \\
+29 & 1.311 & 1.699 & 2.045 & 2.462 & 2.756 & 3.396 & 3.659 \\
+30 & 1.310 & 1.697 & 2.042 & 2.457 & 2.750 & 3.385 & 3.646 \\
+40 & 1.303 & 1.684 & 2.021 & 2.423 & 2.704 & 3.307 & 3.551 \\
+60 & 1.296 & 1.671 & 2.000 & 2.390 & 2.660 & 3.232 & 3.460 \\
+120 & 1.289 & 1.658 & 1.980 & 2.358 & 2.617 & 3.160 & 3.373 \\
+$\infty$ & 1.282 & 1.645 & 1.960 & 2.326 & 2.576 & 3.090 & 3.291 \\
+\end{longtable}
+\end{center}
+
+\mk{15} \yr{MATH 245 | L-2/T-1 | 2020--21}
+
+\item In a scientific paper, DNA paternity testing reliability is described as: the test is 100\% accurate if the man is not the father and 99.9\% accurate if he is. Consider the hypotheses:
+\[
+H_{0}: \text{a particular man is the father}, \qquad H_{a}: \text{a particular man is not the father.}
+\]
+Describe Type I and Type II errors in this context.
+\mk{10} \yr{MATH 245 | L-2/T-1 | 2020--21}
+
+\item In a research report, a student of Medical College claims that mice with an average life span of 32 months will live to be about 40 months old when 40\% of the calories in their diet are replaced by vitamins and protein.
+Is there reason to believe $\mu<40$ months if 64 mice on a restricted diet averaged 38 months with standard deviation 5.8 months? Use a $P$-value.
+\mk{18} \yr{MATH 245 | L-2/T-1 | 2019--20}
+
+\item Can we conclude that the sample has come from a population with mean 2.4? Use a 1\% level of significance. Also compute a 99\% confidence interval. (Given: $z=\pm2.58$.)
+\mk{17} \yr{MATH 245 | L-2/T-1 | 2018--19}
+
+\item A random sample of 100 recorded deaths in Bangladesh showed an average life span of 61.8 years. Assuming a population standard deviation of 4.9 years, does this indicate that the mean life span is greater than 60 years? Use a 0.05 level of significance.
+\mk{15} \yr{MATH 245 | L-2/T-1 | 2016--17}
+
+
+% ================= NORMAL DISTRIBUTION DIAGRAM =================
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+    % Draw baseline
+    \draw (-3.5,0) -- (3.5,0);
+    
+    % Draw curve
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Shaded Area from -infinity to z (positive z side)
+    \fill[gray!30, domain=-3.5:1.0, samples=100] plot (\x, {exp(-0.5*\x*\x)}) -- (1.0,0) -- (-3.5,0) -- cycle;
+    
+    % Redraw curve over shading to keep the line crisp
+    \draw[thick, domain=-3.5:3.5, samples=100] plot (\x, {exp(-0.5*\x*\x)});
+    
+    % Draw center dashed line and z line
+    \draw[dashed, thick] (0,0) -- (0,1);
+    \draw[dashed, thick] (1.0,0) -- (1.0,{exp(-0.5*1.0*1.0)});
+    
+    % Add labels
+    \node[below] at (0,0) {0};
+    \node[below] at (1.0,0) {$z$};
+    \node at (-0.2, 0.4) {\textbf{Area}};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+\noindent\textbf{Table A.3 (continued)} Areas under the Normal Curve
+\vspace{0.2cm}
+
+% ================= DATA TABLE =================
+\begin{center}
+\small
+\begin{longtable}{ccccccccccc}
+\toprule\toprule
+$z$ & .00 & .01 & .02 & .03 & .04 & .05 & .06 & .07 & .08 & .09 \\
+\midrule
+\endhead
+\bottomrule\bottomrule
+\endfoot
+0.0 & 0.5000 & 0.5040 & 0.5080 & 0.5120 & 0.5160 & 0.5199 & 0.5239 & 0.5279 & 0.5319 & 0.5359 \\
+0.1 & 0.5398 & 0.5438 & 0.5478 & 0.5517 & 0.5557 & 0.5596 & 0.5636 & 0.5675 & 0.5714 & 0.5753 \\
+0.2 & 0.5793 & 0.5832 & 0.5871 & 0.5910 & 0.5948 & 0.5987 & 0.6026 & 0.6064 & 0.6103 & 0.6141 \\
+0.3 & 0.6179 & 0.6217 & 0.6255 & 0.6293 & 0.6331 & 0.6368 & 0.6406 & 0.6443 & 0.6480 & 0.6517 \\
+0.4 & 0.6554 & 0.6591 & 0.6628 & 0.6664 & 0.6700 & 0.6736 & 0.6772 & 0.6808 & 0.6844 & 0.6879 \\
+0.5 & 0.6915 & 0.6950 & 0.6985 & 0.7019 & 0.7054 & 0.7088 & 0.7123 & 0.7157 & 0.7190 & 0.7224 \\
+0.6 & 0.7257 & 0.7291 & 0.7324 & 0.7357 & 0.7389 & 0.7422 & 0.7454 & 0.7486 & 0.7517 & 0.7549 \\
+0.7 & 0.7580 & 0.7611 & 0.7642 & 0.7673 & 0.7704 & 0.7734 & 0.7764 & 0.7794 & 0.7823 & 0.7852 \\
+0.8 & 0.7881 & 0.7910 & 0.7939 & 0.7967 & 0.7995 & 0.8023 & 0.8051 & 0.8078 & 0.8106 & 0.8133 \\
+0.9 & 0.8159 & 0.8186 & 0.8212 & 0.8238 & 0.8264 & 0.8289 & 0.8315 & 0.8340 & 0.8365 & 0.8389 \\
+1.0 & 0.8413 & 0.8438 & 0.8461 & 0.8485 & 0.8508 & 0.8531 & 0.8554 & 0.8577 & 0.8599 & 0.8621 \\
+1.1 & 0.8643 & 0.8665 & 0.8686 & 0.8708 & 0.8729 & 0.8749 & 0.8770 & 0.8790 & 0.8810 & 0.8830 \\
+1.2 & 0.8849 & 0.8869 & 0.8888 & 0.8907 & 0.8925 & 0.8944 & 0.8962 & 0.8980 & 0.8997 & 0.9015 \\
+1.3 & 0.9032 & 0.9049 & 0.9066 & 0.9082 & 0.9099 & 0.9115 & 0.9131 & 0.9147 & 0.9162 & 0.9177 \\
+1.4 & 0.9192 & 0.9207 & 0.9222 & 0.9236 & 0.9251 & 0.9265 & 0.9278 & 0.9292 & 0.9306 & 0.9319 \\
+1.5 & 0.9332 & 0.9345 & 0.9357 & 0.9370 & 0.9382 & 0.9394 & 0.9406 & 0.9418 & 0.9429 & 0.9441 \\
+1.6 & 0.9452 & 0.9463 & 0.9474 & 0.9484 & 0.9495 & 0.9505 & 0.9515 & 0.9525 & 0.9535 & 0.9545 \\
+1.7 & 0.9554 & 0.9564 & 0.9573 & 0.9582 & 0.9591 & 0.9599 & 0.9608 & 0.9616 & 0.9625 & 0.9633 \\
+1.8 & 0.9641 & 0.9649 & 0.9656 & 0.9664 & 0.9671 & 0.9678 & 0.9686 & 0.9693 & 0.9699 & 0.9706 \\
+1.9 & 0.9713 & 0.9719 & 0.9726 & 0.9732 & 0.9738 & 0.9744 & 0.9750 & 0.9756 & 0.9761 & 0.9767 \\
+2.0 & 0.9772 & 0.9778 & 0.9783 & 0.9788 & 0.9793 & 0.9798 & 0.9803 & 0.9808 & 0.9812 & 0.9817 \\
+2.1 & 0.9821 & 0.9826 & 0.9830 & 0.9834 & 0.9838 & 0.9842 & 0.9846 & 0.9850 & 0.9854 & 0.9857 \\
+2.2 & 0.9861 & 0.9864 & 0.9868 & 0.9871 & 0.9875 & 0.9878 & 0.9881 & 0.9884 & 0.9887 & 0.9890 \\
+2.3 & 0.9893 & 0.9896 & 0.9898 & 0.9901 & 0.9904 & 0.9906 & 0.9909 & 0.9911 & 0.9913 & 0.9916 \\
+2.4 & 0.9918 & 0.9920 & 0.9922 & 0.9925 & 0.9927 & 0.9929 & 0.9931 & 0.9932 & 0.9934 & 0.9936 \\
+2.5 & 0.9938 & 0.9940 & 0.9941 & 0.9943 & 0.9945 & 0.9946 & 0.9948 & 0.9949 & 0.9951 & 0.9952 \\
+2.6 & 0.9953 & 0.9955 & 0.9956 & 0.9957 & 0.9959 & 0.9960 & 0.9961 & 0.9962 & 0.9963 & 0.9964 \\
+2.7 & 0.9965 & 0.9966 & 0.9967 & 0.9968 & 0.9969 & 0.9970 & 0.9971 & 0.9972 & 0.9973 & 0.9974 \\
+2.8 & 0.9974 & 0.9975 & 0.9976 & 0.9977 & 0.9977 & 0.9978 & 0.9979 & 0.9979 & 0.9980 & 0.9981 \\
+2.9 & 0.9981 & 0.9982 & 0.9982 & 0.9983 & 0.9984 & 0.9984 & 0.9985 & 0.9985 & 0.9986 & 0.9986 \\
+3.0 & 0.9987 & 0.9987 & 0.9987 & 0.9987 & 0.9988 & 0.9988 & 0.9989 & 0.9989 & 0.9990 & 0.9990 \\
+3.1 & 0.9990 & 0.9991 & 0.9991 & 0.9991 & 0.9992 & 0.9992 & 0.9992 & 0.9992 & 0.9993 & 0.9993 \\
+3.2 & 0.9993 & 0.9993 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9994 & 0.9995 & 0.9995 & 0.9995 \\
+3.3 & 0.9995 & 0.9995 & 0.9995 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9996 & 0.9997 \\
+3.4 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9997 & 0.9998 \\
+\end{longtable}
+\end{center}
+
+\item The mean weekly sale of chocolate bars was 153.7 bars/store. After an advertising campaign, 29 stores averaged 169.4 with standard deviation 19.7. Was the advertising successful at 5\% significance?
+
+
+% ================= STUDENT'S T DISTRIBUTION =================
+\begin{center}
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \textbf{\large Percentile Values ($t_p$)} \\
+    \vspace{0.2cm}
+    \textbf{for} \\
+    \vspace{0.2cm}
+    \textbf{Student's $t$ Distribution} \\
+    \vspace{0.2cm}
+    \textbf{with $\nu$ Degrees of Freedom} \\
+    \vspace{0.2cm}
+    \textbf{(shaded area = $p$)}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+        % Draw baseline
+        \draw[->, thick] (-3.5,0) -- (3.5,0) node[right] {$t$};
+        
+        % Draw curve
+        \draw[thick, domain=-3.2:3.2, samples=100] plot (\x, {2.0*exp(-0.5*\x*\x)});
+        
+        % Shaded Area (from left to t_p)
+        \fill[gray!60, domain=-3.2:1.2, samples=100] plot (\x, {2.0*exp(-0.5*\x*\x)}) -- (1.2,0) -- (-3.2,0) -- cycle;
+        
+        % Redraw curve over shading
+        \draw[thick, domain=-3.2:3.2, samples=100] plot (\x, {2.0*exp(-0.5*\x*\x)});
+        
+        % Draw center line and t_p line
+        \draw[thick] (0,0) -- (0,2.0);
+        \draw[thick] (1.2,0) -- (1.2,{2.0*exp(-0.5*1.2*1.2)});
+        
+        % Add labels
+        \node[below] at (0,0) {0};
+        \node[below] at (1.2,0) {$t_p$};
+    \end{tikzpicture}
+\end{minipage}
+\end{center}
+\vspace{0.5cm}
+
+\begin{center}
+\begin{longtable}{c | ccccc | ccccc}
+\toprule
+$\nu$ & $t_{.995}$ & $t_{.99}$ & $t_{.975}$ & $t_{.95}$ & $t_{.90}$ & $t_{.80}$ & $t_{.75}$ & $t_{.70}$ & $t_{.60}$ & $t_{.55}$ \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{11}{r}{{Continued on next page}} \\
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+1 & 63.66 & 31.82 & 12.71 & 6.31 & 3.08 & 1.376 & 1.000 & .727 & .325 & .158 \\
+2 & 9.92 & 6.96 & 4.30 & 2.92 & 1.89 & 1.061 & .816 & .617 & .289 & .142 \\
+3 & 5.84 & 4.54 & 3.18 & 2.35 & 1.64 & .978 & .765 & .584 & .277 & .137 \\
+4 & 4.60 & 3.75 & 2.78 & 2.13 & 1.53 & .941 & .741 & .569 & .271 & .134 \\
+5 & 4.03 & 3.36 & 2.57 & 2.02 & 1.48 & .920 & .727 & .559 & .267 & .132 \\
+6 & 3.71 & 3.14 & 2.45 & 1.94 & 1.44 & .906 & .718 & .553 & .265 & .131 \\
+7 & 3.50 & 3.00 & 2.36 & 1.89 & 1.41 & .896 & .711 & .549 & .263 & .130 \\
+8 & 3.36 & 2.90 & 2.31 & 1.86 & 1.40 & .889 & .706 & .546 & .262 & .130 \\
+9 & 3.25 & 2.82 & 2.26 & 1.83 & 1.38 & .883 & .703 & .543 & .261 & .129 \\
+10 & 3.17 & 2.76 & 2.23 & 1.81 & 1.37 & .879 & .700 & .542 & .260 & .129 \\
+11 & 3.11 & 2.72 & 2.20 & 1.80 & 1.36 & .876 & .697 & .540 & .260 & .129 \\
+12 & 3.05 & 2.68 & 2.18 & 1.78 & 1.36 & .873 & .695 & .539 & .259 & .128 \\
+13 & 3.01 & 2.65 & 2.16 & 1.77 & 1.35 & .870 & .694 & .538 & .259 & .128 \\
+14 & 2.98 & 2.62 & 2.14 & 1.76 & 1.35 & .868 & .692 & .537 & .258 & .128 \\
+15 & 2.95 & 2.60 & 2.13 & 1.75 & 1.34 & .866 & .691 & .536 & .258 & .128 \\
+16 & 2.92 & 2.58 & 2.12 & 1.75 & 1.34 & .865 & .690 & .535 & .258 & .128 \\
+17 & 2.90 & 2.57 & 2.11 & 1.74 & 1.33 & .863 & .689 & .534 & .257 & .128 \\
+18 & 2.88 & 2.55 & 2.10 & 1.73 & 1.33 & .862 & .688 & .534 & .257 & .127 \\
+19 & 2.86 & 2.54 & 2.09 & 1.73 & 1.33 & .861 & .688 & .533 & .257 & .127 \\
+20 & 2.85 & 2.53 & 2.09 & 1.72 & 1.33 & .860 & .687 & .533 & .257 & .127 \\
+21 & 2.83 & 2.52 & 2.08 & 1.72 & 1.32 & .859 & .686 & .532 & .257 & .127 \\
+22 & 2.82 & 2.51 & 2.07 & 1.72 & 1.32 & .858 & .686 & .532 & .256 & .127 \\
+23 & 2.81 & 2.50 & 2.07 & 1.71 & 1.32 & .858 & .685 & .532 & .256 & .127 \\
+24 & 2.80 & 2.49 & 2.06 & 1.71 & 1.32 & .857 & .685 & .531 & .256 & .127 \\
+25 & 2.79 & 2.49 & 2.06 & 1.71 & 1.32 & .856 & .684 & .531 & .256 & .127 \\
+26 & 2.78 & 2.48 & 2.06 & 1.71 & 1.31 & .856 & .684 & .531 & .256 & .127 \\
+27 & 2.77 & 2.47 & 2.05 & 1.70 & 1.31 & .855 & .684 & .531 & .256 & .127 \\
+28 & 2.76 & 2.47 & 2.05 & 1.70 & 1.31 & .855 & .683 & .530 & .256 & .127 \\
+29 & 2.76 & 2.46 & 2.05 & 1.70 & 1.31 & .854 & .683 & .530 & .256 & .127 \\
+30 & 2.75 & 2.46 & 2.04 & 1.70 & 1.31 & .854 & .683 & .530 & .256 & .127 \\
+40 & 2.70 & 2.42 & 2.02 & 1.68 & 1.30 & .851 & .681 & .529 & .255 & .126 \\
+60 & 2.66 & 2.39 & 2.00 & 1.67 & 1.30 & .848 & .679 & .527 & .254 & .126 \\
+120 & 2.62 & 2.36 & 1.98 & 1.66 & 1.29 & .845 & .677 & .526 & .254 & .126 \\
+$\infty$ & 2.58 & 2.33 & 1.96 & 1.645 & 1.28 & .842 & .674 & .524 & .253 & .126 \\
+\end{longtable}
+
+\vspace{0.5cm}
+\small{\textit{Source: R. A. Fisher and F. Yates, Statistical Tables for Biological, Agricultural and Medical Research (5th edition), Table III, Oliver and Boyd Ltd., Edinburgh, by permission of the authors and publishers.}}
+\end{center}
+
+\mk{10} \yr{MATH 241 | L-2/T-1 | 2015--16}
+
+\item A bulb manufacturing company claims the average longevity of their bulbs is 4 years with a standard deviation of 0.16 years. A random sample of 10 bulbs gave a mean longevity of 3.45 years. Does the sample mean justify the manufacturer's claim at the 5\% level of significance?
+
+\mk{15} \yr{MATH 241 | L-2/T-1 | 2014--15}
+
+
+% ================= STUDENT'S T DISTRIBUTION =================
+\begin{center}
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \textbf{\large Percentile Values ($t_p$)} \\
+    \vspace{0.2cm}
+    \textbf{for} \\
+    \vspace{0.2cm}
+    \textbf{Student's $t$ Distribution} \\
+    \vspace{0.2cm}
+    \textbf{with $\nu$ Degrees of Freedom} \\
+    \vspace{0.2cm}
+    \textbf{(shaded area = $p$)}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+        % Draw baseline
+        \draw[->, thick] (-3.5,0) -- (3.5,0) node[right] {$t$};
+        
+        % Draw curve
+        \draw[thick, domain=-3.2:3.2, samples=100] plot (\x, {2.0*exp(-0.5*\x*\x)});
+        
+        % Shaded Area (from left to t_p)
+        \fill[gray!60, domain=-3.2:1.2, samples=100] plot (\x, {2.0*exp(-0.5*\x*\x)}) -- (1.2,0) -- (-3.2,0) -- cycle;
+        
+        % Redraw curve over shading
+        \draw[thick, domain=-3.2:3.2, samples=100] plot (\x, {2.0*exp(-0.5*\x*\x)});
+        
+        % Draw center line and t_p line
+        \draw[thick] (0,0) -- (0,2.0);
+        \draw[thick] (1.2,0) -- (1.2,{2.0*exp(-0.5*1.2*1.2)});
+        
+        % Add labels
+        \node[below] at (0,0) {0};
+        \node[below] at (1.2,0) {$t_p$};
+    \end{tikzpicture}
+\end{minipage}
+\end{center}
+\vspace{0.5cm}
+
+\begin{center}
+\begin{longtable}{c | ccccc | ccccc}
+\toprule
+$\nu$ & $t_{.995}$ & $t_{.99}$ & $t_{.975}$ & $t_{.95}$ & $t_{.90}$ & $t_{.80}$ & $t_{.75}$ & $t_{.70}$ & $t_{.60}$ & $t_{.55}$ \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{11}{r}{{Continued on next page}} \\
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+1 & 63.66 & 31.82 & 12.71 & 6.31 & 3.08 & 1.376 & 1.000 & .727 & .325 & .158 \\
+2 & 9.92 & 6.96 & 4.30 & 2.92 & 1.89 & 1.061 & .816 & .617 & .289 & .142 \\
+3 & 5.84 & 4.54 & 3.18 & 2.35 & 1.64 & .978 & .765 & .584 & .277 & .137 \\
+4 & 4.60 & 3.75 & 2.78 & 2.13 & 1.53 & .941 & .741 & .569 & .271 & .134 \\
+5 & 4.03 & 3.36 & 2.57 & 2.02 & 1.48 & .920 & .727 & .559 & .267 & .132 \\
+6 & 3.71 & 3.14 & 2.45 & 1.94 & 1.44 & .906 & .718 & .553 & .265 & .131 \\
+7 & 3.50 & 3.00 & 2.36 & 1.89 & 1.41 & .896 & .711 & .549 & .263 & .130 \\
+8 & 3.36 & 2.90 & 2.31 & 1.86 & 1.40 & .889 & .706 & .546 & .262 & .130 \\
+9 & 3.25 & 2.82 & 2.26 & 1.83 & 1.38 & .883 & .703 & .543 & .261 & .129 \\
+10 & 3.17 & 2.76 & 2.23 & 1.81 & 1.37 & .879 & .700 & .542 & .260 & .129 \\
+11 & 3.11 & 2.72 & 2.20 & 1.80 & 1.36 & .876 & .697 & .540 & .260 & .129 \\
+12 & 3.05 & 2.68 & 2.18 & 1.78 & 1.36 & .873 & .695 & .539 & .259 & .128 \\
+13 & 3.01 & 2.65 & 2.16 & 1.77 & 1.35 & .870 & .694 & .538 & .259 & .128 \\
+14 & 2.98 & 2.62 & 2.14 & 1.76 & 1.35 & .868 & .692 & .537 & .258 & .128 \\
+15 & 2.95 & 2.60 & 2.13 & 1.75 & 1.34 & .866 & .691 & .536 & .258 & .128 \\
+16 & 2.92 & 2.58 & 2.12 & 1.75 & 1.34 & .865 & .690 & .535 & .258 & .128 \\
+17 & 2.90 & 2.57 & 2.11 & 1.74 & 1.33 & .863 & .689 & .534 & .257 & .128 \\
+18 & 2.88 & 2.55 & 2.10 & 1.73 & 1.33 & .862 & .688 & .534 & .257 & .127 \\
+19 & 2.86 & 2.54 & 2.09 & 1.73 & 1.33 & .861 & .688 & .533 & .257 & .127 \\
+20 & 2.85 & 2.53 & 2.09 & 1.72 & 1.33 & .860 & .687 & .533 & .257 & .127 \\
+21 & 2.83 & 2.52 & 2.08 & 1.72 & 1.32 & .859 & .686 & .532 & .257 & .127 \\
+22 & 2.82 & 2.51 & 2.07 & 1.72 & 1.32 & .858 & .686 & .532 & .256 & .127 \\
+23 & 2.81 & 2.50 & 2.07 & 1.71 & 1.32 & .858 & .685 & .532 & .256 & .127 \\
+24 & 2.80 & 2.49 & 2.06 & 1.71 & 1.32 & .857 & .685 & .531 & .256 & .127 \\
+25 & 2.79 & 2.49 & 2.06 & 1.71 & 1.32 & .856 & .684 & .531 & .256 & .127 \\
+26 & 2.78 & 2.48 & 2.06 & 1.71 & 1.31 & .856 & .684 & .531 & .256 & .127 \\
+27 & 2.77 & 2.47 & 2.05 & 1.70 & 1.31 & .855 & .684 & .531 & .256 & .127 \\
+28 & 2.76 & 2.47 & 2.05 & 1.70 & 1.31 & .855 & .683 & .530 & .256 & .127 \\
+29 & 2.76 & 2.46 & 2.05 & 1.70 & 1.31 & .854 & .683 & .530 & .256 & .127 \\
+30 & 2.75 & 2.46 & 2.04 & 1.70 & 1.31 & .854 & .683 & .530 & .256 & .127 \\
+40 & 2.70 & 2.42 & 2.02 & 1.68 & 1.30 & .851 & .681 & .529 & .255 & .126 \\
+60 & 2.66 & 2.39 & 2.00 & 1.67 & 1.30 & .848 & .679 & .527 & .254 & .126 \\
+120 & 2.62 & 2.36 & 1.98 & 1.66 & 1.29 & .845 & .677 & .526 & .254 & .126 \\
+$\infty$ & 2.58 & 2.33 & 1.96 & 1.645 & 1.28 & .842 & .674 & .524 & .253 & .126 \\
+\end{longtable}
+
+\vspace{0.5cm}
+\small{\textit{Source: R. A. Fisher and F. Yates, Statistical Tables for Biological, Agricultural and Medical Research (5th edition), Table III, Oliver and Boyd Ltd., Edinburgh, by permission of the authors and publishers.}}
+\end{center}
+
+
+\item Talcum powder is packed into tins by machines. A random sample of 11 tins has contents (in lbs): 0.44, 0.51, 0.49, 0.52, 0.45, 0.48, 0.46, 0.45, 0.47, 0.45, 0.47. Test whether the average packing can be taken to be 0.5 lbs at 5\% level of significance. (Given: $t=\pm2.23$.)
+\mk{20} \yr{MATH 241 | L-2/T-1 | 2013--14}
+
+\item A survey of 320 families with 5 children each revealed the following distribution. Is the result consistent with the hypothesis that male and female births are equally probable? Use 5\% level of significance. (Given: for $\nu=5$, $\chi^{2}=11.07$.)
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+No.\ of boys  & 5  & 4  & 3   & 2  & 1  & 0 \\
+No.\ of girls & 0  & 1  & 2   & 3  & 4  & 5 \\
+\midrule
+No.\ of families & 18 & 56 & 110 & 88 & 40 & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{15} \yr{MATH 241 | L-2/T-1 | 2013--14}
+
+\item A survey of 640 families with 5 children each revealed the following distribution. Is this result consistent with the hypothesis that male and female births are equally probable? Use 5\% level of significance. (Given: for $\nu=5$, $\chi^{2}_{0.05}=11.07$.)
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+No.\ of boys  & 5  & 4   & 3   & 2   & 1  & 0  \\
+No.\ of girls & 0  & 1   & 2   & 3   & 4  & 5  \\
+\midrule
+No.\ of families & 28 & 112 & 220 & 176 & 80 & 24 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{15} \yr{MATH 241 | L-2/T-1 | 2012--13}
+
+\item In a survey of buying habits, 500 women shoppers chosen at random in supermarket A have an average weekly food expenditure of Tk.\,500 with a standard deviation of Tk.\,80. Another group of 500 women shoppers in supermarket B have an average of Tk.\,440 with a standard deviation of Tk.\,90. Test at 10\% level of significance whether the average weekly food expenditures are equal.
+\mk{17} \yr{MATH 241 | L-2/T-1 | 2012--13}
+
+\item Explain Type I and Type II errors. A sample of 9 items had values: 50, 48, 49, 53, 52, 47, 45, 46, 51. Can this sample be regarded as taken from a population with mean 47, at 5\% level of significance? (Given: for $\nu=8$, $t_{0.05}=3.355$.)
+\mk{17} \yr{MATH 241 | L-2/T-1 | 2011--12}
+
+\item Five coins are tossed 3200 times and the number of heads appearing each time is noted. Test the hypothesis that the coins are unbiased at 5\% level of significance. (Given: for $\nu=5$, $\chi^{2}_{0.05}=11.07$.)
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+No.\ of heads & 0 & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+Frequency & 80 & 570 & 1100 & 900 & 500 & 50 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{18} \yr{MATH 241 | L-2/T-1 | 2011--12}
+
+\item The mean and standard deviation of GPA scores from a random sample of 40 students were 2.8 and 0.35 respectively. Can we conclude that the sample has come from a population with mean 2.4? Use a 1\% level of significance. Also compute a 99\% confidence interval for the population mean. (Given: $z=\pm2.58$.)
+
+
+\item A random sample of 20 servings of a cereal has a mean sodium content of 244 mg and standard deviation 24.5 mg. Does this suggest at the 0.05 level that the average sodium content exceeds 220 mg?
+\mk{15} \yr{MATH 245 | L-2/T-1 | }
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────
+\subtopic{cA}{Regression \& Correlation}
+\label{sub:s9-regression}
+
+\begin{enumerate}
+
+\item What is Pearson's correlation coefficient? How do you modify your formula to compute the rank correlation coefficient when the observations are repeated? Calculate the rank correlation coefficient for the following data on hourly sales ($x$) and expenses ($y$) of 10 stores:
+\begin{center}
+\begin{tabular}{lcccccccccc}
+\toprule
+Sales ($x$) & 50 & 50 & 55 & 60 & 65 & 65 & 65 & 60 & 60 & 60 \\
+\midrule
+Expenses ($y$) & 11 & 13 & 14 & 16 & 16 & 15 & 15 & 14 & 13 & 13 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{12} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item Briefly mention the objectives of correlation and regression analysis. A test was made on different doses of nitrogen (N) on rice yield. The doses of phosphorus (P) and potassium (K) were kept at the optimum level for proper growth of the plant. The following data were recorded:
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+Nitrogen doses (lb/acre) & 0 & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+Yield (maunds/acre) & 15 & 25 & 40 & 55 & 52 & 43 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Fit a second degree polynomial to the data and obtain the coefficient of determination for the data.
+\mk{12} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item Distinguish clearly between correlation and regression analysis. An examination of eight applicants for a post was taken by a firm. From the marks obtained by the applicants in the Bangla and English papers, compute the rank correlation coefficient and comment on your findings:
+\begin{center}
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Applicant} & A & B & C & D & E & F & G & H \\
+\midrule
+Marks in Bangla & 15 & 20 & 28 & 12 & 40 & 60 & 20 & 80 \\
+Marks in English & 40 & 30 & 50 & 30 & 20 & 10 & 30 & 60 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{12} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item From the data given below find out
+\begin{enumerate}
+  \item the two linear regression equations,
+  \item the most likely age of husband when the wife's age is 30,
+  \item the most likely age of wife when the husband's age is 25.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{lcccccccccc}
+\toprule
+Ages of husbands & 22 & 23 & 23 & 24 & 26 & 27 & 27 & 28 & 30 & 30 \\
+\midrule
+Ages of wives & 18 & 20 & 21 & 20 & 21 & 22 & 23 & 24 & 25 & 26 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Also, comment on Pearson's correlation coefficient between the above variables.
+\mk{13} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item The following table shows the experience ($X$) and the performance rating ($Y$) of 5 persons:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$X$ & 16 & 12 & 18 & 4 & 3 \\
+\midrule
+$Y$ & 87 & 88 & 89 & 68 & 58 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item Fit a linear regression model for $Y$ on $X$.
+  \item Find SSR and SST.
+\end{enumerate}
+\mk{15} \yr{MATH 245 | L-2/T-1 | 2020--21}
+
+\item Find the two regression lines and the coefficient of correlation from the data:
+\begin{center}
+\begin{tabular}{lccccccccc}
+\toprule
+$X$ & 105 & 112 & 104 & 114 & 117 & 108 & 106 & 117 & 111 \\
+\midrule
+$Y$ & 58  & 56  & 47  & 46  & 51  & 64  & 66  & 50  & 55  \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{20} \yr{MATH 241 | L-2/T-1 | 2011--12}
+
+\item The marks in Economics (out of 50) and Business (out of 50) for 10 students are:
+\begin{center}
+\begin{tabular}{lcccccccccc}
+\toprule
+Economics & 47 & 38 & 34 & 44 & 32 & 41 & 35 & 32 & 42 & 30 \\
+\midrule
+Business  & 38 & 34 & 42 & 39 & 34 & 33 & 30 & 41 & 38 & 28 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Calculate the two regression equations and regression coefficients. Estimate the marks in Economics if a student scored 36 in Business, and the marks in Business if another scored 44 in Economics. Also comment on the correlation between the two subjects.
+\mk{20} \yr{MATH 241 | L-2/T-1 | 2012--13}
+
+\item Calculate the two regression equations and the coefficient of correlation from the data below. Also estimate the most likely age of husband when wife's age is 24.
+\begin{center}
+\begin{tabular}{lcccccccc}
+\toprule
+Age of husband & 22 & 25 & 28 & 31 & 35 & 32 & 37 & 39 \\
+\midrule
+Age of wife    & 19 & 18 & 22 & 29 & 31 & 23 & 30 & 33 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{20} \yr{MATH 241 | L-2/T-1 | 2013--14}
+
+\item Find the regression line of $Y$ on $X$ and $X$ on $Y$. Find also the correlation coefficient between $X$ and $Y$.
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+$X$ & 42 & 44 & 58 & 55 & 89 & 98 & 66 \\
+\midrule
+$Y$ & 56 & 49 & 53 & 58 & 65 & 76 & 51 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{20} \yr{MATH 241 | L-2/T-1 | 2014--15}
+
+\item The following table shows the experience ($X$) and the performance rating ($Y$) of 5 persons:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$X$ & 16 & 12 & 18 & 4 & 3 \\
+\midrule
+$Y$ & 87 & 88 & 89 & 68 & 58 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item Fit a linear regression model for $Y$ on $X$.
+  \item Find SSR and SST.
+  \item Is the linear model appropriate? Justify using the coefficient of determination.
+\end{enumerate}
+\mk{18} \yr{MATH 245 | L-2/T-1 | 2016--17}
+
+\item Find the regression equation of capacity utilisation on production given $r=0.62$:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & \textbf{Average} & \textbf{Standard deviation} \\
+\midrule
+Production & 35.6 & 10.5 \\
+Capacity utilisation & 84.8 & 8.5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Also estimate the production when capacity utilisation is 70\%.
+\mk{20} \yr{MATH 245 | L-2/T-1 | 2018--19}
+
+\item A factory manager wants to find a measure which he can use to fix the monthly
+income for persons applying for a job in a production department. 
+A factory manager collected data from 9 persons on years of service and monthly income:
+\begin{center}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Years of service} & 10 & 8 & 9 & 5 & 7 & 6 & 12 & 11 & 13 \\
+\midrule
+\textbf{Income ('000)} & 17 & 12 & 14 & 8 & 10 & 9 & 20 & 18 & 22 \\
+\bottomrule
+\end{tabular}
+\end{center}
+(i) Calculate the regression equations and the correlation coefficient. (ii) What initial salary would you recommend for a person with 15 years of experience?
+\mk{17} \yr{MATH 241 | L-2/T-1 | 2015--16}
+
+\item The distance to transmitter ($X$) and wireless signal strength ($Y$) data:
+\begin{center}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+$X$ (m) & 13 & 12 & 17 & 19 & 14 & 15 & 15 & 8 & 13 & 3 \\
+\midrule
+$Y$ (dB) & 34.4 & 38.4 & 30.4 & 29.7 & 30.1 & 33.9 & 32.8 & 35.2 & 34.9 & 36.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Find the regression line of $Y$ on $X$ and predict the signal strength at 10 m distance.
+\mk{17} \yr{MATH 245 | L-2/T-1 | 2019--20}
+
+
+\item It is important that scientific researchers in the area of forest products be able to study correlation among the anatomy and mechanical properties of trees. For the study Quantitative Anatomical Characteristics of Plantation Grown Loblolly Pine (Pinus Taeda L.) and Cottonwood (Populus deltoids Bart. Ex Marsh.) and their relationships to mechanical properties, conducted by the Department of Forestry and Forest Products at Virginia Tech, 15 loblolly pines are randomly selected for investigation. The resulting data on the specific gravity and the modulus of rupture is shown below:
+\begin{center}
+  \begin{tabular}{|c|c|}
+\hline
+Specific Gravity, x (g/cm$^3$) & Modulus of Rupture, y (kPa) \\ \hline
+0.414 & 29,186 \\ \hline
+0.383 & 29,266 \\ \hline
+0.399 & 26,215 \\ \hline
+0.402 & 30,162 \\ \hline
+0.442 & 38,867 \\ \hline
+0.422 & 37,831 \\ \hline
+0.466 & 44,576 \\ \hline
+0.500 & 46,097 \\ \hline
+0.514 & 59,698 \\ \hline
+0.530 & 67,705 \\ \hline
+0.569 & 66,088 \\ \hline
+0.558 & 78,486 \\ \hline
+0.577 & 89,869 \\ \hline
+0.572 & 77,369 \\ \hline
+0.548 & 67,095 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+  \item Find both the regression coefficient.
+  \item Compute the interpret the sample correlation coefficient.
+\end{enumerate}
+\mk{20} \yr{MATH 245 | L-2/T-1 | 2021--22}
+
+\end{enumerate}
+
+%%──────────────────────────────────────────────────────────────────────
+\subtopic{cA}{Analysis of Variance (ANOVA)}
+\label{sub:s9-anova}
+
+\begin{enumerate}
+  
+\item The following table gives the retail prices of a commodity in some shops selected in three big cities. Carry out the analysis of variance to determine whether there is a significant difference in the prices charged in these cities at the 5\% level of significance, with $\nu_1=2$, $\nu_2=9$ and $F_{0.05}=4.26$.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{City} & \multicolumn{4}{c}{\textbf{Price per unit (Tk)}} \\
+\midrule
+A & 15 & 18 & 23 & 24 \\
+B & 23 & 19 & 18 & 24 \\
+C & 19 & 16 & 22 & 31 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\mk{20} \yr{MATH 243 | L-2/T-2 | 2023--24}
+
+\item As head of a department of a consumer's research organization, you have the responsibility for testing and comparing lifetimes of four brands of electric bulbs. Suppose you test the lifetime of three electric bulbs of each of the four brands. The data is shown below, each entry representing the lifetime of an electric bulb, measured in hundreds of hours:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\textbf{Brand A} & \textbf{Brand B} & \textbf{Brand C} & \textbf{Brand D} \\
+\midrule
+20 & 25 & 24 & 23 \\
+19 & 23 & 20 & 20 \\
+21 & 21 & 22 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Can we infer that the mean lifetimes of the four brands of electric bulbs are equal at 5\% and 1\% levels of significance? (Necessary charts are attached)
+
+
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+    \centering
+    {\Large \textbf{99th Percentile Values}} \\[0.1cm]
+    {\Large \textbf{for the $F$ Distribution}} \\[0.35cm]
+    \normalsize
+    ($\nu_1$ degrees of freedom in numerator) \\
+    ($\nu_2$ degrees of freedom in denominator)
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=9.5cm,
+            height=4.8cm,
+            axis x line=bottom,
+            axis y line=left,
+            xmin=0, xmax=5.2,
+            ymin=0, ymax=0.85,
+            xtick=\empty,
+            ytick=\empty,
+            axis line style={very thick},
+            clip=false
+        ]
+            % F-distribution shape curve
+            \addplot[
+                domain=0:4.8,
+                samples=150,
+                very thick,
+                black
+            ] {1.9 * x * exp(-0.95*x)};
+            
+            % Label 0.99 inside the main area
+            \node at (axis cs:1.5, 0.35) {\normalsize \textbf{0.99}};
+            
+            % Vertical line at F_{.99}
+            \draw[very thick] (axis cs:3.4, 0) -- (axis cs:3.4, {1.9 * 3.4 * exp(-0.95*3.4)});
+            
+            % Label 0.01 in the tail
+            \node[anchor=west] (tail) at (axis cs:3.45, 0.07) {\small \textbf{0.01}};
+            
+            % Label F_{.99} below the axis
+            \node[anchor=north] at (axis cs:3.4, -0.02) {\normalsize $\mathbf{F_{.99}}$};
+        \end{axis}
+    \end{tikzpicture}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.38}
+\setlength{\tabcolsep}{4.8pt}
+
+\begin{longtable}{|c|*{19}{c|}}
+% প্রথম পেজের হেডার
+\hline
+\diagbox[width=2.8em, height=2.5em, innerleftsep=3pt, innerrightsep=3pt]{$\nu_2$}{$\nu_1$} 
+& \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{12} & \textbf{15} & \textbf{20} & \textbf{24} & \textbf{30} & \textbf{40} & \textbf{60} & \textbf{120} & $\boldsymbol{\infty}$ \\
+\hline
+\endfirsthead
+
+% পরবর্তী পেজগুলোর হেডার (টেবিল ভেঙে পরের পেজে গেলে যা দেখাবে)
+\multicolumn{20}{l}{\small\textit{(Continued from previous page)}} \\
+\hline
+\diagbox[width=2.8em, height=2.5em, innerleftsep=3pt, innerrightsep=3pt]{$\nu_2$}{$\nu_1$} 
+& \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{12} & \textbf{15} & \textbf{20} & \textbf{24} & \textbf{30} & \textbf{40} & \textbf{60} & \textbf{120} & $\boldsymbol{\infty}$ \\
+\hline
+\endhead
+
+% প্রতি পেজের নিচে বর্ডার (যেখানে টেবিল ভাঙবে)
+\hline
+\multicolumn{20}{r}{\small\textit{(Continued on next page)}} \\
+\endfoot
+
+% একদম শেষ পেজের নিচের বর্ডার
+\hline
+\endlastfoot
+
+% মূল টেবিলের ডেটা
+\textbf{1} & 4052 & 5000 & 5403 & 5625 & 5764 & 5859 & 5928 & 5981 & 6022 & 6056 & 6106 & 6157 & 6209 & 6235 & 6261 & 6287 & 6313 & 6339 & 6366 \\
+\textbf{2} & 98.5 & 99.0 & 99.2 & 99.2 & 99.3 & 99.3 & 99.4 & 99.4 & 99.4 & 99.4 & 99.4 & 99.4 & 99.4 & 99.5 & 99.5 & 99.5 & 99.5 & 99.5 & 99.5 \\
+\textbf{3} & 34.1 & 30.8 & 29.5 & 28.7 & 28.2 & 27.9 & 27.7 & 27.5 & 27.3 & 27.2 & 27.1 & 26.9 & 26.7 & 26.6 & 26.5 & 26.4 & 26.3 & 26.2 & 26.1 \\
+\textbf{4} & 21.2 & 18.0 & 16.7 & 16.0 & 15.5 & 15.2 & 15.0 & 14.8 & 14.7 & 14.5 & 14.4 & 14.2 & 14.0 & 13.9 & 13.8 & 13.7 & 13.7 & 13.6 & 13.6 \\
+\textbf{5} & 16.3 & 13.3 & 12.1 & 11.4 & 11.0 & 10.7 & 10.5 & 10.3 & 10.2 & 10.1 & 9.89 & 9.72 & 9.55 & 9.47 & 9.38 & 9.29 & 9.20 & 9.11 & 9.02 \\
+\textbf{6} & 13.7 & 10.9 & 9.78 & 9.15 & 8.75 & 8.47 & 8.26 & 8.10 & 7.98 & 7.87 & 7.72 & 7.56 & 7.40 & 7.31 & 7.23 & 7.14 & 7.06 & 6.97 & 6.88 \\
+\textbf{7} & 12.2 & 9.55 & 8.45 & 7.85 & 7.46 & 7.19 & 6.99 & 6.84 & 6.72 & 6.62 & 6.47 & 6.31 & 6.16 & 6.07 & 5.99 & 5.91 & 5.82 & 5.74 & 5.65 \\
+\textbf{8} & 11.3 & 8.65 & 7.59 & 7.01 & 6.63 & 6.37 & 6.18 & 6.03 & 5.91 & 5.81 & 5.67 & 5.52 & 5.36 & 5.28 & 5.20 & 5.12 & 5.03 & 4.95 & 4.86 \\
+\textbf{9} & 10.6 & 8.02 & 6.99 & 6.42 & 6.06 & 5.80 & 5.61 & 5.47 & 5.35 & 5.26 & 5.11 & 4.96 & 4.81 & 4.73 & 4.65 & 4.57 & 4.48 & 4.40 & 4.31 \\
+\textbf{10} & 10.0 & 7.56 & 6.55 & 5.99 & 5.64 & 5.39 & 5.20 & 5.06 & 4.94 & 4.85 & 4.71 & 4.56 & 4.41 & 4.33 & 4.25 & 4.17 & 4.08 & 4.00 & 3.91 \\
+\textbf{11} & 9.65 & 7.21 & 6.22 & 5.67 & 5.32 & 5.07 & 4.89 & 4.74 & 4.63 & 4.54 & 4.40 & 4.25 & 4.10 & 4.02 & 3.94 & 3.86 & 3.78 & 3.69 & 3.60 \\
+\textbf{12} & 9.33 & 6.93 & 5.95 & 5.41 & 5.06 & 4.82 & 4.64 & 4.50 & 4.39 & 4.30 & 4.16 & 4.01 & 3.86 & 3.78 & 3.70 & 3.62 & 3.54 & 3.45 & 3.36 \\
+\textbf{13} & 9.07 & 6.70 & 5.74 & 5.21 & 4.86 & 4.62 & 4.44 & 4.30 & 4.19 & 4.10 & 3.96 & 3.82 & 3.66 & 3.59 & 3.51 & 3.43 & 3.34 & 3.25 & 3.17 \\
+\textbf{14} & 8.86 & 6.51 & 5.56 & 5.04 & 4.70 & 4.46 & 4.28 & 4.14 & 4.03 & 3.94 & 3.80 & 3.66 & 3.51 & 3.43 & 3.35 & 3.27 & 3.18 & 3.09 & 3.00 \\
+\textbf{15} & 8.68 & 6.36 & 5.42 & 4.89 & 4.56 & 4.32 & 4.14 & 4.00 & 3.89 & 3.80 & 3.67 & 3.52 & 3.37 & 3.29 & 3.21 & 3.13 & 3.05 & 2.96 & 2.87 \\
+\textbf{16} & 8.53 & 6.23 & 5.29 & 4.77 & 4.44 & 4.20 & 4.03 & 3.89 & 3.78 & 3.69 & 3.55 & 3.41 & 3.26 & 3.18 & 3.10 & 3.02 & 2.93 & 2.84 & 2.75 \\
+\textbf{17} & 8.40 & 6.11 & 5.19 & 4.67 & 4.34 & 4.10 & 3.93 & 3.79 & 3.68 & 3.59 & 3.46 & 3.31 & 3.16 & 3.08 & 3.00 & 2.92 & 2.83 & 2.75 & 2.65 \\
+\textbf{18} & 8.29 & 6.01 & 5.09 & 4.58 & 4.25 & 4.01 & 3.84 & 3.71 & 3.60 & 3.51 & 3.37 & 3.23 & 3.08 & 3.00 & 2.92 & 2.84 & 2.75 & 2.66 & 2.57 \\
+\textbf{19} & 8.18 & 5.93 & 5.01 & 4.50 & 4.17 & 3.94 & 3.77 & 3.63 & 3.52 & 3.43 & 3.30 & 3.15 & 3.00 & 2.92 & 2.84 & 2.76 & 2.67 & 2.58 & 2.49 \\
+\textbf{20} & 8.10 & 5.85 & 4.94 & 4.43 & 4.10 & 3.87 & 3.70 & 3.56 & 3.46 & 3.37 & 3.23 & 3.09 & 2.94 & 2.86 & 2.78 & 2.69 & 2.61 & 2.52 & 2.42 \\
+\textbf{21} & 8.02 & 5.78 & 4.87 & 4.37 & 4.04 & 3.81 & 3.64 & 3.51 & 3.40 & 3.31 & 3.17 & 3.03 & 2.88 & 2.80 & 2.72 & 2.64 & 2.55 & 2.46 & 2.36 \\
+\textbf{22} & 7.95 & 5.72 & 4.82 & 4.31 & 3.99 & 3.76 & 3.59 & 3.45 & 3.35 & 3.26 & 3.12 & 2.98 & 2.83 & 2.75 & 2.67 & 2.58 & 2.50 & 2.40 & 2.31 \\
+\textbf{23} & 7.88 & 5.66 & 4.76 & 4.26 & 3.94 & 3.71 & 3.54 & 3.41 & 3.30 & 3.21 & 3.07 & 2.93 & 2.78 & 2.70 & 2.62 & 2.54 & 2.45 & 2.35 & 2.26 \\
+\textbf{24} & 7.82 & 5.61 & 4.72 & 4.22 & 3.90 & 3.67 & 3.50 & 3.36 & 3.26 & 3.17 & 3.03 & 2.89 & 2.74 & 2.66 & 2.58 & 2.49 & 2.40 & 2.31 & 2.21 \\
+\textbf{25} & 7.77 & 5.57 & 4.68 & 4.18 & 3.86 & 3.63 & 3.46 & 3.32 & 3.22 & 3.13 & 2.99 & 2.85 & 2.70 & 2.62 & 2.54 & 2.45 & 2.36 & 2.27 & 2.17 \\
+\textbf{26} & 7.72 & 5.53 & 4.64 & 4.14 & 3.82 & 3.59 & 3.42 & 3.29 & 3.18 & 3.09 & 2.96 & 2.82 & 2.66 & 2.58 & 2.50 & 2.42 & 2.33 & 2.23 & 2.13 \\
+\textbf{27} & 7.68 & 5.49 & 4.60 & 4.11 & 3.78 & 3.56 & 3.39 & 3.26 & 3.15 & 3.06 & 2.93 & 2.78 & 2.63 & 2.55 & 2.47 & 2.38 & 2.29 & 2.20 & 2.10 \\
+\textbf{28} & 7.64 & 5.45 & 4.57 & 4.07 & 3.75 & 3.53 & 3.36 & 3.23 & 3.12 & 3.03 & 2.90 & 2.75 & 2.60 & 2.52 & 2.44 & 2.35 & 2.26 & 2.17 & 2.06 \\
+\textbf{29} & 7.60 & 5.42 & 4.54 & 4.04 & 3.73 & 3.50 & 3.33 & 3.20 & 3.09 & 3.00 & 2.87 & 2.73 & 2.57 & 2.49 & 2.41 & 2.33 & 2.23 & 2.14 & 2.03 \\
+\textbf{30} & 7.56 & 5.39 & 4.51 & 4.02 & 3.70 & 3.47 & 3.30 & 3.17 & 3.07 & 2.98 & 2.84 & 2.70 & 2.55 & 2.47 & 2.39 & 2.30 & 2.21 & 2.11 & 2.01 \\
+\textbf{40} & 7.31 & 5.18 & 4.31 & 3.83 & 3.51 & 3.29 & 3.12 & 2.99 & 2.89 & 2.80 & 2.66 & 2.52 & 2.37 & 2.29 & 2.20 & 2.11 & 2.02 & 1.92 & 1.80 \\
+\textbf{60} & 7.08 & 4.98 & 4.13 & 3.65 & 3.34 & 3.12 & 2.95 & 2.82 & 2.72 & 2.63 & 2.50 & 2.35 & 2.20 & 2.12 & 2.03 & 1.94 & 1.84 & 1.73 & 1.60 \\
+\textbf{120} & 6.85 & 4.79 & 3.95 & 3.48 & 3.17 & 2.96 & 2.79 & 2.66 & 2.56 & 2.47 & 2.34 & 2.19 & 2.03 & 1.95 & 1.86 & 1.76 & 1.66 & 1.53 & 1.38 \\
+$\boldsymbol{\infty}$ & 6.63 & 4.61 & 3.78 & 3.32 & 3.02 & 2.80 & 2.64 & 2.51 & 2.41 & 2.32 & 2.18 & 2.04 & 1.88 & 1.79 & 1.70 & 1.59 & 1.47 & 1.32 & 1.00 \\
+\end{longtable}
+\endgroup
+
+
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+    \centering
+    {\Large \textbf{95th Percentile Values}} \\[0.1cm]
+    {\Large \textbf{for the $F$ Distribution}} \\[0.35cm]
+    \normalsize
+    ($\nu_1$ degrees of freedom in numerator) \\
+    ($\nu_2$ degrees of freedom in denominator)
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=9.5cm,
+            height=4.8cm,
+            axis x line=bottom,
+            axis y line=left,
+            xmin=0, xmax=5.2,
+            ymin=0, ymax=0.85,
+            xtick=\empty,
+            ytick=\empty,
+            axis line style={very thick},
+            clip=false
+        ]
+            % F-distribution shape curve
+            \addplot[
+                domain=0:4.8,
+                samples=150,
+                very thick,
+                black
+            ] {1.9 * x * exp(-0.95*x)};
+            
+            % Label 0.95 inside the main area
+            \node at (axis cs:1.5, 0.35) {\normalsize \textbf{0.95}};
+            
+            % Vertical line at F_{.95}
+            \draw[very thick] (axis cs:3.0, 0) -- (axis cs:3.0, {1.9 * 3.0 * exp(-0.95*3.0)});
+            
+            % Label 0.05 in the tail
+            \node[anchor=west] (tail) at (axis cs:3.05, 0.09) {\small \textbf{0.05}};
+            
+            % Label F_{.95} below the axis
+            \node[anchor=north] at (axis cs:3.0, -0.02) {\normalsize $\mathbf{F_{.95}}$};
+        \end{axis}
+    \end{tikzpicture}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.38}
+\setlength{\tabcolsep}{5.2pt}
+
+\begin{longtable}{|c|*{19}{c|}}
+% প্রথম পেজের হেডার
+\hline
+\diagbox[width=2.8em, height=2.5em, innerleftsep=3pt, innerrightsep=3pt]{$\nu_2$}{$\nu_1$} 
+& \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{12} & \textbf{15} & \textbf{20} & \textbf{24} & \textbf{30} & \textbf{40} & \textbf{60} & \textbf{120} & $\boldsymbol{\infty}$ \\
+\hline
+\endfirsthead
+
+% পরবর্তী পেজগুলোর হেডার (টেবিল ভেঙে পরের পেজে গেলে যা দেখাবে)
+\multicolumn{20}{l}{\small\textit{(Continued from previous page)}} \\
+\hline
+\diagbox[width=2.8em, height=2.5em, innerleftsep=3pt, innerrightsep=3pt]{$\nu_2$}{$\nu_1$} 
+& \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{12} & \textbf{15} & \textbf{20} & \textbf{24} & \textbf{30} & \textbf{40} & \textbf{60} & \textbf{120} & $\boldsymbol{\infty}$ \\
+\hline
+\endhead
+
+% প্রতি পেজের নিচে বর্ডার (যেখানে টেবিল ভাঙবে)
+\hline
+\multicolumn{20}{r}{\small\textit{(Continued on next page)}} \\
+\endfoot
+
+% একদম শেষ পেজের নিচের বর্ডার
+\hline
+\endlastfoot
+
+% মূল টেবিলের ডেটা
+\textbf{1} & 161 & 200 & 216 & 225 & 230 & 234 & 237 & 239 & 241 & 242 & 244 & 246 & 248 & 249 & 250 & 251 & 252 & 253 & 254 \\
+\textbf{2} & 18.5 & 19.0 & 19.2 & 19.2 & 19.3 & 19.3 & 19.4 & 19.4 & 19.4 & 19.4 & 19.4 & 19.4 & 19.4 & 19.5 & 19.5 & 19.5 & 19.5 & 19.5 & 19.5 \\
+\textbf{3} & 10.1 & 9.55 & 9.28 & 9.12 & 9.01 & 8.94 & 8.89 & 8.85 & 8.81 & 8.79 & 8.74 & 8.70 & 8.66 & 8.64 & 8.62 & 8.59 & 8.57 & 8.55 & 8.53 \\
+\textbf{4} & 7.71 & 6.94 & 6.59 & 6.39 & 6.26 & 6.16 & 6.09 & 6.04 & 6.00 & 5.96 & 5.91 & 5.86 & 5.80 & 5.77 & 5.75 & 5.72 & 5.69 & 5.66 & 5.63 \\
+\textbf{5} & 6.61 & 5.79 & 5.41 & 5.19 & 5.05 & 4.95 & 4.88 & 4.82 & 4.77 & 4.74 & 4.68 & 4.62 & 4.56 & 4.53 & 4.50 & 4.46 & 4.43 & 4.40 & 4.37 \\
+\textbf{6} & 5.99 & 5.14 & 4.76 & 4.53 & 4.39 & 4.28 & 4.21 & 4.15 & 4.10 & 4.06 & 4.00 & 3.94 & 3.87 & 3.84 & 3.81 & 3.77 & 3.74 & 3.70 & 3.67 \\
+\textbf{7} & 5.59 & 4.74 & 4.35 & 4.12 & 3.97 & 3.87 & 3.79 & 3.73 & 3.68 & 3.64 & 3.57 & 3.51 & 3.44 & 3.41 & 3.38 & 3.34 & 3.30 & 3.27 & 3.23 \\
+\textbf{8} & 5.32 & 4.46 & 4.07 & 3.84 & 3.69 & 3.58 & 3.50 & 3.44 & 3.39 & 3.35 & 3.28 & 3.22 & 3.15 & 3.12 & 3.08 & 3.04 & 3.01 & 2.97 & 2.93 \\
+\textbf{9} & 5.12 & 4.26 & 3.86 & 3.63 & 3.48 & 3.37 & 3.29 & 3.23 & 3.18 & 3.14 & 3.07 & 3.01 & 2.94 & 2.90 & 2.86 & 2.83 & 2.79 & 2.75 & 2.71 \\
+\textbf{10} & 4.96 & 4.10 & 3.71 & 3.48 & 3.33 & 3.22 & 3.14 & 3.07 & 3.02 & 2.98 & 2.91 & 2.85 & 2.77 & 2.74 & 2.70 & 2.66 & 2.62 & 2.58 & 2.54 \\
+\textbf{11} & 4.84 & 3.98 & 3.59 & 3.36 & 3.20 & 3.09 & 3.01 & 2.95 & 2.90 & 2.85 & 2.79 & 2.72 & 2.65 & 2.61 & 2.57 & 2.53 & 2.49 & 2.45 & 2.40 \\
+\textbf{12} & 4.75 & 3.89 & 3.49 & 3.26 & 3.11 & 3.00 & 2.91 & 2.85 & 2.80 & 2.75 & 2.69 & 2.62 & 2.54 & 2.51 & 2.47 & 2.43 & 2.38 & 2.34 & 2.30 \\
+\textbf{13} & 4.67 & 3.81 & 3.41 & 3.18 & 3.03 & 2.92 & 2.83 & 2.77 & 2.71 & 2.67 & 2.60 & 2.53 & 2.46 & 2.42 & 2.38 & 2.34 & 2.30 & 2.25 & 2.21 \\
+\textbf{14} & 4.60 & 3.74 & 3.34 & 3.11 & 2.96 & 2.85 & 2.76 & 2.70 & 2.65 & 2.60 & 2.53 & 2.46 & 2.39 & 2.35 & 2.31 & 2.27 & 2.22 & 2.18 & 2.13 \\
+\textbf{15} & 4.54 & 3.68 & 3.29 & 3.06 & 2.90 & 2.79 & 2.71 & 2.64 & 2.59 & 2.54 & 2.48 & 2.40 & 2.33 & 2.29 & 2.25 & 2.20 & 2.16 & 2.11 & 2.07 \\
+\textbf{16} & 4.49 & 3.63 & 3.24 & 3.01 & 2.85 & 2.74 & 2.66 & 2.59 & 2.54 & 2.49 & 2.42 & 2.35 & 2.28 & 2.24 & 2.19 & 2.15 & 2.11 & 2.06 & 2.01 \\
+\textbf{17} & 4.45 & 3.59 & 3.20 & 2.96 & 2.81 & 2.70 & 2.61 & 2.55 & 2.49 & 2.45 & 2.38 & 2.31 & 2.23 & 2.19 & 2.15 & 2.10 & 2.06 & 2.01 & 1.96 \\
+\textbf{18} & 4.41 & 3.55 & 3.16 & 2.93 & 2.77 & 2.66 & 2.58 & 2.51 & 2.46 & 2.41 & 2.34 & 2.27 & 2.19 & 2.15 & 2.11 & 2.06 & 2.02 & 1.97 & 1.92 \\
+\textbf{19} & 4.38 & 3.52 & 3.13 & 2.90 & 2.74 & 2.63 & 2.54 & 2.48 & 2.42 & 2.38 & 2.31 & 2.23 & 2.16 & 2.11 & 2.07 & 2.03 & 1.98 & 1.93 & 1.88 \\
+\textbf{20} & 4.35 & 3.49 & 3.10 & 2.87 & 2.71 & 2.60 & 2.51 & 2.45 & 2.39 & 2.35 & 2.28 & 2.20 & 2.12 & 2.08 & 2.04 & 1.99 & 1.95 & 1.90 & 1.84 \\
+\textbf{21} & 4.32 & 3.47 & 3.07 & 2.84 & 2.68 & 2.57 & 2.49 & 2.42 & 2.37 & 2.32 & 2.25 & 2.18 & 2.10 & 2.05 & 2.01 & 1.96 & 1.92 & 1.87 & 1.81 \\
+\textbf{22} & 4.30 & 3.44 & 3.05 & 2.82 & 2.66 & 2.55 & 2.46 & 2.40 & 2.34 & 2.30 & 2.23 & 2.15 & 2.07 & 2.03 & 1.98 & 1.94 & 1.89 & 1.84 & 1.78 \\
+\textbf{23} & 4.28 & 3.42 & 3.03 & 2.80 & 2.64 & 2.53 & 2.44 & 2.37 & 2.32 & 2.27 & 2.20 & 2.13 & 2.05 & 2.01 & 1.96 & 1.91 & 1.86 & 1.81 & 1.76 \\
+\textbf{24} & 4.26 & 3.40 & 3.01 & 2.78 & 2.62 & 2.51 & 2.42 & 2.36 & 2.30 & 2.25 & 2.18 & 2.11 & 2.03 & 1.98 & 1.94 & 1.89 & 1.84 & 1.79 & 1.73 \\
+\textbf{25} & 4.24 & 3.39 & 2.99 & 2.76 & 2.60 & 2.49 & 2.40 & 2.34 & 2.28 & 2.24 & 2.16 & 2.09 & 2.01 & 1.96 & 1.92 & 1.87 & 1.82 & 1.77 & 1.71 \\
+\textbf{26} & 4.23 & 3.37 & 2.98 & 2.74 & 2.59 & 2.47 & 2.39 & 2.32 & 2.27 & 2.22 & 2.15 & 2.07 & 1.99 & 1.95 & 1.90 & 1.85 & 1.80 & 1.75 & 1.69 \\
+\textbf{27} & 4.21 & 3.35 & 2.96 & 2.73 & 2.57 & 2.46 & 2.37 & 2.31 & 2.25 & 2.20 & 2.13 & 2.06 & 1.97 & 1.93 & 1.88 & 1.84 & 1.79 & 1.73 & 1.67 \\
+\textbf{28} & 4.20 & 3.34 & 2.95 & 2.71 & 2.56 & 2.45 & 2.36 & 2.30 & 2.24 & 2.19 & 2.12 & 2.04 & 1.96 & 1.91 & 1.87 & 1.82 & 1.77 & 1.71 & 1.65 \\
+\textbf{29} & 4.18 & 3.33 & 2.93 & 2.70 & 2.55 & 2.43 & 2.35 & 2.28 & 2.22 & 2.18 & 2.10 & 2.03 & 1.94 & 1.90 & 1.85 & 1.81 & 1.75 & 1.70 & 1.64 \\
+\textbf{30} & 4.17 & 3.32 & 2.92 & 2.69 & 2.53 & 2.42 & 2.33 & 2.27 & 2.21 & 2.16 & 2.09 & 2.01 & 1.93 & 1.89 & 1.84 & 1.79 & 1.74 & 1.68 & 1.62 \\
+\textbf{40} & 4.08 & 3.23 & 2.84 & 2.61 & 2.45 & 2.34 & 2.25 & 2.18 & 2.12 & 2.08 & 2.00 & 1.92 & 1.84 & 1.79 & 1.74 & 1.69 & 1.64 & 1.58 & 1.51 \\
+\textbf{60} & 4.00 & 3.15 & 2.76 & 2.53 & 2.37 & 2.25 & 2.17 & 2.10 & 2.04 & 1.99 & 1.92 & 1.84 & 1.75 & 1.70 & 1.65 & 1.59 & 1.53 & 1.47 & 1.39 \\
+\textbf{120} & 3.92 & 3.07 & 2.68 & 2.45 & 2.30 & 2.18 & 2.09 & 2.02 & 1.96 & 1.91 & 1.83 & 1.75 & 1.66 & 1.61 & 1.55 & 1.50 & 1.43 & 1.35 & 1.25 \\
+$\boldsymbol{\infty}$ & 3.84 & 3.00 & 2.60 & 2.37 & 2.21 & 2.10 & 2.01 & 1.94 & 1.88 & 1.83 & 1.75 & 1.67 & 1.57 & 1.52 & 1.46 & 1.39 & 1.32 & 1.22 & 1.00 \\
+\end{longtable}
+\endgroup
+
+\mk{10} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item Seeds of four different types of corn are planted in five blocks. Each block is divided into four plots, which are then randomly assigned to the four types of corn. Determine at the 0.05 significance level whether the yields in bushels per acre, as shown in the following table, vary significantly with differences in (i) the soil (i.e., the five blocks) and (ii) the type of corn. (Necessary charts are attached)
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Types of corn}} \\
+\cmidrule(lr){2-5}
+\textbf{Block} & I & II & III & IV \\
+\midrule
+Block A & 12 & 15 & 10 & 14 \\
+Block B & 15 & 19 & 12 & 11 \\
+Block C & 14 & 18 & 15 & 12 \\
+Block D & 11 & 16 & 12 & 16 \\
+Block E & 16 & 17 & 11 & 14 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+    \centering
+    {\Large \textbf{95th Percentile Values}} \\[0.1cm]
+    {\Large \textbf{for the $F$ Distribution}} \\[0.35cm]
+    \normalsize
+    ($\nu_1$ degrees of freedom in numerator) \\
+    ($\nu_2$ degrees of freedom in denominator)
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=9.5cm,
+            height=4.8cm,
+            axis x line=bottom,
+            axis y line=left,
+            xmin=0, xmax=5.2,
+            ymin=0, ymax=0.85,
+            xtick=\empty,
+            ytick=\empty,
+            axis line style={very thick},
+            clip=false
+        ]
+            % F-distribution shape curve
+            \addplot[
+                domain=0:4.8,
+                samples=150,
+                very thick,
+                black
+            ] {1.9 * x * exp(-0.95*x)};
+            
+            % Label 0.95 inside the main area
+            \node at (axis cs:1.5, 0.35) {\normalsize \textbf{0.95}};
+            
+            % Vertical line at F_{.95}
+            \draw[very thick] (axis cs:3.0, 0) -- (axis cs:3.0, {1.9 * 3.0 * exp(-0.95*3.0)});
+            
+            % Label 0.05 in the tail
+            \node[anchor=west] (tail) at (axis cs:3.05, 0.09) {\small \textbf{0.05}};
+            
+            % Label F_{.95} below the axis
+            \node[anchor=north] at (axis cs:3.0, -0.02) {\normalsize $\mathbf{F_{.95}}$};
+        \end{axis}
+    \end{tikzpicture}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.38}
+\setlength{\tabcolsep}{5.2pt}
+
+\begin{longtable}{|c|*{19}{c|}}
+% প্রথম পেজের হেডার
+\hline
+\diagbox[width=2.8em, height=2.5em, innerleftsep=3pt, innerrightsep=3pt]{$\nu_2$}{$\nu_1$} 
+& \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{12} & \textbf{15} & \textbf{20} & \textbf{24} & \textbf{30} & \textbf{40} & \textbf{60} & \textbf{120} & $\boldsymbol{\infty}$ \\
+\hline
+\endfirsthead
+
+% পরবর্তী পেজগুলোর হেডার (টেবিল ভেঙে পরের পেজে গেলে যা দেখাবে)
+\multicolumn{20}{l}{\small\textit{(Continued from previous page)}} \\
+\hline
+\diagbox[width=2.8em, height=2.5em, innerleftsep=3pt, innerrightsep=3pt]{$\nu_2$}{$\nu_1$} 
+& \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{12} & \textbf{15} & \textbf{20} & \textbf{24} & \textbf{30} & \textbf{40} & \textbf{60} & \textbf{120} & $\boldsymbol{\infty}$ \\
+\hline
+\endhead
+
+% প্রতি পেজের নিচে বর্ডার (যেখানে টেবিল ভাঙবে)
+\hline
+\multicolumn{20}{r}{\small\textit{(Continued on next page)}} \\
+\endfoot
+
+% একদম শেষ পেজের নিচের বর্ডার
+\hline
+\endlastfoot
+
+% মূল টেবিলের ডেটা
+\textbf{1} & 161 & 200 & 216 & 225 & 230 & 234 & 237 & 239 & 241 & 242 & 244 & 246 & 248 & 249 & 250 & 251 & 252 & 253 & 254 \\
+\textbf{2} & 18.5 & 19.0 & 19.2 & 19.2 & 19.3 & 19.3 & 19.4 & 19.4 & 19.4 & 19.4 & 19.4 & 19.4 & 19.4 & 19.5 & 19.5 & 19.5 & 19.5 & 19.5 & 19.5 \\
+\textbf{3} & 10.1 & 9.55 & 9.28 & 9.12 & 9.01 & 8.94 & 8.89 & 8.85 & 8.81 & 8.79 & 8.74 & 8.70 & 8.66 & 8.64 & 8.62 & 8.59 & 8.57 & 8.55 & 8.53 \\
+\textbf{4} & 7.71 & 6.94 & 6.59 & 6.39 & 6.26 & 6.16 & 6.09 & 6.04 & 6.00 & 5.96 & 5.91 & 5.86 & 5.80 & 5.77 & 5.75 & 5.72 & 5.69 & 5.66 & 5.63 \\
+\textbf{5} & 6.61 & 5.79 & 5.41 & 5.19 & 5.05 & 4.95 & 4.88 & 4.82 & 4.77 & 4.74 & 4.68 & 4.62 & 4.56 & 4.53 & 4.50 & 4.46 & 4.43 & 4.40 & 4.37 \\
+\textbf{6} & 5.99 & 5.14 & 4.76 & 4.53 & 4.39 & 4.28 & 4.21 & 4.15 & 4.10 & 4.06 & 4.00 & 3.94 & 3.87 & 3.84 & 3.81 & 3.77 & 3.74 & 3.70 & 3.67 \\
+\textbf{7} & 5.59 & 4.74 & 4.35 & 4.12 & 3.97 & 3.87 & 3.79 & 3.73 & 3.68 & 3.64 & 3.57 & 3.51 & 3.44 & 3.41 & 3.38 & 3.34 & 3.30 & 3.27 & 3.23 \\
+\textbf{8} & 5.32 & 4.46 & 4.07 & 3.84 & 3.69 & 3.58 & 3.50 & 3.44 & 3.39 & 3.35 & 3.28 & 3.22 & 3.15 & 3.12 & 3.08 & 3.04 & 3.01 & 2.97 & 2.93 \\
+\textbf{9} & 5.12 & 4.26 & 3.86 & 3.63 & 3.48 & 3.37 & 3.29 & 3.23 & 3.18 & 3.14 & 3.07 & 3.01 & 2.94 & 2.90 & 2.86 & 2.83 & 2.79 & 2.75 & 2.71 \\
+\textbf{10} & 4.96 & 4.10 & 3.71 & 3.48 & 3.33 & 3.22 & 3.14 & 3.07 & 3.02 & 2.98 & 2.91 & 2.85 & 2.77 & 2.74 & 2.70 & 2.66 & 2.62 & 2.58 & 2.54 \\
+\textbf{11} & 4.84 & 3.98 & 3.59 & 3.36 & 3.20 & 3.09 & 3.01 & 2.95 & 2.90 & 2.85 & 2.79 & 2.72 & 2.65 & 2.61 & 2.57 & 2.53 & 2.49 & 2.45 & 2.40 \\
+\textbf{12} & 4.75 & 3.89 & 3.49 & 3.26 & 3.11 & 3.00 & 2.91 & 2.85 & 2.80 & 2.75 & 2.69 & 2.62 & 2.54 & 2.51 & 2.47 & 2.43 & 2.38 & 2.34 & 2.30 \\
+\textbf{13} & 4.67 & 3.81 & 3.41 & 3.18 & 3.03 & 2.92 & 2.83 & 2.77 & 2.71 & 2.67 & 2.60 & 2.53 & 2.46 & 2.42 & 2.38 & 2.34 & 2.30 & 2.25 & 2.21 \\
+\textbf{14} & 4.60 & 3.74 & 3.34 & 3.11 & 2.96 & 2.85 & 2.76 & 2.70 & 2.65 & 2.60 & 2.53 & 2.46 & 2.39 & 2.35 & 2.31 & 2.27 & 2.22 & 2.18 & 2.13 \\
+\textbf{15} & 4.54 & 3.68 & 3.29 & 3.06 & 2.90 & 2.79 & 2.71 & 2.64 & 2.59 & 2.54 & 2.48 & 2.40 & 2.33 & 2.29 & 2.25 & 2.20 & 2.16 & 2.11 & 2.07 \\
+\textbf{16} & 4.49 & 3.63 & 3.24 & 3.01 & 2.85 & 2.74 & 2.66 & 2.59 & 2.54 & 2.49 & 2.42 & 2.35 & 2.28 & 2.24 & 2.19 & 2.15 & 2.11 & 2.06 & 2.01 \\
+\textbf{17} & 4.45 & 3.59 & 3.20 & 2.96 & 2.81 & 2.70 & 2.61 & 2.55 & 2.49 & 2.45 & 2.38 & 2.31 & 2.23 & 2.19 & 2.15 & 2.10 & 2.06 & 2.01 & 1.96 \\
+\textbf{18} & 4.41 & 3.55 & 3.16 & 2.93 & 2.77 & 2.66 & 2.58 & 2.51 & 2.46 & 2.41 & 2.34 & 2.27 & 2.19 & 2.15 & 2.11 & 2.06 & 2.02 & 1.97 & 1.92 \\
+\textbf{19} & 4.38 & 3.52 & 3.13 & 2.90 & 2.74 & 2.63 & 2.54 & 2.48 & 2.42 & 2.38 & 2.31 & 2.23 & 2.16 & 2.11 & 2.07 & 2.03 & 1.98 & 1.93 & 1.88 \\
+\textbf{20} & 4.35 & 3.49 & 3.10 & 2.87 & 2.71 & 2.60 & 2.51 & 2.45 & 2.39 & 2.35 & 2.28 & 2.20 & 2.12 & 2.08 & 2.04 & 1.99 & 1.95 & 1.90 & 1.84 \\
+\textbf{21} & 4.32 & 3.47 & 3.07 & 2.84 & 2.68 & 2.57 & 2.49 & 2.42 & 2.37 & 2.32 & 2.25 & 2.18 & 2.10 & 2.05 & 2.01 & 1.96 & 1.92 & 1.87 & 1.81 \\
+\textbf{22} & 4.30 & 3.44 & 3.05 & 2.82 & 2.66 & 2.55 & 2.46 & 2.40 & 2.34 & 2.30 & 2.23 & 2.15 & 2.07 & 2.03 & 1.98 & 1.94 & 1.89 & 1.84 & 1.78 \\
+\textbf{23} & 4.28 & 3.42 & 3.03 & 2.80 & 2.64 & 2.53 & 2.44 & 2.37 & 2.32 & 2.27 & 2.20 & 2.13 & 2.05 & 2.01 & 1.96 & 1.91 & 1.86 & 1.81 & 1.76 \\
+\textbf{24} & 4.26 & 3.40 & 3.01 & 2.78 & 2.62 & 2.51 & 2.42 & 2.36 & 2.30 & 2.25 & 2.18 & 2.11 & 2.03 & 1.98 & 1.94 & 1.89 & 1.84 & 1.79 & 1.73 \\
+\textbf{25} & 4.24 & 3.39 & 2.99 & 2.76 & 2.60 & 2.49 & 2.40 & 2.34 & 2.28 & 2.24 & 2.16 & 2.09 & 2.01 & 1.96 & 1.92 & 1.87 & 1.82 & 1.77 & 1.71 \\
+\textbf{26} & 4.23 & 3.37 & 2.98 & 2.74 & 2.59 & 2.47 & 2.39 & 2.32 & 2.27 & 2.22 & 2.15 & 2.07 & 1.99 & 1.95 & 1.90 & 1.85 & 1.80 & 1.75 & 1.69 \\
+\textbf{27} & 4.21 & 3.35 & 2.96 & 2.73 & 2.57 & 2.46 & 2.37 & 2.31 & 2.25 & 2.20 & 2.13 & 2.06 & 1.97 & 1.93 & 1.88 & 1.84 & 1.79 & 1.73 & 1.67 \\
+\textbf{28} & 4.20 & 3.34 & 2.95 & 2.71 & 2.56 & 2.45 & 2.36 & 2.30 & 2.24 & 2.19 & 2.12 & 2.04 & 1.96 & 1.91 & 1.87 & 1.82 & 1.77 & 1.71 & 1.65 \\
+\textbf{29} & 4.18 & 3.33 & 2.93 & 2.70 & 2.55 & 2.43 & 2.35 & 2.28 & 2.22 & 2.18 & 2.10 & 2.03 & 1.94 & 1.90 & 1.85 & 1.81 & 1.75 & 1.70 & 1.64 \\
+\textbf{30} & 4.17 & 3.32 & 2.92 & 2.69 & 2.53 & 2.42 & 2.33 & 2.27 & 2.21 & 2.16 & 2.09 & 2.01 & 1.93 & 1.89 & 1.84 & 1.79 & 1.74 & 1.68 & 1.62 \\
+\textbf{40} & 4.08 & 3.23 & 2.84 & 2.61 & 2.45 & 2.34 & 2.25 & 2.18 & 2.12 & 2.08 & 2.00 & 1.92 & 1.84 & 1.79 & 1.74 & 1.69 & 1.64 & 1.58 & 1.51 \\
+\textbf{60} & 4.00 & 3.15 & 2.76 & 2.53 & 2.37 & 2.25 & 2.17 & 2.10 & 2.04 & 1.99 & 1.92 & 1.84 & 1.75 & 1.70 & 1.65 & 1.59 & 1.53 & 1.47 & 1.39 \\
+\textbf{120} & 3.92 & 3.07 & 2.68 & 2.45 & 2.30 & 2.18 & 2.09 & 2.02 & 1.96 & 1.91 & 1.83 & 1.75 & 1.66 & 1.61 & 1.55 & 1.50 & 1.43 & 1.35 & 1.25 \\
+$\boldsymbol{\infty}$ & 3.84 & 3.00 & 2.60 & 2.37 & 2.21 & 2.10 & 2.01 & 1.94 & 1.88 & 1.83 & 1.75 & 1.67 & 1.57 & 1.52 & 1.46 & 1.39 & 1.32 & 1.22 & 1.00 \\
+\end{longtable}
+\endgroup
+
+\mk{15} \yr{MATH 243 | L-2/T-2 | 2022--23}
+
+\item A merchandising company wishes to test whether its 3 salesman A, B and C tend to make sales of the same size or whether they differ selling ability as measures by the average size of their sales. During the last week, out of 14 sales, A made 5, B made 4 and C made 5 calls. The following are the weekly sales (in Tk thousand) record of 3 salesman:
+\begin{center}
+  \begin{tabular}{|c|c|c|}
+\hline
+A   & B   & C   \\ \hline
+300 & 600 & 700 \\ \hline
+400 & 300 & 300 \\ \hline
+300 & 300 & 400 \\ \hline
+500 & 400 & 600 \\ \hline
+0   & --  & 500 \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+
+Test whether the three salesman's average sales differ in size. (Given that $F_{(2,11)}$ at 5\% level of significance = 3.98)
+\mk{18} \yr{MATH 245 | L-2/T-1 | 2021--22}
+
+\end{enumerate}
+
+\end{document}

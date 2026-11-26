@@ -194,6 +194,8 @@
 \newcommand{\qbTotal}{\ifcsname qb@total\endcsname\qb@total\else ?\fi}
 \makeatother
 
+\input{NewStyle}
+
 \begin{document}
 
 %% ── COVER ─────────────────────────────────────────────────────────────
@@ -1351,7 +1353,7 @@ int main() {
 %% -- Q ------------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Static Variables/Methods and Dynamic Method Dispatch}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Properties of static variables:}
@@ -1836,7 +1838,7 @@ int main() {
 %% ── S3-Q1 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Inline function vs automatic inline; request not command}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Inline Function:}
@@ -1892,7 +1894,7 @@ the keyword if it judges inlining beneficial (e.g.\ with
 %% ── S3-Q14 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Three ways to declare a string object}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{lstlisting}[language=C++]
@@ -1936,7 +1938,7 @@ Write down the \texttt{main()} function that declares two variables for storing 
 %% ── S3-Q16 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Function pointers for overloaded space(); default arg ambiguity}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{lstlisting}[language=C++]
@@ -1976,7 +1978,7 @@ an \textbf{ambiguity error}.
 %% ── S3-Q7 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Function as l-value and r-value}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 A function can be used as both an l-value and an r-value when it
@@ -2017,7 +2019,7 @@ void func(int x = 99, int y);
 %% ── S3-Q13 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- What is wrong with void func(int x=99, int y)?}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{lstlisting}[language=C++]
@@ -2044,7 +2046,7 @@ void func(int x = 0, int y = 0);   // OK: all have defaults
 %% ── S3-Q2 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Inline function full details}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Inline Function:} A function prefixed with \texttt{inline}
@@ -2111,7 +2113,7 @@ int& f() { return x; }
 %% ── S3-Q8 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Output of reference code snippet}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{lstlisting}[language=C++]
@@ -2156,7 +2158,7 @@ int& f() { return x; }
 %% -- Q ------------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Why Namespace is Added to C++}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Problem without namespace:}
@@ -2207,7 +2209,7 @@ avoid collisions with user-defined names.
 %% ── S3-Q5 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Independent reference and l-value assignment}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Independent Reference:} A reference declared as a local
@@ -2251,7 +2253,7 @@ to \texttt{getVal(1)} directly modifies the array element.
 %% ── S3-Q4 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Reference --- 3 scenarios, dot vs arrow}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Reference:} An alias for an existing variable declared using
@@ -2308,7 +2310,7 @@ double area(double width = 0, double length);
 %% ── S3-Q11 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Default argument and constructor overloading; wrong prototype}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Why default arguments relate to constructor overloading:}
@@ -2356,7 +2358,7 @@ New_Compute_Volume(10);
 %% ── S3-Q15 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- New\_Compute\_Volume with default arguments}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{lstlisting}[language=C++]
@@ -2391,7 +2393,7 @@ int main() {
 %% ── S3-Q3 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Reference classification and l-value}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Reference:} An alias for an existing variable --- another
@@ -2449,7 +2451,7 @@ int main() {
 %% ── S3-Q12 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Default argument causes constructor overloading ambiguity}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{lstlisting}[language=C++]
@@ -2482,7 +2484,7 @@ or remove the defaults from \texttt{Point(int, int)}.
 %% ── S3-Q19 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Namespace and global namespace problems}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Namespace:} A named scope that groups related identifiers
@@ -2518,7 +2520,7 @@ cout << Physics::pi; // 3.14159265
 %% ── S3-Q10 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- neg() with pointer and reference}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{lstlisting}[language=C++]
@@ -2566,7 +2568,7 @@ int f(int &a);
 %% ── S3-Q18 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Overloading ambiguity; int f(int) vs int f(int\&)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Ways ambiguity can be introduced:}
@@ -2609,7 +2611,7 @@ Both are equally good matches --- inherently ambiguous.
 %% ── S3-Q9 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Two restrictions on references}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{enumerate}[label=\textbf{\arabic*.}]
@@ -2647,7 +2649,7 @@ const int& cr = 5 + 3;  // OK: const ref binds to temporary
 %% -- Q ------------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- namespace, this Pointer, inline Function}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{(i) namespace:}
@@ -2711,7 +2713,7 @@ Declaring a function inside a class body makes it implicitly inline.
 %% ── S3-Q21 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- S3-Q24-25: Binary and unary scope resolution operators}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Unary \texttt{::}} --- no left operand; accesses global scope
@@ -2762,7 +2764,7 @@ int main() {
 %% ── S3-Q6 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Reference parameter automates call-by-reference}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 In C, call-by-reference requires manual pointer manipulation.
@@ -2808,7 +2810,7 @@ automated} by the compiler.
 %% ── S3-Q17 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Default argument vs overloading}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Using default argument (single function):}
@@ -2869,7 +2871,7 @@ void main() {
 %% ── S3-Q20 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Problems in namespace code; corrected version}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Problems:}
@@ -2918,7 +2920,7 @@ int main() {               // int, not void
 %% ── S3-Q22 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cC!4,colframe=cC,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Member vs global function with same name}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Yes}, the same function name can be used for a member
@@ -2978,7 +2980,7 @@ int main() {
 %% ── S4-Q9 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Friend function accesses and modifies two classes}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \begin{lstlisting}[language=C++]
@@ -3037,7 +3039,7 @@ B.b = 10
 %% ── S4-Q10 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Forward declaration --- complete example}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \begin{lstlisting}[language=C++]
@@ -3093,7 +3095,7 @@ int main() {
 %% ── S4-Q8 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Friend as global and as member of another class}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{(i) Global friend function:}
@@ -3156,7 +3158,7 @@ int main() {
 %% ── S4-Q1 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Friend function definition and purpose}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Friend Function:} A non-member function granted access to a
@@ -3195,7 +3197,7 @@ double volume(Box b) {
 %% ── S4-Q2 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Friend function; when used; forward class declaration}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{When used:}
@@ -3245,7 +3247,7 @@ Without the forward declaration, the compiler would not recognise
 %% ── S4-Q3 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Member function of one class as friend of another}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Yes}, a member function of one class can be a friend of
@@ -3291,7 +3293,7 @@ definition of \texttt{Beta::display} after full definition of
 %% ── S4-Q4 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Friend vs member function; advantages}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \begin{center}
@@ -3334,7 +3336,7 @@ Only accesses own class's private. \\
 %% ── S4-Q5 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Three statements about friend functions}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \begin{enumerate}[label=\textbf{(\alph*)}]
@@ -3393,7 +3395,7 @@ void Beta::inspect(Alpha& a) {
 %% ── S4-Q6 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- When is a friend function compulsory?}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 A friend function is \textbf{compulsory} when overloading
@@ -3438,7 +3440,7 @@ int main() {
 %% ── S4-Q7 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Can friend function overload assignment operator?}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{False.} A friend function \textbf{cannot} overload
@@ -3475,7 +3477,7 @@ public:
 %% ── S4-Q11 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cD!4,colframe=cD,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Static vs non-static class members}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \begin{center}
@@ -3576,7 +3578,7 @@ int main() {
 %% ── S5-Q10 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- MyClass array --- copy constructor lines and output}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Copy constructor called:} when initialising \texttt{arr[0]}
@@ -3615,7 +3617,7 @@ After \texttt{setValue}: arr[0]=15*4=60; arr[1]=30*5=150.
 %% ── S5-Q18 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- One-line new/delete statements}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \begin{enumerate}[label=(\alph*)]
@@ -3656,7 +3658,7 @@ Without changing the constructor and destructor, write code to solve the problem
 %% ── S5-Q8 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- strtype s1=s2 problem and overloaded = solution}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Problems:} Default \texttt{=} shallow-copies \texttt{p}:
@@ -3715,7 +3717,7 @@ int main() {
 %% ── S5-Q19 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- new vs malloc; design Class A}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \begin{center}
@@ -3762,7 +3764,7 @@ void f2(int a, int b) { ... }
 %% ── S5-Q20 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Overloaded f2() using default arguments}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \begin{lstlisting}[language=C++]
@@ -3792,7 +3794,7 @@ f2(10, 20);  // a=10, b=20
 %% ── S5-Q7 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Compiler-generated copy constructor and its problem}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{What it does:} Member-wise (shallow) copy --- each data
@@ -3830,7 +3832,7 @@ int main() {
 %% ── S5-Q5 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Call-by-value problems for objects; solution}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Problems:}
@@ -3884,7 +3886,7 @@ int main() {
 %% ── S5-Q6 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Output of Point program}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Trace:}
@@ -3913,7 +3915,7 @@ Normal Constructor called
 %% ── S5-Q14 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- delete vs delete[]}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \begin{center}
@@ -3947,7 +3949,7 @@ string* p3 = new string[5]; delete[] p3;   // calls ~string() x5
 %% ── S5-Q16 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- myClass ob[] = \{-1, -2\} --- valid?}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Valid} --- if \texttt{myClass} has a single-\texttt{int}
@@ -3981,7 +3983,7 @@ a compile error.
 %% ── S5-Q13 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Copy constructor vs assignment operator}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \begin{center}
@@ -4021,7 +4023,7 @@ public:
 %% ── S5-Q15 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Animal class --- copy constructor problem and fix}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Problem when passed by value:} Shallow copy makes both the
@@ -4085,7 +4087,7 @@ int main() {
 %% ── S5-Q17 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Output of Animal process() code}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Output (verified by compiler):}
@@ -4144,7 +4146,7 @@ What is the problem when an object of the class type is passed to a regular func
 %% ── S5-Q3 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- S5-Q3 \& Q4: myclass shallow copy problem and copy constructor fix}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{The problem:} When a \texttt{myclass} object is passed by
@@ -4193,7 +4195,7 @@ int main() {
 %% ── S5-Q1 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Copy constructor --- definition and 3 invocation cases}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Copy Constructor:} A special constructor that initialises a
@@ -4253,7 +4255,7 @@ int main() {
 %% ── S5-Q9 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Output of myclass pass-by-reference code}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Output:}
@@ -4300,7 +4302,7 @@ int main() {
 %% ── S5-Q12 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- array class shallow copy problem in print()}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Problem:} \texttt{array x = ob;} inside \texttt{print()}
@@ -4339,7 +4341,7 @@ Write the constructor \texttt{dyna(int i)}. Also write a function called \texttt
 %% ── S5-Q11 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- dyna class --- constructor, neg(), copy constructor}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \begin{lstlisting}[language=C++]
@@ -4385,7 +4387,7 @@ destructor frees it; original \texttt{ob} has dangling pointer.
 %% ── S5-Q2 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cE!4,colframe=cE,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Problems solved by copy constructors}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Problem --- Shallow Copy with Dynamic Memory:}
@@ -4450,7 +4452,7 @@ int main() {
 %% ── S6-Q25 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- const\_cast with const method example}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -4528,7 +4530,7 @@ r1 = r2;
 %% -- Q ------------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Coord and Rectangle Classes}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 \begin{lstlisting}[language=C++]
 #include <iostream>
@@ -4653,7 +4655,7 @@ public:
 %% ── S6-Q3 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Should overloaded = return same type?}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Yes} --- it should return \texttt{ClassName\&} (reference to
@@ -4704,7 +4706,7 @@ int main() {
 %% ── S6-Q19 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Coordinator += to produce x=7, y=10}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 Add the following inside the \texttt{Coordinator} class:
@@ -4759,7 +4761,7 @@ int main() {
 %% ── S6-Q17 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Output of circle ++ program}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Output:}
@@ -4799,7 +4801,7 @@ Adding a real number to an object & \texttt{ob2 = ob1 + 100.0;} \newline \texttt
 %% -- Q ------------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Vector Class: Constructors, Overloaded Operators (+, +=, =)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 \begin{lstlisting}[language=C++]
 #include <iostream>
@@ -4923,7 +4925,7 @@ int main() {
 %% ── S6-Q2 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Must operator+ return same type as parameters?}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{No.} C++ imposes no restriction on the return type of
@@ -4965,7 +4967,7 @@ public:
 %% ── S6-Q13 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Rational class with friend operator overloading}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5012,7 +5014,7 @@ public:
 %% ── S6-Q18 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Date class --- binary - and << operators}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5061,7 +5063,7 @@ class Frame { int width, length; public:
 %% ── S6-Q29 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Photo + 2 = Frame(7,10)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5104,7 +5106,7 @@ class Fraction { int x, y; public:
 %% ── S6-Q30 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Fraction prefix ++ as friend}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5133,7 +5135,7 @@ int main(){
 %% ── S6-Q4 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Why operator= should return *this}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 Returning \texttt{*this} enables \textbf{chained assignments}
@@ -5166,7 +5168,7 @@ int main() {
 %% ── S6-Q5 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Which operators can have default arguments?}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 Only \textbf{\texttt{operator()}} (the function call operator) can
@@ -5205,7 +5207,7 @@ public:
 %% ── S6-Q16 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Complex class --- all 7 operations including comp1(5)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5254,7 +5256,7 @@ public:
 %% ── S6-Q21 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Problem with this in static method}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Problem:} \texttt{static void seti(int x)\{ this->i = x; \}}
@@ -5287,7 +5289,7 @@ public:
 %% ── S6-Q20 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- MyInt --- overload +, * (both sides), =}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5321,7 +5323,7 @@ int main(){
 %% ── S6-Q6 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- How to code ++ob (prefix) and ob++ (postfix) differently}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 The dummy \texttt{int} parameter distinguishes postfix from prefix:
@@ -5358,7 +5360,7 @@ int main() {
 %% ── S6-Q14 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Vector class for v1 += (10 + v2)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5390,7 +5392,7 @@ int main(){
 %% ── S6-Q24 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Four C++ casting types with examples}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{enumerate}[label=\textbf{\arabic*.}]
@@ -5431,7 +5433,7 @@ long addr=reinterpret_cast<long>(p);
 %% ── S6-Q26 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Why is RTTI necessary in C++?}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 RTTI (Run-Time Type Information) allows determining the actual type
@@ -5480,7 +5482,7 @@ public:
 %% -- Q ------------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Coord Class: Constructors, Operators, Conversion}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 \begin{lstlisting}[language=C++]
 #include <iostream>
@@ -5605,7 +5607,7 @@ explicit \texttt{operator=} above.
 %% ── S6-Q15 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Complex class (constructor, +, ++, +double both sides)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5657,7 +5659,7 @@ public:
 %% ── S6-Q7 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- coord class full overloading}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5714,7 +5716,7 @@ public:
 %% ── S6-Q8 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- coord ob+int and int+ob without unnecessary friend}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 Since \texttt{coord(int i=0, int j=0)} is a non-explicit conversion
@@ -5767,7 +5769,7 @@ coord o1(2, 4), o2, o3(3, 1);
 %% ── S6-Q9 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- coord operator statements analysis; fix 100+o1}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{(i) \texttt{(o1+o2).getxy(p,q)}:}
@@ -5799,7 +5801,7 @@ friend coord operator+(int i, const coord& ob) {
 %% ── S6-Q10 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Overload < and > for coord}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5821,7 +5823,7 @@ bool operator>(const coord& ob) const {
 %% ── S6-Q28 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- reverse() with default count parameter}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5852,7 +5854,7 @@ int main(){
 %% ── S6-Q1 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Operator function, syntax, restrictions}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Operator Function:} A function named \texttt{operator@} that
@@ -5895,7 +5897,7 @@ Write a conversion function that will automatically convert an object of \texttt
 %% ── S6-Q11 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- User-defined conversion function to built-in type}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5929,7 +5931,7 @@ int main() {
 %% ── S6-Q12 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- c3 = 10 + c1 + c2 operator functions}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5958,7 +5960,7 @@ public:
 %% ── S6-Q23 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Matrix class with + and * operators}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -5992,7 +5994,7 @@ public:
 %% ── S6-Q27 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Address of specific overloaded member function}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -6023,7 +6025,7 @@ The exact type of the function pointer selects the correct overload.
 %% -- Q ------------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- MyString Class with Operator Overloading}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 \begin{lstlisting}[language=C++]
 #include <iostream>
@@ -6138,7 +6140,7 @@ cout << m(1, 2); // print value at (1,2)
 %% ── S6-Q22 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cF!4,colframe=cF,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Matrix class with operator()}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=C++]
@@ -6172,7 +6174,7 @@ int main(){
 %% -- Q ------------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Vector Class with Arithmetic Operations}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 \begin{lstlisting}[language=C++]
 #include <iostream>
@@ -6265,7 +6267,7 @@ v1 . v2 = 32
 %% ── S7-Q1 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Diamond problem, virtual inheritance, virtual function vs virtual inheritance}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{The Diamond Problem:}
@@ -6331,7 +6333,7 @@ Declared with \texttt{virtual} in the inheritance specifier. \\[3pt]
 %% ── S7-Q17 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Private inheritance --- access demo in derived and main}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \begin{lstlisting}[language=C++]
@@ -6384,7 +6386,7 @@ derived class's own member functions.
 %% ── S7-Q20 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Runtime polymorphism with virtual functions}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \begin{lstlisting}[language=C++]
@@ -6452,7 +6454,7 @@ Triangle, area=24
 %% ── S7-Q7 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Virtual base class use; why abstract class cannot be instantiated}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Use of virtual base class:}
@@ -6494,7 +6496,7 @@ becomes \textbf{concrete} and can be instantiated.
 %% ── S7-Q18 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Function overloading vs function overriding}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \begin{center}
@@ -6541,7 +6543,7 @@ public:
 %% ── S7-Q22 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Constructor order in multilevel and multiple inheritance}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Multilevel inheritance --- constructors called from base to
@@ -6596,7 +6598,7 @@ int main(){ Z z; }
 %% ── S7-Q5 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Can a derived class inherit more than one copy of base? How to avoid?}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Yes} --- without virtual inheritance, a derived class in a
@@ -6636,7 +6638,7 @@ in \texttt{D}, shared by both \texttt{B} and \texttt{C} paths.
 %% ── S7-Q19 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Compile-time vs run-time polymorphism}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \begin{center}
@@ -6681,7 +6683,7 @@ cout<<s->area();  // decided at run time: Circle::area()
 %% ── S7-Q25 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Scenario when an object of a class cannot be created}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Scenario 1 --- Abstract class (pure virtual function):}
@@ -6728,7 +6730,7 @@ public:
 %% ── S7-Q3 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Virtual base class --- why and when needed}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Virtual Base Class:}
@@ -6796,7 +6798,7 @@ int main() { D d; d.print(); return 0; }
 %% ── S7-Q6 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Fix diamond ambiguity in class D; output after fix}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Problem:} \texttt{D} inherits from both \texttt{B} and
@@ -6853,7 +6855,7 @@ constructor (base constructors are called in declaration order).
 %% ── S7-Q15 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
  boxrule=0.8pt,arc=5pt,
- title={\textbf{Answer --- Visibility of Class Members in Inheritance}},
+ title={\textbf{Answer}},
  fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 When a derived class inherits from a base class, the visibility of the inherited members depends on the access specifier used during inheritance. Regardless of the inheritance mode, \texttt{private} members of the base class are \textbf{never} directly accessible from the derived class.
@@ -6938,7 +6940,7 @@ int main()
 %% ── S7-Q16 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- B inherits A (virtual); what if B doesn't implement some virtual functions?}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Case 1 --- Virtual functions (not pure):}
@@ -7014,7 +7016,7 @@ public:
 %% ── S7-Q30 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Queue inheriting List --- store, retrieve, print}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \begin{lstlisting}[language=C++]
@@ -7108,7 +7110,7 @@ int main(){
 %% ── S7-Q2 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- hand/man/monkey/animal --- inheritance type, problem, solution}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Type of inheritance:} \textbf{Multiple inheritance} (diamond
@@ -7146,7 +7148,7 @@ int main() {
 %% ── S7-Q11 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Virtual vs pure virtual function; abstract class restrictions}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \begin{center}
@@ -7185,7 +7187,7 @@ Base class \textbf{cannot} be instantiated (abstract). \\[3pt]
 %% ── S7-Q28 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Bookshop hierarchy --- media, book, tape with virtual functions}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \begin{lstlisting}[language=C++]
@@ -7241,7 +7243,7 @@ int main(){
 %% ── S7-Q31 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Two ways for class C to inherit both A and B}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Way 1 --- Direct multiple inheritance:}
@@ -7299,7 +7301,7 @@ int main() {
 %% ── S7-Q32 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Problem in private inheritance code}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \begin{lstlisting}[language=C++]
@@ -7351,7 +7353,7 @@ int main(){
 %% ── S7-Q10 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Virtual function, pure virtual function, early vs late binding}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Virtual Function:} Has a default implementation in the base
@@ -7393,7 +7395,7 @@ p->g();  // late binding:  B::g (actual object is B)
 %% ── S7-Q14 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Member visibility table for public/private/protected inheritance}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 When a base class member is inherited, its accessibility in the
@@ -7434,7 +7436,7 @@ derived class depends on \textbf{both} the original access specifier
 %% ── S7-Q24 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Constructor/destructor order for class D : public A, public B, public C}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 For \texttt{class myclass : public A, public B, public C}:
@@ -7457,7 +7459,7 @@ order, base before derived).
 %% ── S7-Q9 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Virtual function --- definition and purpose}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Virtual Function:}
@@ -7511,7 +7513,7 @@ int main(){
 %% ── S7-Q26 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Can constructors/destructors be virtual?}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Constructors cannot be virtual:}
@@ -7567,7 +7569,7 @@ int main(){
 %% ── S7-Q8 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Implications of class A : public B, public C vs class A : public C, public B}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 Both declarations make \texttt{A} inherit publicly from \textbf{both}
@@ -7607,7 +7609,7 @@ initialisation order.
 %% ── S7-Q12 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- When to make a virtual function pure; implications}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{When to make a virtual function pure:}
@@ -7704,7 +7706,7 @@ int main() {
 %% ── S8-Q1 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Type erasure; NonGen, Gen, Gen2D hierarchy}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \textbf{Type Erasure in generic classes:} \\
@@ -7785,7 +7787,7 @@ int main() {
 %% ── S8-Q2 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- What is STL? Fundamental items.}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \textbf{STL (Standard Template Library):}
@@ -7836,7 +7838,7 @@ algorithms, and iterators --- built on templates.
 %% ── S8-Q3 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- STL list operations --- count, even, remove, reverse, transform}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -7886,7 +7888,7 @@ int main(){
 %% ── S8-Q4 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Template class hierarchy and 8-bit character-based classes}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \textbf{Template Class:} A class parameterised by one or more type
@@ -7942,7 +7944,7 @@ int main() {
 %% ── S8-Q21 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- myclass template using Explicit Specialization}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \textbf{Analysis of expected output:}
@@ -8003,7 +8005,7 @@ int main(){
 %% ── S8-Q25 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- STL map with st\_record; find student with highest CGPA}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8064,7 +8066,7 @@ int main() {
 %% ── S8-Q9 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Generic functions more restrictive than overloaded?}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \textbf{Agree} --- with qualification.
@@ -8108,7 +8110,7 @@ myfunc(3, 6, 'a');      // Output: Invalid Input
 %% ── S8-Q11 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Template function myfunc with operator char}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8139,7 +8141,7 @@ int main(){
 %% ── S8-Q12 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- STL container types}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{center}
@@ -8184,7 +8186,7 @@ int main(){
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Generic queue with pushQ, pop, size, exception handling}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8237,7 +8239,7 @@ int main(){
 %% ── Answer: Map <stdId, student> ─────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- student Class and std::map Operations}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8363,7 +8365,7 @@ int main() {
 %% ── S8-Q10 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- myCalculator template class}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8410,7 +8412,7 @@ int find(int object, int *list, int size) { // ... }
 %% ── S8-Q13 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Generic find() function}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8446,7 +8448,7 @@ int main(){
 %% ── S8-Q16 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Generic extended stack with push, pop, append (RTTI)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8519,7 +8521,7 @@ int main() {
 %% ── S8-Q26 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- transform list elements to cubic values}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8552,7 +8554,7 @@ int main(){
 %% ── S8-Q22 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Student map --- insert from keyboard, query by ID}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8604,7 +8606,7 @@ int main(){
 %% -- Q ------------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cH!4,colframe=cH,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Interactive Employee Database Using map}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 \begin{lstlisting}[language=C++]
 #include <iostream>
@@ -8674,7 +8676,7 @@ int main() {
 %% ── S8-Q15 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Generic input class with range validation}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8716,7 +8718,7 @@ int main(){
 %% ── S8-Q20 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Key/value pairs in vector; generic lookup function}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8760,7 +8762,7 @@ int main(){
 %% ── S8-Q5 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Generic class ARR --- hold any type, bubble sort, compact()}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8823,7 +8825,7 @@ int main(){
 %% ── S8-Q7 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Overloaded function vs generic function}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \textbf{Function Overloading:} Multiple functions with the same name
@@ -8858,7 +8860,7 @@ More concise; less code duplication. \\
 %% ── S8-Q19 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Generic stack for int, double, char}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8907,7 +8909,7 @@ int main(){
 %% ── S8-Q14 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Generic min() function}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8938,7 +8940,7 @@ int main(){
 %% ── S8-Q8 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cH!4,colframe=cH,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Overloaded functions vs function templates}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=C++]
@@ -8995,7 +8997,7 @@ The program must contain two custom manipulators: \texttt{hex\_input} and \textt
 %% ── S9-Q1 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Custom manipulators hex\_input and setup}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \textbf{Why custom manipulators:} They encapsulate repetitive
@@ -9060,7 +9062,7 @@ Enter imaginary part: 8
 %% ── S9-Q14 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Complex class extractor (failbit) and inserter}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=C++]
@@ -9134,7 +9136,7 @@ int main() { myclass ob(120, 130); cout << ob; return 0; }
 %% ── S9-Q9 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Custom inserter for myclass printing x: 120, y: 130}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=C++]
@@ -9169,7 +9171,7 @@ int main(){
 %% ── S9-Q4 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- setup manipulator producing 123.456\%\%\%}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 Output \texttt{123.456\%\%\%} means: precision 3 decimal places,
@@ -9212,7 +9214,7 @@ public:
 %% ── S9-Q12 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- inventory class inserter and extractor}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=C++]
@@ -9264,7 +9266,7 @@ int main(){
 %% ── S9-Q18 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- filesize command emulation}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=C++]
@@ -9323,7 +9325,7 @@ ostream &operator<<(ostream &out, myclass ob) {
 %% ── S9-Q10 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Why inserter uses friend; advantage of \texttt{out} over \texttt{cout}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \textbf{(i) Why inserter is a friend function:}
@@ -9373,7 +9375,7 @@ cout << ob;        // also works!
 %% ── S9-Q15 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Check I/O status using rdstate()}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=C++]
@@ -9419,7 +9421,7 @@ int main(){
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- mystyle manipulator; print 2-100 with natural log}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=C++]
@@ -9461,7 +9463,7 @@ Write inserter and extractor methods with the prompts/output shown below. Also w
 %% -- Q ------------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- plate Class: Inserter, Extractor and setup Manipulator}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 \begin{lstlisting}[language=C++]
 #include <iostream>
@@ -9541,7 +9543,7 @@ Long  : 5424.75 min
 %% ── S9-Q17 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- File I/O status check program}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=C++]
@@ -9584,7 +9586,7 @@ int main(){
 %% ── S9-Q19 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Date class inserter/extractor; Bangladeshi input, Chinese output}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=C++]
@@ -9629,7 +9631,7 @@ int main(){
 %% ── S9-Q3 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- setup manipulator --- width 10, precision 4, fill '*'}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=C++]
@@ -9662,7 +9664,7 @@ hello %%%%%hello hello%%%%%
 %% ── S9-Q7 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Formatted output for A, B, S}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=C++]
@@ -9716,7 +9718,7 @@ void operator<<(ostream &stream, phonebook o) {
 %% ── S9-Q8 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Inserter/extractor; phonebook problems; Circle inserter/extractor}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \textbf{Inserter (\texttt{<<}):} A function \texttt{operator<<}
@@ -9783,7 +9785,7 @@ int main(){
 %% ── S9-Q5 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Two formatted I/O techniques; setup manipulator}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \textbf{Two formatted I/O techniques in C++:}
@@ -9828,7 +9830,7 @@ int main(){
 %% ── S9-Q6 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Natural log and base-10 log, right-justified width=10 precision=5}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=C++]
@@ -9865,7 +9867,7 @@ public:
 %% ── S9-Q13 ───────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- pwr class inserter and extractor}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=C++]
@@ -9955,7 +9957,7 @@ for (int i = 0; i < 10000; i++) { result += i; }
 %% ── Answer: String == + StringBuilder fix ───────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{String} \texttt{==} Comparisons \& Loop Efficiency}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Output of \texttt{Q1.main()}:}
@@ -10031,7 +10033,7 @@ int d = minmax("max", 1, 3, 7);       // d = 7
 %% ── Answer: minmax varargs ──────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{minmax()} with Varargs}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -10086,7 +10088,7 @@ public class TestStatic {
 %% ── Answer: TestStatic errors ───────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Problems in \texttt{TestStatic}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Identified problems:}
@@ -10165,7 +10167,7 @@ static class StaticTest {
 %% ── Answer: StaticTest errors ───────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Problems in \texttt{StaticTest}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Identified problems:}
@@ -10231,7 +10233,7 @@ class StaticTest {                        // removed: static keyword
 %% ── Answer: int to String conversion ───────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Converting \texttt{int} to \texttt{String}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -10269,7 +10271,7 @@ String s3 = "" + n;                   // "42"
 %% ── Answer: Type wrappers + autoboxing ──────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Type Wrappers, Autoboxing \& Auto-Unboxing}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{What are type wrappers?}
@@ -10358,7 +10360,7 @@ Write 2 different ways of creating a jagged array in Java. \mk{10}
 %% ── Answer: 2-D array declaration + jagged arrays ───────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- 2-D Declaration Difference \& Jagged Arrays}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{enumerate}[label=(\alph*)]
@@ -10421,7 +10423,7 @@ public class AutoBoxingUnboxingDemo {
 %% ── Answer: AutoBoxingUnboxingDemo analysis ─────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Autoboxing / Auto-Unboxing in \texttt{AutoBoxingUnboxingDemo}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{center}
@@ -10483,7 +10485,7 @@ getlnstance. \mk{10}
 %% ── Answer: Singleton pattern ───────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{MySingleton}: Singleton Pattern}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -10560,7 +10562,7 @@ public class VarArgsTest {
 %% ── Answer: VarArgs ambiguity errors ────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{VarArgsTest}: Compiler Errors}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 The five overloaded methods are:
@@ -10619,7 +10621,7 @@ t[0] = what, t[1] = is, t[2] = your, t[3] = name
 %% ── Answer: MyStringTokenizer ───────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{MyStringTokenizer} Class}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -10696,7 +10698,7 @@ public static void main(String[] args) {
 %% ── Answer: Fix class A code ────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Problems in \texttt{class A} \& Corrected Code}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Identified problems:}
@@ -10760,7 +10762,7 @@ public class TestA {
 %% ── Answer: int c[], x vs int[] c, x ───────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{int c[], x} vs.\ \texttt{int[] c, x}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{enumerate}[label=(\alph*)]
@@ -10802,7 +10804,7 @@ x}) is preferred in Java style guides for clarity.
 %% ── Answer: StringTokenizer / split ────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Count Tokens and Print (Delimiter: Space)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -10851,7 +10853,7 @@ Tokens:
 %% ── Answer: Java main method prototype ──────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Java \texttt{main} Method Prototype}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -10905,7 +10907,7 @@ The program does not run and terminates with a runtime error.
 %% ── Answer: editStudentDetails wrapper object ───────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{editStudentDetails()}: Pass-by-Reference Simulation}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 Java is strictly \textbf{pass-by-value}.  To make changes to
@@ -10965,7 +10967,7 @@ are visible in \texttt{main}.
 %% ── Answer: Command-line max and min ────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Max and Min of \texttt{n} Command-Line Integers}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -11015,7 +11017,7 @@ public clas TestMain{
 %% ── Answer: testf varargs ───────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{testf()} with Varargs}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -11056,7 +11058,7 @@ public class TestMain {
 %% ── Answer: countOccurrences method ─────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{countOccurrences} Method}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -11086,7 +11088,7 @@ public class SearchDemo {
 %% ── Answer: 2-D Integer jagged array ───────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- 2-D \texttt{Integer} Array with Jagged Rows}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -11122,7 +11124,7 @@ is initialised to \texttt{null} (not \texttt{0}) by default because
 %% ── Answer: Primitive vs reference types ────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Primitive Types vs.\ Reference Types}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{center}
@@ -11166,7 +11168,7 @@ s = null;            // valid for references
 %% ── Answer: Java reference vs C++ pointer ───────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Java Reference vs.\ C++ Pointer}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{center}
@@ -11196,7 +11198,7 @@ Manually managed; the programmer must call \texttt{delete} /
 %% ── Answer: Jagged array + for-each print ───────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Jagged Array: Creation \& For-Each Print}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -11244,7 +11246,7 @@ System.out.println(s3);
 %% ── Answer: GC + String object count ───────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Garbage Collector \& String Object Analysis}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Role of Garbage Collector (GC):}
@@ -11305,7 +11307,7 @@ reassigned.
 %% ── Answer: Short-circuit evaluation ───────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Short-Circuit Evaluation in Java}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Definition:}
@@ -11361,7 +11363,7 @@ if (flag || (++x > 5))
 %% ── Answer: Primitive data types ────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Java Primitive Data Types}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{center}
@@ -11394,7 +11396,7 @@ Local variables have no default and must be initialised before use.}
 %% ── Answer: Five phases of a Java program ───────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Five Phases of a Java Program}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{enumerate}[label=\textbf{\arabic*.}]
@@ -11441,8 +11443,7 @@ Verified $\xrightarrow{\text{JVM}}$ Execution
 %% ── Q26: Two usages each of this, final, super, extends, static ───────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Two Usages Each: this, final,
-  super, extends, static}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{(i) \texttt{this}}
@@ -11526,7 +11527,7 @@ class Counter {
 %% ── Q8: Jagged multidimensional array ────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Jagged (Ragged) 2-D Array}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -11571,8 +11572,7 @@ initialised to 0.
 %% ── Q9: Max from command-line args ───────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Maximum of n Command-Line
-  Integers}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -11661,7 +11661,7 @@ class Test {
 %% -- Q17 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Output Tracing: Abstract Class, Overriding and Overloading}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Output:}
@@ -11739,7 +11739,7 @@ class Book {
 %% -- Q20 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Book Class: toString, equals, hashCode}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 \begin{lstlisting}[language=Java]
 import java.util.HashSet;
@@ -11854,7 +11854,7 @@ public class Test {
 %% -- Q16 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Point and Circle Classes}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 \begin{lstlisting}[language=Java]
 import java.util.HashMap;
@@ -11948,7 +11948,7 @@ System.out.println(map.get(m2));     // 93
 %% -- Q21 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Movie Class: equals and hashCode for HashMap}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 \begin{lstlisting}[language=Java]
 import java.util.HashMap;
@@ -12020,7 +12020,7 @@ System.out.println(map.get(c2));
 %% -- Q22 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Institute/College: equals and hashCode}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 \begin{lstlisting}[language=Java]
 import java.util.HashMap;
@@ -12109,7 +12109,7 @@ public class NestedClassTest {
 %% -- Q26 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Fixing Nested Class main() Problems}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Problems in the original main():}
@@ -12181,7 +12181,7 @@ Animal[] animals = {alex, spot, fred, steph, bruce, charlotte};
 %% -- Q27 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Animal Hierarchy (Abstract Base Class)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 \begin{lstlisting}[language=Java]
 // Abstract base -- cannot be instantiated directly
@@ -12248,7 +12248,7 @@ RedBackSpider("Charlotte", 1)
 %% -- Q19 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Dynamic Method Dispatching}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Dynamic Method Dispatching} is the mechanism by which a call
@@ -12299,7 +12299,7 @@ adapts to specific subclass behaviour.
 %% -- Q13 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- swap() Visible to main()}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 Java is \emph{pass-by-value}, so swapping primitive \texttt{int}s
@@ -12367,7 +12367,7 @@ public class SwapObjects {
 %% -- Q23 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- TwoDimMatrix Class}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 \begin{lstlisting}[language=Java]
 import java.util.Scanner;
@@ -12439,7 +12439,7 @@ class TwoDimMatrix {
 %% -- Q24 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Student Collection with Custom Sort}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 \begin{lstlisting}[language=Java]
 import java.util.*;
@@ -12503,7 +12503,7 @@ Sorted students:
 %% -- Q25 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- 120 Students: Sort, Serialize to File and Read Back}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 \begin{lstlisting}[language=Java]
 import java.io.*;
@@ -12583,7 +12583,7 @@ class StudentFile {
 %% -- Q6 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{protected} vs Default (No Modifier)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{center}
@@ -12628,7 +12628,7 @@ class B extends p1.A {
 %% -- Q7 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Multiple Inheritance in Java and abstract + final}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Multiple Inheritance in Java:}
@@ -12669,7 +12669,7 @@ extended'', which is logically impossible and the compiler rejects it.
 %% -- Q1 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Animal Class with ArrayList}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 \begin{lstlisting}[language=Java]
 import java.util.ArrayList;
@@ -12720,7 +12720,7 @@ After:  [Animal{name=Tiger, age=3}, Animal{name=Parrot, age=2}]
 %% -- Q2 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Movie and MovieClub Classes}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 \begin{lstlisting}[language=Java]
 import java.util.ArrayList;
@@ -12805,7 +12805,7 @@ After return: 2
 %% -- Q3 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Student Class with inc() Method}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 \begin{lstlisting}[language=Java]
 class Student {
@@ -12857,7 +12857,7 @@ State: Student{id=1, name=Alice, course=CSE, units=31}
 %% -- Q4 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Two Uses of the \texttt{super} Keyword}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Use 1 --- Call the parent constructor:}
@@ -12898,7 +12898,7 @@ class Circle extends Shape {
 %% -- Q5 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Static Variables, Methods and Why main() is Static}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Properties of static variables:}
@@ -12941,7 +12941,7 @@ without instantiating it first.
 %% -- Q8 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Lifetime of an Object in Java}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 An object's lifetime spans from its \textbf{creation} to its
@@ -12987,7 +12987,7 @@ leaks.
 %% -- Q10 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Access Levels of Constructors in Java}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 A constructor can have any of the four access modifiers:
@@ -13037,7 +13037,7 @@ If \emph{no} constructor is written, the compiler inserts a default
 %% -- Q11 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{finalize()} Purpose and Why It Is Discouraged}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Purpose:}
@@ -13081,7 +13081,7 @@ class Resource {
 %% -- Q12 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Why Java's \texttt{main()} Needs No \texttt{argc}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 In C/C++, \texttt{main(int argc, char* argv[])} requires a separate
@@ -13116,7 +13116,7 @@ tokens; \texttt{args.length} replaces the role of \texttt{argc}.
 %% -- Q18 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Run-Time Polymorphism in Java}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Run-time polymorphism} (also called \emph{dynamic polymorphism})
@@ -13177,7 +13177,7 @@ class Student {
 %% -- Q9 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Overriding \texttt{equals()} in Student}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 \begin{lstlisting}[language=Java]
 class Student {
@@ -13237,7 +13237,7 @@ point1 = point2;
 %% -- Q14 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Point Object Reference Tracing}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{center}
@@ -13270,7 +13270,7 @@ variables refer to the \texttt{(10,20)} object again; the
 %% -- Q15 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Primitive vs Reference Arrays and Declaration Syntax}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Primitive array vs Reference array:}
@@ -13338,7 +13338,7 @@ class A2 extends A1 implements X2 { /* your code */ }
 %% ── Answer: Fix X1/X2/A1 errors + write A2 ─────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Fix \texttt{X1}/\texttt{X2}/\texttt{A1} \& Write \texttt{A2}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Errors and fixes:}
@@ -13402,7 +13402,7 @@ class Test {
 %% ── Answer: Nested classes types + differences + fix main ───────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Nested Class Types, Differences \& Fixed \texttt{main}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Two types:}
@@ -13466,7 +13466,7 @@ class c2 extends c1 implements i2 { /* your code */ }
 %% ── Answer: Fix interface/abstract class errors + c2 ────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Fix Errors in Interfaces \& Write \texttt{c2}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Errors and fixes:}
@@ -13524,7 +13524,7 @@ class c2 extends c1 implements i2 {
 %% ── Answer: 7 methods, 3 interfaces, abstract class, MyClass ────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- 7 Methods, 3 Interfaces, Abstract Class, No Interface for \texttt{MyClass}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Strategy:}
@@ -13576,7 +13576,7 @@ class c2 extends c1 implements i2 { /* your code */ }
 %% ── Answer: Minimum code for c2 ─────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Minimum Code for \texttt{c2}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Analysis of what \texttt{c2} must provide:}
@@ -13616,7 +13616,7 @@ class c2 extends c1 implements i2 {
 %% ── Answer: final keyword uses + interface vs abstract class ─────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{final} Keyword (3 Uses) \& Interface vs.\ Abstract Class}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Three uses of \texttt{final}:}
@@ -13686,7 +13686,7 @@ public class C implements A, B { }
 %% ── Answer: Default method conflict in interfaces ────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Default Method Conflict: Two Fixes}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Problem:} Both \texttt{A} and \texttt{B} provide a
@@ -13730,7 +13730,7 @@ disambiguate which interface's default method to call.}
 %% ── Answer: 7 methods, 4 interfaces, MyClass implements 1 ───────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- 7 Methods, 4 Interfaces, \texttt{MyClass} Implements 1}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Strategy:} Chain interfaces using \texttt{extends} so that
@@ -13767,7 +13767,7 @@ bodies for all 7 methods because interfaces chain via \texttt{extends}.}
 %% ── Answer: Three uses of final (6 marks) ───────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Three Uses of \texttt{final} with Examples}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \begin{enumerate}[label=\textbf{\arabic*.}]
@@ -13806,7 +13806,7 @@ class Outer {
 %% ── Answer: Inner class + problem in code ───────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Inner Class \& Problem in \texttt{Outer}/\texttt{Inner} Code}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Inner class:} A non-static class defined inside another class.
@@ -13857,7 +13857,7 @@ class Y extends X { void show() { System.out.println("In subclass method"); } }
 %% ── Answer: Abstract class restrictions + fix final class code ───────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Abstract Class Restrictions \& Fix}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Restrictions on an abstract class:}
@@ -13910,7 +13910,7 @@ public class Test {
 %% ── Answer: MyClass implementing Int2 ───────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Minimum Code for \texttt{MyClass}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Analysis:} \texttt{Int2 extends Intl}, so \texttt{MyClass}
@@ -13950,7 +13950,7 @@ f3
 %% ── Answer: Create static nested and inner class objects ─────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Static Nested \& Inner Class Object Creation}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \begin{lstlisting}[language=Java]
@@ -13997,7 +13997,7 @@ Inner2 (inner class)
 %% ── Answer: super keyword + abstract class ───────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Two Uses of \texttt{super} \& Abstract Class}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Two uses of the \texttt{super} keyword:}
@@ -14053,7 +14053,7 @@ keyword that may contain abstract (bodyless) methods.
 %% ── Answer: final class and final method meaning ─────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Meaning of \texttt{final} Class and \texttt{final} Method}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Final class:} A class declared \texttt{final} cannot be
@@ -14094,7 +14094,7 @@ of its behaviour.}
 %% ── Answer: Static code block ────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Static Code Block}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Static code block:} A block of code preceded by the
@@ -14155,7 +14155,7 @@ top-to-bottom order.  The constructor ran twice (once per object).}
 %% ── Answer: Three uses of final ─────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Three Uses of the \texttt{final} Keyword}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \begin{enumerate}[label=\textbf{\arabic*.}]
@@ -14188,7 +14188,7 @@ final class SecureToken { }
 %% ── Answer: Interface and implementing class ─────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Interface, Implementing Class \& Object Creation}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \begin{lstlisting}[language=Java]
@@ -14238,7 +14238,7 @@ in the interface are accessible through \texttt{s}.
 %% ── Answer: Abstract class vs interface ─────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Abstract Class vs.\ Interface}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \begin{center}
@@ -14272,7 +14272,7 @@ Used to define a contract with no shared state. \\
 %% ── Answer: abstract and final keywords ─────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{abstract} and \texttt{final} Keywords in Java}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{\texttt{abstract} keyword:}
@@ -14320,7 +14320,7 @@ class Dog extends Animal {
 %% ── Answer: Static nested vs inner class differences ────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Static Nested Class vs.\ Inner Class}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \begin{center}
@@ -14353,7 +14353,7 @@ Cannot have \texttt{static} members (except constants). \\
 %% ── Answer: Interface vs abstract class relationship ─────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- ``All interfaces are abstract classes but not all abstract classes are interfaces''}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Verdict: Disagree.}
@@ -14391,7 +14391,7 @@ independent type.
 %% ── Answer: Two types of nested classes + access rules ──────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cD!4,colframe=cD,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Types of Nested Classes \& Access Rules}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cD]
 
 \textbf{Two types of nested classes:}
@@ -14460,7 +14460,7 @@ int main() { cout << divide() << endl; return 0; }
 %% -- Q1 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Division by Zero: Problem and Fix with Exception Handling}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Problem:} \texttt{d = 0} causes \textbf{division by zero},
@@ -14505,7 +14505,7 @@ Caught exception: Division by zero!
 %% -- Q13 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- BankAccount with InvalidAmount and InsufficientBalance Exceptions}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 \begin{lstlisting}[language=Java]
 class InvalidAmountException extends Exception {
@@ -14588,7 +14588,7 @@ You don't need to write any main method.
 %% -- Q12 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- BankAccount Class with Custom Exceptions}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Five keywords for exception handling in Java:} 
@@ -14661,7 +14661,7 @@ Write Java code for the following:
 %% -- Q16 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Inventory Class with Custom Exceptions}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 \begin{lstlisting}[language=Java]
 // (i) Custom exception for negative stock amounts
@@ -14734,7 +14734,7 @@ class Inventory {
 %% -- Q2 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- try and catch in C++}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{try block:} Encloses code that might throw an exception.
@@ -14792,7 +14792,7 @@ Caught string: err
 %% -- Q7 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Java Exception Hierarchy and Custom Exception Handling}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Hierarchical Relation:}
@@ -14863,7 +14863,7 @@ class UserAuthenticator {
 %% -- Q14 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- TwoDimException for Zero Determinant}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 \begin{lstlisting}[language=Java]
 class TwoDimException extends Exception {
@@ -14926,7 +14926,7 @@ Error: Matrix is singular: determinant is zero.
 %% -- Q15 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- MyStack with StackEmptyException and StackFullException}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 \begin{lstlisting}[language=Java]
 class StackEmptyException extends Exception {
@@ -14992,7 +14992,7 @@ class MyStack {
 %% -- Q3 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Throw and Catch When Value $>$ 1000}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 \begin{lstlisting}[language=Java]
 class ValueTooLargeException extends Exception {
@@ -15037,7 +15037,7 @@ Exception: Value 2000 exceeds 1000
 %% -- Q5 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Re-throwing an Exception}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 \begin{lstlisting}[language=Java]
 class RethrowDemo {
@@ -15082,7 +15082,7 @@ log it) and then pass it up to a higher-level handler.
 %% -- Q6 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Java Exception Handling Keywords}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 Java has \textbf{five} keywords for exception handling:
@@ -15139,7 +15139,7 @@ Finally block always runs
 %% -- Q8 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- ClassCastException: When and How to Avoid}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{When is it thrown?}
@@ -15181,7 +15181,7 @@ time by enforcing type safety without explicit casts.
 %% -- Q9 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Three Usages of \texttt{finally}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 \textbf{Usage 1 --- Resource cleanup (always close resources):}
@@ -15230,7 +15230,7 @@ static int getValue() {
 %% -- Q10 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Catch or Declare Strategy}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 Java's \textbf{``catch or declare''} rule applies to \emph{checked}
@@ -15276,7 +15276,7 @@ declaration.
 %% -- Q11 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Creating a User-Defined Exception}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 
 Extend \texttt{Exception} (for checked) or \texttt{RuntimeException}
@@ -15325,7 +15325,7 @@ Caught: Age 200 is out of valid range (0-150)
 %% -- Q4 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Multiple catch Statements}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 \begin{lstlisting}[language=Java]
 class MultiCatchDemo {
@@ -15378,7 +15378,7 @@ Caught ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 3
 %% -- Q17 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cE!4,colframe=cE,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- MyException with String Parameter}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cE]
 \begin{lstlisting}[language=Java]
 class MyException extends Exception {
@@ -15463,7 +15463,7 @@ public class Main {
 %% ── Answer: ParallelSum skeleton completion ─────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Parallel Sum of 10,000-Element Array (10 Threads)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 To achieve parallel summation, each \texttt{ParallelSum} instance should be responsible for a subset (chunk) of the array. After the threads finish executing (\texttt{join}), the main thread aggregates the partial sums.
@@ -15561,7 +15561,7 @@ class SynchronizedTest {
 %% ── Answer: synchronized lock analysis ──────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Lock Analysis: \texttt{f0}, \texttt{f1}, \texttt{f2}, \texttt{f3}}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Lock objects used by each method:}
@@ -15644,7 +15644,7 @@ public class TestSyncArrayList {
 %% ── Answer: ArrayList race condition fix ────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Race Condition on \texttt{ArrayList}: Problem \& Two Fixes}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{The problem:}
@@ -15747,7 +15747,7 @@ synchronized block automatically.}
 %% ── Answer: Parallel prime count ────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Parallel Prime Count in 10{,}000-Element Array (5 Threads)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 Each thread inspects 2{,}000 elements of the array for primality.
@@ -15826,7 +15826,7 @@ R1: Cannot change \texttt{ThreadTest}. R2: Can create only one object. \mk{15}
 %% ── Answer: ThreadTest parallel analysis ────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{ThreadTest}: Parallel Execution Analysis}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Thread creation (one object, R2):}
@@ -15904,7 +15904,7 @@ without affecting the class-level synchronisation of T4 and T5.
 %% ── Answer: Two ways + which is better + synchronization ────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Thread Creation, Preference \& Synchronization}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 Java provides two fundamental ways to create threads.
@@ -15994,7 +15994,7 @@ class Main {
 %% ── Answer: ParallelMin skeleton completion ─────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Parallel Minimum of 1000-Element Array (5 Threads)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 Each thread finds the minimum of its 200-element sub-array.
@@ -16058,7 +16058,7 @@ class Main {
 %% ── Answer: Two ways to achieve synchronisation ─────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Thread Synchronisation}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 The two common ways to achieve synchronisation in Java are:
@@ -16122,7 +16122,7 @@ class Counter {
 %% ── Answer: Parallel summation with 5 threads ───────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Summation of 1 to 10{,}000 Using 5 Threads}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 The range $[1, 10000]$ is divided into 5 equal sub-ranges of 2000
@@ -16217,7 +16217,7 @@ ensuring full visibility.
 %% ── Answer: Sum 1..10,000,000 loops only ────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Sum 1 to 10{,}000{,}000 (10 Threads, Loops Only)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=Java]
@@ -16269,7 +16269,7 @@ public class SumLoop10M {
 %% ── Answer: Sum 1..10,000 with 5 threads, loops only ───────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Sum 1 to 10{,}000 (5 Threads, Loops Only)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=Java]
@@ -16320,7 +16320,7 @@ public class SumLoop10K {
 %% ── Answer: Producer-Consumer A-Z circular ─────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Producer-Consumer: A--Z Circular, Buffer Size 1}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Solution 1 --- Using \texttt{wait} / \texttt{notifyAll}}
@@ -16434,7 +16434,7 @@ You can use \textbf{wait/notifyAll} or \textbf{ArrayBlockingQueue}. \mk{10}\yr{C
 %% ── Answer: Chandler-Phoebe inventory (both solutions) ─────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Chandler \& Phoebe: Shared Inventory of Size 3}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Solution 1 --- Using \texttt{wait} / \texttt{notifyAll}}
@@ -16539,7 +16539,7 @@ public class InventoryBQ {
 %% ── Answer: P/C inventory, wait/notifyAll only ──────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Mr.\ P \& Mr.\ C: Inventory Size 4, \texttt{wait}/\texttt{notifyAll} Only}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \texttt{BlockingQueue} is \textbf{not} used.  All synchronisation is
@@ -16642,7 +16642,7 @@ class TestClass {
 %% ── Answer: Lambda threads for f1 and f2 ────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Two Threads via Lambda (No Subclassing)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 Because we cannot extend or implement any class, we use
@@ -16702,7 +16702,7 @@ class SharedCounter {
 %% ── Answer: Fix SharedCounter ───────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Fixing \texttt{SharedCounter} for Thread Safety}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{The problem:}
@@ -16770,7 +16770,7 @@ atomic operation and avoids the overhead of acquiring a monitor lock.
 %% ── Answer: Three ways to create threads + synchronization ──────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Three Ways to Create Threads \& Synchronization}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Way 1: Extending \texttt{Thread}}
@@ -16851,7 +16851,7 @@ public void increment() {
 %% ── Answer: Sum 1..10,000,000 with 10 threads ──────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Summation of 1 to 10{,}000{,}000 Using 10 Threads}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 The range $[1,\,10{,}000{,}000]$ is divided into 10 equal sub-ranges
@@ -16906,7 +16906,7 @@ public class ParallelSum {
 %% ── Answer: Multithreading vs process-based multitasking ────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Multithreading vs.\ Process-Based Multitasking}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Process-based multitasking} (multiprocessing) runs multiple
@@ -16957,7 +16957,7 @@ all sharing the same memory and resources.
 %% ── Answer: Inter-thread communication ──────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Inter-Thread Communication in Java}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 Java's inter-thread communication is built on three methods defined
@@ -17039,7 +17039,7 @@ class SharedBuffer {
 %% ── Answer: Two ways to create a thread ─────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Two Ways to Create a Thread in Java}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 Java provides two mechanisms to create a thread.
@@ -17153,7 +17153,7 @@ class Main {
 %% ── Answer: ParallelMin 500 elements, no extra classes/arrays ───────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Parallel Minimum of 500-Element Array (No Extra Arrays)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 The constraint forbids additional classes or arrays.  The partial
@@ -17237,7 +17237,7 @@ possible to reflect the real-world scenario. \mk{35}
 %% ── Answer: BUET Traffic Simulation ────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- BUET Campus Traffic Simulation}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 Each vehicle type is a subclass of an abstract \texttt{Vehicle} thread and
@@ -17413,7 +17413,7 @@ public class BUETTraffic {
 %% ── Answer: Deprecated thread methods ───────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Deprecated Thread Methods and Safe Implementation}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Why These Methods Are Deprecated:}
@@ -17510,7 +17510,7 @@ public class Main {
 %% ── Answer: wait() inside a loop ────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Why \texttt{wait()} Must Be Inside a Loop}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 Oracle recommends placing \texttt{wait()} inside a \texttt{while}
@@ -17583,7 +17583,7 @@ Each of the above classes needs to interact with the same instance of \texttt{So
 %% ── Answer: Thread-Safe Synchronization on Shared Object Instance ───
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Thread-Safe Cooperation on a Shared Object Reference}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Synchronization Strategy:}
@@ -17699,7 +17699,7 @@ public class Main {
 %% ── Answer: Thread Life-Cycle ───────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
  colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
- title={\textbf{Answer — Thread Life-Cycle (State Diagram)}},
+ title={\textbf{Answer}},
  fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 A Java thread passes through the following states during its lifetime:
@@ -17816,7 +17816,7 @@ A Java thread passes through the following states during its lifetime:
 %% ── Answer: Runnable and Waiting states ─────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Runnable and Waiting States}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Runnable State}
@@ -17884,7 +17884,7 @@ How to exit   & Scheduler picks it & \texttt{notify()} / join completes \\
 %% ── Answer: UI deadlock ─────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Deadlocks in UI and How to Mitigate Them}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{Why deadlocks occur in UI programs:}
@@ -17970,7 +17970,7 @@ public class UIDeadlockDemo {
 %% ── Answer: Producer-Consumer buffer size 1 ─────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Producer-Consumer: Buffer Size 1, Synchronized Monitor}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=Java]
@@ -18049,7 +18049,7 @@ public class ProducerConsumerDemo {
 %% ── Answer: Runnable example + main terminates last ─────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Multithreaded Program with \texttt{Runnable}; Main Terminates Last}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=Java]
@@ -18121,7 +18121,7 @@ finished before \texttt{main} exits.
 %% ── Answer: Must use Runnable + example ─────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — When \texttt{Runnable} is Mandatory}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{When is \texttt{Runnable} mandatory?}
@@ -18202,7 +18202,7 @@ required:}
 %% ── Answer: Thread-safe circular Queue with producers & consumers ────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Thread-Safe Circular Queue with Multiple Producers \& Consumers}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \begin{lstlisting}[language=Java]
@@ -18309,7 +18309,7 @@ class Test {
 %% ── Answer: Thread Synchronisation (detailed) ───────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cF!4,colframe=cF,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Thread Synchronisation}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cF]
 
 \textbf{What is Thread Synchronisation?}
@@ -18436,7 +18436,7 @@ public class MyMaxTest {
 %% -- Q15 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- MyMax with sameMax1 and sameMax2}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{lstlisting}[language=Java]
 class MyMax<T extends Number & Comparable<T>> {
@@ -18474,7 +18474,7 @@ class MyMax<T extends Number & Comparable<T>> {
 %% -- Q1 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- ArrayList vs Vector}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{center}
 \small
@@ -18505,7 +18505,7 @@ use. For thread safety, use \texttt{Collections.synchronizedList()} or
 %% -- Q2 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Hashtable vs HashMap}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{center}
 \small
@@ -18545,7 +18545,7 @@ Hashtable<String, Double> ht = new Hashtable<>();
 %% -- Q4 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- IPL Players HashMap (Supports null Values)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 Since one salary is \texttt{null}, \texttt{HashMap} is required
@@ -18595,7 +18595,7 @@ Pat Cummins: 17800000
 %% -- Q9 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Generic iQueue Interface and Queue Class (Numeric Only)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{lstlisting}[language=Java]
 import java.util.LinkedList;
@@ -18675,7 +18675,7 @@ System.out.println(s2.sameAvg2(s3)); // true
 %% -- Q13 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- MyStats Taking List as Input}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{lstlisting}[language=Java]
 import java.util.*;
@@ -18732,7 +18732,7 @@ class MyStatsList {
 %% -- Q18 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Employee Sort: id, name, age}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Two ArrayList vs Vector differences:} ArrayList is not
@@ -18804,7 +18804,7 @@ System.out.println(s2.sameAvgAny(s3)); // true
 %% -- Q14 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- MyAvg with sameAvg and sameAvgAny}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{lstlisting}[language=Java]
 class MyAvg<T extends Number> {
@@ -18864,7 +18864,7 @@ class Product {
 %% -- Q8 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Product Sort by Name Ascending}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{lstlisting}[language=Java]
 import java.util.*;
@@ -18922,7 +18922,7 @@ After:  [A($12.50), B($78.10), C($67.89), D($45.23)]
 %% -- Q11 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Generic iStack Interface and Stack Class}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{lstlisting}[language=Java]
 import java.util.ArrayList;
@@ -18986,7 +18986,7 @@ public class ABC<S extends Z & Y & X> { }
 %% -- Q16 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Bounded Type Parameter with Multiple Bounds}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 The statement declares a generic class \texttt{ABC} with a type
@@ -19029,7 +19029,7 @@ class Concrete extends Z implements Y, X {
 %% -- Q5 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Cricketer Salaries with HashMap}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Three differences:} HashMap allows null key/value; Hashtable
@@ -19079,7 +19079,7 @@ Sakib after raise: 350000
 %% ── S8-Q6 ────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cG!4,colframe=cG,
   boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Java generic class syntax}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \begin{lstlisting}[language=Java]
@@ -19116,7 +19116,7 @@ System.out.println(pair.max());       // 3.14
 %% -- Q6 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Footballer Salaries with HashMap}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{ArrayList vs Vector} (2 differences): ArrayList is not
@@ -19171,7 +19171,7 @@ Messi after raise: 450000
 %% -- Q21 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Student Collection Sorted by CGPA, Age, Name}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{lstlisting}[language=Java]
 import java.util.*;
@@ -19234,7 +19234,7 @@ Carol(age=22,cgpa=3.8)
 %% -- Q3 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Hashtable with Bank Accounts}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 
 \textbf{Five differences} (see Q2 table above; additional points):
@@ -19295,7 +19295,7 @@ class Product {
 %% -- Q7 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Product ArrayList: Generate, Insert, Sort by Price}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{lstlisting}[language=Java]
 import java.util.*;
@@ -19347,7 +19347,7 @@ class ProductDemo {
 %% -- Q17 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Employee Sorted by Name or Age}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{lstlisting}[language=Java]
 import java.util.*;
@@ -19397,7 +19397,7 @@ By age:  [Bob(22), Zara(25), Alice(30)]
 %% -- Q19 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Student HashMap with List Values}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{lstlisting}[language=Java]
 import java.util.*;
@@ -19458,7 +19458,7 @@ This file represents information of products where the attributes are (id, name,
 %% -- Q20 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cG!4,colframe=cG,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Product Read/Write from File}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cG]
 \begin{lstlisting}[language=Java]
 import java.io.*;
@@ -19556,8 +19556,7 @@ for (Employee e : list) if (e.getAge() <= 20) employees.add(e);
 %% ── Q3: Employee Stream rewrite ──────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cH!4,colframe=cH,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Employee Stream Rewrite and
-  Sort}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \textit{(Uses the same \texttt{Employee} class as Q2.)}
@@ -19627,8 +19626,7 @@ Sorted: [5:Eve(17), 2:Bob(19), 3:Carol(20), 4:Dave(20),
 %% ── Q2: Employee ArrayList + Stream + Sort ───────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cH!4,colframe=cH,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Employee ArrayList, Filter
-  and Sort}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=Java]
@@ -19714,7 +19712,7 @@ Your enum should also implement the following methods:
 %% ── Answer: HttpStatus enum ─────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cH!4,colframe=cH,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{HttpStatus} Enum}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=Java]
@@ -19783,8 +19781,7 @@ for (int i = 0; i < list.size(); i++) { Person mc = list.get(i); if (mc.getAge()
 %% ── Q1: Person Stream + Sort ─────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cH!4,colframe=cH,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Person ArrayList, Streams
-  and Sorting}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=Java]
@@ -19883,8 +19880,7 @@ Sorted list: [Eve(17), Bob(19), Carol(20), Dave(20),
 %% ── Q4: Fruit Comparable sort ────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cH!4,colframe=cH,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Fruit: Descending Quantity,
-  Then Lexicographic Name}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \texttt{Collections.sort()} uses the natural ordering
@@ -19970,7 +19966,7 @@ Spain & 1 & 2010 \\
 %% ── Answer: FWCWinners enum ─────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cH!4,colframe=cH,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{FWCWinners} Enumeration}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=Java]
@@ -20049,7 +20045,7 @@ Liverpool & 25 & 20 \\
 %% ── Answer: EPL enum ─────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cH!4,colframe=cH,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{EPL} Enumeration}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=Java]
@@ -20116,7 +20112,7 @@ Tyrion Lannister & Alive & 7 \\
 %% ── Answer: GOT enum + min seasons character ─────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cH!4,colframe=cH,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{GOT} Enumeration: Least Active Character}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=Java]
@@ -20167,8 +20163,7 @@ Least active: NED_STARK (1 season(s))
 %% ── Q5: Functional interface + Anonymous Inner Class ─────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cH!4,colframe=cH,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Functional Interface and
-  Anonymous Inner Class}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \textbf{What is a functional interface?}
@@ -20274,7 +20269,7 @@ interface SomeFunc<T> { T func(T t); }
 %% ── Answer: Functional interface + lambda factorial ─────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cH!4,colframe=cH,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Functional Interface \& Lambda: Factorial}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 A \textbf{functional interface} has exactly one abstract method.
@@ -20315,7 +20310,7 @@ public class Main {
 %% ── Answer: EPL enum position difference ────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cH!4,colframe=cH,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- \texttt{EPL} Enum: Position Difference}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cH]
 
 \begin{lstlisting}[language=Java]
@@ -20376,7 +20371,7 @@ Position difference: 19
 %% -- Q18 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Copy src.txt to dst.txt Line by Line (try-with-resources)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 \begin{lstlisting}[language=Java]
 import java.io.*;
@@ -20420,7 +20415,7 @@ public class FileCopy {
 %% -- Q19 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Copy Binary File in 8 KB Chunks (try-with-resources)}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 \begin{lstlisting}[language=Java]
 import java.io.*;
@@ -20504,7 +20499,7 @@ public class FileDemo {
 %% -- Q4 --------------------------11------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Serialize object1 to File and Deserialize to object2}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 \begin{lstlisting}[language=Java]
 import java.io.*;
@@ -20556,7 +20551,7 @@ Here, the ``1.'' is the line number you added from your code, and the remaining 
 %% -- Q8 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Efficient File I/O with UTF-8 Encoding}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \textbf{Part 1: Efficient Java Program (10 Marks)}
@@ -20614,7 +20609,7 @@ public class PerformanceReader {
 %% -- Q8b -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Stream-Based File Copying with Explicit Target Encoding}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \textbf{Part 1: Modified Java Program}
@@ -20723,7 +20718,7 @@ On the other player's machine, the bullet is rendered accordingly.
 %% -- Q9 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Object Serialization and Stream Caching Dynamics}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \textbf{(i) Requirement for Serializable (3 Marks)}
@@ -20826,7 +20821,7 @@ public Object clone() {
 %% -- Q2 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Copy Text File and Object Stream Classes}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 \begin{lstlisting}[language=Java]
 import java.io.*;
@@ -20867,7 +20862,7 @@ public class TextFileCopy {
 %% -- Q6 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Serialization in Java}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \textbf{Serialization} is the process of converting a Java object into
@@ -20919,7 +20914,7 @@ class SerialExample {
 %% -- Q10 -------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Find First Occurrence of ``Bangladesh''}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 \begin{lstlisting}[language=Java]
 import java.io.*;
@@ -20966,7 +20961,7 @@ public class FindWord {
 %% -- Q1 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- BufferedReader and Appending to a File}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \textbf{Why BufferedReader is preferred:}
@@ -21003,7 +20998,7 @@ mode so existing content is preserved.
 %% -- Q5 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Record Class and Reading 10 Objects from File}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 \begin{lstlisting}[language=Java]
 import java.io.*;
@@ -21049,7 +21044,7 @@ class RecordReader {
 %% -- Q7 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Object Serialization-Deserialization Example}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \textbf{Serialization} converts an object to bytes;
@@ -21108,7 +21103,7 @@ compatibility during deserialization.
 %% -- Q3 --------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Copy Binary File Using Byte Streams}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 \begin{lstlisting}[language=Java]
 import java.io.*;
@@ -21138,8 +21133,7 @@ public class BinaryCopy {
 %% ── Q12: Alternating lines character count ───────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Count Characters of Alternating
-  Lines Using Character Streams}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{lstlisting}[language=Java]
@@ -21211,8 +21205,7 @@ public class AltLineCount {
 %% ── Q5 ──────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Fibonacci Server: Object-Based
-  Multi-Client TCP}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Protocol:} Client sends a serializable
@@ -21329,8 +21322,7 @@ stream header exchange during initialisation.
 %% ── Q6 ──────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Prime-Count Server: Multi-Client
-  TCP}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -21430,8 +21422,7 @@ Prime count in [1, 20]: 8
 %% ── Q7 ──────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Connection Scenario, Object
-  Stream Classes and Their Restriction}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Connection and Data Transfer Scenario}
@@ -21531,8 +21522,7 @@ oos.writeObject(new BadPoint());    // runtime exception!
 %% ── Q8 ──────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — TCP Socket Types and WHOIS
-  Client}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Types of TCP Sockets in Java:}
@@ -21612,8 +21602,7 @@ public class WhoisClient {
 %% ── Q1 ──────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Chat Application: Server Handling
-  100 Clients with Group Support}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Design Overview:}
@@ -21822,8 +21811,7 @@ public class ChatClient {
 %% ── Q9 ──────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — HttpURLConnection to
-  www.google.com}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \begin{lstlisting}[language=Java]
@@ -21908,8 +21896,7 @@ Server        : [gws]
 
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Why Socket Implements
-  AutoCloseable}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Why \texttt{Socket} implements
@@ -21976,7 +21963,7 @@ exits.
 %% ── Q2 ──────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Datagram Protocol and UDP Client}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Which protocol uses Datagram packets?}
@@ -22056,8 +22043,7 @@ public class UDPClient {
 %% ── Q4 ──────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Byte-Stream Message Exchange
-  Between Two Peers}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Design:} Peer A acts as server (listens on a
@@ -22175,8 +22161,7 @@ public class PeerClient {
 %% ── Q3 ──────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Socket, ServerSocket and
-  Client-Server Scenario}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Socket}
@@ -22291,8 +22276,7 @@ to Server}
 %% ── Q11 ─────────────────────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cB!4,colframe=cB,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Multithreaded String-Reverse
-  Server at 172.20.0.3:33333}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cB]
 
 \textbf{Design:}
@@ -22426,8 +22410,7 @@ any client waiting for another to finish.
 %% ── Q15: Swing improvements over AWT ────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Improvements of Swing Over
-  AWT}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{enumerate}[label=\textbf{\arabic*.}, itemsep=3pt]
@@ -22481,8 +22464,7 @@ any client waiting for another to finish.
 %% ── Q16: Save/Cancel with Action ─────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Save/Cancel Buttons and Menu
-  Items Sharing Action}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 The \textbf{most appropriate feature} is
@@ -22573,7 +22555,7 @@ public class SaveCancelDemo extends JFrame {
 %% ── Q17: Semantic vs low-level events ────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Semantic vs Low-Level Events}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Semantic events} represent a high-level user
@@ -22625,8 +22607,7 @@ or tracking mouse coordinates).
 %% ── Q14: TextArea + button with FlowLayout + KeyListener ─────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — TextArea and Button with
-  FlowLayout; Exit on \textasciitilde{}1}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{lstlisting}[language=Java]
@@ -22701,8 +22682,7 @@ are passed through to the component.
 %% ── Q13: Ways of event handling ──────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Different Ways of Event
-  Handling in Java}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 Java provides \textbf{three} common ways to handle
@@ -22762,7 +22742,7 @@ button.addActionListener(
 %% -- Q ------------------------------------------------------------------
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer --- Java Delegation Event Handling Model}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Entities in the Delegation Event Model:}
@@ -22826,8 +22806,7 @@ logic.
 %% ── Q19: Adapter class ───────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Adapter Classes: Definition,
-  Advantages and Disadvantages}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{What is an adapter class?}
@@ -22887,8 +22866,7 @@ component.addMouseListener(new MouseAdapter() {
 %% ── Q23: Welcome Applet ──────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Applet Displaying "Welcome to
-  Java"}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Java code:}
@@ -22933,8 +22911,7 @@ web-based technology.
 %% ── Q20: Layout managers ─────────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Layout Managers: Names and
-  Descriptions}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Setting a layout manager:}
@@ -23024,8 +23001,7 @@ container.setLayout(new FlowLayout()); // example
 %% ── Q21: JFrame click counter ────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — JFrame Click Counter with
-  User-Defined Limit}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{lstlisting}[language=Java]
@@ -23093,8 +23069,7 @@ public class ClickCounter extends JFrame {
 %% ── Q22: Applet vs regular class; life-cycle; paint ──────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Applet vs Regular Class;
-  Life-Cycle; paint()}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{What does a Java Applet not have?}
@@ -23155,8 +23130,7 @@ onto the applet's surface.
 %% ── Q24: Six Swing components ────────────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Six Components of the Java
-  Swing Package}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \begin{center}
@@ -23198,8 +23172,7 @@ Table      & \texttt{JTable}     &
 %% ── Q25: Event Handling + three ways ─────────────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Event Handling in Java;
-  Three Ways Using ActionListener}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{What is Event Handling?}
@@ -23278,8 +23251,7 @@ b.addActionListener(
 %% ── Q11: Applet flow of control + parameters ─────────────────────────
 \begin{tcolorbox}[enhanced,breakable,ansbox,
   colback=cC!4,colframe=cC,boxrule=0.8pt,arc=5pt,
-  title={\textbf{Answer — Applet Flow of Control and
-  Passing Parameters}},
+  title={\textbf{Answer}},
   fonttitle=\bfseries\color{white},colbacktitle=cC]
 
 \textbf{Flow of control (life-cycle):}

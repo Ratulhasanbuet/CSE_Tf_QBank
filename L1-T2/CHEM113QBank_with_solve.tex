@@ -1,4 +1,5 @@
 \documentclass[12pt,a3paper]{article}
+\usepackage{pgfplots}
 
 %% ── Packages ──────────────────────────────────────────────────────────
 \usepackage{amsmath,amssymb}
@@ -197,6 +198,9 @@
 \newcommand{\tocsec}[2]{\hyperref[#1]{#2}\qb@show{s}{\qb@subkey{#1}}}
 \newcommand{\qbTotal}{\ifcsname qb@total\endcsname\qb@total\else ?\fi}
 \makeatother
+
+\input{NewStyle}
+\input{diagrams}
 
 \begin{document}
 
@@ -506,59 +510,7 @@ The \textbf{radial distribution function (RDF)} gives the probability of finding
 \]
 
 \begin{center}
-\begin{tikzpicture}[x=0.55cm, y=7cm]
-
-  %% axes
-  \draw[->, thick] (0,0) -- (22,0) node[right, font=\small] {$r/a_0$};
-  \draw[->, thick] (0,0) -- (0,0.62) node[above, font=\small] {$4\pi r^2|R|^2$};
-
-  %% x-axis ticks
-  \foreach \x in {0,5,10,15,20}{
-    \draw (\x,0) -- (\x,-0.015) node[below, font=\tiny] {\x};
-  }
-
-  %% ---- 1s : peaks at r=1, decays fast ----
-  \draw[blue!70!black, thick, tension=0.5]
-    plot[smooth] coordinates {
-      (0,0)(0.3,0.04)(0.6,0.12)(0.9,0.20)(1.2,0.27)(1.5,0.28)
-      (1.8,0.24)(2.2,0.18)(2.8,0.11)(3.5,0.06)(4.5,0.03)
-      (6,0.01)(8,0.002)(10,0)
-    };
-  \node[blue!70!black, font=\scriptsize] at (1.5,0.33) {$1s$};
-
-  %% ---- 2s : small inner peak, node at r=2, big peak at r~5 ----
-  \draw[green!60!black, thick, tension=0.5]
-    plot[smooth] coordinates {
-      (0,0)(0.4,0.01)(0.8,0.025)(1.2,0.035)(1.6,0.032)
-      (2.0,0.0)(2.5,0.02)(3.0,0.06)(3.8,0.12)(4.5,0.175)
-      (5.2,0.19)(6.0,0.175)(7.0,0.13)(8.5,0.08)(10.5,0.04)
-      (13,0.015)(16,0.004)(19,0)
-    };
-  \node[green!60!black, font=\scriptsize] at (5.5,0.22) {$2s$};
-
-  %% ---- 2p : starts at 0, single broad peak at r~4 ----
-  \draw[red!70!black, thick, tension=0.5]
-    plot[smooth] coordinates {
-      (0,0)(0.5,0.005)(1.0,0.018)(1.8,0.06)(2.5,0.11)
-      (3.2,0.165)(4.0,0.20)(4.8,0.195)(5.8,0.165)(7.0,0.11)
-      (8.5,0.065)(10.5,0.033)(13,0.012)(16,0.003)(19,0)
-    };
-  \node[red!70!black, font=\scriptsize] at (4.2,0.235) {$2p$};
-
-  %% ---- node marker for 2s ----
-  \draw[dashed, gray, thin] (2.0,0) -- (2.0,0.55);
-  \node[gray, font=\tiny, rotate=90] at (2.0,0.42) {2s node};
-
-  %% legend box
-  \draw[rounded corners=3pt] (12.5,0.42) rectangle (20.5,0.60);
-  \draw[blue!70!black,  thick] (13.0,0.555) -- (14.2,0.555);
-  \node[right, font=\scriptsize] at (14.3,0.555) {$1s$};
-  \draw[green!60!black, thick] (13.0,0.495) -- (14.2,0.495);
-  \node[right, font=\scriptsize] at (14.3,0.495) {$2s$};
-  \draw[red!70!black,   thick] (13.0,0.435) -- (14.2,0.435);
-  \node[right, font=\scriptsize] at (14.3,0.435) {$2p$};
-
-\end{tikzpicture}
+\figRDFthree
 \end{center}
 
 \bigskip
@@ -758,123 +710,7 @@ across periods and down groups.
 \textbf{Labeled Periodic Table Showing All Four Trends:}
 
 \begin{center}
-\begin{tikzpicture}[x=0.72cm, y=0.65cm]
-
-  %% ── Period table outline ──────────────────────────────────────
-  \draw[gray!30, thin] (0,0) rectangle (18,-7);
-
-  %% Group dividers
-  \foreach \x in {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17}{
-    \draw[gray!20, thin] (\x,0) -- (\x,-7);
-  }
-  %% Period dividers
-  \foreach \y in {-1,-2,-3,-4,-5,-6}{
-    \draw[gray!20, thin] (0,\y) -- (18,\y);
-  }
-
-  %% ── Block fills ───────────────────────────────────────────────
-  \fill[blue!12]   (0,0)  rectangle (2,-7);
-  \fill[green!12]  (12,0) rectangle (18,-7);
-  \fill[orange!10] (2,0)  rectangle (12,-7);
-
-  %% Block labels
-  \node[font=\tiny, blue!60!black, rotate=90]   at (1,   -3.5) {\textbf{s-block}};
-  \node[font=\tiny, orange!60!black, rotate=90] at (7,   -3.5) {\textbf{d-block}};
-  \node[font=\tiny, green!60!black, rotate=90]  at (15,  -3.5) {\textbf{p-block}};
-
-  %% Period labels
-  \foreach \y/\p in {0/1,-1/2,-2/3,-3/4,-4/5,-5/6,-6/7}{
-    \node[font=\tiny, gray] at (-0.5,{\y-0.5}) {P\p};
-  }
-
-  %% Group labels (selected)
-  \foreach \x/\g in {0/1,1/2,2/3,12/13,13/14,14/15,15/16,16/17,17/18}{
-    \node[font=\tiny, gray] at ({\x+0.5}, 0.4) {\g};
-  }
-
-  %% ── Corner element markers ────────────────────────────────────
-  \node[font=\tiny, align=center, red!60!black]    at (0.5, -6.5)
-    {Fr\\(largest)};
-  \node[font=\tiny, align=center, blue!70!black]   at (17.5,-0.5)
-    {He/F\\(highest IE)};
-  \node[font=\tiny, align=center, green!60!black]  at (16.5,-0.6)
-    {};
-  \node[font=\tiny, align=center, orange!60!black] at (0.5, -5.8)
-    {};
-
-  %% ══════════════════════════════════════════════════════════════
-  %%  TREND ARROWS — all kept INSIDE the bounding box (0,0)-(18,-7)
-  %% ══════════════════════════════════════════════════════════════
-
-  %% ── Atomic radius (red) ───────────────────────────────────────
-  %% decreases left→right  (arrow points right→left = increases)
-  \draw[->, very thick, red!60!black]
-    (17.5,-6.6) -- (0.5,-6.6);
-  \node[font=\tiny, red!60!black] at (9.0,-6.85)
-    {Atomic radius increases $\longleftarrow$};
-
-  %% increases top→bottom
-  \draw[->, very thick, red!60!black]
-    (0.3,-0.2) -- (0.3,-6.5);
-  \node[font=\tiny, red!60!black, rotate=90] at (0.55,-3.4)
-    {Atomic radius increases};
-
-  %% ── Ionization energy (blue) ──────────────────────────────────
-  %% increases left→right
-  \draw[->, very thick, blue!70!black]
-    (2.2,-0.3) -- (17.5,-0.3);
-  \node[font=\tiny, blue!70!black] at (9.0,-0.55)
-    {Ionization energy increases $\longrightarrow$};
-
-  %% increases bottom→top
-  \draw[->, very thick, blue!70!black]
-    (17.7,-6.5) -- (17.7,-0.5);
-  \node[font=\tiny, blue!70!black, rotate=90] at (17.45,-3.4)
-    {Ionization energy increases};
-
-  %% ── Electron affinity (green) ─────────────────────────────────
-  %% increases left→right (inside, slightly below IE arrow)
-  \draw[->, very thick, green!60!black]
-    (2.2,-1.1) -- (17.5,-1.1);
-  \node[font=\tiny, green!60!black] at (9.0,-1.35)
-    {Electron affinity increases $\longrightarrow$};
-
-  %% increases bottom→top
-  \draw[->, very thick, green!60!black]
-    (16.7,-6.5) -- (16.7,-1.5);
-  \node[font=\tiny, green!60!black, rotate=90] at (16.45,-4.0)
-    {Electron affinity increases};
-
-  %% ── Metallic character (orange) ───────────────────────────────
-  %% increases right→left
-  \draw[->, very thick, orange!70!black]
-    (15.5,-5.7) -- (0.5,-5.7);
-  \node[font=\tiny, orange!70!black] at (8.0,-5.45)
-    {$\longleftarrow$ Metallic character increases};
-
-  %% increases top→bottom
-  \draw[->, very thick, orange!70!black]
-    (1.2,-0.5) -- (1.2,-5.5);
-  \node[font=\tiny, orange!70!black, rotate=90] at (1.45,-3.0)
-    {Metallic character increases};
-
-  %% ── Legend (inside box, bottom-right) ────────────────────────
-  \draw[rounded corners=3pt, gray!30] (9.5,-4.3) rectangle (17.8,-6.3);
-  \node[font=\tiny\bfseries, gray!60] at (13.6,-4.55) {Legend};
-
-  \draw[red!60!black,   ->, thick] (9.8,-4.9)  -- (10.8,-4.9);
-  \node[right, font=\tiny] at (10.9,-4.9)  {Atomic radius};
-
-  \draw[blue!70!black,  ->, thick] (9.8,-5.3)  -- (10.8,-5.3);
-  \node[right, font=\tiny] at (10.9,-5.3)  {Ionization energy};
-
-  \draw[green!60!black, ->, thick] (13.8,-4.9) -- (14.8,-4.9);
-  \node[right, font=\tiny] at (14.9,-4.9)  {Electron affinity};
-
-  \draw[orange!70!black,->, thick] (13.8,-5.3) -- (14.8,-5.3);
-  \node[right, font=\tiny] at (14.9,-5.3)  {Metallic character};
-
-\end{tikzpicture}
+\figPTtrends
 \end{center}
 
 \bigskip
@@ -1006,48 +842,7 @@ gives a \textbf{straight line} with:
 \]
 
 \begin{center}
-\begin{tikzpicture}[scale=1.0]
-  %% Axes
-  \draw[->, thick] (-0.3, 0) -- (6.5, 0) node[right] {$\nu$ (frequency)};
-  \draw[->, thick] (0, -1.5) -- (0, 3.8)
-        node[above] {KE$_{\max}$};
-
-  %% Zero line label
-  \draw[dashed, gray] (-0.3,0) -- (6.5,0);
-
-  %% No-emission region shading
-  \fill[red!8] (0,-1.5) rectangle (2.5,0);
-  \node[font=\tiny, text=red!60!black, align=center] at (1.25,-0.75)
-        {No emission\\$\nu < \nu_0$};
-
-  %% Emission region shading
-  \fill[green!6] (2.5,0) rectangle (6.3,3.6);
-  \node[font=\tiny, text=green!50!black, align=center] at (4.8, 3.3)
-        {Emission region\\$\nu > \nu_0$};
-
-  %% Main line: passes through (2.5,0) with slope ~1.2
-  \draw[green!60!black, very thick] (0.3,-2.6) -- (5.8, 4.0);
-  %% Clip the line to visible area by only drawing in range
-  \clip (-0.3,-1.6) rectangle (6.5,3.7);
-  \draw[green!60!black, very thick] (0.3,-2.6) -- (5.8, 4.0);
-
-  %% Threshold frequency marker
-  \draw[dashed, blue!60] (2.5, 0) -- (2.5, -1.4);
-  \filldraw[blue!70] (2.5, 0) circle (2pt);
-  \node[below, font=\small, text=blue!70] at (2.5,-1.45) {$\nu_0$};
-
-  %% y-intercept marker (negative phi)
-  \filldraw[orange!80!black] (0,-1.2) circle (2pt);
-  \node[left, font=\small, text=orange!80!black] at (0,-1.2) {$-\phi$};
-
-  %% Slope annotation
-  \draw[<->, gray!70, thin]
-        (3.8, 0.78) -- (4.8, 1.98)
-        node[midway, right, font=\tiny, text=gray] {slope $= h$};
-
-  %% Origin
-  \node[below left, font=\small] at (0,0) {O};
-\end{tikzpicture}
+\figPEgraph
 \end{center}
 
 \begin{center}
@@ -1127,33 +922,7 @@ If the incident light has frequency $\nu < \nu_0$ (below the threshold):
 \end{itemize}
 
 \begin{center}
-\begin{tikzpicture}[scale=0.95]
-  \draw[->, thick] (-0.3,0) -- (6.5,0) node[right] {$\nu$};
-  \draw[->, thick] (0,-0.5) -- (0, 3.2) node[above] {KE$_{\max}$};
-
-  %% Flat zero line for sub-threshold region
-  \draw[red!70!black, very thick] (0,0) -- (2.5,0);
-  \filldraw[red!70!black] (2.5,0) circle (2pt);
-
-  %% Ghost of original line (dashed)
-  \draw[green!50!black, thick, dashed] (2.5,0) -- (5.8,3.6);
-
-  %% Sub-threshold source marker
-  \draw[dotted, red!60] (1.2,0) -- (1.2,-0.4);
-  \node[below, font=\small, text=red!70!black] at (1.2,-0.4)
-        {$\nu_{\text{source}} < \nu_0$};
-
-  %% Threshold
-  \draw[dashed, blue!60] (2.5,0) -- (2.5,-0.4);
-  \node[below, font=\small, text=blue!70] at (2.5,-0.4) {$\nu_0$};
-
-  %% Labels
-  \node[font=\small, text=red!70!black] at (1.25, 0.35)
-        {KE $= 0$};
-  \node[font=\small, text=green!50!black, align=left] at (4.6, 2.8)
-        {original line\\(reference)};
-  \node[below left, font=\small] at (0,0) {O};
-\end{tikzpicture}
+\figPEsub
 \end{center}
 
 The red flat line shows that the sub-threshold source produces
@@ -1346,180 +1115,7 @@ descriptions impossible.
 for 3s, 3p, and 4s orbitals:}
 
 \begin{center}
-\begin{tikzpicture}[x=0.38cm, y=5.5cm]
-
-  %% ============================================================
-  %%  TOP HALF — Wave functions psi(r)
-  %% ============================================================
-
-  %% y=0 is the zero-line for psi plots
-  \draw[gray!40, thin] (0,0) -- (28,0);
-
-  %% axes
-  \draw[->, thick] (0,-0.28) -- (0, 0.42)
-    node[above, font=\small] {$\psi(r)$};
-  \draw[->, thick] (0,-0.28) -- (28,-0.28)
-    node[right, font=\small] {$r/a_0$};
-  \foreach \x in {0,5,10,15,20,25}{
-    \draw (\x,-0.28) -- (\x,-0.295)
-      node[below, font=\tiny] {\x};
-  }
-
-  %% --- 3s wavefunction (2 radial nodes: r~2, r~7) ---
-  \draw[blue!70!black, thick]
-    plot[smooth, tension=0.45] coordinates {
-      (0, 0.33)
-      (0.8, 0.28)(1.5, 0.18)(2.0, 0.0)
-      (2.5,-0.10)(3.2,-0.14)(4.0,-0.12)(5.0,-0.07)
-      (6.0,-0.03)(7.0, 0.0)
-      (7.8, 0.03)(9.0, 0.055)(10.5,0.06)(12.0,0.05)
-      (14.0,0.03)(17.0,0.01)(21.0,0.002)(25,0)
-    };
-  \node[blue!70!black, font=\scriptsize] at (0.6,0.39) {$3s$};
-
-  %% node markers for 3s
-  \draw[dashed, gray!50, thin] (2.0,-0.28) -- (2.0, 0.33);
-  \draw[dashed, gray!50, thin] (7.0,-0.28) -- (7.0, 0.33);
-  \draw[->, gray!70, thin] (4.5, 0.25)
-    node[right, font=\tiny, gray!80] {nodes ($r{\approx}2,7\,a_0$)}
-    -- (2.05, 0.04);
-
-  %% --- 3p wavefunction (1 radial node: r~5) ---
-  \draw[red!70!black, thick, dashed]
-    plot[smooth, tension=0.45] coordinates {
-      (0, 0.0)
-      (0.6, 0.12)(1.4, 0.21)(2.2, 0.26)(3.0, 0.24)
-      (3.8, 0.17)(4.5, 0.08)(5.2, 0.0)
-      (6.0,-0.07)(7.0,-0.10)(8.5,-0.09)(10.0,-0.06)
-      (12.0,-0.03)(15.0,-0.01)(20.0,0)(25,0)
-    };
-  \node[red!70!black, font=\scriptsize] at (2.5,0.30) {$3p$};
-
-  %% node marker for 3p
-  \draw[dashed, gray!50, thin] (5.2,-0.28) -- (5.2, 0.20);
-  \draw[->, gray!70, thin] (9.5, 0.20)
-    node[right, font=\tiny, gray!80] {node ($r{\approx}5\,a_0$)}
-    -- (5.25, 0.04);
-
-  %% --- 4s wavefunction (3 radial nodes: r~2, r~5, r~11) ---
-  \draw[green!60!black, thick, dotted, line width=1.4pt]
-    plot[smooth, tension=0.45] coordinates {
-      (0, 0.22)
-      (0.8, 0.18)(1.5, 0.08)(2.0, 0.0)
-      (2.5,-0.09)(3.2,-0.13)(4.0,-0.11)(4.8,-0.05)
-      (5.3, 0.0)
-      (5.8, 0.06)(6.8, 0.10)(8.0, 0.10)(9.5, 0.07)
-      (10.5,0.03)(11.2, 0.0)
-      (12.0,-0.025)(13.5,-0.035)(15.0,-0.030)(17.0,-0.018)
-      (19.5,-0.008)(23.0,-0.002)(25,0)
-    };
-  \node[green!60!black, font=\scriptsize] at (1.2,0.27) {$4s$};
-
-  %% node markers for 4s
-  \draw[dashed, orange!60, thin] (2.0,-0.28)  -- (2.0,  0.10);
-  \draw[dashed, orange!60, thin] (5.3,-0.28)  -- (5.3,  0.10);
-  \draw[dashed, orange!60, thin] (11.2,-0.28) -- (11.2, 0.10);
-
-  %% ============================================================
-  %%  BOTTOM HALF — Probability distributions 4pi r^2 psi^2
-  %% ============================================================
-  \def\yoff{-0.72}   %% shift down for probability panel
-
-  %% zero line and axes
-  \draw[gray!40, thin] (0,\yoff) -- (28,\yoff);
-  \draw[->, thick] (0,{\yoff-0.02}) -- (0,{\yoff+0.42})
-    node[above, font=\small] {$4\pi r^2|\psi|^2$};
-  \draw[->, thick] (0,{\yoff-0.02}) -- (28,{\yoff-0.02})
-    node[right, font=\small] {$r/a_0$};
-  \foreach \x in {0,5,10,15,20,25}{
-    \draw (\x,{\yoff-0.02}) -- (\x,{\yoff-0.035})
-      node[below, font=\tiny] {\x};
-  }
-
-  %% --- 3s RDF (3 peaks separated by 2 nodes) ---
-  \draw[blue!70!black, thick]
-    plot[smooth, tension=0.45] coordinates {
-      (0,\yoff)
-      (0.7,{\yoff+0.04})(1.2,{\yoff+0.07})(1.6,{\yoff+0.07})
-      (2.0,\yoff)
-      (2.8,{\yoff+0.10})(3.5,{\yoff+0.15})(4.2,{\yoff+0.15})
-      (5.2,{\yoff+0.10})(6.2,{\yoff+0.04})
-      (7.0,\yoff)
-      (8.0,{\yoff+0.06})(9.5,{\yoff+0.16})(11.0,{\yoff+0.22})
-      (12.5,{\yoff+0.20})(14.0,{\yoff+0.13})(16.5,{\yoff+0.06})
-      (19.5,{\yoff+0.02})(23,{\yoff+0.004})(25,\yoff)
-    };
-  \node[blue!70!black, font=\scriptsize] at (11.5,{\yoff+0.27}) {$3s$};
-
-  %% node markers for 3s RDF
-  \draw[dashed, gray!50, thin]
-    (2.0,\yoff) -- (2.0,{\yoff+0.35});
-  \draw[dashed, gray!50, thin]
-    (7.0,\yoff) -- (7.0,{\yoff+0.35});
-
-  %% --- 3p RDF (2 peaks, 1 node) ---
-  \draw[red!70!black, thick, dashed]
-    plot[smooth, tension=0.45] coordinates {
-      (0,\yoff)
-      (0.8,{\yoff+0.02})(1.8,{\yoff+0.09})(2.8,{\yoff+0.14})
-      (3.6,{\yoff+0.14})(4.3,{\yoff+0.09})(5.0,{\yoff+0.03})
-      (5.5,\yoff)
-      (6.2,{\yoff+0.05})(7.5,{\yoff+0.14})(9.0,{\yoff+0.22})
-      (10.5,{\yoff+0.24})(12.0,{\yoff+0.20})(14.0,{\yoff+0.11})
-      (17.0,{\yoff+0.04})(21.0,{\yoff+0.008})(25,\yoff)
-    };
-  \node[red!70!black, font=\scriptsize] at (10.5,{\yoff+0.29}) {$3p$};
-
-  %% node marker for 3p RDF
-  \draw[dashed, gray!50, thin]
-    (5.5,\yoff) -- (5.5,{\yoff+0.35});
-
-  %% --- 4s RDF (4 peaks, 3 nodes) ---
-  \draw[green!60!black, thick, dotted, line width=1.4pt]
-    plot[smooth, tension=0.45] coordinates {
-      (0,\yoff)
-      (0.6,{\yoff+0.02})(1.1,{\yoff+0.04})(1.5,{\yoff+0.04})
-      (2.0,\yoff)
-      (2.5,{\yoff+0.05})(3.2,{\yoff+0.09})(4.0,{\yoff+0.09})
-      (4.8,{\yoff+0.06})(5.3,\yoff)
-      (5.8,{\yoff+0.04})(7.0,{\yoff+0.10})(8.5,{\yoff+0.12})
-      (10.0,{\yoff+0.10})(11.0,{\yoff+0.05})(11.5,\yoff)
-      (12.5,{\yoff+0.07})(14.5,{\yoff+0.20})(16.5,{\yoff+0.28})
-      (18.5,{\yoff+0.25})(21.0,{\yoff+0.13})(24.0,{\yoff+0.03})
-      (25,\yoff)
-    };
-  \node[green!60!black, font=\scriptsize] at (17.0,{\yoff+0.33}) {$4s$};
-
-  %% node markers for 4s RDF
-  \draw[dashed, orange!60, thin]
-    (2.0,\yoff)  -- (2.0, {\yoff+0.35});
-  \draw[dashed, orange!60, thin]
-    (5.3,\yoff)  -- (5.3, {\yoff+0.35});
-  \draw[dashed, orange!60, thin]
-    (11.5,\yoff) -- (11.5,{\yoff+0.35});
-
-  %% ---- shared legend ----
-  \draw[rounded corners=3pt] (14.5,{\yoff-0.14}) rectangle (25.5,{\yoff-0.02});
-  \draw[blue!70!black, thick]
-    (14.9,{\yoff-0.055}) -- (15.9,{\yoff-0.055});
-  \node[right, font=\scriptsize] at (16.0,{\yoff-0.055})
-    {$3s$\ (2 nodes)};
-  \draw[red!70!black, thick, dashed]
-    (14.9,{\yoff-0.085}) -- (15.9,{\yoff-0.085});
-  \node[right, font=\scriptsize] at (16.0,{\yoff-0.085})
-    {$3p$\ (1 node)};
-  \draw[green!60!black, thick, dotted, line width=1.4pt]
-    (14.9,{\yoff-0.115}) -- (15.9,{\yoff-0.115});
-  \node[right, font=\scriptsize] at (16.0,{\yoff-0.115})
-    {$4s$\ (3 nodes)};
-
-  %% panel labels
-  \node[font=\small\bfseries, gray!80] at (-2.0, 0.08)
-    {\rotatebox{90}{$\psi(r)$}};
-  \node[font=\small\bfseries, gray!80] at (-2.0,{\yoff+0.15})
-    {\rotatebox{90}{$P(r)$}};
-
-\end{tikzpicture}
+\figRDFwave
 \end{center}
 
 \bigskip
@@ -1616,39 +1212,7 @@ Integrating over all frequencies gives \emph{infinite} total energy ---
 a physically absurd result known as the \textbf{ultraviolet catastrophe}.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.95]
-  \draw[->,thick] (0,0) -- (6.8,0) node[right] {Frequency $\nu$};
-  \draw[->,thick] (0,0) -- (0,4.2) node[above] {Intensity};
-
-  %% Experimental curve (bell shaped)
-  \draw[green!60!black, very thick, smooth]
-    plot[tension=0.7] coordinates {
-      (0,0)(0.8,0.4)(1.6,1.8)(2.2,3.2)(2.8,3.6)
-      (3.4,3.0)(4.2,1.8)(5.2,0.8)(6.2,0.2)
-    };
-  \node[green!50!black, font=\small, align=center] at (4.8,2.8)
-    {Experimental\\(Planck)};
-
-  %% Classical curve (diverges)
-  \draw[red!70!black, very thick, smooth]
-    plot[tension=0.6] coordinates {
-      (0,0)(0.8,0.3)(1.6,1.0)(2.2,1.9)
-      (2.8,2.8)(3.4,3.6)(3.9,4.05)
-    };
-  \draw[red!70!black, very thick, dashed, ->]
-    (3.9,4.05) -- (4.4,4.2);
-  \node[red!70!black, font=\small, align=center] at (5.2,4.0)
-    {Classical\\(Rayleigh--Jeans)};
-
-  %% UV catastrophe label
-  \draw[->, gray, thin] (4.1,3.5) -- (4.3,4.1);
-  \node[gray, font=\tiny, align=center] at (3.5,3.2)
-    {UV\\catastrophe};
-
-  %% Peak marker
-  \draw[dashed, blue!50] (2.8,0) -- (2.8,3.6);
-  \node[below, font=\small, blue!60] at (2.8,0) {$\nu_{\max}$};
-\end{tikzpicture}
+\figUVcat
 \end{center}
 
 \begin{center}
@@ -1842,68 +1406,7 @@ and forms the foundation of the orbital model of the atom.
 \textbf{Radial Probability Distribution — 2s vs 2p:}
 
 \begin{center}
-\begin{tikzpicture}[x=0.55cm, y=7cm]
-
-  %% axes
-  \draw[->, thick] (0,0) -- (22,0)
-    node[right, font=\small] {$r/a_0$};
-  \draw[->, thick] (0,0) -- (0,0.62)
-    node[above, font=\small] {$4\pi r^2|R|^2$};
-
-  %% x-axis ticks
-  \foreach \x in {0,5,10,15,20}{
-    \draw (\x,0) -- (\x,-0.015)
-      node[below, font=\tiny] {\x};
-  }
-
-  %% ---- 2s (solid line) ----
-  \draw[blue!70!black, thick]
-    plot[smooth, tension=0.5] coordinates {
-      (0,0)(0.4,0.01)(0.8,0.025)(1.2,0.035)(1.6,0.032)
-      (2.0,0.0)
-      (2.5,0.02)(3.0,0.06)(3.8,0.12)(4.5,0.175)
-      (5.2,0.19)(6.0,0.175)(7.0,0.13)(8.5,0.08)
-      (10.5,0.04)(13,0.015)(16,0.004)(19,0)
-    };
-
-  %% ---- 2p (dashed line) ----
-  \draw[red!70!black, thick, dashed]
-    plot[smooth, tension=0.5] coordinates {
-      (0,0)(0.5,0.005)(1.0,0.018)(1.8,0.06)(2.5,0.11)
-      (3.2,0.165)(4.0,0.20)(4.8,0.195)(5.8,0.165)(7.0,0.11)
-      (8.5,0.065)(10.5,0.033)(13,0.012)(16,0.003)(19,0)
-    };
-
-  %% ---- inner lobe label for 2s ----
-  \node[blue!70!black, font=\tiny] at (1.1,0.055) {inner};
-  \node[blue!70!black, font=\tiny] at (1.1,0.042) {lobe};
-
-  %% ---- radial node arrow for 2s at r=2a0 ----
-  \draw[dashed, gray!60, thin] (2.0,0) -- (2.0,0.50);
-  \draw[->, thick, gray!80] (4.5,0.45)
-    node[right, font=\scriptsize, gray!80,
-         align=left] {radial node\\of 2s ($r=2a_0$)}
-    -- (2.05,0.38);
-
-  %% ---- node label for 2p: no radial node ----
-  \node[red!70!black, font=\scriptsize] at (14,0.28)
-    {2p: no radial node};
-  \draw[->, red!60] (14,0.26) -- (11,0.038);
-
-  %% ---- orbital labels ----
-  \node[blue!70!black, font=\small, align=center] at (5.8,0.24)
-    {$2s$ (solid)};
-  \node[red!70!black,  font=\small, align=center] at (4.2,0.235)
-    {$2p$ (dashed)};
-
-  %% ---- legend ----
-  \draw[rounded corners=3pt] (12.8,0.48) rectangle (20.8,0.60);
-  \draw[blue!70!black, thick]        (13.2,0.555) -- (14.4,0.555);
-  \node[right, font=\scriptsize] at  (14.5,0.555) {$2s$ — 1 radial node};
-  \draw[red!70!black,  thick, dashed](13.2,0.505) -- (14.4,0.505);
-  \node[right, font=\scriptsize] at  (14.5,0.505) {$2p$ — 0 radial nodes};
-
-\end{tikzpicture}
+\figRDFtwo
 \end{center}
 
 \bigskip
@@ -2325,59 +1828,7 @@ in a thin spherical shell of radius $r$:
 \textbf{RDF Plots for 1s, 2s, and 2p:}
 
 \begin{center}
-\begin{tikzpicture}[x=0.55cm, y=7cm]
-
-  %% axes
-  \draw[->, thick] (0,0) -- (22,0) node[right, font=\small] {$r/a_0$};
-  \draw[->, thick] (0,0) -- (0,0.62) node[above, font=\small] {$4\pi r^2|R|^2$};
-
-  %% x-axis ticks
-  \foreach \x in {0,5,10,15,20}{
-    \draw (\x,0) -- (\x,-0.015) node[below, font=\tiny] {\x};
-  }
-
-  %% 1s
-  \draw[blue!70!black, thick]
-    plot[smooth, tension=0.5] coordinates {
-      (0,0)(0.3,0.04)(0.6,0.12)(0.9,0.20)(1.2,0.27)(1.5,0.28)
-      (1.8,0.24)(2.2,0.18)(2.8,0.11)(3.5,0.06)(4.5,0.03)
-      (6,0.01)(8,0.002)(10,0)
-    };
-  \node[blue!70!black, font=\scriptsize] at (1.5,0.33) {$1s$};
-
-  %% 2s
-  \draw[green!60!black, thick]
-    plot[smooth, tension=0.5] coordinates {
-      (0,0)(0.4,0.01)(0.8,0.025)(1.2,0.035)(1.6,0.032)
-      (2.0,0.0)(2.5,0.02)(3.0,0.06)(3.8,0.12)(4.5,0.175)
-      (5.2,0.19)(6.0,0.175)(7.0,0.13)(8.5,0.08)(10.5,0.04)
-      (13,0.015)(16,0.004)(19,0)
-    };
-  \node[green!60!black, font=\scriptsize] at (5.5,0.225) {$2s$};
-
-  %% 2p
-  \draw[red!70!black, thick]
-    plot[smooth, tension=0.5] coordinates {
-      (0,0)(0.5,0.005)(1.0,0.018)(1.8,0.06)(2.5,0.11)
-      (3.2,0.165)(4.0,0.20)(4.8,0.195)(5.8,0.165)(7.0,0.11)
-      (8.5,0.065)(10.5,0.033)(13,0.012)(16,0.003)(19,0)
-    };
-  \node[red!70!black, font=\scriptsize] at (4.2,0.235) {$2p$};
-
-  %% node marker for 2s at r=2
-  \draw[dashed, gray, thin] (2.0,0) -- (2.0,0.55);
-  \node[gray, font=\tiny, rotate=90] at (2.15,0.40) {2s\,node\;($r=2a_0$)};
-
-  %% legend
-  \draw[rounded corners=3pt] (12.5,0.42) rectangle (20.5,0.60);
-  \draw[blue!70!black,  thick] (13.0,0.555) -- (14.2,0.555);
-  \node[right, font=\scriptsize] at (14.3,0.555) {$1s$ — 0 radial nodes};
-  \draw[green!60!black, thick] (13.0,0.495) -- (14.2,0.495);
-  \node[right, font=\scriptsize] at (14.3,0.495) {$2s$ — 1 radial node};
-  \draw[red!70!black,   thick] (13.0,0.435) -- (14.2,0.435);
-  \node[right, font=\scriptsize] at (14.3,0.435) {$2p$ — 0 radial nodes};
-
-\end{tikzpicture}
+\figRDFthree
 \end{center}
 
 \bigskip
@@ -2509,40 +1960,7 @@ Converting to Joules:
 \textbf{Electromagnetic Spectrum Region:}
 
 \begin{center}
-\begin{tikzpicture}[x=1.0cm, y=0.7cm]
-
-  %% spectrum bar
-  \fill[violet!60]  (0,0)   rectangle (1.5, 0.6);
-  \fill[blue!50]    (1.5,0) rectangle (2.5, 0.6);
-  \fill[cyan!50]    (2.5,0) rectangle (3.3, 0.6);
-  \fill[green!50]   (3.3,0) rectangle (4.2, 0.6);
-  \fill[yellow!60]  (4.2,0) rectangle (4.8, 0.6);
-  \fill[orange!60]  (4.8,0) rectangle (5.3, 0.6);
-  \fill[red!60]     (5.3,0) rectangle (6.2, 0.6);
-  \fill[red!20]     (6.2,0) rectangle (9.0, 0.6);
-
-  %% labels inside bar
-  \node[font=\tiny, white]         at (0.75, 0.30) {UV};
-  \node[font=\tiny]                at (2.00, 0.30) {V};
-  \node[font=\tiny]                at (2.90, 0.30) {B};
-  \node[font=\tiny]                at (3.75, 0.30) {G};
-  \node[font=\tiny]                at (4.50, 0.30) {Y};
-  \node[font=\tiny]                at (5.05, 0.30) {O};
-  \node[font=\tiny]                at (5.75, 0.30) {R};
-  \node[font=\tiny, red!40!black]  at (7.60, 0.30) {Infrared};
-
-  %% arrow pointing to IR region
-  \draw[->, thick, black] (7.60, -0.5)
-    node[below, font=\scriptsize, align=center]
-      {$\lambda = 2168$ nm\\(Near Infrared)}
-    -- (7.60, 0.0);
-
-  %% wavelength axis
-  \node[font=\tiny, gray] at (0.0,  -0.25) {100 nm};
-  \node[font=\tiny, gray] at (6.2,  -0.25) {700 nm};
-  \node[font=\tiny, gray] at (9.0,  -0.25) {$>$700 nm};
-
-\end{tikzpicture}
+\figEMmark
 \end{center}
 
 Since $\lambda = 2168$ nm lies well beyond the visible red limit of
@@ -4158,70 +3576,7 @@ $(n,\, l,\, m_l,\, m_s)$.
 \textbf{1. The Four Quantum Numbers:}
 
 \begin{center}
-\begin{tikzpicture}[x=1cm, y=1cm]
-
-  %% central node
-  \draw[rounded corners=5pt, fill=blue!8, draw=blue!40, thick]
-    (0,-0.4) rectangle (4.0,0.4);
-  \node[font=\small\bfseries, blue!70!black] at (2.0,0)
-    {4 Quantum Numbers};
-
-  %% n
-  \draw[rounded corners=4pt, fill=orange!10, draw=orange!50, thick]
-    (-5.5, 2.0) rectangle (-1.5, 3.8);
-  \node[font=\small\bfseries, orange!70!black] at (-3.5,3.4)
-    {$n$ — Principal};
-  \node[font=\scriptsize, align=center] at (-3.5,2.85)
-    {Values: $1,2,3,\ldots$};
-  \node[font=\scriptsize, align=center] at (-3.5,2.35)
-    {Determines energy \& size};
-  \draw[->, thick, orange!50] (-3.5,2.0) -- (-1.0, 0.3);
-
-  %% l
-  \draw[rounded corners=4pt, fill=green!10, draw=green!50, thick]
-    (-1.0, 2.0) rectangle (3.0, 3.8);
-  \node[font=\small\bfseries, green!60!black] at (1.0,3.4)
-    {$l$ — Azimuthal};
-  \node[font=\scriptsize, align=center] at (1.0,2.85)
-    {Values: $0$ to $(n-1)$};
-  \node[font=\scriptsize, align=center] at (1.0,2.35)
-    {Determines shape};
-  \draw[->, thick, green!50] (1.5,2.0) -- (1.8, 0.3);
-
-  %% ml
-  \draw[rounded corners=4pt, fill=red!8, draw=red!40, thick]
-    (3.5, 2.0) rectangle (7.5, 3.8);
-  \node[font=\small\bfseries, red!60!black] at (5.5,3.4)
-    {$m_l$ — Magnetic};
-  \node[font=\scriptsize, align=center] at (5.5,2.85)
-    {Values: $-l$ to $+l$};
-  \node[font=\scriptsize, align=center] at (5.5,2.35)
-    {Determines orientation};
-  \draw[->, thick, red!40] (4.5,2.0) -- (3.2, 0.3);
-
-  %% ms
-  \draw[rounded corners=4pt, fill=purple!8, draw=purple!40, thick]
-    (3.5,-2.0) rectangle (7.5,-3.8);
-  \node[font=\small\bfseries, purple!60!black] at (5.5,-2.4)
-    {$m_s$ — Spin};
-  \node[font=\scriptsize, align=center] at (5.5,-2.95)
-    {Values: $+\tfrac{1}{2},\,-\tfrac{1}{2}$};
-  \node[font=\scriptsize, align=center] at (5.5,-3.45)
-    {Determines spin direction};
-  \draw[->, thick, purple!40] (4.5,-2.0) -- (3.2,-0.3);
-
-  %% l subshell labels
-  \draw[rounded corners=4pt, fill=gray!8, draw=gray!40]
-    (-0.5,-2.0) rectangle (3.5,-3.8);
-  \node[font=\small\bfseries, gray!70] at (1.5,-2.4)
-    {Subshell labels};
-  \node[font=\scriptsize] at (1.5,-3.0)
-    {$l=0\to s,\quad l=1\to p$};
-  \node[font=\scriptsize] at (1.5,-3.5)
-    {$l=2\to d,\quad l=3\to f$};
-  \draw[->, thick, gray!50] (1.5,-2.0) -- (1.8,-0.3);
-
-\end{tikzpicture}
+\figQNs
 \end{center}
 
 \bigskip
@@ -4234,66 +3589,7 @@ The filling order follows the $(n+l)$ rule — lower $(n+l)$ fills
 first; if equal, lower $n$ fills first:
 
 \begin{center}
-\begin{tikzpicture}[x=1.1cm, y=0.65cm]
-
-  %% orbital energy level diagram
-  \def\orb#1#2#3{
-    \draw[thick, #3] (#1-0.4,#2) -- (#1+0.4,#2);
-  }
-
-  %% levels with colour coding
-  \orb{1}{0}{blue!60!black}  \node[right, font=\scriptsize] at (1.5, 0)  {$1s$};
-  \orb{1}{1}{blue!60!black}  \node[right, font=\scriptsize] at (1.5, 1)  {$2s$};
-  \orb{1}{2}{green!60!black} \node[right, font=\scriptsize] at (1.5, 2)  {$2p$};
-  \orb{1}{3}{green!60!black} \node[right, font=\scriptsize] at (1.5, 3)  {$3s$};
-  \orb{1}{4}{green!60!black} \node[right, font=\scriptsize] at (1.5, 4)  {$3p$};
-  \orb{1}{5}{orange!70!black}\node[right, font=\scriptsize] at (1.5, 5)  {$4s$};
-  \orb{1}{6}{orange!70!black}\node[right, font=\scriptsize] at (1.5, 6)  {$3d$};
-  \orb{1}{7}{orange!70!black}\node[right, font=\scriptsize] at (1.5, 7)  {$4p$};
-  \orb{1}{8}{red!60!black}   \node[right, font=\scriptsize] at (1.5, 8)  {$5s$};
-  \orb{1}{9}{red!60!black}   \node[right, font=\scriptsize] at (1.5, 9)  {$4d$};
-
-  %% energy axis
-  \draw[->, thick, gray!60] (-1.0,-0.5) -- (-1.0, 9.8)
-    node[above, font=\scriptsize, gray] {Energy};
-
-  %% diagonal arrows showing filling order
-  \foreach \y/\label in {
-    0/{1: $1s$},
-    1/{2: $2s$},
-    2/{3: $2p$},
-    3/{4: $3s$},
-    4/{5: $3p$},
-    5/{6: $4s$},
-    6/{7: $3d$},
-    7/{8: $4p$},
-    8/{9: $5s$},
-    9/{10: $4d$}
-  }{
-    \node[left, font=\tiny, gray!80] at (-1.2, \y) {\label};
-  }
-
-  %% filling order diagonal arrows
-  \draw[->, dashed, gray!40, thin]
-    (0.6,0) -- (0.6,1);
-  \draw[->, dashed, gray!40, thin]
-    (0.6,1) -- (0.6,2);
-  \draw[->, dashed, gray!40, thin]
-    (0.6,2) -- (0.6,3);
-  \draw[->, dashed, gray!40, thin]
-    (0.6,3) -- (0.6,4);
-  \draw[->, dashed, gray!40, thin]
-    (0.6,4) -- (0.6,5);
-  \draw[->, dashed, gray!40, thin]
-    (0.6,5) -- (0.6,6);
-  \draw[->, dashed, gray!40, thin]
-    (0.6,6) -- (0.6,7);
-  \draw[->, dashed, gray!40, thin]
-    (0.6,7) -- (0.6,8);
-  \draw[->, dashed, gray!40, thin]
-    (0.6,8) -- (0.6,9);
-
-\end{tikzpicture}
+\figMadelung
 \end{center}
 
 \textbf{Rule 2 — Pauli Exclusion Principle:}
@@ -4301,36 +3597,7 @@ No two electrons in an atom can have the same four quantum numbers.
 Each orbital holds \textbf{at most 2 electrons} with opposite spins:
 
 \begin{center}
-\begin{tikzpicture}[x=1.2cm, y=0.9cm]
-
-  %% Allowed
-  \draw[rounded corners=3pt, fill=green!8, draw=green!40]
-    (0,0) rectangle (3.5,1.8);
-  \node[font=\scriptsize\bfseries, green!60!black] at (1.75,1.5)
-    {Allowed};
-  \draw[thick] (0.8,0.4) -- (1.6,0.4);
-  \draw[->, thick, blue!70] (1.0,0.4) -- (1.0,0.9)
-    node[above, font=\tiny] {$\uparrow$};
-  \draw[->, thick, red!70]  (1.4,0.9) -- (1.4,0.4)
-    node[below, font=\tiny] {$\downarrow$};
-  \node[font=\tiny] at (1.2,0.2)
-    {$m_s{=}{+}\tfrac{1}{2}$ and $-\tfrac{1}{2}$};
-
-  %% Not allowed
-  \draw[rounded corners=3pt, fill=red!8, draw=red!40]
-    (4.0,0) rectangle (7.5,1.8);
-  \node[font=\scriptsize\bfseries, red!60!black] at (5.75,1.5)
-    {Not allowed};
-  \draw[thick] (4.8,0.4) -- (5.6,0.4);
-  \draw[->, thick, blue!70] (4.9,0.4) -- (4.9,0.9)
-    node[above, font=\tiny] {$\uparrow$};
-  \draw[->, thick, blue!70] (5.4,0.4) -- (5.4,0.9)
-    node[above, font=\tiny] {$\uparrow$};
-  \node[font=\tiny] at (5.2,0.2)
-    {same $m_s = +\tfrac{1}{2}$};
-  \node[red!60!black, font=\Large] at (6.8, 0.8) {$\times$};
-
-\end{tikzpicture}
+\figPauli
 \end{center}
 
 \textbf{Rule 3 — Hund's Rule of Maximum Multiplicity:}
@@ -4339,88 +3606,14 @@ In degenerate orbitals (same $n$ and $l$), electrons occupy
 pairing:
 
 \begin{center}
-\begin{tikzpicture}[x=1.0cm, y=0.9cm]
-
-  %% Correct - Hund's rule
-  \draw[rounded corners=3pt, fill=green!8, draw=green!40]
-    (0,0) rectangle (4.5,2.0);
-  \node[font=\scriptsize\bfseries, green!60!black] at (2.25,1.75)
-    {Correct (Hund's rule) — $2p^3$};
-  \foreach \x in {0.6, 1.6, 2.6}{
-    \draw[thick] (\x, 0.3) -- (\x+0.8, 0.3);
-    \draw[->, thick, blue!70] (\x+0.2, 0.3) -- (\x+0.2, 0.9)
-      node[above, font=\tiny]{$\uparrow$};
-  }
-
-  %% Incorrect
-  \draw[rounded corners=3pt, fill=red!8, draw=red!40]
-    (5.5,0) rectangle (10.0,2.0);
-  \node[font=\scriptsize\bfseries, red!60!black] at (7.75,1.75)
-    {Incorrect — $2p^3$};
-  \draw[thick] (6.0,0.3) -- (6.8,0.3);
-  \draw[->, thick, blue!70] (6.1,0.3) -- (6.1,0.9)
-    node[above, font=\tiny]{$\uparrow$};
-  \draw[->, thick, red!70]  (6.6,0.9) -- (6.6,0.3)
-    node[below, font=\tiny]{$\downarrow$};
-  \draw[thick] (7.2,0.3) -- (8.0,0.3);
-  \draw[->, thick, blue!70] (7.4,0.3) -- (7.4,0.9)
-    node[above, font=\tiny]{$\uparrow$};
-  \draw[thick] (8.4,0.3) -- (9.2,0.3);
-  \node[font=\tiny, gray] at (8.8,0.6) {empty};
-  \node[red!60!black, font=\Large] at (9.6,0.8) {$\times$};
-
-\end{tikzpicture}
+\figHund
 \end{center}
 
 \bigskip
 \textbf{3. Worked Example — Carbon ($Z=6$):}
 
 \begin{center}
-\begin{tikzpicture}[x=1.15cm, y=0.85cm]
-
-  %% 1s box
-  \draw[thick, rounded corners=2pt, fill=blue!6]
-    (0,0) rectangle (1.2,1.0);
-  \node[font=\tiny, gray] at (0.6,1.2) {$1s$};
-  \draw[->, thick, blue!70] (0.15,0.1) -- (0.15,0.7)
-    node[above, font=\tiny]{$\uparrow$};
-  \draw[->, thick, red!70]  (0.6, 0.7) -- (0.6, 0.1)
-    node[below, font=\tiny]{$\downarrow$};
-
-  \node[font=\scriptsize, gray] at (1.6,0.5) {$n{=}1$};
-
-  %% 2s box
-  \draw[thick, rounded corners=2pt, fill=green!6]
-    (2.2,0) rectangle (3.4,1.0);
-  \node[font=\tiny, gray] at (2.8,1.2) {$2s$};
-  \draw[->, thick, blue!70] (2.35,0.1) -- (2.35,0.7)
-    node[above, font=\tiny]{$\uparrow$};
-  \draw[->, thick, red!70]  (2.85,0.7) -- (2.85,0.1)
-    node[below, font=\tiny]{$\downarrow$};
-
-  %% 2p boxes
-  \foreach \i/\ml in {0/$m_l{=}{-1}$,1/$m_l{=}0$,2/$m_l{=}{+1}$}{
-    \draw[thick, rounded corners=2pt, fill=orange!6]
-      ({3.8+\i*1.4},0) rectangle ({4.8+\i*1.4},1.0);
-    \node[font=\tiny, gray] at ({4.3+\i*1.4},1.2) {\ml};
-  }
-  \node[font=\tiny, gray] at (5.5,1.55) {$2p$};
-
-  %% one electron in each of first two 2p orbitals (Hund's rule)
-  \draw[->, thick, blue!70] (3.95,0.1) -- (3.95,0.7)
-    node[above, font=\tiny]{$\uparrow$};
-  \draw[->, thick, blue!70] (5.35,0.1) -- (5.35,0.7)
-    node[above, font=\tiny]{$\uparrow$};
-  \node[font=\tiny, gray]   at (7.1,0.5)  {empty};
-
-  \node[font=\scriptsize, gray] at (3.4,0.5) {$n{=}2$};
-
-  %% Configuration label
-  \node[font=\small\bfseries, blue!70!black] at (3.8,-0.6)
-    {C: $1s^2\;2s^2\;2p^2$
-     \quad ($m_s = +\tfrac{1}{2}$ for both $2p$ electrons — Hund's rule)};
-
-\end{tikzpicture}
+\figCarbon
 \end{center}
 
 \bigskip
@@ -4459,109 +3652,7 @@ completely define its energy, orbital shape, orientation, and spin.
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{center}
-\begin{tikzpicture}[x=0.72cm, y=0.65cm]
-
-  %% ── Main periodic table outline ──────────────────────────────
-  \draw[gray!40, thick] (0,0) rectangle (18,-7);
-
-  %% Group dividers
-  \foreach \x in {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17}{
-    \draw[gray!20, thin] (\x,0) -- (\x,-7);
-  }
-  %% Period dividers
-  \foreach \y in {-1,-2,-3,-4,-5,-6}{
-    \draw[gray!20, thin] (0,\y) -- (18,\y);
-  }
-
-  %% ── Period labels ─────────────────────────────────────────────
-  \foreach \y/\p in {0/1,-1/2,-2/3,-3/4,-4/5,-5/6,-6/7}{
-    \node[font=\tiny, gray] at (-0.5,{\y-0.5}) {P\p};
-  }
-
-  %% ── Group labels ──────────────────────────────────────────────
-  \foreach \x/\g in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/9,
-                     9/10,10/11,11/12,12/13,13/14,14/15,
-                     15/16,16/17,17/18}{
-    \node[font=\tiny, gray] at ({\x+0.5},0.45) {\g};
-  }
-
-  %% ── General block fills (subtle) ─────────────────────────────
-  \fill[gray!8] (2,0) rectangle (12,-7);   %% d-block
-  \fill[gray!5] (12,0) rectangle (18,-7);  %% p-block
-
-  %% ── Alkali metals — Group 1 (col 0), periods 2-7 ─────────────
-  \fill[orange!35] (0,-1) rectangle (1,-7);
-  \node[font=\tiny, orange!80!black, rotate=90] at (0.5,-4.0)
-    {\textbf{Alkali metals}};
-
-  %% ── Chalcogens — Group 16 (col 15), all periods ──────────────
-  \fill[blue!25] (15,0) rectangle (16,-7);
-  \node[font=\tiny, blue!70!black, rotate=90] at (15.5,-3.5)
-    {\textbf{Chalcogens}};
-
-  %% ── Halogens — Group 17 (col 16), all periods ────────────────
-  \fill[green!30] (16,0) rectangle (17,-7);
-  \node[font=\tiny, green!60!black, rotate=90] at (16.5,-3.5)
-    {\textbf{Halogens}};
-
-  %% ── Noble gases (col 17) subtle fill for context ─────────────
-  \fill[gray!15] (17,0) rectangle (18,-7);
-  \node[font=\tiny, gray!60, rotate=90] at (17.5,-3.5)
-    {Noble gases};
-
-  %% ── Hydrogen special case label ──────────────────────────────
-  \fill[orange!35] (0,0) rectangle (1,-1);
-  \node[font=\tiny, orange!60!black] at (0.5,-0.5) {H};
-
-  %% ── Example element labels inside highlighted columns ─────────
-
-  %% Alkali metals examples
-  \node[font=\tiny, orange!80!black] at (0.5,-1.5) {Li};
-  \node[font=\tiny, orange!80!black] at (0.5,-2.5) {Na};
-  \node[font=\tiny, orange!80!black] at (0.5,-3.5) {K};
-  \node[font=\tiny, orange!80!black] at (0.5,-4.5) {Rb};
-  \node[font=\tiny, orange!80!black] at (0.5,-5.5) {Cs};
-  \node[font=\tiny, orange!80!black] at (0.5,-6.5) {Fr};
-
-  %% Chalcogens examples
-  \node[font=\tiny, blue!70!black] at (15.5,-1.5) {O};
-  \node[font=\tiny, blue!70!black] at (15.5,-2.5) {S};
-  \node[font=\tiny, blue!70!black] at (15.5,-3.5) {Se};
-  \node[font=\tiny, blue!70!black] at (15.5,-4.5) {Te};
-  \node[font=\tiny, blue!70!black] at (15.5,-5.5) {Po};
-
-  %% Halogens examples
-  \node[font=\tiny, green!60!black] at (16.5,-1.5) {F};
-  \node[font=\tiny, green!60!black] at (16.5,-2.5) {Cl};
-  \node[font=\tiny, green!60!black] at (16.5,-3.5) {Br};
-  \node[font=\tiny, green!60!black] at (16.5,-4.5) {I};
-  \node[font=\tiny, green!60!black] at (16.5,-5.5) {At};
-
-  %% ── Legend (inside box, bottom centre) ───────────────────────
-  \draw[rounded corners=3pt, gray!30, thin]
-    (3.0,-5.2) rectangle (13.5,-6.9);
-  \node[font=\tiny\bfseries, gray!60] at (8.25,-5.5)
-    {Legend};
-
-  %% Alkali metals
-  \fill[orange!35] (3.3,-5.8) rectangle (4.1,-6.2);
-  \draw[gray!30, thin] (3.3,-5.8) rectangle (4.1,-6.2);
-  \node[right, font=\tiny] at (4.2,-6.0)
-    {Alkali metals (Gp.\ 1)};
-
-  %% Chalcogens
-  \fill[blue!25] (3.3,-6.3) rectangle (4.1,-6.7);
-  \draw[gray!30, thin] (3.3,-6.3) rectangle (4.1,-6.7);
-  \node[right, font=\tiny] at (4.2,-6.5)
-    {Chalcogens (Gp.\ 16)};
-
-  %% Halogens
-  \fill[green!30] (8.0,-5.8) rectangle (8.8,-6.2);
-  \draw[gray!30, thin] (8.0,-5.8) rectangle (8.8,-6.2);
-  \node[right, font=\tiny] at (8.9,-6.0)
-    {Halogens (Gp.\ 17)};
-
-\end{tikzpicture}
+\figPTgroups
 \end{center}
 
 \bigskip
@@ -4612,90 +3703,7 @@ Halogens
 \begin{tcolorbox}[enhanced,breakable,ansbox,colback=cA!4,colframe=cA,boxrule=0.8pt,arc=5pt,title={\textbf{Answer}},fonttitle=\bfseries\color{white},colbacktitle=cA]
 
 \begin{center}
-\begin{tikzpicture}[x=0.42cm, y=0.42cm]
-
-  %% ── Block Fills ──────────────────────────────────────────────
-  \fill[blue!5] (0,0) -- (1,0) -- (1,-1) -- (2,-1) -- (2,-7) -- (0,-7) -- cycle;
-  \fill[gray!5] (2,-3) rectangle (12,-7);
-  \fill[green!5] (17,0) -- (18,0) -- (18,-7) -- (12,-7) -- (12,-1) -- (17,-1) -- cycle;
-
-  %% ── Faint Grid Lines ─────────────────────────────────────────
-  %% s-block
-  \draw[gray!20, thin] (0,0) grid (1,-1);
-  \draw[gray!20, thin] (0,-1) grid (2,-7);
-  %% d-block
-  \draw[gray!20, thin] (2,-3) grid (12,-7);
-  %% p-block
-  \draw[gray!20, thin] (17,0) grid (18,-1);
-  \draw[gray!20, thin] (12,-1) grid (18,-7);
-
-  %% ── Thick Block Outlines ─────────────────────────────────────
-  \draw[blue!40, thick] (0,0) -- (1,0) -- (1,-1) -- (2,-1) -- (2,-7) -- (0,-7) -- cycle;
-  \draw[gray!40, thick] (2,-3) rectangle (12,-7);
-  \draw[green!40, thick] (17,0) -- (18,0) -- (18,-7) -- (12,-7) -- (12,-1) -- (17,-1) -- cycle;
-
-  %% ── Labels inside the grid ───────────────────────────────────
-  %% Period labels
-  \foreach \y/\p in {0/1,-1/2,-2/3,-3/4,-4/5,-5/6,-6/7} {
-    \node[font=\tiny, gray] at (-0.5, \y-0.5) {P\p};
-  }
-  %% Group labels
-  \foreach \x in {1,2} \node[font=\tiny, gray] at (\x-0.5, 0.4) {\x};
-  \foreach \x in {13,14,15,16,17} \node[font=\tiny, gray] at (\x-0.5, -0.6) {\x};
-  \node[font=\tiny, gray] at (17.5, 0.4) {18};
-  \foreach \x in {3,4,5,6,7,8,9,10,11,12} \node[font=\tiny, gray] at (\x-0.5, -2.6) {\x};
-
-  %% Block Names
-  \node[font=\footnotesize\bfseries, blue!50!black] at (1, -4.5) {s-block};
-  \node[font=\footnotesize\bfseries, gray!60!black] at (7, -6.0) {d-block};
-  \node[font=\footnotesize\bfseries, green!50!black] at (15, -5.0) {p-block};
-
-  %% Acidity Gradient (in empty space)
-  \node[font=\scriptsize\bfseries, gray!80!black] at (7, -1.0) {Acidity of Oxides $\longrightarrow$};
-  \node[font=\scriptsize] at (7, -1.8) {\textcolor{orange!80!black}{Basic} $\rightarrow$ \textcolor{gray!80!black}{Amphoteric} $\rightarrow$ \textcolor{purple!80!black}{Acidic}};
-
-  %% ── Corner Summary Boxes ─────────────────────────────────────
-  %% Bottom-Left
-  \node[font=\scriptsize, align=center, fill=white, draw=gray!30, rounded corners, inner sep=4pt] 
-    at (4.5, -4.2) {Large size\\Low IE \& EA\\Metallic\\Basic oxides};
-  
-  %% Top-Right
-  \node[font=\scriptsize, align=center, fill=white, draw=gray!30, rounded corners, inner sep=4pt] 
-    at (14.5, -2.4) {Small size\\High IE \& EA\\Non-metallic\\Acidic oxides};
-
-  %% ═══════════════════════════════════════════════════════════
-  %%  TREND ARROWS — placed neatly OUTSIDE the grid
-  %% ═══════════════════════════════════════════════════════════
-
-  %% Top Arrows (Across Period ->)
-  \draw[->, thick, green!60!black] (0, 1.2) -- (18, 1.2) 
-    node[midway, above, font=\scriptsize] {(iii) Ionization energy increases};
-  \draw[->, thick, blue!60!black]  (0, 2.2) -- (18, 2.2) 
-    node[midway, above, font=\scriptsize] {(ii) Electron affinity increases};
-  \draw[->, thick, purple!60!black] (0, 3.2) -- (18, 3.2) 
-    node[midway, above, font=\scriptsize] {(v) Acidity of oxides increases};
-
-  %% Bottom Arrows (Across Period <-)
-  \draw[->, thick, red!60!black]    (18, -8.2) -- (0, -8.2) 
-    node[midway, below, font=\scriptsize] {(i) Atomic size increases};
-  \draw[->, thick, orange!70!black] (18, -9.2) -- (0, -9.2) 
-    node[midway, below, font=\scriptsize] {(iv) Metallic character increases};
-
-  %% Right Arrows (Down Group ^)
-  \draw[->, thick, green!60!black]  (19.2, -7) -- (19.2, 0) 
-    node[midway, below, sloped, font=\scriptsize] {(iii) IE increases};
-  \draw[->, thick, blue!60!black]   (20.2, -7) -- (20.2, 0) 
-    node[midway, below, sloped, font=\scriptsize] {(ii) EA increases};
-  \draw[->, thick, purple!60!black] (21.2, -7) -- (21.2, 0) 
-    node[midway, below, sloped, font=\scriptsize] {(v) Acidity increases};
-
-  %% Left Arrows (Down Group v)
-  \draw[->, thick, red!60!black]    (-1.5, 0) -- (-1.5, -7) 
-    node[midway, above, sloped, font=\scriptsize] {(i) Atomic size increases};
-  \draw[->, thick, orange!70!black] (-2.5, 0) -- (-2.5, -7) 
-    node[midway, above, sloped, font=\scriptsize] {(iv) Metallic char. increases};
-
-\end{tikzpicture}
+\figPTtrendsFive
 \end{center}
 
 \bigskip
@@ -5051,86 +4059,14 @@ trajectory physically impossible.
 \textbf{Part 1: Diagram of Emission Spectrum}
 
 \begin{center}
-\begin{tikzpicture}[scale=1.0]
-
-  % Draw spectrum bar
-  \fill[left color=violet, right color=red] (0,0) rectangle (10,0.8);
-
-  % Lyman series (UV) -- left region
-  \foreach \x in {0.5, 0.7, 0.85, 0.95, 1.02}{
-    \draw[white, line width=1.2pt] (\x, 0) -- (\x, 0.8);
-  }
-
-  % Balmer series (Visible)
-  \draw[violet!80!black, line width=1.5pt] (3.8,0) -- (3.8,0.8);  % H-delta 410nm
-  \draw[blue!80!black,   line width=1.5pt] (4.3,0) -- (4.3,0.8);  % H-gamma 434nm
-  \draw[cyan!70!black,   line width=1.5pt] (4.9,0) -- (4.9,0.8);  % H-beta  486nm
-  \draw[red!80!black,    line width=2.0pt] (6.6,0) -- (6.6,0.8);  % H-alpha 656nm
-
-  % Paschen series (IR) -- right region
-  \foreach \x in {8.2, 8.7, 9.1, 9.4}{
-    \draw[red!40!black, line width=1.2pt] (\x, 0) -- (\x, 0.8);
-  }
-
-  % Wavelength axis
-  \draw[->] (0,-0.3) -- (10.3,-0.3) node[right]{\small $\lambda$};
-  \node[below] at (0,-0.3) {\small 0};
-  \node[below] at (2.0,-0.3) {\small UV};
-  \node[below] at (5.0,-0.3) {\small Visible};
-  \node[below] at (8.5,-0.3) {\small IR};
-
-  % Series labels above
-  \draw[<->, gray] (0.3,1.1) -- (1.5,1.1);
-  \node[above] at (0.9,1.1) {\small\textbf{Lyman}};
-
-  \draw[<->, gray] (3.3,1.1) -- (7.2,1.1);
-  \node[above] at (5.2,1.1) {\small\textbf{Balmer}};
-
-  \draw[<->, gray] (7.8,1.1) -- (9.8,1.1);
-  \node[above] at (8.8,1.1) {\small\textbf{Paschen}};
-
-  % Balmer line labels
-  \node[below=6pt, font=\tiny] at (3.8,0) {410 nm};
-  \node[below=6pt, font=\tiny] at (4.3,0) {434 nm};
-  \node[below=6pt, font=\tiny] at (4.9,0) {486 nm};
-  \node[below=6pt, font=\tiny] at (6.6,0) {656 nm};
-
-\end{tikzpicture}
+\figHspectrum
 \end{center}
 
 \medskip
 \textbf{Part 2: Energy Level Transitions}
 
 \begin{center}
-\begin{tikzpicture}[scale=1.0]
-  % Energy levels
-  \foreach \n/\y/\E in {1/0/{-13.6 eV}, 2/2.5/{-3.4 eV}, 3/3.8/{-1.51 eV}, 4/4.6/{-0.85 eV}, 5/5.1/{-0.54 eV}}{
-    \draw[thick] (0,\y) -- (5,\y);
-    \node[left]  at (0,\y) {\small $n=\n$};
-    \node[right] at (5,\y) {\small \E};
-  }
-  \draw[dashed] (0,5.8) -- (5,5.8);
-  \node[left]  at (0,5.8) {\small $n=\infty$};
-  \node[right] at (5,5.8) {\small 0 eV};
-
-  % Lyman transitions (to n=1) -- violet arrows
-  \draw[->, violet!80!black, thick] (1.0,2.5) -- (1.0,0.05);
-  \draw[->, violet!80!black, thick] (1.3,3.8) -- (1.3,0.05);
-  \draw[->, violet!80!black, thick] (1.6,4.6) -- (1.6,0.05);
-  \node[violet!80!black, font=\tiny\bfseries] at (1.3,-0.35) {Lyman (UV)};
-
-  % Balmer transitions (to n=2) -- blue/red arrows
-  \draw[->, red!80!black,  thick] (2.8,3.8) -- (2.8,2.55);
-  \draw[->, cyan!70!black, thick] (3.1,4.6) -- (3.1,2.55);
-  \draw[->, blue!70!black, thick] (3.4,5.1) -- (3.4,2.55);
-  \node[red!70!black, font=\tiny\bfseries] at (3.1,2.0) {Balmer (Visible)};
-
-  % Paschen transitions (to n=3) -- IR arrows
-  \draw[->, orange!80!black, thick] (4.2,4.6) -- (4.2,3.85);
-  \draw[->, orange!80!black, thick] (4.5,5.1) -- (4.5,3.85);
-  \node[orange!80!black, font=\tiny\bfseries] at (4.4,3.4) {Paschen (IR)};
-
-\end{tikzpicture}
+\figHlevels
 \end{center}
 
 \medskip
@@ -5339,17 +4275,7 @@ This is exactly \textbf{Bohr's quantization condition}, now derived naturally
 from wave theory.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.85]
-  % n=3 orbit: standing wave around circle
-  \def\R{1.8}
-  \draw[gray!40, dashed] (0,0) circle (\R);
-  \draw[blue!70!black, thick, domain=0:360, samples=200]
-    plot ({(\R + 0.22*sin(3*\x))*cos(\x)},
-         {(\R + 0.22*sin(3*\x))*sin(\x)});
-  \node[below] at (0,-2.3)
-    {\small Standing wave for $n = 3$: $2\pi r = 3\lambda$};
-  \fill (0,0) circle (2.5pt) node[above right]{\small nucleus};
-\end{tikzpicture}
+\figStandingWave
 \end{center}
 
 \medskip
@@ -5615,18 +4541,7 @@ Atomic radius \textbf{decreases} across a period from left to right.
 \]
 
 \begin{center}
-\begin{tikzpicture}[scale=0.9]
-    \foreach \x/\el/\r in {
-        0/Na/1.0, 1/Mg/0.85, 2/Al/0.75, 3/Si/0.65, 4/P/0.58, 5/Cl/0.50}{
-        \draw[blue!60!black, fill=blue!15] (\x*1.8, 0) circle (\r);
-        \node[below] at (\x*1.8, -\r-0.15) {\small\textbf{\el}};
-    }
-    \draw[->] (-0.8, -1.6) -- (10.0, -1.6)
-        node[right]{\small Increasing $Z$ across Period 3};
-    \node[left, font=\small] at (-0.8,-1.6) {};
-    \node[above, font=\small\itshape, blue!70!black] at (4.5, 1.3)
-        {Radius decreases $\longrightarrow$};
-\end{tikzpicture}
+\figRadii
 \end{center}
 
 \medskip
@@ -6281,28 +5196,7 @@ where:
 \textbf{Diagram:}
 
 \begin{center}
-\begin{tikzpicture}[scale=0.9]
-    % Metal surface
-    \fill[gray!25] (0,-1.2) rectangle (7,0);
-    \draw[thick] (0,0) -- (7,0);
-    \node[below] at (3.5,-0.6) {\small Metal Surface};
-
-    % Incident photon
-    \draw[->, thick, orange!80!black, decorate,
-          decoration={snake, amplitude=3pt, segment length=7pt}]
-        (0.8, 2.5) -- (2.5, 0.05);
-    \node[above, orange!80!black] at (0.6, 2.6) {\small Photon ($h\nu$)};
-
-    % Ejected electron
-    \draw[->, thick, blue!70!black] (2.5, 0.05) -- (4.5, 2.2);
-    \node[above, blue!70!black] at (4.8, 2.2)
-        {\small Electron ($\frac{1}{2}m_ev^2$)};
-
-    % Work function label
-    \draw[<->, red!70!black, thick] (5.5, 0) -- (5.5, -0.9);
-    \node[right, red!70!black, font=\small] at (5.6, -0.45)
-        {$\phi = h\nu_0$};
-\end{tikzpicture}
+\figPEapparatus
 \end{center}
 
 \medskip
@@ -6768,19 +5662,7 @@ at that point. This leads to the concept of the \textbf{electron cloud}:
 \end{itemize}
 
 \begin{center}
-\begin{tikzpicture}[scale=0.9]
-    % Electron cloud: concentric shaded circles
-    \foreach \r/\op in {1.6/10, 1.3/20, 1.0/35, 0.7/55, 0.4/80}{
-        \fill[blue!60!black, opacity=\op/100] (0,0) circle (\r);
-    }
-    \fill[red!80!black] (0,0) circle (0.07);
-    \node[below right, font=\small] at (0.08,-0.08) {nucleus};
-    \node[right, font=\small, blue!70!black] at (1.0, 1.0)
-        {electron cloud ($|\psi|^2$)};
-    \draw[->, gray] (1.0, 0.85) -- (0.55, 0.35);
-    \node[below, font=\small] at (0,-1.9)
-        {\small Electron cloud for $1s$ orbital of hydrogen};
-\end{tikzpicture}
+\figElectronCloud
 \end{center}
 
 \medskip
@@ -6821,33 +5703,7 @@ This predicted that electrons, being particles, should also exhibit
 \end{itemize}
 
 \begin{center}
-\begin{tikzpicture}[scale=0.85]
-    % Electron gun
-    \fill[gray!40] (0,0.2) rectangle (0.6,-0.2);
-    \node[left, font=\small] at (0,0) {$e^-$ gun};
-
-    % Electron beam
-    \draw[->, thick, blue!70!black] (0.6,0) -- (2.2,0);
-    \node[above, font=\small, blue!60!black] at (1.4, 0.1)
-        {electrons};
-
-    % Nickel crystal
-    \foreach \y in {-0.3, 0, 0.3}{
-        \foreach \x in {2.4, 2.7, 3.0}{
-            \fill[brown!60!black] (\x,\y) circle (0.07);
-        }
-    }
-    \node[below, font=\small] at (2.7,-0.55) {Ni crystal};
-
-    % Diffracted beams
-    \draw[->, thick, red!70!black]  (3.1, 0.15) -- (4.5,  1.2);
-    \draw[->, thick, red!70!black]  (3.1, 0.00) -- (4.8,  0.0);
-    \draw[->, thick, red!70!black]  (3.1,-0.15) -- (4.5, -1.2);
-    \node[right, font=\small, red!70!black] at (4.5, 1.3)
-        {diffracted};
-    \node[right, font=\small, red!70!black] at (4.8, 0.1)
-        {beams};
-\end{tikzpicture}
+\figDavisson
 \end{center}
 
 \medskip
@@ -7028,12 +5884,7 @@ Magnetic     & $m_l = -l, \ldots, 0, \ldots, +l$ & Orientation in space \\
     the sphere becomes larger and contains $(n-1)$ radial nodes.
 
     \begin{center}
-    \begin{tikzpicture}[scale=0.7]
-        \fill[blue!15] (0,0) circle (0.7);
-        \draw[blue!60!black, thick] (0,0) circle (0.7);
-        \fill[red!80!black] (0,0) circle (0.06);
-        \node[below, font=\small] at (0,-0.9) {$1s$ (spherical)};
-    \end{tikzpicture}
+    \figSorbital
     \end{center}
 
     \item \textbf{$p$ Orbitals ($l = 1$):}
@@ -7045,17 +5896,7 @@ Magnetic     & $m_l = -l, \ldots, 0, \ldots, +l$ & Orientation in space \\
     $\psi = 0$.
 
     \begin{center}
-    \begin{tikzpicture}[scale=0.7]
-        % p_z orbital: two lobes along y-axis
-        \fill[blue!20]  (0, 0.2) ellipse (0.45 and 0.75);
-        \fill[red!20]   (0,-0.2) ellipse (0.45 and 0.75);
-        \draw[blue!60!black, thick]  (0, 0.2) ellipse (0.45 and 0.75);
-        \draw[red!60!black,  thick]  (0,-0.2) ellipse (0.45 and 0.75);
-        \fill[black] (0,0) circle (0.06);
-        \node[right, font=\tiny, blue!70!black] at (0.5,  0.8) {$+$};
-        \node[right, font=\tiny, red!70!black]  at (0.5, -0.8) {$-$};
-        \node[below, font=\small] at (0,-1.15) {$p_z$ (dumbbell)};
-    \end{tikzpicture}
+    \figPorbital
     \end{center}
 
     \item \textbf{$d$ Orbitals ($l = 2$):}
@@ -7710,25 +6551,7 @@ A circular orbit is a special case of an elliptical orbit
 where the two axes are equal.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.85]
-    % Circular orbit
-    \draw[blue!60!black, thick] (0,0) circle (1.2);
-    \fill[red!70!black] (0,0) circle (0.07);
-    \node[below, font=\small, blue!70!black] at (0,-1.4)
-        {Circular ($l = n-1$)};
-
-    % Elliptical orbit 1
-    \draw[green!50!black, thick] (4,0) ellipse (1.4 and 0.9);
-    \fill[red!70!black] (4.55,0) circle (0.07);
-    \node[below, font=\small, green!60!black] at (4,-1.1)
-        {Elliptical ($l < n-1$)};
-
-    % Elliptical orbit 2 (more elongated)
-    \draw[orange!70!black, thick] (8,0) ellipse (1.6 and 0.5);
-    \fill[red!70!black] (8.95,0) circle (0.07);
-    \node[below, font=\small, orange!70!black] at (8,-0.7)
-        {More elongated};
-\end{tikzpicture}
+\figSommerfeld
 \end{center}
 
 \medskip
@@ -8012,16 +6835,7 @@ This is exactly \textbf{Bohr's quantization condition},
 now derived naturally from wave theory rather than assumed.
 
 \begin{center}
-\begin{tikzpicture}[scale=0.85]
-    \def\R{1.8}
-    \draw[gray!30, dashed] (0,0) circle (\R);
-    \draw[blue!70!black, thick, domain=0:360, samples=200]
-        plot ({(\R + 0.22*sin(3*\x))*cos(\x)},
-             {(\R + 0.22*sin(3*\x))*sin(\x)});
-    \fill[red!80!black] (0,0) circle (0.07);
-    \node[below, font=\small] at (0,-2.2)
-        {Standing wave for $n=3$: $\;2\pi r = 3\lambda$};
-\end{tikzpicture}
+\figStandingWave
 \end{center}
 
 \medskip
@@ -9040,25 +7854,7 @@ probabilities. This gives rise to the idea of an
 \end{itemize}
 
 \begin{center}
-\begin{tikzpicture}[scale=0.85]
-    % Electron cloud: concentric shaded circles
-    \foreach \r/\op in {1.8/8, 1.5/16, 1.2/28, 0.9/45, 0.6/65, 0.35/85}{
-        \fill[blue!60!black, opacity=\op/100] (0,0) circle (\r);
-    }
-    % Nucleus
-    \fill[red!80!black] (0,0) circle (0.08);
-    \node[right, font=\small, red!70!black] at (0.12, 0)
-        {nucleus};
-    % Annotation
-    \draw[->, gray!70] (1.1, 1.1) -- (0.65, 0.55);
-    \node[right, font=\small, blue!70!black] at (1.15, 1.15)
-        {dense region};
-    \draw[->, gray!70] (1.6, -0.4) -- (1.35, -0.25);
-    \node[right, font=\small, gray!60!black] at (1.62,-0.4)
-        {diffuse region};
-    \node[below, font=\small] at (0,-2.1)
-        {Electron cloud for $1s$ orbital ($|\psi|^2$ map)};
-\end{tikzpicture}
+\figElectronCloud
 \end{center}
 
 \medskip
