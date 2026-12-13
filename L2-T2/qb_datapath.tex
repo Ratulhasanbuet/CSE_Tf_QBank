@@ -1,0 +1,268 @@
+% ===== qb single-cycle MIPS datapath (needs circuitikz, qb theme) =====
+\makeatletter
+\definecolor{qbD}{gray}{0.68}
+\def\qbNOZ{}\def\qbALUNAME{ALU}\def\qbDMMODE{}\def\qbHL{}\def\qbDIM{}\def\qbEXTRA{}\def\qbBBOX{}\def\qbACT{}\def\qbJUMP{}\def\qbJR{}\def\qbJAL{}\def\qbEXT{}\def\qbsRegDst{}\def\qbsMemtoReg{}\def\qbBNE{}\def\qbOMIT{}\def\qbALUNAME{ALU}\def\qbDMMODE{}\def\qbvRegDst{}\def\qbvALUSrc{}\def\qbvMemtoReg{}\def\qbvRegWrite{}\def\qbvMemRead{}\def\qbvMemWrite{}\def\qbvBranch{}\def\qbvALUOp{}\def\qbNOTE{}
+\pgfkeys{/qbsc/.is family, /qbsc,
+  hl/.store in=\qbHL, dim/.store in=\qbDIM, extra/.store in=\qbEXTRA, bbox/.store in=\qbBBOX, active/.store in=\qbACT,
+  RegDst/.store in=\qbvRegDst, ALUSrc/.store in=\qbvALUSrc, MemtoReg/.store in=\qbvMemtoReg, RegWrite/.store in=\qbvRegWrite,
+  MemRead/.store in=\qbvMemRead, MemWrite/.store in=\qbvMemWrite, Branch/.store in=\qbvBranch, ALUOp/.store in=\qbvALUOp,
+  note/.store in=\qbNOTE, jump/.code={\def\qbJUMP{1}}, jr/.code={\def\qbJR{1}}, jal/.code={\def\qbJAL{1}}, ext/.code={\def\qbEXT{1}\def\qbsRegDst{[1:0]}\def\qbsMemtoReg{[1:0]}}, bne/.code={\def\qbBNE{1}}, omit/.store in=\qbOMIT, noz/.code={\def\qbNOZ{1}}, aluname/.store in=\qbALUNAME, dmmode/.store in=\qbDMMODE}
+% \qbcolset{id} -> sets \qbc to qbD (dim) / qbS (highlight) / qbP (normal)
+\def\qbin#1#2{\edef\qbtmp{\noexpand\in@{#1}{#2}}\qbtmp}
+\def\qbcolset#1{\def\qbc{qbP}\def\qbop{1}%
+  \def\qbt{,#1,}\edef\qbL{,\qbHL,}\qbin{\qbt}{\qbL}\ifin@\def\qbc{qbS}\fi
+  \edef\qbL{,\qbDIM,}\qbin{\qbt}{\qbL}\ifin@\def\qbc{qbD}\fi
+  \edef\qbL{,\qbOMIT,}\qbin{\qbt}{\qbL}\ifin@\def\qbop{0}\fi
+  \ifx\qbACT\empty\else\edef\qbL{,\qbACT,}\qbin{\qbt}{\qbL}\ifin@\def\qbc{qbS}\else\def\qbc{qbD}\fi\fi}
+\newcommand{\qbSC}[1][]{{\def\qbNOZ{}\def\qbALUNAME{ALU}\def\qbDMMODE{}\def\qbHL{}\def\qbDIM{}\def\qbEXTRA{}\def\qbBBOX{}\def\qbACT{}\def\qbJUMP{}\def\qbJR{}\def\qbJAL{}\def\qbEXT{}\def\qbsRegDst{}\def\qbsMemtoReg{}\def\qbBNE{}\def\qbOMIT{}\def\qbALUNAME{ALU}\def\qbDMMODE{}\def\qbvRegDst{}\def\qbvALUSrc{}\def\qbvMemtoReg{}\def\qbvRegWrite{}\def\qbvMemRead{}\def\qbvMemWrite{}\def\qbvBranch{}\def\qbvALUOp{}\def\qbNOTE{}\pgfkeys{/qbsc,#1}\qbSCdraw}}
+% ---------- helper: coloured wire ----------
+\def\W#1#2{\qbcolset{#1}\draw[draw=\qbc, opacity=\qbop, line width=1.1pt, -{Stealth[length=2.6mm]}] #2;}
+\def\Wn#1#2{\qbcolset{#1}\draw[draw=\qbc, opacity=\qbop, line width=1.1pt] #2;}
+\def\J#1#2{\qbcolset{#1}\node[jn, fill=\qbc, opacity=\qbop] at #2 {};}
+\def\CtlN#1{#1\ifcsname qbs#1\endcsname\csname qbs#1\endcsname\fi}
+\def\CtlV#1{\ifcsname qbv#1\endcsname\expandafter\ifx\csname qbv#1\endcsname\empty \CtlN{#1}\else \CtlN{#1}\,=\,\csname qbv#1\endcsname\fi\else \CtlN{#1}\fi}
+\def\Ctl#1#2#3#4{\qbcolset{#1}\draw[draw=\qbc, opacity=\qbop, line width=1.0pt, -{Stealth[length=2.6mm]}] #3;\node[cl, text=\qbc, opacity=\qbop, #4] at #2 {\CtlV{#1}};}
+\newcommand{\qbSCdraw}{%
+\ctikzset{logic ports=american}%
+\begin{circuitikz}[x=1cm, y=1cm, >=stealth, font=\sffamily\large, line join=round,
+  lb/.style={font=\sffamily\normalsize, text=black!75, opacity=\qbop},
+  cl/.style={font=\sffamily\normalsize\bfseries, opacity=\qbop},
+  jn/.style={circle, inner sep=0pt, minimum size=2.2mm},
+  hop/.style={preaction={draw=white, line width=4.5pt}},
+  qbfig]
+\ifx\qbBBOX\empty\else\useasboundingbox \qbBBOX;\fi
+\def\qbn{0}\ifx\qbJUMP\empty\else\def\qbn{1}\fi\ifx\qbJR\empty\else\ifx\qbJUMP\empty\def\qbn{1}\else\def\qbn{2}\fi\fi
+\pgfmathsetmacro{\qbxm}{-2.9-2.4*\qbn}
+% ---------- elements ----------
+\qbcolset{pc}\draw[draw=\qbc, opacity=\qbop, fill=\qbc!8, line width=1.1pt, rounded corners=3pt] (1.7,9.1) rectangle (3.1,10.3);
+\node[cl, text=\qbc, opacity=\qbop] at (2.4,9.7) {PC};
+\qbcolset{im}\draw[draw=\qbc, opacity=\qbop, fill=\qbc!8, line width=1.1pt, rounded corners=3pt] (4.2,8.0) rectangle (8.0,11.4);
+\node[cl, text=\qbc, opacity=\qbop, align=center] at (6.1,8.7) {Instruction\\memory};
+\node[lb, anchor=west, align=left, text=\qbc, opacity=\qbop] at (4.3,10.3) {Read\\address};
+\node[lb, anchor=east, text=\qbc, opacity=\qbop] at (7.9,9.25) {Instruction};
+% PC+4 adder
+\qbcolset{padd}\draw[draw=\qbc, opacity=\qbop, fill=\qbc!14, line width=1.2pt] (4.8,14.8) -- (6.4,14.2) -- (6.4,13.4) -- (4.8,12.8) -- (4.8,13.4) -- (5.2,13.8) -- (4.8,14.2) -- cycle;
+\node[cl, text=\qbc, opacity=\qbop] at (5.85,13.8) {Add};
+% PC mux
+\qbcolset{mpc}\draw[draw=\qbc, opacity=\qbop, fill=white, line width=1.1pt] (\qbxm,11.4) -- ({\qbxm+0.8},10.9) -- ({\qbxm+0.8},8.9) -- (\qbxm,8.4) -- cycle;
+\node[lb, text=\qbc, opacity=\qbop] at ({\qbxm+0.32},10.6) {0}; \node[lb, text=\qbc, opacity=\qbop] at ({\qbxm+0.32},9.2) {1};
+% control
+\qbcolset{ctl}\node[draw=\qbc, opacity=\qbop, fill=\qbc!8, line width=1.1pt, ellipse, minimum width=3.4cm, minimum height=1.8cm, font=\sffamily\large\bfseries, text=\qbc, opacity=\qbop] (ctl) at (13.2,17.4) {Control};
+% register file
+\qbcolset{rf}\draw[draw=\qbc, opacity=\qbop, fill=\qbc!8, line width=1.1pt, rounded corners=3pt] (12.8,7.2) rectangle (17.4,12.8);
+\node[cl, text=\qbc, opacity=\qbop] at (15.1,10.2) {Registers};
+\node[lb, anchor=west, align=left, text=\qbc, opacity=\qbop] at (12.9,11.8) {Read\\reg.\,1};
+\node[lb, anchor=west, align=left, text=\qbc, opacity=\qbop] at (12.9,10.6) {Read\\reg.\,2};
+\node[lb, anchor=west, align=left, text=\qbc, opacity=\qbop] at (12.9,9.2) {Write\\reg.};
+\node[lb, anchor=west, align=left, text=\qbc, opacity=\qbop] at (12.9,8.0) {Write\\data};
+\node[lb, anchor=east, align=right, text=\qbc, opacity=\qbop] at (17.3,11.8) {Read\\data 1};
+\node[lb, anchor=east, align=right, text=\qbc, opacity=\qbop] at (17.3,9.6) {Read\\data 2};
+% RegDst mux
+\ifx\qbEXT\empty
+\qbcolset{mrd}\draw[draw=\qbc, opacity=\qbop, fill=white, line width=1.1pt] (10.4,7.0) -- (11.2,6.8) -- (11.2,5.4) -- (10.4,5.2) -- cycle;
+\node[lb, text=\qbc, opacity=\qbop] at (10.7,6.5) {0}; \node[lb, text=\qbc, opacity=\qbop] at (10.7,5.7) {1};
+\else
+\qbcolset{mrd}\draw[draw=\qbc, opacity=\qbop, fill=white, line width=1.1pt] (10.4,7.2) -- (11.2,6.9) -- (11.2,4.3) -- (10.4,4.0) -- cycle;
+\node[lb, text=\qbc, opacity=\qbop] at (10.75,6.5) {00}; \node[lb, text=\qbc, opacity=\qbop] at (10.75,5.7) {01}; \node[lb, text=\qbc, opacity=\qbop] at (10.75,4.6) {10};
+\fi
+% sign extend
+\qbcolset{se}\node[draw=\qbc, opacity=\qbop, fill=\qbc!8, line width=1.1pt, ellipse, minimum width=3cm, minimum height=1.5cm, font=\sffamily\large\bfseries, text=\qbc, opacity=\qbop, align=center] (se) at (14.1,2.6) {Sign-\\extend};
+% ALUSrc mux
+\qbcolset{mas}\draw[draw=\qbc, opacity=\qbop, fill=white, line width=1.1pt] (19.0,10.2) -- (20.0,9.8) -- (20.0,8.4) -- (19.0,8.0) -- cycle;
+\node[lb, text=\qbc, opacity=\qbop] at (19.35,9.4) {0}; \node[lb, text=\qbc, opacity=\qbop] at (19.35,8.6) {1};
+% ALU
+\qbcolset{alu}\draw[draw=\qbc, opacity=\qbop, fill=\qbc!16, line width=1.2pt] (21.2,13.0) -- (23.8,11.8) -- (23.8,9.4) -- (21.2,8.2) -- (21.2,10.0) -- (21.7,10.6) -- (21.2,11.2) -- cycle;
+\node[font=\sffamily\Large\bfseries, text=\qbc, opacity=\qbop] at (22.6,10.6) {\qbALUNAME};
+\ifx\qbNOZ\empty \node[lb, anchor=south west, text=\qbc, opacity=\qbop] at (23.9,11.4) {Zero};\fi
+\ifx\qbNOZ\empty \node[lb, anchor=east, align=right, text=\qbc, opacity=\qbop] at (23.7,10.0) {ALU\\result};\fi
+\qbcolset{alc}\node[draw=\qbc, opacity=\qbop, fill=\qbc!8, line width=1.1pt, ellipse, minimum width=2.3cm, minimum height=1.1cm, font=\sffamily\normalsize\bfseries, text=\qbc, opacity=\qbop, align=center] (alc) at (22.0,6.2) {ALU\\control};
+% data memory
+\qbcolset{dm}\draw[draw=\qbc, opacity=\qbop, fill=\qbc!8, line width=1.1pt, rounded corners=3pt] (26.6,6.4) rectangle (30.2,11.4);
+\node[cl, text=\qbc, opacity=\qbop, align=center] at (28.4,8.9) {Data\\memory\ifx\qbDMMODE\empty\else\\{\footnotesize(\qbDMMODE)}\fi};
+\node[lb, anchor=west, text=\qbc, opacity=\qbop] at (26.7,10.2) {Address};
+\ifx\qbDMMODE\empty\node[lb, anchor=west, align=left, text=\qbc, opacity=\qbop] at (26.7,7.4) {Write\\data};\else\def\qbtmp{read-only}\ifx\qbDMMODE\qbtmp\else\node[lb, anchor=west, align=left, text=\qbc, opacity=\qbop] at (26.7,7.4) {Write\\data};\fi\fi
+\def\qbtmp{write-only}\ifx\qbDMMODE\qbtmp\else\node[lb, anchor=east, align=right, text=\qbc, opacity=\qbop] at (30.1,10.2) {Read\\data};\fi
+% MemtoReg mux
+\ifx\qbEXT\empty
+\qbcolset{mmr}\draw[draw=\qbc, opacity=\qbop, fill=white, line width=1.1pt] (32.0,11.0) -- (33.0,10.6) -- (33.0,7.8) -- (32.0,7.4) -- cycle;
+\node[lb, text=\qbc, opacity=\qbop] at (32.5,10.0) {1}; \node[lb, text=\qbc, opacity=\qbop] at (32.5,8.4) {0};
+\else
+\qbcolset{mmr}\draw[draw=\qbc, opacity=\qbop, fill=white, line width=1.1pt] (32.0,11.4) -- (33.0,11.0) -- (33.0,7.0) -- (32.0,6.6) -- cycle;
+\foreach \yy/\tt in {10.4/01,9.4/00,8.4/10,7.4/11}{\node[lb, text=\qbc, opacity=\qbop] at (32.5,\yy) {\tt};}
+\fi
+% branch logic
+\qbcolset{sl}\node[draw=\qbc, opacity=\qbop, fill=\qbc!8, line width=1.1pt, ellipse, minimum width=1.9cm, minimum height=1.0cm, font=\sffamily\normalsize\bfseries, text=\qbc, opacity=\qbop, align=center] (sl) at (19.6,14.2) {Shift\\left\,2};
+\qbcolset{bad}\draw[draw=\qbc, opacity=\qbop, fill=\qbc!14, line width=1.2pt] (21.6,15.8) -- (23.2,15.2) -- (23.2,14.4) -- (21.6,13.8) -- (21.6,14.4) -- (22.0,14.8) -- (21.6,15.2) -- cycle;
+\node[cl, text=\qbc, opacity=\qbop] at (22.7,14.8) {Add};
+\ifx\qbBNE\empty
+\qbcolset{andg}\node[and port, color=\qbc, draw=\qbc, opacity=\qbop, fill=\qbc!14, line width=1.1pt] (ag) at (26.2,15.3) {};
+\else
+\qbcolset{andg}\node[and port, color=\qbc, draw=\qbc, opacity=\qbop, fill=\qbc!14, line width=1.1pt] (ag) at (29.0,17.6) {};
+\qbcolset{and2}\node[and port, color=\qbc, draw=\qbc, opacity=\qbop, fill=\qbc!14, line width=1.1pt] (ag2) at (29.0,15.6) {};
+\qbcolset{or2}\node[or port, color=\qbc, draw=\qbc, opacity=\qbop, fill=\qbc!14, line width=1.1pt] (og) at (31.8,16.6) {};
+\fi
+% ---------- wires ----------
+% fetch
+\W{wf}{(3.1,9.7) -- (4.2,9.7)}
+\pgfmathsetmacro{\qbcx}{\qbxm+0.8}
+\ifx\qbJUMP\empty\else
+  \pgfmathsetmacro{\qbxj}{\qbxm+2.4}
+  \qbcolset{mj}\draw[draw=\qbc, opacity=\qbop, fill=white, line width=1.1pt] (\qbxj,11.0) -- ({\qbxj+0.8},10.6) -- ({\qbxj+0.8},9.2) -- (\qbxj,8.8) -- cycle;
+  \node[lb, text=\qbc, opacity=\qbop] at ({\qbxj+0.32},10.4) {1}; \node[lb, text=\qbc, opacity=\qbop] at ({\qbxj+0.32},9.4) {0};
+  \W{wf0}{(\qbcx,9.9) -- ({\qbxj-0.4},9.9) -- ({\qbxj-0.4},9.4) -- (\qbxj,9.4)}
+  \W{wj}{(24.4,22.5) -- (24.4,24.4) -- ({\qbxj-1.0},24.4) -- ({\qbxj-1.0},10.4) -- (\qbxj,10.4)}
+  \Ctl{Jump}{({\qbxj+0.4},12.3)}{({\qbxj+0.4},11.9) -- ({\qbxj+0.4},11.0)}{}
+  \pgfmathsetmacro{\qbcx}{\qbxj+0.8}
+  % jump address hardware (top)
+  \qbcolset{sl2}\node[draw=\qbc, opacity=\qbop, fill=\qbc!8, line width=1.1pt, ellipse, minimum width=1.9cm, minimum height=1.0cm, font=\sffamily\normalsize\bfseries, text=\qbc, opacity=\qbop, align=center] (sl2) at (11.0,22.9) {Shift\\left\,2};
+  \qbcolset{cat}\draw[draw=\qbc, opacity=\qbop, fill=\qbc!8, line width=1.1pt, rounded corners=3pt] (13.4,21.5) rectangle (18.2,23.5);
+  \node[font=\sffamily\normalsize\bfseries, text=\qbc, opacity=\qbop, align=center] at (15.8,22.5) {Concatenate\\{\scriptsize(32-bit jump address)}};
+  \W{wj}{(sl2.east) -- (13.4,22.9)}\node[lb] at (12.7,23.3) {28};
+  \W{wj}{(8.5,22.9) -- (sl2.west)}\node[lb] at (9.0,23.3) {[25--0]\,(26)};
+  \W{wj}{(7.8,22.0) -- (13.4,22.0)}\node[lb] at (10.6,21.6) {(PC+4)[31--28]\,(4)};
+  \Wn{wj}{(7.8,19.4) -- (7.8,22.0)}
+  \W{wj}{(18.2,22.5) -- (24.4,22.5)}
+  \Wn{wj}{(24.4,22.5) -- (24.4,22.5)}
+  \Wn{wi}{(8.5,17.4) -- (8.5,22.9)}
+\fi
+\ifx\qbJR\empty\else
+  \pgfmathsetmacro{\qbxr}{\qbcx+1.6}
+  \qbcolset{mjr}\draw[draw=\qbc, opacity=\qbop, fill=white, line width=1.1pt] (\qbxr,11.0) -- ({\qbxr+0.8},10.6) -- ({\qbxr+0.8},9.2) -- (\qbxr,8.8) -- cycle;
+  \node[lb, text=\qbc, opacity=\qbop] at ({\qbxr+0.32},10.4) {0}; \node[lb, text=\qbc, opacity=\qbop] at ({\qbxr+0.32},9.4) {1};
+  \W{wf}{(\qbcx,9.9) -- ({\qbxr-0.4},9.9) -- ({\qbxr-0.4},10.4) -- (\qbxr,10.4)}
+  \W{wr2}{(18.8,11.8) -- (18.8,18.4) -- ({\qbxr-0.9},18.4) -- ({\qbxr-0.9},9.4) -- (\qbxr,9.4)}
+  \J{wr2}{(18.8,11.8)}
+  \Ctl{JumpReg}{({\qbxr+0.4},12.3)}{({\qbxr+0.4},11.9) -- ({\qbxr+0.4},11.0)}{}
+  \pgfmathsetmacro{\qbcx}{\qbxr+0.8}
+\fi
+\W{wf}{(\qbcx,9.9) -- (1.7,9.9)}
+\Wn{wf}{(3.5,9.7) -- (3.5,14.4)}\J{wf}{(3.5,9.7)}
+\W{wf}{(3.5,14.4) -- (4.8,14.4)}
+\node[font=\sffamily\large, text=\qbc, opacity=\qbop] at (3.95,13.0) {4};  \W{wf}{(4.25,13.0) -- (4.8,13.0)}
+\Wn{wf}{(6.4,13.8) -- (7.8,13.8)}\J{wf}{(7.8,13.8)}
+\W{wf0}{(7.8,13.8) -- (7.8,19.4) -- ({\qbxm-0.4},19.4) -- ({\qbxm-0.4},10.6) -- (\qbxm,10.6)}
+% instruction bus
+\Wn{wi}{(8.0,9.7) -- (8.5,9.7)}\J{wi}{(8.5,9.7)}
+\Wn{wi}{(8.5,12.6) -- (8.5,2.6)}
+\Wn{wic}{(8.5,17.4) -- (8.5,12.6)}
+\W{wic}{(8.5,17.4) -- (ctl.west)}\node[lb] at (10.0,17.75) {[31--26]};
+\W{wi}{(8.5,11.8) -- (12.8,11.8)}\node[lb] at (10.6,12.1) {[25--21]};
+\W{wi}{(8.5,10.6) -- (12.8,10.6)}\node[lb] at (10.6,10.9) {[20--16]};
+\W{wi2}{(8.5,6.5) -- (10.4,6.5)}\node[lb] at (9.45,6.8) {[20--16]};
+\W{wi2}{(8.5,5.7) -- (10.4,5.7)}\node[lb] at (9.45,5.2) {[15--11]};
+\W{wi}{(8.5,2.6) -- (se.west)}\node[lb] at (10.5,2.95) {[15--0]};
+\J{wi2}{(8.5,6.5)}\J{wi2}{(8.5,5.7)}
+\J{wi}{(8.5,11.8)}\J{wi}{(8.5,10.6)}\J{wi}{(8.5,2.6)}
+% regdst -> write reg
+\ifx\qbEXT\empty\else
+\W{wrd}{(11.2,5.6) -- (12.0,5.6) -- (12.0,9.2) -- (12.8,9.2)}
+\W{wj}{(9.6,4.6) -- (10.4,4.6)}\node[lb, anchor=east, text=\qbc, opacity=\qbop] at (9.6,4.6) {31};
+\fi
+\ifx\qbEXT\empty
+\ifx\qbJAL\empty
+\W{wrd}{(11.2,6.1) -- (12.2,6.1) -- (12.2,9.2) -- (12.8,9.2)}
+\else
+\qbcolset{mjl}\draw[draw=\qbc, opacity=\qbop, fill=white, line width=1.1pt] (11.6,10.1) -- (12.4,9.8) -- (12.4,8.6) -- (11.6,8.3) -- cycle;
+\node[lb, text=\qbc, opacity=\qbop] at (11.9,9.5) {1}; \node[lb, text=\qbc, opacity=\qbop] at (11.9,8.95) {0};
+\W{wrd}{(11.2,6.1) -- (11.4,6.1) -- (11.4,8.8) -- (11.6,8.8)}
+\W{wj}{(10.5,9.6) -- (11.6,9.6)}\node[lb, anchor=east, text=\qbc, opacity=\qbop] at (10.5,9.6) {31};
+\W{wrd}{(12.4,9.2) -- (12.8,9.2)}
+\Ctl{JalReg}{(12.0,6.8)}{(12.0,7.2) -- (12.0,8.35)}{}
+\fi
+\fi
+% reg reads
+\W{wr}{(17.4,11.8) -- (21.2,11.8)}
+\Wn{wr}{(17.4,9.6) -- (18.4,9.6)}\J{wr}{(18.4,9.6)}
+\W{wrb}{(18.4,9.6) -- (19.0,9.6)}
+\W{wrw}{(18.4,9.6) -- (18.4,7.4) -- (26.6,7.4)}
+% imm
+\Wn{wa}{(se.east) -- (16.4,2.6)}
+\Wn{wa}{(16.4,2.6) -- (17.8,2.6)}\J{wa}{(17.8,2.6)}
+\W{wa}{(17.8,2.6) -- (17.8,8.6) -- (19.0,8.6)}
+\Wn{wbr}{(17.8,2.6) -- (17.8,14.2)}
+\W{wbr}{(17.8,14.2) -- (sl.west)}
+\node[lb] at (16.9,3.0) {32};
+\W{wab}{(20.0,9.1) -- (21.2,9.1)}
+% alu out
+\W{war}{(23.8,10.2) -- (26.6,10.2)}
+\Wn{war}{(26.2,10.2) -- (26.2,4.9)}\J{war}{(26.2,10.2)}
+\ifx\qbEXT\empty
+\Wn{wmx}{(26.2,4.9) -- (30.8,4.9)}
+\W{wmx}{(30.8,4.9) -- (30.8,8.0) -- (32.0,8.0)}
+\W{wm}{(30.2,10.2) -- (31.1,10.2)}
+\W{wm}{(31.1,10.2) -- (32.0,10.2)}
+\else
+\Wn{wmx}{(26.2,4.9) -- (30.6,4.9)}
+\W{wmx}{(30.6,4.9) -- (30.6,9.4) -- (32.0,9.4)}
+\W{wm}{(30.2,10.2) -- (31.1,10.2) -- (31.1,10.4) -- (32.0,10.4)}
+\fi
+\ifx\qbEXT\empty\else
+\W{wb}{(33.0,9.0) -- (33.8,9.0) -- (33.8,4.0) -- (12.5,4.0) -- (12.5,8.0) -- (12.8,8.0)}
+\qbcolset{wj}\draw[hop, draw=\qbc, opacity=\qbop, line width=1.1pt, -{Stealth[length=2.6mm]}] (7.8,18.8) -- (33.9,18.8) -- (33.9,13.4) -- (31.6,13.4) -- (31.6,8.4) -- (32.0,8.4);\J{wj}{(7.8,18.8)}
+\node[lb, text=\qbc, opacity=\qbop, anchor=south east] at (33.9,19.0) {PC\,+\,4};
+\fi
+\ifx\qbEXT\empty
+\ifx\qbJAL\empty
+\W{wb}{(33.0,9.2) -- (33.8,9.2) -- (33.8,4.0) -- (12.4,4.0) -- (12.4,8.0) -- (12.8,8.0)}
+\else
+\qbcolset{mjd}\draw[draw=\qbc, opacity=\qbop, fill=white, line width=1.1pt] (34.2,10.4) -- (35.0,10.0) -- (35.0,8.4) -- (34.2,8.0) -- cycle;
+\node[lb, text=\qbc, opacity=\qbop] at (34.5,9.6) {1}; \node[lb, text=\qbc, opacity=\qbop] at (34.5,8.7) {0};
+\W{wb}{(33.0,9.2) -- (33.6,9.2) -- (33.6,8.7) -- (34.2,8.7)}
+\W{wj}{(7.8,18.8) -- (33.9,18.8) -- (33.9,9.7) -- (34.2,9.7)}\J{wj}{(7.8,18.8)}
+\node[lb, text=\qbc, opacity=\qbop, anchor=south east] at (33.9,19.0) {PC\,+\,4};
+\W{wb}{(35.0,9.2) -- (35.6,9.2) -- (35.6,4.0) -- (12.4,4.0) -- (12.4,8.0) -- (12.8,8.0)}
+\Ctl{JalData}{(34.6,12.2)}{(34.6,11.8) -- (34.6,10.2)}{}
+\fi
+\fi
+% alu control
+\qbcolset{alc}\draw[draw=\qbc, opacity=\qbop, line width=1.1pt, -{Stealth[length=2.6mm]}] (alc.north) -- (22.0,8.95);
+\qbcolset{alc}\draw[draw=\qbc, opacity=\qbop, line width=1.1pt, -{Stealth[length=2.6mm]}] (17.8,6.2) -- (alc.west);\node[lb] at (19.0,6.55) {[5--0]};\J{wa}{(17.8,6.2)}
+% branch path
+\W{wbr}{(sl.east) -- (20.8,14.2) -- (20.8,14.1) -- (21.6,14.1)}
+\W{wf2}{(7.8,15.1) -- (21.6,15.1)}
+\Wn{wf2}{(7.8,13.8) -- (7.8,15.1)}
+\Wn{wbr}{(23.2,14.8) -- (24.3,14.8)}\J{wbr}{(24.3,14.8)}
+\W{wbr}{(24.3,14.8) -- (24.3,19.9) -- ({\qbxm-0.9},19.9) -- ({\qbxm-0.9},9.0) -- (\qbxm,9.0)}
+\ifx\qbBNE\empty
+\W{wz}{(23.8,11.35) -- (25.0,11.35) -- (25.0,15.0) -- (ag.in 2)}
+\W{wpcs}{(ag.out) -- (27.4,15.3) -- (27.4,20.5) -- ({\qbxm+0.4},20.5) -- ({\qbxm+0.4},11.2)}
+\else
+\Wn{wz}{(23.8,11.35) -- (25.0,11.35) -- (25.0,17.3)}
+\W{wz}{(25.0,17.3) -- (ag.in 2)}
+\J{wz}{(25.0,15.9)}
+\W{wz}{(25.0,15.9) -- ([xshift=-0.28cm]ag2.in 1)}
+\qbcolset{and2}\draw[draw=\qbc, opacity=\qbop, fill=white, line width=1.0pt] ([xshift=-0.14cm]ag2.in 1) circle (0.14);
+\W{wpcs}{(ag.out) -- ([xshift=0.4cm]ag.out) -- ([xshift=0.4cm]og.in 1) -- (og.in 1)}
+\W{wpcs}{(ag2.out) -- ([xshift=0.4cm]ag2.out) -- ([xshift=0.4cm]og.in 2) -- (og.in 2)}
+\W{wpcs}{(og.out) -- (32.9,16.6) -- (32.9,20.5) -- ({\qbxm+0.4},20.5) -- ({\qbxm+0.4},11.2)}
+\fi
+% ---------- control signals ----------
+\Ctl{RegDst}{(10.8,8.3)}{(10.8,7.9) -- (10.8,6.9)}{}
+\Ctl{ALUSrc}{(19.5,11.3)}{(19.5,10.9) -- (19.5,10.1)}{}
+\ifx\qbEXT\empty
+\Ctl{MemtoReg}{(32.5,12.5)}{(32.5,12.0) -- (32.5,10.9)}{}
+\else
+\Ctl{MemtoReg}{(32.6,12.5)}{(32.5,12.0) -- (32.5,11.2)}{anchor=west}
+\qbcolset{shl16}\node[draw=\qbc, opacity=\qbop, fill=\qbc!8, line width=1.1pt, ellipse, minimum width=3cm, minimum height=1.2cm, font=\sffamily\normalsize\bfseries, text=\qbc, align=center] (shl) at (12.0,0.6) {Shift left 16};
+\qbcolset{wlui}\draw[draw=\qbc, opacity=\qbop, line width=1.1pt] (8.5,2.6) -- (8.5,0.6);
+\W{wlui}{(8.5,0.6) -- (shl.west)}\J{wlui}{(8.5,2.6)}
+\qbcolset{wlui}\draw[hop, draw=\qbc, opacity=\qbop, line width=1.1pt, -{Stealth[length=2.6mm]}] (shl.east) -- (31.1,0.6) -- (31.1,7.4) -- (32.0,7.4);
+\node[lb, text=\qbc, opacity=\qbop, anchor=north] at (12.0,0.0) {(\texttt{|| 16'b0})};
+\node[lb, text=\qbc, opacity=\qbop, anchor=south west] at (22.0,0.65) {\texttt{lui} result [31--0]};
+\node[lb, text=\qbc, opacity=\qbop, anchor=south west] at (9.0,0.65) {[15--0]};
+\fi
+\Ctl{RegWrite}{(15.2,5.5)}{(15.2,5.8) -- (15.2,7.2)}{}
+\Ctl{MemRead}{(28.9,13.7)}{(28.9,13.2) -- (28.9,11.4)}{}
+\Ctl{MemWrite}{(27.2,13.0)}{(27.2,12.5) -- (27.2,11.4)}{}
+\ifx\qbBNE\empty
+\Ctl{Branch}{(24.6,17.0)}{(24.6,16.6) -- (24.6,15.9) -- (ag.in 1)}{}
+\else
+\Ctl{Branch}{(27.4,18.9)}{(27.4,18.5) -- (27.4,17.9) -- (ag.in 1)}{}
+\Ctl{BranchNE}{(27.1,14.3)}{(27.1,14.7) -- (27.1,15.3) -- (ag2.in 2)}{}
+\fi
+\qbcolset{alc}\draw[draw=\qbc, opacity=\qbop, line width=1.0pt, -{Stealth[length=2.6mm]}] (24.4,6.2) -- (alc.east);\node[cl, text=\qbc, opacity=\qbop, anchor=south west, align=left] at (24.3,6.3) {\CtlV{ALUOp}};
+\qbcolset{wpcs}\node[lb, anchor=north east] at (27.3,20.45) {PCSrc};
+\ifx\qbNOTE\empty\else\node[font=\sffamily\large\bfseries, text=qbS, anchor=north west] at (1.0,-1.2) {\qbNOTE};\fi
+\qbEXTRA
+\end{circuitikz}}
+\makeatother

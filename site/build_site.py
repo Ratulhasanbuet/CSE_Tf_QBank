@@ -34,7 +34,8 @@ NAMES = cfg.get("names", {})
 
 
 def course_name(stem: str) -> str:
-    base = re.sub(r"(_with_solve|QBank|Sorted)", "", stem, flags=re.I).strip("_ -")
+    base = re.sub(r"(_with_solve|QBank|Sorted)",
+                  "", stem, flags=re.I).strip("_ -")
     base = re.sub(r"(?<=[A-Za-z])(?=\d)", " ", base)
     if re.fullmatch(r"[A-Za-z]{2,5}( \d+)?", base):
         base = base.upper()
@@ -72,9 +73,11 @@ def main():
             name = NAMES.get(rel) or NAMES.get(f"{d.name}/{pdf.stem.replace('_with_solve', '')}.pdf") \
                 or course_name(pdf.stem)
             c = courses.setdefault(name, {"name": name, "files": []})
-            label = "With solutions" if solved else ("Questions" if pdf.stem.lower().endswith("qbank") else pdf.stem)
+            label = "With solutions" if solved else (
+                "Questions" if pdf.stem.lower().endswith("qbank") else pdf.stem)
             if any(f["label"] == label for f in c["files"]):
-                label = pdf.stem                      # two files with the same role: show the file name
+                # two files with the same role: show the file name
+                label = pdf.stem
             c["files"].append({"label": label, "solved": solved, "path": f"{d.name}/{pdf.name}",
                                "mb": round(pdf.stat().st_size / 1e6, 1), "updated": updated(pdf)})
         if courses:
@@ -82,7 +85,8 @@ def main():
                 c["files"].sort(key=lambda f: (f["solved"], f["label"]))
             terms[d.name] = {"id": d.name, "title": f"Level {level} · Term {term}", "order": level * 10 + term,
                              "courses": sorted(courses.values(), key=lambda c: c["name"])}
-    data = {"title": TITLE, "subtitle": SUBTITLE, "terms": sorted(terms.values(), key=lambda t: t["order"])}
+    data = {"title": TITLE, "subtitle": SUBTITLE, "terms": sorted(
+        terms.values(), key=lambda t: t["order"])}
     (OUT / "manifest.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
     (OUT / "index.html").write_text(PAGE.replace("__DATA__", json.dumps(data)).replace("__TITLE__", TITLE),
                                     encoding="utf-8")
@@ -94,66 +98,96 @@ def main():
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2333;--mute:#667085;--line:#e3e6ee;--acc:#1f4e79;--acc2:#b45309;--chip:#eaf1f8}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f141c;--card:#171e29;--ink:#e8ecf3;--mute:#98a2b3;--line:#262f3d;--acc:#7fb2e5;--acc2:#f0a860;--chip:#1c2a3a}}
-:root[data-theme=dark]{--bg:#0f141c;--card:#171e29;--ink:#e8ecf3;--mute:#98a2b3;--line:#262f3d;--acc:#7fb2e5;--acc2:#f0a860;--chip:#1c2a3a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{padding:28px 16px 8px;max-width:1000px;margin:auto;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
-h1{margin:0;font-size:1.6rem;line-height:1.2}.sub{color:var(--mute);margin-top:4px}
-button{font:inherit;color:inherit;cursor:pointer}
-#theme{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
-main{max-width:1000px;margin:auto;padding:8px 16px 48px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
-#q{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-@media (prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#0f141c}}
-h2{font-size:1.05rem;margin:26px 0 10px;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.card h3{margin:0 0 10px;font-size:1.05rem}
-.f{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
-.f:first-of-type{border-top:0}
-.f a.open{color:var(--ink);text-decoration:none;font-weight:600}
-.f a.open:hover{color:var(--acc)}
-.meta{color:var(--mute);font-size:.8rem}
-.tag{font-size:.7rem;background:var(--chip);color:var(--acc);border-radius:6px;padding:1px 6px;margin-left:6px}
-.tag.s{color:var(--acc2)}
-.dl{color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:.85rem;white-space:nowrap}
-.dl:hover{color:var(--acc);border-color:var(--acc)}
-.empty{color:var(--mute);padding:30px 0;text-align:center}
-footer{max-width:1000px;margin:auto;padding:0 16px 30px;color:var(--mute);font-size:.8rem}
+:root{--paper:#f7f9fb;--sheet:#ffffff;--ink:#14213d;--mute:#5b6577;--rule:#d9dfe8;--grid:rgba(42,77,143,.06);--blue:#2a4d8f;--red:#b3261e;--wash:#eef2f8;
+ --serif:"Spectral",Georgia,"Times New Roman",serif;--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0e1420;--sheet:#141c2b;--ink:#e6eaf2;--mute:#93a0b5;--rule:#243047;--grid:rgba(143,179,240,.05);--blue:#8fb3f0;--red:#ef7d6f;--wash:#1a2436;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#0e1420;--sheet:#141c2b;--ink:#e6eaf2;--mute:#93a0b5;--rule:#243047;--grid:rgba(143,179,240,.05);--blue:#8fb3f0;--red:#ef7d6f;--wash:#1a2436;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);background-color:var(--paper);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.wrap{max-width:960px;margin:auto;padding:0 20px}
+header{padding:56px 0 28px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font:600 clamp(2rem,5vw,3.1rem)/1.08 var(--serif);margin:0;letter-spacing:-.01em;max-width:16ch}
+.sub{margin-top:12px;color:var(--mute);font-size:1.02rem}
+#theme{width:40px;height:40px;border:1px solid var(--rule);border-radius:50%;background:var(--sheet);display:grid;place-items:center;flex:none}
+#theme svg{width:18px;height:18px}
+.bar{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--rule);padding:12px 0 0}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--mute)}
+#q{width:100%;padding:12px 14px 12px 42px;border:1px solid var(--rule);border-radius:10px;background:var(--sheet);color:var(--ink);font:inherit}
+#q:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--wash)}
+.tabs{display:flex;gap:22px;overflow-x:auto;margin-top:6px;scrollbar-width:none}
+.tab{padding:10px 0;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap;font-weight:500}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
+section{margin-top:40px}
+.th{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+h2{font:600 1.45rem/1.2 var(--serif);margin:0}
+.count{color:var(--mute);font-size:.88rem}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:0 22px}
+.course{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;padding:18px 0;border-top:1px solid var(--rule);align-items:center}
+.course:first-child{border-top:0}
+h3{font:500 1.15rem/1.3 var(--serif);margin:0}
+.files{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.file{display:flex;align-items:stretch;border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+.file a{text-decoration:none}
+.open{padding:6px 12px;display:flex;flex-direction:column;line-height:1.25}
+.open b{font-weight:600;font-size:.93rem}
+.open small{color:var(--mute);font-size:.76rem;margin-top:2px}
+.file.s .open b{color:var(--red)}
+.open:hover{background:var(--wash)}
+.dl{display:grid;place-items:center;width:38px;border-left:1px solid var(--rule);color:var(--mute)}
+.dl:hover{color:var(--blue);background:var(--wash)}
+.dl svg{width:16px;height:16px}
+.empty{color:var(--mute);padding:60px 0;text-align:center}
+footer{color:var(--mute);font-size:.85rem;padding:48px 0 40px}
+@media (max-width:640px){header{padding-top:36px}.sheet{padding:0 16px}.course{grid-template-columns:1fr}.files{justify-content:flex-start}}
+@media (prefers-reduced-motion:no-preference){.open,.dl,.tab{transition:background .15s,color .15s,border-color .15s}}
 </style></head><body>
-<header><div><h1 id="t"></h1><div class="sub" id="s"></div></div><button id="theme" aria-label="Toggle dark mode">Theme</button></header>
-<main>
-<div class="bar"><input id="q" type="search" placeholder="Search course (e.g. CSE 101, math)…" autocomplete="off"><div class="chips" id="chips"></div></div>
-<div id="list"></div></main>
-<footer>PDFs are generated from LaTeX. The list updates automatically after every commit.</footer>
+<div class="wrap">
+<header><div><h1 id="t"></h1><div class="sub" id="s"></div></div>
+<button id="theme" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></header>
+<div class="bar"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search a course, e.g. CSE 101 or math" autocomplete="off" aria-label="Search courses"></div>
+<nav class="tabs" id="tabs" aria-label="Filter by term"></nav></div>
+<main id="list"></main>
+<footer>PDFs are compiled from LaTeX. This list updates after every commit.</footer>
+</div>
 <script>
 const D=__DATA__;let term="all",q="";
-document.getElementById("t").textContent=D.title;document.getElementById("s").textContent=D.subtitle;
-const chips=document.getElementById("chips"),list=document.getElementById("list");
+const DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
+const nC=D.terms.reduce((a,t)=>a+t.courses.length,0),nF=D.terms.reduce((a,t)=>a+t.courses.reduce((b,c)=>b+c.files.length,0),0);
+document.getElementById("t").textContent=D.title;
+document.getElementById("s").textContent=D.subtitle+", "+nC+" courses, "+nF+" PDFs";
+const tabs=document.getElementById("tabs"),list=document.getElementById("list");
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function drawChips(){chips.textContent="";[["all","All"],...D.terms.map(t=>[t.id,t.title])].forEach(([id,l])=>{
- const b=el("button","chip",l);b.setAttribute("aria-pressed",String(term===id));b.onclick=()=>{term=id;drawChips();draw()};chips.append(b)})}
+function drawTabs(){tabs.textContent="";[["all","All terms"],...D.terms.map(t=>[t.id,t.title])].forEach(([id,l])=>{
+ const b=el("button","tab",l);b.setAttribute("aria-pressed",String(term===id));b.onclick=()=>{term=id;drawTabs();draw()};tabs.append(b)})}
 function draw(){list.textContent="";let any=false;
  D.terms.filter(t=>term==="all"||t.id===term).forEach(t=>{
-  const cs=t.courses.filter(c=>(c.name+" "+t.title).toLowerCase().includes(q));if(!cs.length)return;any=true;
-  list.append(el("h2",null,t.title));const g=el("div","grid");
-  cs.forEach(c=>{const card=el("div","card");card.append(el("h3",null,c.name));
-   c.files.forEach(f=>{const r=el("div","f");const l=el("div");const a=el("a","open",f.label);a.href=f.path;a.target="_blank";a.rel="noopener";
-    l.append(a);const m=el("div","meta",f.mb+" MB"+(f.updated?" · updated "+f.updated:""));l.append(m);
-    const d=el("a","dl","Download");d.href=f.path;d.setAttribute("download","");r.append(l,d);card.append(r)});
-   g.append(card)});list.append(g)});
- if(!any)list.append(el("div","empty","No course found."))}
+  const cs=t.courses.filter(c=>(c.name+" "+t.title+" "+t.id).toLowerCase().includes(q));if(!cs.length)return;any=true;
+  const sec=el("section"),hd=el("div","th");hd.append(el("h2",null,t.title),el("span","count",cs.length+(cs.length>1?" courses":" course")));
+  const sh=el("div","sheet");
+  cs.forEach(c=>{const row=el("div","course");row.append(el("h3",null,c.name));const fs=el("div","files");
+   c.files.forEach(f=>{const box=el("div","file"+(f.solved?" s":""));
+    const a=el("a","open");a.href=f.path;a.target="_blank";a.rel="noopener";
+    a.append(el("b",null,f.label),el("small",null,f.mb+" MB"+(f.updated?", updated "+f.updated:"")));
+    const d=el("a","dl");d.href=f.path;d.setAttribute("download","");d.setAttribute("aria-label","Download "+c.name+" "+f.label);d.innerHTML=DL;
+    box.append(a,d);fs.append(box)});
+   row.append(fs);sh.append(row)});
+  sec.append(hd,sh);list.append(sec)});
+ if(!any)list.append(el("div","empty","No course matches \u201c"+q+"\u201d. Try a course code like CSE 205."))}
 document.getElementById("q").oninput=e=>{q=e.target.value.trim().toLowerCase();draw()};
-const th=document.getElementById("theme");
 try{const s=localStorage.getItem("theme");if(s)document.documentElement.dataset.theme=s}catch(e){}
-th.onclick=()=>{const dark=matchMedia("(prefers-color-scheme:dark)").matches;const cur=document.documentElement.dataset.theme||(dark?"dark":"light");
- const n=cur==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
-drawChips();draw();
+document.getElementById("theme").onclick=()=>{const dark=matchMedia("(prefers-color-scheme:dark)").matches;
+ const cur=document.documentElement.dataset.theme||(dark?"dark":"light"),n=cur==="dark"?"light":"dark";
+ document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
+drawTabs();draw();
 </script></body></html>
 """
 

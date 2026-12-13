@@ -1,0 +1,319 @@
+% ===== qb pipelined MIPS datapath (needs circuitikz, qb theme) =====
+% \qbPL[ctl, fwd, hdu, extitle={..}, extra={..}]
+\makeatletter
+\newif\ifqbpl@ctl \newif\ifqbpl@fwd \newif\ifqbpl@hdu \newif\ifqbpl@exc \newif\ifqbpl@eb
+\def\qbplEX{EX: Execute /\\Address Calc.}\def\qbplEXTRA{}
+\pgfkeys{/qbpl/.is family, /qbpl, ctl/.code={\qbpl@ctltrue}, fwd/.code={\qbpl@fwdtrue}, hdu/.code={\qbpl@hdutrue}, exc/.code={\qbpl@exctrue}, eb/.code={\qbpl@ebtrue},
+  extitle/.store in=\qbplEX, extra/.store in=\qbplEXTRA}
+\newcommand{\qbPL}[1][]{{\qbpl@ctlfalse\qbpl@fwdfalse\qbpl@hdufalse\qbpl@excfalse\qbpl@ebfalse\def\qbplEX{EX: Execute /\\Address Calc.}\def\qbplEXTRA{}\pgfkeys{/qbpl,#1}\qbPLdraw}}
+\newcommand{\qbPLdraw}{%
+\ctikzset{logic ports=american}%
+\begin{circuitikz}[x=1cm, y=1cm, >=stealth, font=\sffamily\large,
+  reg/.style={draw=qbP, fill=qbP!10, line width=1.3pt},
+  blk/.style={draw=qbP, fill=qbP!6, line width=1.1pt, rounded corners=3pt, align=center, font=\sffamily\large\bfseries, text=qbP},
+  ell/.style={draw=qbP, fill=qbP!6, line width=1.1pt, ellipse, align=center, font=\sffamily\large\bfseries, text=qbP},
+  fu/.style={draw=qbS, fill=qbS!10, line width=1.2pt, rounded corners=3pt, align=center, font=\sffamily\large\bfseries, text=qbS},
+  mux/.style={draw=qbP, fill=white, line width=1.1pt, line join=round},
+  alu/.style={draw=qbP, fill=qbP!16, line width=1.2pt, line join=round},
+  w/.style={draw=qbP, line width=1.1pt, -{Stealth[length=2.6mm]}},
+  wn/.style={draw=qbP, line width=1.1pt},
+  c/.style={draw=qbS, line width=1.0pt, -{Stealth[length=2.6mm]}},
+  cn/.style={draw=qbS, line width=1.0pt},
+  hop/.style={preaction={draw=white, line width=4.5pt}},
+  lb/.style={font=\sffamily\normalsize, text=black!75},
+  cl/.style={font=\sffamily\normalsize\bfseries, text=qbS},
+  jn/.style={fill=qbP, circle, inner sep=0pt, minimum size=2.2mm},
+  jc/.style={fill=qbS, circle, inner sep=0pt, minimum size=2.2mm},
+  qbfig]
+% ================= stage titles =================
+\pgfmathsetmacro{\qbty}{21}\ifqbpl@hdu\pgfmathsetmacro{\qbty}{24.0}\fi
+\node[font=\sffamily\Large\bfseries, text=qbP, align=center] at (4.6,\qbty) {IF: Instruction\\Fetch};
+\node[font=\sffamily\Large\bfseries, text=qbP, align=center] at (15.6,\qbty) {ID: Instruction Decode /\\Register File Read};
+\node[font=\sffamily\Large\bfseries, text=qbP, align=center] at (29,\qbty) {\qbplEX\ifqbpl@fwd\\(with Forwarding)\fi};
+\node[font=\sffamily\Large\bfseries, text=qbP, align=center] at (41,\qbty) {MEM: Memory Access};
+\node[font=\sffamily\Large\bfseries, text=qbP, align=center] at (48.5,\qbty) {WB: Write\\Back};
+
+% ================= pipeline registers =================
+\foreach \x/\n in {9/{IF/ID}, 21/{ID/EX}, 35/{EX/MEM}, 45/{MEM/WB}}{
+  \draw[reg] (\x,0) rectangle (\x+1.5,18);
+  \node[font=\sffamily\Large\bfseries, text=qbP, rotate=90] at (\x+0.75,9) {\n};
+}
+
+% ================= IF =================
+\draw[mux] (0.6,11.4) -- (1.6,10.8) -- (1.6,8.8) -- (0.6,8.2) -- cycle;
+\node[lb] at (0.95,10.6) {0}; \node[lb] at (0.95,9.0) {1};
+\node[blk, minimum width=1.4cm, minimum height=1.2cm] (pc) at (3.1,9.8) {PC};
+\draw[w] (1.6,9.8) -- (pc.west);
+\node[blk, minimum width=2.8cm, minimum height=3cm] (im) at (6.8,9.8) {Instruction\\memory};
+\node[lb, anchor=west] at (5.45,10.9) {Address};
+\draw[wn] (pc.east) -- (4.2,9.8) coordinate (d1);
+\draw[w] (4.2,9.8) -- (5.4,9.8);
+\node[jn] at (4.2,9.8) {};
+% PC+4 adder
+\draw[alu] (5.6,14.5) -- (7.2,13.9) -- (7.2,13.3) -- (5.6,12.7) -- (5.6,13.3) -- (6.0,13.6) -- (5.6,13.9) -- cycle;
+\node[font=\sffamily\large\bfseries, text=qbP] at (6.55,13.6) {Add};
+\draw[w] (4.2,9.8) -- (4.2,14.2) -- (5.6,14.2);
+\node[font=\sffamily\large] at (4.75,13.0) {4};
+\draw[w] (5.0,13.0) -- (5.6,13.0);
+\draw[wn] (7.2,13.6) -- (8.0,13.6); \node[jn] at (8.0,13.6) {};
+\draw[w] (8.0,13.6) -- (9,13.6);
+\draw[w] (8.0,13.6) -- (8.0,15.2) -- (-0.3,15.2) -- (-0.3,10.6) -- (0.6,10.6);
+\draw[w] (8.2,9.8) -- (9,9.8);
+
+% ================= ID =================
+\ifqbpl@ctl
+\node[ell, minimum width=3.4cm, minimum height=1.8cm] (ctl) at (14.5,16.0) {Control};
+\draw[w] (10.5,16.0) -- (ctl.west) node[midway, above, lb] {[31--26]};
+\draw[c] (ctl.east) -- (17.4,16.0);
+\draw[cn] (17.4,16.0) -- (17.4,17.6);
+\foreach \y/\t in {17.6/WB, 17.05/M, 16.5/EX}{
+  \draw[c] (17.4,\y) -- (21,\y);
+  \node[cl, anchor=east] at (20.9,\y+0.0) {};
+}
+\foreach \y/\t in {17.7/WB, 17.15/M, 16.6/EX}
+  \node[cl, anchor=west] at (21.15,\y) {\t};
+\fi
+\draw[blk, rounded corners=3pt, fill=qbP!6] (12.8,7.0) rectangle (17.4,12.8);
+\node[font=\sffamily\large\bfseries, text=qbP] at (15.1,10.3) {Registers};
+\node[lb, anchor=west, align=left] at (12.9,12.0) {Read\\reg.\,1};
+\node[lb, anchor=west, align=left] at (12.9,10.5) {Read\\reg.\,2};
+\node[lb, anchor=west, align=left] at (12.9,9.1) {Write\\reg.};
+\node[lb, anchor=west, align=left] at (12.9,7.9) {Write\\data};
+\node[lb, anchor=east, align=right] at (17.3,12.0) {Read\\data 1};
+\node[lb, anchor=east, align=right] at (17.3,9.0) {Read\\data 2};
+\draw[w] (10.5,12.0) -- (12.8,12.0) node[pos=0.5, above, lb] {[25--21]};
+\draw[w] (10.5,10.5) -- (12.8,10.5) node[pos=0.5, above, lb] {[20--16]};
+\draw[w] (10.5,13.6) -- (21,13.6) node[pos=0.5, above, lb] {PC\,+\,4};
+\draw[w] (17.4,12.0) -- (21,12.0);
+\draw[w] (17.4,9.0) -- (21,9.0);
+% sign extend
+\node[ell, minimum width=3cm, minimum height=1.5cm] (se) at (15.1,4.0) {Sign-\\extend};
+\draw[w] (10.5,4.0) -- (se.west) node[pos=0.4, above, lb] {[15--0]};
+\draw[w] (se.east) -- (21,4.0) node[pos=0.5, above, lb] {32};
+% rs rt rd lanes
+\draw[w] (10.5,2.6) -- (21,2.6) node[pos=0.5, above, lb] {[25--21]\,(Rs)};
+\draw[w] (10.5,1.9) -- (21,1.9) node[pos=0.5, above, lb] {[20--16]\,(Rt)};
+\draw[w] (10.5,1.2) -- (21,1.2) node[pos=0.5, above, lb] {[15--11]\,(Rd)};
+\ifqbpl@ctl
+\draw[c] (16.4,6.0) -- (16.4,7.0); \node[cl, anchor=east] at (16.3,6.2) {RegWrite};
+\fi
+
+\ifqbpl@eb
+\tikzset{xb/.style={draw=qbS, fill=qbS!14, line width=1.2pt, rounded corners=3pt, align=center, font=\sffamily\large\bfseries, text=qbS}}
+% branch target adder + shift in ID
+\draw[w] (11.2,13.6) -- (11.2,6.5) -- (17.6,6.5); \node[jn] at (11.2,13.6) {};
+\node[ell, minimum width=2.4cm, minimum height=0.9cm, font=\sffamily\normalsize\bfseries] (sl) at (15.1,5.6) {Shift\,left\,2};
+\draw[w] (se.north) -- (sl.south);
+\draw[w] (sl.east) -- (16.9,5.6) -- (16.9,5.25) -- (17.6,5.25);
+\draw[alu] (17.6,7.1) -- (19.2,6.5) -- (19.2,5.6) -- (17.6,5.0) -- (17.6,5.5) -- (17.95,5.8) -- (17.6,6.1) -- cycle;
+\node[font=\sffamily\large\bfseries, text=qbP] at (18.75,6.05) {Add};
+\draw[wn, hop] (19.2,6.05) -- (20.7,6.05) -- (20.7,18.4);
+% comparator
+\node[ell, minimum width=1.3cm, minimum height=1.0cm] (cmp) at (19.4,10.5) {=};
+\draw[w] (19.4,12.0) -- (cmp.north); \draw[w] (19.4,9.0) -- (cmp.south);
+\node[jn] at (19.4,12.0) {}; \node[jn] at (19.4,9.0) {};
+% branch AND gate (in ID)
+\node[and port, fill=qbS!14, draw=qbS, line width=1.1pt] (ag) at (19.0,14.7) {};
+\draw[w, hop] (cmp.east) -- (20.45,10.5) -- (20.45,15.6) -- (17.95,15.6) -- (17.95,14.95) -- (ag.in 1);
+\draw[c] (17.6,14.45) -- (ag.in 2); \node[cl, anchor=north east] at (17.9,14.3) {Branch};
+\draw[c, hop] (ag.out) -- (19.8,14.7) -- (19.8,19.2) -- (1.1,19.2) -- (1.1,11.2);
+\draw[wn, hop] (20.7,18.4) -- (-0.8,18.4) -- (-0.8,9.0) -- (0.6,9.0);
+\node[lb] at (9.5,18.75) {Branch target address};
+\node[cl] at (10,19.55) {PCSrc = Branch $\wedge$ (Rs == Rt)};
+\fi
+
+% ================= EX =================
+\unless\ifqbpl@eb
+% branch path (bottom)
+\draw[w] (22.5,4.3) -- (27.6,4.3);
+\node[ell, minimum width=1.9cm, minimum height=1.0cm, font=\sffamily\normalsize\bfseries] (sl) at (25.2,3.0) {Shift\\left\,2};
+\draw[w] (22.5,3.0) -- (sl.west);
+\draw[alu] (27.6,4.7) -- (29.2,4.1) -- (29.2,3.3) -- (27.6,2.7) -- (27.6,3.3) -- (28.0,3.7) -- (27.6,4.1) -- cycle;
+\node[font=\sffamily\large\bfseries, text=qbP] at (28.7,3.7) {Add};
+\draw[w] (sl.east) -- (26.9,3.0) -- (26.9,2.95) -- (27.6,2.95);
+\draw[w] (29.2,3.7) -- (35,3.7) node[pos=0.5, above, lb] {Branch target};
+\fi
+% forward muxes
+\ifqbpl@fwd
+\draw[mux] (24.6,12.1) -- (25.6,11.7) -- (25.6,10.1) -- (24.6,9.7) -- cycle;
+\node[lb] at (24.95,11.7) {00}; \node[lb] at (24.95,10.9) {01}; \node[lb] at (24.95,10.1) {10};
+\draw[mux] (24.6,8.7) -- (25.6,8.3) -- (25.6,6.7) -- (24.6,6.3) -- cycle;
+\node[lb] at (24.95,8.1) {00}; \node[lb] at (24.95,7.3) {10}; \node[lb] at (24.95,6.5) {01};
+\draw[w] (22.5,11.7) -- (24.6,11.7);
+\draw[w] (22.5,8.1) -- (24.6,8.1);
+\fi
+\unless\ifqbpl@fwd
+\draw[w] (22.5,11.7) -- (27,11.7) -- (27,10.9) -- (30,10.9);
+\draw[w] (22.5,8.1) -- (23.5,8.1) -- (23.5,7.3) -- (27.6,7.3);
+\fi
+% ALUSrc mux
+\draw[mux] (27.6,8.2) -- (28.6,7.8) -- (28.6,6.4) -- (27.6,6.0) -- cycle;
+\node[lb] at (27.95,7.4) {0}; \node[lb] at (27.95,6.6) {1};
+\ifqbpl@fwd
+\draw[w] (25.6,7.3) -- (27.6,7.3);
+\fi
+\draw[wn, hop] (27.1,7.3) -- (27.1,2.35);
+\draw[w] (27.1,2.35) -- (35,2.35) node[pos=0.8, above, lb] {Write data};
+\node[jn] at (27.1,7.3) {};
+% imm
+\draw[wn] (22.5,5.0) -- (29.7,5.0);
+\node[jn] at (26.9,5.0) {};
+\draw[w] (26.9,5.0) -- (26.9,6.6) -- (27.6,6.6);
+% ALU
+\draw[alu] (30,12.0) -- (32.4,10.9) -- (32.4,8.3) -- (30,7.2) -- (30,9.0) -- (30.5,9.6) -- (30,10.2) -- cycle;
+\node[font=\sffamily\Large\bfseries, text=qbP] at (31.3,9.6) {ALU};
+\ifqbpl@fwd
+\draw[w] (25.6,10.9) -- (30,10.9) -- (30,10.9);
+\fi
+\draw[w] (28.6,7.1) -- (29.3,7.1) -- (29.3,8.1) -- (30,8.1);
+\unless\ifqbpl@eb
+\node[lb, anchor=west] at (32.45,10.4) {Zero};
+\draw[w] (32.4,10.5) -- (35,10.5);
+\fi
+\draw[w] (32.4,9.0) -- (35,9.0) node[pos=0.5, above, lb] {ALU result};
+% ALU control
+\node[ell, minimum width=2.3cm, minimum height=1.1cm, font=\sffamily\normalsize\bfseries] (ac) at (31.0,5.0) {ALU\\control};
+\draw[w] (29.7,5.0) -- (ac.west);
+\node[lb] at (28.5,5.35) {[5--0]};
+\draw[w] (31.4,5.6) -- (31.4,7.9);
+\ifqbpl@ctl
+\draw[c] (34.4,5.0) -- (ac.east);
+\node[cl, anchor=east] at (34.6,5.4) {ALUOp};
+\draw[c] (28.1,9.5) -- (28.1,8.0); \node[cl] at (28.1,9.9) {ALUSrc};
+\fi
+% RegDst
+\draw[mux] (24.4,2.2) -- (25.4,1.9) -- (25.4,0.9) -- (24.4,0.6) -- cycle;
+\node[lb] at (24.75,1.9) {0}; \node[lb] at (24.75,1.2) {1};
+% (rt/rd lanes land on RegDst mux)
+\draw[w] (22.5,1.9) -- (24.4,1.9);
+\draw[w] (22.5,1.2) -- (24.4,1.2);
+\draw[w] (25.4,1.55) -- (35,1.55) node[pos=0.55, above, lb] {5};
+\ifqbpl@ctl
+\draw[c] (24.9,0.1) -- (24.9,0.8); \node[cl] at (24.9,-0.25) {RegDst};
+\fi
+% write data to EX/MEM
+\ifqbpl@fwd
+% forwarding unit (top)
+\node[fu, minimum width=6.4cm, minimum height=1.8cm] (fw) at (27.2,16.1) {Forwarding unit};
+\draw[w] (22.5,16.6) -- (24.0,16.6);
+\draw[w] (22.5,15.7) -- (24.0,15.7);
+\node[lb, anchor=south west] at (22.6,16.6) {Rs}; \node[lb, anchor=south west] at (22.6,15.7) {Rt};
+\draw[c] (33.6,16.6) -- (30.4,16.6); \node[cl, anchor=east] at (33.6,16.95) {EX/MEM.Rd};
+\draw[c] (33.6,15.7) -- (30.4,15.7); \node[cl, anchor=east] at (33.6,16.05) {MEM/WB.Rd};
+\draw[c] (25.1,15.2) -- (25.1,12.1); \node[cl, anchor=east] at (24.95,13.2) {ForwardA};
+\draw[c, hop] (26.4,15.2) -- (26.4,9.2) -- (25.1,9.2) -- (25.1,8.7); \node[cl, anchor=west] at (26.55,12.7) {ForwardB};
+\fi
+
+% ================= MEM =================
+\unless\ifqbpl@eb
+\node[and port, fill=qbS!14, draw=qbS, line width=1.1pt] (ag) at (39.1,14.5) {};
+\node[cl, above=1pt] at (ag.north) {AND};
+\draw[w] (36.5,14.9) -- (ag.in 1);
+\draw[c] (37.9,17.4) -- (37.9,14.1) -- (ag.in 2); \node[cl, anchor=west] at (38.0,16.9) {Branch};
+\node[lb, anchor=east] at (37.7,15.2) {Zero};
+\draw[w] (36.5,16.4) -- (37.4,16.4) -- (37.4,18.4) -- (-0.8,18.4) -- (-0.8,9.0) -- (0.6,9.0);
+\node[lb] at (19,18.75) {Branch target address};
+\draw[c] (ag.out) -- (40.6,14.5) -- (40.6,19.2) -- (1.1,19.2) -- (1.1,11.2);
+\node[cl] at (20,19.55) {PCSrc = Branch $\wedge$ Zero};
+\fi
+\draw[w] (36.5,9.0) -- (40.5,9.0);
+\draw[w] (36.5,5.0) -- (40.5,5.0);
+\draw[wn] (38.2,9.0) -- (38.2,3.2); \node[jn] at (38.2,9.0) {};
+\draw[w] (38.2,3.2) -- (45,3.2);
+\node[blk, minimum width=3.6cm, minimum height=7.2cm] (dm) at (42.3,8.0) {Data\\memory};
+\node[lb, anchor=west] at (40.6,9.4) {Address};
+\node[lb, anchor=west, align=left] at (40.6,5.0) {};
+\node[lb, anchor=west, align=left] at (40.6,5.6) {Write\\data};
+\node[lb, anchor=east, align=right] at (44.0,9.4) {Read\\data};
+\draw[w] (44.1,9.0) -- (45,9.0);
+\ifqbpl@ctl
+\draw[c] (42.0,12.9) -- (42.0,11.6); \node[cl] at (42.0,13.3) {MemWrite};
+\draw[c] (43.4,13.8) -- (43.4,11.6) ; \node[cl, anchor=south] at (43.4,13.85) {MemRead};
+\fi
+
+% ================= WB =================
+\draw[mux] (48.0,10.8) -- (49.0,10.4) -- (49.0,4.8) -- (48.0,4.4) -- cycle;
+\node[lb] at (48.5,9.6) {1}; \node[lb] at (48.5,5.6) {0};
+\draw[w] (46.5,9.4) -- (48.0,9.4);
+\draw[w] (46.5,5.6) -- (48.0,5.6);
+\node[lb, anchor=south, align=center] at (47.2,9.45) {Read\\data};
+\node[lb, anchor=south] at (47.2,5.65) {ALU};
+\ifqbpl@ctl
+\draw[c] (48.5,12.4) -- (48.5,10.6); \node[cl] at (48.5,12.8) {MemtoReg};
+\fi
+\draw[wn] (49.0,7.6) -- (50.2,7.6) -- (50.2,-1.2);
+
+% ================= bottom corridor: write-back & forwarding =================
+\node[lb, anchor=south west] at (40,-1.15) {Write data (MEM/WB result)};
+\node[lb, anchor=south west] at (40,-1.75) {Write register (MEM/WB.Rd)};
+\draw[wn] (50.2,-1.2) -- (12.4,-1.2) -- (12.4,8.0);   % write data
+\draw[w] (12.4,8.0) -- (12.8,8.0);
+\draw[wn] (46.5,1.55) -- (47.2,1.55) -- (47.2,-1.8) -- (12.0,-1.8) -- (12.0,9.1);
+\draw[w] (12.0,9.1) -- (12.8,9.1);
+\draw[wn] (36.5,1.55) -- (45,1.55);
+\ifqbpl@fwd
+\draw[wn] (35.75,0.0) -- (35.75,-0.6);
+\draw[cn] (35.75,-0.6) -- (23.9,-0.6);
+\node[jc] at (23.3,-1.2) {};
+\node[cl, anchor=west] at (36.0,-0.45) {EX/MEM.ALU result};
+% forwarding verticals (drawn last with hop)
+\draw[cn, hop] (23.9,-0.6) -- (23.9,7.3) -- (24.6,7.3);
+\draw[cn, hop] (23.9,10.1) -- (23.9,7.3);
+\draw[c, hop] (23.9,10.1) -- (24.6,10.1);
+\draw[cn, hop] (23.3,-1.2) -- (23.3,6.5) -- (24.6,6.5);
+\draw[cn, hop] (23.3,6.5) -- (23.3,10.9);
+\draw[c, hop] (23.3,10.9) -- (24.6,10.9);
+\draw[c] (23.9,7.3) -- (24.6,7.3);
+\draw[c] (23.3,6.5) -- (24.6,6.5);
+\fi
+% legend
+\draw[w] (4,-3.6) -- (7,-3.6); \node[anchor=west, lb] at (7.2,-3.6) {data path};
+\draw[c] (13,-3.6) -- (16,-3.6); \node[anchor=west, lb] at (16.2,-3.6) {control / forwarding};
+
+\ifqbpl@hdu
+\node[fu, minimum width=5.0cm, minimum height=2.0cm] (hd) at (14.5,21.4) {Hazard\\detection unit};
+\draw[c] (9.0,21.9) -- (12.0,21.9); \node[cl, anchor=south east] at (11.9,21.95) {ID/EX.MemRead};
+\draw[c] (9.0,20.9) -- (12.0,20.9); \node[cl, anchor=north east] at (11.9,20.85) {ID/EX.Rt, IF/ID.Rs/Rt};
+\draw[c] (17.0,21.9) -- (19.0,21.9); \node[cl, anchor=west] at (19.1,21.9) {PCWrite};
+\draw[c] (17.0,21.4) -- (19.0,21.4); \node[cl, anchor=west] at (19.1,21.4) {IF/IDWrite};
+\draw[c] (17.0,20.9) -- (19.0,20.9); \node[cl, anchor=west] at (19.1,20.9) {ID/EX control $\leftarrow$ 0 (stall)};
+\fi
+
+\ifqbpl@exc
+\tikzset{xb/.style={draw=qbS, fill=qbS!14, line width=1.2pt, rounded corners=3pt, align=center, font=\sffamily\large\bfseries, text=qbS}}
+% exception mux in front of PC (input 1 = 0x80000180)
+\draw[draw=qbS, fill=qbS!14, line width=1.2pt, line join=round] (1.8,10.7) -- (2.3,10.4) -- (2.3,9.2) -- (1.8,8.9) -- cycle;
+\fill[white] (1.6,9.7) rectangle (1.85,9.9);
+\draw[w] (1.6,9.8) -- (1.8,9.8);
+\draw[wn, draw=qbS] (2.05,7.3) -- (2.05,8.95); \draw[draw=qbS, -{Stealth[length=2.2mm]}, line width=1.0pt] (2.05,8.5) -- (2.05,8.97);
+\node[cl, anchor=north] at (2.05,7.25) {0x80000180};
+\draw[c, hop] (ctl.110) -- ++(0,0.0) |- (13.3,19.9) -- (2.05,19.9) -- (2.05,10.65);
+\node[cl, fill=white, inner sep=1.5pt] at (8.0,19.9) {Exception (PCSrc)};
+% flush signals
+\draw[c] (ctl.140) -- ++(0,0) |- (10.5,17.35);
+\node[cl, anchor=south east] at (12.6,17.4) {IF.Flush};
+\draw[c] (ctl.-30) -- (17.4,15.55) -- (17.4,15.95);
+\node[cl, anchor=north] at (16.6,15.5) {ID.Flush};
+\draw[c] (ctl.60) -- ++(0.35,0.75) coordinate (ef);
+\node[cl, anchor=west] at (ef) {EX.Flush};
+\draw[c] (33.2,15.1) -- (35.0,15.1); \node[cl, anchor=south east] at (34.9,15.15) {EX.Flush};
+% overflow from ALU to Control (named stubs)
+\draw[c] (31.3,11.5) -- (31.3,12.3); \node[cl, anchor=east] at (31.2,12.1) {Overflow};
+\draw[c] (14.5,17.7) -- (ctl.north); \node[cl, anchor=south] at (14.5,17.7) {Overflow};
+% EPC and Cause
+\draw[w, hop] (22.5,13.6) -- (22.7,13.6);
+\draw[wn] (22.5,13.6) -- (22.6,13.6);
+\node[xb, minimum width=1.2cm, minimum height=0.9cm] (m4) at (23.4,14.15) {$-4$};
+\draw[wn] (22.5,13.6) -- (22.6,13.6) -- (22.6,14.15); \draw[w] (22.6,14.15) -- (m4.west);
+\node[xb, minimum width=2.2cm, minimum height=1.2cm] (epc) at (28.4,14.15) {EPC};
+\draw[w, hop] (m4.east) -- (epc.west);
+\node[xb, minimum width=2.0cm, minimum height=1.2cm] (cau) at (32.4,14.15) {Cause};
+\draw[c] (28.4,12.5) -- (epc.south); \node[cl, anchor=north] at (28.4,12.45) {EPCWrite};
+\draw[c] (32.4,12.5) -- (32.4,13.55); \node[cl, anchor=north] at (32.4,12.45) {IntCause};
+\draw[c] (33.2,11.8) -- (33.2,13.55); \node[cl, anchor=north] at (33.2,11.75) {CauseWrite};
+\draw[xb, minimum width=0.5cm] (3.2,-4.5) rectangle (3.9,-4.0);
+\node[anchor=west, lb] at (4.1,-4.25) {added exception hardware (IntCause: 0 = undefined instr., 1 = overflow)};
+\fi
+\qbplEXTRA
+\end{circuitikz}}
+\makeatother

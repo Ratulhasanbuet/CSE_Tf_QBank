@@ -1,0 +1,171 @@
+% ===== qb forwarding-unit close-up (EX/MEM -> ALU muxes) =====
+% \qbFW[rw]   rw = also show the RegWrite signals into the Forwarding Unit
+\makeatletter
+\newif\ifqbfw@rw
+\pgfkeys{/qbfw/.is family, /qbfw, rw/.code={\qbfw@rwtrue}}
+\newcommand{\qbFW}[1][]{{\qbfw@rwfalse\pgfkeys{/qbfw,#1}\qbFWdraw}}
+\newcommand{\qbFWdraw}{%
+\begin{tikzpicture}[x=1cm, y=1cm, >=stealth, font=\sffamily\large,
+  reg/.style={draw=qbP, fill=qbP!14, line width=1.3pt},
+  rt/.style={rotate=90, font=\sffamily\large\bfseries, text=qbP},
+  blk/.style={draw=qbP, fill=qbP!8, line width=1.1pt, rounded corners=3pt, align=center, font=\sffamily\large\bfseries, text=qbP},
+  mux/.style={draw=qbP, fill=white, line width=1.1pt, line join=round},
+  alu/.style={draw=qbP, fill=qbP!16, line width=1.2pt, line join=round},
+  fu/.style={draw=qbS, fill=qbS!10, line width=1.2pt, rounded corners=3pt, align=center, font=\sffamily\large\bfseries, text=qbS},
+  w/.style={draw=qbP, line width=1.1pt, -{Stealth[length=2.6mm]}},
+  wn/.style={draw=qbP, line width=1.1pt},
+  fa/.style={draw=qbS, line width=1.8pt, -{Stealth[length=3mm]}},
+  fb/.style={draw=qbS, line width=1.8pt, dash pattern=on 6pt off 3.5pt, -{Stealth[length=3mm]}},
+  c/.style={draw=qbS, line width=1.1pt, -{Stealth[length=2.6mm]}},
+  hop/.style={preaction={draw=white, line width=5pt}},
+  lb/.style={font=\sffamily\normalsize, text=black!75},
+  cl/.style={font=\sffamily\normalsize\bfseries, text=qbS},
+  mo/.style={font=\sffamily\small, text=black!70},
+  jn/.style={fill=qbS, circle, inner sep=0pt, minimum size=2.2mm},
+  qbfig]
+% pipeline registers
+\draw[reg] (1.0,2.6) rectangle (1.8,8.2); \node[rt] at (1.4,5.4) {ID/EX};
+\draw[reg] (14.0,2.6) rectangle (14.8,8.2); \node[rt] at (14.4,5.4) {EX/MEM};
+\draw[reg] (22.0,2.6) rectangle (22.8,8.2); \node[rt] at (22.4,5.4) {MEM/WB};
+% muxes (ForwardA upper, ForwardB lower)
+\foreach \cy/\id in {6.9/A, 4.0/B}{
+  \draw[mux] (5.6,\cy-1.1) -- (6.6,\cy-0.8) -- (6.6,\cy+0.8) -- (5.6,\cy+1.1) -- cycle;
+  \node[mo] at (5.95,\cy+0.55) {00}; \node[mo] at (5.95,\cy) {10}; \node[mo] at (5.95,\cy-0.55) {01};
+}
+% ALU
+\draw[alu] (8.8,8.4) -- (11.4,7.2) -- (11.4,3.7) -- (8.8,2.5) -- (8.8,5.0) -- (9.5,5.45) -- (8.8,5.9) -- cycle;
+\node[font=\sffamily\large\bfseries, text=qbP] at (10.3,5.45) {ALU};
+% data memory, WB mux
+\node[blk, minimum width=2.8cm, minimum height=2.4cm] (dm) at (18.0,5.0) {Data\\Memory};
+\draw[mux] (24.0,4.5) -- (24.8,4.8) -- (24.8,6.4) -- (24.0,6.7) -- cycle;
+% forwarding unit
+\node[fu, minimum width=7.0cm, minimum height=2.0cm] (fu) at (12.5,0.7) {Forwarding Unit};
+% --- main data paths
+\draw[w] (1.8,7.45) -- (5.6,7.45) ;           % Rs  -> A(00)
+\draw[w] (1.8,4.55) -- (5.6,4.55) ;           % Rt  -> B(00)
+\draw[w] (6.6,6.9) -- (8.8,6.9);
+\draw[w] (6.6,4.0) -- (8.8,4.0);
+\draw[w] (11.4,5.45) -- (14.0,5.45);
+\draw[wn] (14.8,5.45) -- (15.6,5.45); \draw[w] (15.6,5.45) |- (dm.west |- 0,5.9) ;
+\draw[w] (15.6,5.45) |- (22.0,7.4);
+\draw[w] (dm.east) -- (22.0,5.0);
+\draw[w] (22.8,7.4) -| (23.4,6.45) -- (24.0,6.45);
+\draw[w] (22.8,5.0) -| (23.4,4.75) -- (24.0,4.75);
+\draw[wn] (24.8,5.6) -- (25.8,5.6);
+% --- forwarding data paths (orange)
+\draw[fa, hop] (15.3,5.45) -- (15.3,2.5) -- (3.4,2.5) -- (3.4,6.9) -- (5.6,6.9);
+\draw[fa, hop] (3.4,4.0) -- (5.6,4.0);
+\fill[qbS] (15.3,5.45) circle (0.9mm); \fill[qbS] (3.4,4.0) circle (0.9mm);
+\draw[fb, hop] (25.4,5.6) -- (25.4,-0.9) -- (4.4,-0.9) -- (4.4,6.35) -- (5.6,6.35);
+\draw[fb, hop] (4.4,3.45) -- (5.6,3.45);
+\fill[qbS] (25.4,5.6) circle (0.9mm); \fill[qbS] (4.4,3.45) circle (0.9mm);
+% --- register specifiers into forwarding unit
+\draw[w, hop] (1.4,2.6) -- (1.4,0.4) -- (9.0,0.4);
+\node[lb, above=1pt] at (3.0,0.4) {\texttt{ID/EX.Rs, Rt}};
+\draw[w, hop] (14.4,2.6) -- (14.4,1.7); 
+\draw[w, hop] (22.4,2.6) -- (22.4,0.4) -- (16.0,0.4);
+\ifqbfw@rw
+  \node[lb, anchor=south west] at (16.1,0.4) {\texttt{MEM/WB.Rd, RegWrite}};
+  \node[lb, anchor=west] at (14.55,2.07) {\texttt{EX/MEM.Rd, RegWrite}};
+\else
+  \node[lb, anchor=south west] at (16.1,0.4) {\texttt{MEM/WB.Rd}};
+  \node[lb, anchor=west] at (14.55,2.07) {\texttt{EX/MEM.Rd}};
+\fi
+% --- control outputs
+\draw[c, hop] (9.0,1.1) -- (2.6,1.1) -- (2.6,9.1) -- (6.1,9.1) -- (6.1,7.95);
+\draw[c, hop] (9.0,1.5) -- (6.1,1.5) -- (6.1,2.9);
+\node[cl, fill=white, inner sep=1pt] at (3.9,9.1) {\texttt{ForwardA}};
+\node[cl, fill=white, inner sep=1pt, anchor=west] at (6.25,2.15) {\texttt{ForwardB}};
+\end{tikzpicture}}
+\makeatother
+
+% ===== qb ID-stage close-up with (optional) hazard-detection wiring =====
+% \qbHD  = IF/ID, registers, control, stall mux, ID/EX      \qbHD[hdu] = + HDU signals
+\makeatletter
+\newif\ifqbhd@hdu
+\pgfkeys{/qbhd/.is family, /qbhd, hdu/.code={\qbhd@hdutrue}}
+\newcommand{\qbHD}[1][]{{\qbhd@hdufalse\pgfkeys{/qbhd,#1}\qbHDdraw}}
+\newcommand{\qbHDdraw}{%
+\begin{tikzpicture}[x=1cm, y=1cm, >=stealth, font=\sffamily\large,
+  reg/.style={draw=qbP, fill=qbP!14, line width=1.3pt},
+  rt/.style={font=\sffamily\large\bfseries, text=qbP},
+  blk/.style={draw=qbP, fill=qbP!8, line width=1.1pt, rounded corners=3pt, align=center, font=\sffamily\large\bfseries, text=qbP},
+  fu/.style={draw=qbS, fill=qbS!10, line width=1.2pt, rounded corners=3pt, align=center, font=\sffamily\large\bfseries, text=qbS},
+  w/.style={draw=qbP, line width=1.1pt, -{Stealth[length=2.6mm]}},
+  wn/.style={draw=qbP, line width=1.1pt},
+  c/.style={draw=qbS, line width=1.5pt, -{Stealth[length=2.8mm]}},
+  cn/.style={draw=qbS, line width=1.5pt},
+  hop/.style={preaction={draw=white, line width=5pt}},
+  cl/.style={font=\sffamily\normalsize\bfseries, text=qbS, fill=white, inner sep=1.5pt},
+  jn/.style={fill=qbP, circle, inner sep=0pt, minimum size=2.2mm},
+  jc/.style={fill=qbS, circle, inner sep=0pt, minimum size=2.2mm},
+  qbfig]
+% PC, instruction memory
+\node[blk, minimum width=1.3cm, minimum height=1.5cm] (pc) at (0.7,4.0) {PC};
+\node[blk, minimum width=3.4cm, minimum height=5.2cm] (im) at (3.7,4.0) {Instruction\\memory};
+\draw[w] (pc.east) -- (im.west); 
+% IF/ID
+\draw[reg] (7.0,-0.8) rectangle (7.8,9.6); \node[rt, rotate=90] at (7.4,4.0) {Instruction};
+\node[rt, fill=none] at (7.4,10.2) {IF/ID};
+\draw[w] (im.east) -- (7.0,4.0);
+\draw[wn] (7.8,4.0) -- (8.6,4.0);
+% bus
+\ifqbhd@hdu \def\qbhdtop{17.1}\else \def\qbhdtop{10.8}\fi
+\draw[wn] (8.6,-0.8) -- (8.6,\qbhdtop);
+% register read ports and taps going down
+\draw[w] (8.6,7.4) -- (12.0,7.4); \draw[w] (8.6,6.0) -- (12.0,6.0);
+\node[jn] at (8.6,7.4) {}; \node[jn] at (8.6,6.0) {};
+\node[jn] at (9.4,7.4) {}; \node[jn] at (10.2,6.0) {};
+\draw[wn] (9.4,7.4) -- (9.4,-0.8); \draw[wn] (10.2,6.0) -- (10.2,-0.8);
+% write register / data from later stages
+\draw[wn] (11.0,-0.8) -- (11.0,4.4); \draw[w] (11.0,4.4) -- (12.0,4.4);
+\draw[wn] (11.6,-0.8) -- (11.6,3.0); \draw[w] (11.6,3.0) -- (12.0,3.0);
+% register file
+\node[blk, minimum width=3.6cm, minimum height=6.4cm, anchor=south west] (rf) at (12.0,2.2) {Registers};
+% control + mux
+\node[draw=qbP, fill=qbP!8, line width=1.1pt, ellipse, minimum width=3.2cm, minimum height=2.6cm, font=\sffamily\large\bfseries, text=qbP] (ctl) at (12.0,10.8) {Control};
+\draw[wn] (8.6,10.8) -- (ctl.west); \node[jn] at (8.6,10.8) {}; \draw[w] (8.6,10.8) -- (ctl.west);
+\draw[draw=qbP, fill=white, line width=1.1pt, rounded corners=4mm] (16.6,9.4) rectangle (17.6,12.2);
+\node[rt, rotate=90] at (17.1,10.8) {Mux};
+\draw[w] (ctl.east) -- (16.6,10.8);
+% ID/EX
+\draw[reg] (19.0,-0.8) rectangle (19.8,12.9); \node[rt] at (19.4,13.5) {ID/EX};
+\foreach \y/\t in {12.0/WB, 10.9/M, 9.8/EX}{
+  \draw[draw=qbP, fill=white, line width=1.0pt] (19.0,\y-0.5) rectangle (19.8,\y+0.5);
+  \node[font=\sffamily\normalsize] at (19.4,\y) {\t};}
+\node[font=\sffamily\small\bfseries, text=qbP] at (19.4,1.4) {Rt};
+\draw[wn] (17.6,10.8) -- (18.3,10.8); \node[jn] at (18.3,10.8) {}; \draw[wn] (18.3,9.8) -- (18.3,12.0);
+\foreach \y in {12.0,10.9,9.8}{\draw[w] (18.3,\y) -- (19.0,\y);}
+% outputs
+\draw[wn] (19.8,12.0) -- (20.2,12.0);
+\draw[wn] (rf.east |- 0,6.9) -- (19.0,6.9); \draw[wn] (19.8,6.9) -- (20.2,6.9);
+\draw[wn] (rf.east |- 0,4.2) -- (19.0,4.2); \draw[wn] (19.8,4.2) -- (20.2,4.2);
+\ifqbhd@hdu
+  \draw[wn] (19.8,10.9) -- (21.6,10.9);
+\else
+  \draw[wn] (19.8,10.9) -- (20.2,10.9);
+\fi
+% hazard detection unit
+\node[fu, rounded corners=6mm, minimum width=3.8cm, minimum height=2.4cm] (hdu) at (14.0,16.3) {Hazard\\detection\\unit};
+\ifqbhd@hdu
+  \draw[c] (8.6,17.1) -- (hdu.west |- 0,17.1) -- (12.1,17.1);
+  \draw[c] (8.6,15.5) -- (12.1,15.5);
+  \node[jc] at (8.6,17.1) {}; \node[jc] at (8.6,15.5) {};
+  \node[cl, anchor=south west, fill=none] at (8.7,17.15) {\texttt{IF/ID.RegisterRs}};
+  \node[cl, anchor=north west, fill=none] at (8.7,15.45) {\texttt{IF/ID.RegisterRt}};
+  \draw[c, hop] (21.6,10.9) -- (21.6,18.9) -- (15.0,18.9) -- (15.0,17.5);
+  \node[jc] at (20.2,10.9) {};
+  \node[cl] at (18.3,18.9) {\texttt{ID/EX.MemRead}};
+  \draw[c, hop] (19.8,1.4) -- (20.7,1.4) -- (20.7,16.3) -- (hdu.east);
+  \node[cl] at (18.0,16.3) {\texttt{ID/EX.RegisterRt}};
+  \draw[c, hop] (13.2,17.5) -- (13.2,19.9) -- (0.7,19.9) -- (pc.north);
+  \node[cl] at (6.0,19.9) {\texttt{PCWrite}};
+  \draw[c, hop] (14.0,17.5) -- (14.0,18.9) -- (6.4,18.9) -- (6.4,8.6) -- (7.0,8.6);
+  \node[cl] at (10.0,18.9) {\texttt{IF/IDWrite}};
+  \draw[c, hop] (hdu.south east) ++(-0.4,0) coordinate (hs) -- (hs |- 0,13.7) -- (17.1,13.7) -- (17.1,12.2);
+  \node[cl] at (15.3,13.7) {\texttt{Stall (MuxCtrl)}};
+  \draw[c] (15.6,9.9) -- (16.6,9.9);
+  \node[cl, anchor=east, fill=none] at (15.5,9.9) {\texttt{0} (nop)};
+\fi
+\end{tikzpicture}}
+\makeatother

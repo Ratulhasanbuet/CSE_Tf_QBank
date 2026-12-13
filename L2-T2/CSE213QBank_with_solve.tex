@@ -9974,7 +9974,7 @@ Develop a use case diagram for the Pizza Ordering System. The system should allo
 \textbf{4. Summary of Use Cases and Dependencies}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{llll}
 \toprule
 \textbf{Use Case} & \textbf{Primary Actor} & \textbf{Precondition} & \textbf{Includes} \\
@@ -44239,7 +44239,7 @@ public class StockGrabber implements StockExchange {
 }
 \end{lstlisting}
 
-\begin{lstlisting}[language=Java, basicstyle=\ttfamily\footnotesize, keywordstyle=\bfseries, breaklines=true, columns=fullflexible, showstringspaces=false, tabsize=4, frame=single]
+\begin{lstlisting}[language=Java, basicstyle=\ttfamily\scriptsize, breaklines=true, frame=single, tabsize=2]
 public class StockObserver implements Observer {
     private static int observerIDTracker = 0;
 
@@ -57784,7 +57784,7 @@ Let $x \in \{1, 2, 3, 4, 5, 6, 7\}$ denote the phase number of the seven-phase s
 \par\smallskip
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{c r r r r c r r}
 \toprule
 \textbf{Phase ($x$)} & \textbf{Prev.\ Out} & \textbf{Entering ($E_{\text{amp}}$)} & \textbf{Generated} & \textbf{Total Errors} & \textbf{DRE} & \textbf{Removed} & \textbf{Remaining} \\
@@ -58127,7 +58127,8 @@ Rather than evaluating individuals, a manager should use \textbf{aggregated insp
 \end{tcolorbox}
 
 \item The following table shows errors, error amplification factors, percentage of errors passed without amplification and efficiency of error recovery in different steps of software development:
-\begin{center}\small\fittab{\begin{tabular}{lcccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcccc}
 \toprule
 Development Step & Error Amplification factor & \% errors without amplification & New errors & Efficiency of error recovery\\
 \midrule
@@ -58244,7 +58245,7 @@ Let $E_{\text{out}, i}$ denote the number of undiscovered errors escaping from s
 \par\smallskip
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{l r r r r c r r}
 \toprule
 \textbf{Development Step} & \textbf{Prev.\ Out} & \textbf{Entering ($E_{\text{amp}}$)} & \textbf{New} & \textbf{Total Errors} & \textbf{Recovery Eff.} & \textbf{Recovered} & \textbf{Remaining} \\
@@ -61552,7 +61553,8 @@ Equivalence partition testing is one of the most widely adopted test-design tech
 \end{tcolorbox}
 
 \item A university course-registration system decides whether a student may register for a lab section based on the following three independent inputs:
-\begin{center}\small\fittab{\begin{tabular}{lll}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lll}
 \toprule
 Completed Credits & CGPA & Status\\
 \midrule
@@ -62500,7 +62502,7 @@ TC26 & Check count integrity after failed delete and Delete All (State) & 1 name
 \textbf{4. Requirement-to-Test-Case Traceability}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{System Requirement} & \textbf{Covered Test Cases} & \textbf{Key Aspects Verified} \\
@@ -64746,7 +64748,8 @@ public class DateUtilsTest {
 
 
 \item What are fixtures in unit testing? Give 3 examples. Write down a unit testing method to test values from the partitions of a grading system having the following grading policy, considering boundary value analysis:
-\begin{center}\small\fittab{\begin{tabular}{ll}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{ll}
 \toprule
 Mark & Grade\\
 \midrule
@@ -70156,7 +70159,7 @@ Basic COCOMO provides a quick, rough order-of-magnitude estimate early in a proj
 \end{align*}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Development Mode} & $a_b$ & $b_b$ & $c_b$ & $d_b$ \\
@@ -71067,7 +71070,8 @@ Because of these limitations, algorithmic cost models should not be used in isol
 
 
 \item The following table describes different objects of a software to be developed.
-\begin{center}\small\fittab{\begin{tabular}{lllllr}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lllllr}
 \toprule
 Objects & Complexity & No.\ of objects & Developers experience & Environmental maturity & \% of reuse\\
 \midrule
@@ -71077,7 +71081,8 @@ Other Components & 10 average, 10 different & 20 & Nominal & Very high & 30\%\\
 \bottomrule
 \end{tabular}}\end{center}
 Complexity weights for object types are as follows:
-\begin{center}\small\fittab{\begin{tabular}{lccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lccc}
 \toprule
 Object Type & Simple & Medium & Difficult\\
 \midrule
@@ -71087,7 +71092,8 @@ Other Components & 5 & 8 & 10\\
 \bottomrule
 \end{tabular}}\end{center}
 Productivity rate in terms of NOP/Person Month is shown in the following table:
-\begin{center}\small\fittab{\begin{tabular}{lccccc r}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lccccc r}
 \toprule
 Developers experience $\backslash$ Environmental maturity & Very low & Low & Nominal & High & Very high & Salary (USD)\\
 \midrule
@@ -71202,7 +71208,8 @@ Other Components & 180 & 126.00 & 20 & \$5{,}000 & 6.3000 & \$31{,}500.00 \\
 \begin{enumerate}
 
 \item Perform function point analysis using the data in the table below and estimate the total cost of the project. Assume that the project adjustment factor is 17, programmers in the organization can complete 18 function points per month, and each programmer charges \$5,200 per month for this service.
-\begin{center}\small\fittab{\begin{tabular}{lcccccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcccccc}
 \toprule
  & \multicolumn{3}{c}{Count per complexity} & \multicolumn{3}{c}{Weight by complexity}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
@@ -71229,7 +71236,7 @@ For each function type, multiply the count at each complexity level by its corre
 \]
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{lcccc}
 \toprule
 \textbf{Function Type} & \textbf{Simple} & \textbf{Average} & \textbf{Complex} & \textbf{Subtotal} \\
@@ -71296,7 +71303,8 @@ Given that each programmer charges $\$5{,}200$ per month:
 
 
 \item In estimating a software development effort in the function point method the following data are collected:
-\begin{center}\small\fittab{\begin{tabular}{lcccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcccc}
 \toprule
 Category & Pessimistic & Most likely & Optimistic & Weight\\
 \midrule
@@ -71324,7 +71332,7 @@ E = \frac{O + 4M + P}{6}
 The weighted function point contribution for each category is $E \times \text{Weight}$.
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{lccccc}
 \toprule
 \textbf{Category} & \textbf{Calculation of $E = \frac{O + 4M + P}{6}$} & \textbf{Expected ($E$)} & \textbf{Weight} & \textbf{FP ($E \times W$)} \\
@@ -71467,7 +71475,8 @@ In summary, LOC and FP provide structured ways to quantify software \textit{size
 \begin{enumerate}
 
 \item Suppose company A has taken up project S. Tables 2 and 3 show the weight and frequency of the Function Points of project S respectively. External factors that affect project S are ranked from 0 to 5 and shown in Table 4. From historical data it can be found that A's average productivity is 24 FP/pm and labor rate is \$48000 per year. Calculate the estimated project cost and effort.
-\begin{center}\small\fittab{\begin{tabular}{lccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lccc}
 \toprule
 \multicolumn{4}{c}{Table 2: Weight assignment of Function Points}\\
 FPs & Simple & Average & Complex\\
@@ -71569,7 +71578,7 @@ Data Backup and Recovery & 5\\
 Using the weights in Table~2 and the corresponding frequencies in Table~3, each domain component's weighted score is $\text{Frequency} \times \text{Weight}$ (where ``--'' denotes a frequency of $0$):
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Function Point Domain} & \textbf{Simple} & \textbf{Average} & \textbf{Complex} & \textbf{Subtotal} \\
@@ -71686,7 +71695,7 @@ For a decision tree, the expected cost of each option is the probability-weighte
 
 \paragraph{3. Comparison Summary and Final Decision}
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Implementation Option} & \textbf{Expected Cost} & \textbf{Cost Rank} \\
@@ -71704,7 +71713,8 @@ Contract          & $\$410{,}000$         & 4 (Highest) \\
 \end{tcolorbox}
 
 \item Assume the following estimates after performing the initial study of the software product to be built.
-\begin{center}\small\fittab{\begin{tabular}{lcccccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcccccc}
 \toprule
 Information Domain Value & Count & Complexity Details & Simple & Average & Complex\\
 \midrule
@@ -71727,7 +71737,7 @@ To determine the total estimated project cost using Function Point Analysis (FPA
 Decomposing each information domain count according to its complexity breakdown (noting that for \textit{External Interface Files}, ``2 average, 3 simple, 1 complex'' corresponds to $3$ simple, $2$ average, and $1$ complex) and multiplying by the respective complexity weights:
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}lccccc@{}}
 \toprule
 \textbf{Information Domain Value} & \textbf{Count} & \textbf{Simple} & \textbf{Average} & \textbf{Complex} & \textbf{Subtotal} \\
@@ -71753,7 +71763,7 @@ External Interface Files & $6$  & $3 \times 5 = 15$ & $2 \times 7 = 14$  & $1 \t
 In standard Function Point Analysis, there are $14$ general system characteristics indexed by $i = 1, 2, \dots, 14$. Evaluating $F_i = ((20 + i) \bmod 5) + i$ for each $i \in \{1, 2, \dots, 14\}$:
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}cccc|cccc@{}}
 \toprule
 $i$ & $20 + i$ & $(20 + i) \bmod 5$ & $F_i$ & $i$ & $20 + i$ & $(20 + i) \bmod 5$ & $F_i$ \\
@@ -72218,7 +72228,8 @@ Skilled Workforce Advantage & High productivity, fewer defects, and lower startu
 \begin{enumerate}
 
 \item Suppose that you have been assigned to analyze the schedule of the software project in which you are currently working. Consider the following information about this project.
-\begin{center}\small\fittab{\begin{tabular}{lcc|lcc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcc|lcc}
 \toprule
 Task & Predecessor(s) & Duration (weeks) & Task & Predecessor(s) & Duration (weeks)\\
 \midrule
@@ -72343,7 +72354,7 @@ Hence, the minimum project completion time (strict deadline) is $T = \max_i \tex
 \textbf{5. CPM Schedule and Slack Table (All Times in Weeks)}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}lccccccccc@{}}
 \toprule
 \textbf{Task} & \textbf{Predecessor(s)} & \textbf{Duration} & \textbf{ES} & \textbf{EF} & \textbf{LS} & \textbf{LF} & \textbf{Slack} & \textbf{Critical?} \\
@@ -72396,7 +72407,7 @@ G & B & 1 & 4.5 & 5.5 & 9 & 10 & 4.5 & No \\
 
 The variant prompt supplies all 11 tasks (A--K) and their exact durations ($14, 5, 5, 10, 31, 7, 14, 21, 14, 9, 21$ weeks), \textbf{but omits the predecessor dependency column} for tasks A--K. Because CPM cannot be computed without task dependencies, we explicitly preserve the original dependency structure for tasks A--H and extend it cleanly to tasks I, J, and K as follows:
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}lcc|lcc|lcc@{}}
 \toprule
 \textbf{Task} & \textbf{Pred.} & \textbf{Dur. (wks)} & \textbf{Task} & \textbf{Pred.} & \textbf{Dur. (wks)} & \textbf{Task} & \textbf{Pred.} & \textbf{Dur. (wks)} \\
@@ -72498,7 +72509,7 @@ Thus, under the stated dependencies, the strict deadline is $T = \mathbf{90\text
 \textbf{6. CPM Schedule and Slack Table for Variant 1 (All Times in Weeks)}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}lccccccccc@{}}
 \toprule
 \textbf{Task} & \textbf{Predecessor(s)} & \textbf{Duration} & \textbf{ES} & \textbf{EF} & \textbf{LS} & \textbf{LF} & \textbf{Slack} & \textbf{Critical?} \\
@@ -72538,7 +72549,8 @@ J & F & 9 & 48 & 57 & 60 & 69 & 12 & No \\
 
 
 \item Consider the following table where all the duration estimates of various activities of a project are listed and the network proceeds from Node 1 to Node 9:
-\begin{center}\small\fittab{\begin{tabular}{cccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{cccc}
 \toprule
 Activity & Initial node & Final node & Estimated duration (days)\\
 \midrule
@@ -72624,7 +72636,7 @@ In an \textbf{Activity-on-Arrow (AOA)} network diagram, circular nodes represent
 Tracing every distinct route from the start event (Node 1) to the finish event (Node 9) yields exactly \textbf{five} paths:
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{clllc}
 \toprule
 \textbf{Path \#} & \textbf{Node Sequence} & \textbf{Activity Sequence} & \textbf{Duration Calculation (days)} & \textbf{Total (days)} \\
@@ -72652,7 +72664,7 @@ The \textbf{critical path} is the longest path through the network diagram, whic
 Using the forward pass ($E_j = \max_{(i,j)} (E_i + d_{ij})$) and backward pass ($L_i = \min_{(i,j)} (L_j - d_{ij})$), the Earliest Start ($ES = E_i$), Earliest Finish ($EF = ES + d$), Latest Finish ($LF = L_j$), Latest Start ($LS = LF - d$), and Total Float ($TF = LS - ES = LF - EF$) for every activity are summarized below:
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{ccccccccc}
 \toprule
 \textbf{Activity} & \textbf{Nodes $(i,j)$} & \textbf{Duration ($d$)} & \textbf{$ES$} & \textbf{$EF$} & \textbf{$LS$} & \textbf{$LF$} & \textbf{Total Float ($TF$)} & \textbf{Critical?} \\
@@ -72698,7 +72710,8 @@ Identifying and analyzing the critical path plays a central role in software pro
   \item Clearly mention the critical path(s).
 \end{enumerate}
 Note that you have to show the computation steps required for determining ES and LS for all nodes.
-\begin{center}\small\fittab{\begin{tabular}{lcc|lcc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcc|lcc}
 \toprule
 Activity & Predecessor & Duration & Activity & Predecessor & Duration\\
 \midrule
@@ -72890,7 +72903,7 @@ Proceeding in reverse topological order from finish to start:
 Computing Total Float (Slack) as $\text{Slack} = LS - ES = LF - EF$:
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{ccccccccl}
 \toprule
 \textbf{Node} & \textbf{Predecessors} & \textbf{Duration ($D$)} & \textbf{$ES$} & \textbf{$EF$} & \textbf{$LS$} & \textbf{$LF$} & \textbf{Slack ($LS - ES$)} & \textbf{Critical?} \\
@@ -72921,7 +72934,7 @@ An activity is critical if and only if its slack is zero ($LS - ES = 0$). From t
 \paragraph{Verification via All Network Paths.}
 Enumerating all $8$ distinct paths from start to finish confirms that $A \to E \to H \to G \to J$ is strictly the longest path:
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{clc}
 \toprule
 \textbf{Path \#} & \textbf{Activity Sequence} & \textbf{Total Duration} \\
@@ -72943,7 +72956,8 @@ No other path reaches $14$ time units (the closest near-critical path is $A \to 
 
 
 \item Draw a PERT chart using the durations and dependencies of the tasks shown in the following table. Report the critical path and the estimated project completion time.
-\begin{center}\small\fittab{\begin{tabular}{lcc|lcc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcc|lcc}
 \toprule
 Task & Dependency & Duration & Task & Dependency & Duration\\
 \midrule
@@ -72968,7 +72982,7 @@ Using the Activity-on-Node (AON) PERT/CPM conventions (with all durations expres
 \end{itemize}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{lcccccccc}
 \toprule
 \textbf{Task} & \textbf{Dependencies} & \textbf{Duration} & \textbf{ES} & \textbf{EF} & \textbf{LS} & \textbf{LF} & \textbf{Slack} & \textbf{Critical?} \\
@@ -73135,7 +73149,7 @@ K & J    & 6 & 23 & 29 & 23 & 29 & 0 & Yes \\
 
 Evaluating all six distinct paths from Start to Finish confirms the longest duration:
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{llc}
 \toprule
 \textbf{Path} & \textbf{Duration Calculation} & \textbf{Total} \\
@@ -73164,7 +73178,8 @@ Because tasks $H$ and $I$ both depend on $G$, have equal durations ($2$ time uni
 
 
 \item The following table sets out a number of tasks of a project, their durations and dependencies. How many days are required to complete the project? Draw a bar chart showing the project schedule.
-\begin{center}\small\fittab{\begin{tabular}{lcl|lcl}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcl|lcl}
 \toprule
 Task & Duration (days) & Dependencies & Task & Duration (days) & Dependencies\\
 \midrule
@@ -73191,7 +73206,7 @@ LF(i) = \min_{s \in \text{Succ}(i)} LS(s) \quad (\text{or } T_{\max} \text{ if n
 \]
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{lccccccccl}
 \toprule
 \textbf{Task} & \textbf{Dur.} & \textbf{Dep.} & \textbf{$ES$} & \textbf{$EF$} & \textbf{$LS$} & \textbf{$LF$} & \textbf{Slack} & \textbf{Critical?} \\
@@ -73314,7 +73329,8 @@ The bar chart below plots all twelve tasks from Day $0$ to Day $90$. Solid bars 
 
 
 \item Draw the corresponding PERT chart of Table 1 and find out the critical path(s).
-\begin{center}\small\fittab{\begin{tabular}{lccccccccccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lccccccccccc}
 \toprule
 Task & A & B & C & D & E & F & G & H & I & J & K\\
 \midrule
@@ -73336,7 +73352,7 @@ Using Activity-on-Node (AON) PERT/CPM scheduling rules (with all durations in un
 \end{itemize}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{lcccccccc}
 \toprule
 \textbf{Task} & \textbf{Dependencies} & \textbf{Duration} & \textbf{ES} & \textbf{EF} & \textbf{LS} & \textbf{LF} & \textbf{Slack} & \textbf{Critical?} \\
@@ -73503,7 +73519,7 @@ K & J    & 6 & 23 & 29 & 23 & 29 & 0 & Yes \\
 
 Checking all six distinct paths from Start to Finish confirms the longest duration:
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{llc}
 \toprule
 \textbf{Path} & \textbf{Duration Sum} & \textbf{Total} \\
@@ -73533,7 +73549,8 @@ Because tasks $H$ and $I$ both depend on $G$, have equal durations ($2$ time uni
 
 
 \item The following table sets out a number of tasks, their durations, and their dependencies. Draw a bar chart showing the project schedule.
-\begin{center}\small\fittab{\begin{tabular}{lcl|lcl}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcl|lcl}
 \toprule
 Task & Duration & Dependencies & Task & Duration & Dependencies\\
 \midrule
@@ -73562,7 +73579,7 @@ LF(i) = \min_{s \in \text{Succ}(i)} LS(s) \quad (\text{or } T_{\max} \text{ if n
 \]
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{lcccccccc}
 \toprule
 \textbf{Task} & \textbf{Dur.} & \textbf{Dep.} & \textbf{$ES$} & \textbf{$EF$} & \textbf{$LS$} & \textbf{$LF$} & \textbf{Slack} & \textbf{Critical?} \\
@@ -73707,7 +73724,8 @@ The bar chart below displays all sixteen tasks from time $0$ to $130$. Solid bar
 
 
 \item Find the critical path of a project using a PERT chart based on the following table describing task dependencies and the expected duration of each task.
-\begin{center}\small\fittab{\begin{tabular}{lccccccccccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lccccccccccc}
 \toprule
 Task & A & B & C & D & E & F & G & H & I & J & K\\
 \midrule
@@ -73795,7 +73813,7 @@ ES(i) = \max_{p \in \text{Pred}(i)} EF(p), \quad EF(i) = ES(i) + D(i), \quad LF(
 \]
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{lccccccc}
 \toprule
 \textbf{Task} & \textbf{Prerequisite} & \textbf{Duration ($D$)} & \textbf{$ES$} & \textbf{$EF$} & \textbf{$LS$} & \textbf{$LF$} & \textbf{Slack ($LS - ES$)} \\
@@ -73837,7 +73855,8 @@ H          & G    & 2 & 17 & 19 & 18 & 20 & 1 \\
 \end{tcolorbox}
 
 \item (i) Use the PERT method to find the expected finish time for the project whose activity list, precedence relations and time estimates are given in the following table. (ii) What should be the project duration if you want to have 95\% confidence on finishing the project within the deadline? (given $Z_{1.64} = 0.9495$ and $Z_{1.65} = 0.9505$)
-\begin{center}\small\fittab{\begin{tabular}{lcccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcccc}
 \toprule
 Activity & Immediate Predecessor & Optimistic & Most likely & Pessimistic\\
 \midrule
@@ -73867,7 +73886,7 @@ t_e = \frac{O + 4M + P}{6}, \qquad \sigma = \frac{P - O}{6}, \qquad \sigma^2 = \
 Applying these formulas to each activity gives:
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{lccccccc}
 \toprule
 \textbf{Activity} & \textbf{Predecessor} & \textbf{$O$} & \textbf{$M$} & \textbf{$P$} & \textbf{$t_e = \frac{O+4M+P}{6}$} & \textbf{$\sigma = \frac{P-O}{6}$} & \textbf{$\sigma^2$} \\
@@ -73949,7 +73968,7 @@ Each node displays the activity label with its expected duration $(t_e)$, Earlie
 Using $ES(i) = \max_{p \in \text{Pred}(i)} EF(p)$, $EF(i) = ES(i) + t_e(i)$, $LF(i) = \min_{s \in \text{Succ}(i)} LS(s)$, $LS(i) = LF(i) - t_e(i)$, and $\text{Slack}(i) = LS(i) - ES(i)$:
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{lccccccc}
 \toprule
 \textbf{Activity} & \textbf{Predecessor} & \textbf{$t_e$} & \textbf{$ES$} & \textbf{$EF$} & \textbf{$LS$} & \textbf{$LF$} & \textbf{Slack ($LS - ES$)} \\
@@ -74016,7 +74035,8 @@ T_S = T_E + Z \cdot \sigma_{CP} = 41 + 1.645 \times \sqrt{7} \approx 41 + 4.3523
 
 
 \item Draw a PERT chart from the following table. Find out the critical path.
-\begin{center}\small\fittab{\begin{tabular}{lcccccccccccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcccccccccccc}
 \toprule
 Task & T1 & T2 & T3 & T4 & T5 & T6 & T7 & T8 & T9 & T10 & T11 & T12\\
 \midrule
@@ -74038,7 +74058,7 @@ Using Activity-on-Node (AON) PERT/CPM conventions (with all durations in unspeci
 \end{itemize}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{lcccccccc}
 \toprule
 \textbf{Task} & \textbf{Dependence} & \textbf{Duration} & \textbf{ES} & \textbf{EF} & \textbf{LS} & \textbf{LF} & \textbf{Slack} & \textbf{Critical?} \\
@@ -74215,7 +74235,7 @@ T9           & T8       &  5 &  95 & 100 & 105 & 110 & 10 & No \\
 
 Evaluating all six distinct paths from Start to Finish confirms the longest duration:
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{llc}
 \toprule
 \textbf{Path} & \textbf{Duration Sum} & \textbf{Total} \\
@@ -74478,7 +74498,8 @@ Since $0 \le p \le 1$, the Earned Value of Task 3 satisfies $\$0 \le \text{EV}_3
 
 
 \item Imagine that you are a project manager organizing and leading different projects in a software company. Some information on one such project, which has been running for the past one month, is provided below.
-\begin{center}\small\fittab{\begin{tabular}{lccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lccc}
 \toprule
 Objective & Total PV & PV after one month & EV after one month\\
 \midrule
@@ -74669,7 +74690,8 @@ Since only the first phase (Buy) has been completed with an actual expenditure o
 
 
 \item A project has 50 planned tasks. Right now only 10 tasks have been completed and it costs 30\% of the total estimated effort. The following table presents the scheduled effort for the first 12 tasks and the actual effort for the already completed tasks in person-days:
-\begin{center}\small\fittab{\begin{tabular}{lcccccccccccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcccccccccccc}
 \toprule
 Task & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
 \midrule
@@ -75124,7 +75146,7 @@ A Risk Table is developed through the following seven-step procedure:
 \subsubsection*{3. Illustrative Example of a Sorted Risk Table}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Risks} & \textbf{Category} & \textbf{Probability} & \textbf{Impact} & \textbf{RMMM} \\
@@ -75814,7 +75836,8 @@ A software company is developing an online banking portal over a fixed \textbf{6
 
 
 \item Consider the following risks for a banking software development project:
-\begin{center}\small\fittab{\begin{tabular}{lc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lc}
 \toprule
 Risk & Probability\\
 \midrule
@@ -76767,7 +76790,8 @@ Risk Monitoring & Track risk indicators, reassess priorities, trigger contingenc
 \begin{enumerate}
 
 \item Let's assume that your company developed a system for which the development cost is \$50,000. Your system analyst tells you that the operating cost for the next year is \$5,000 and in each year the operating cost will increase by \$1000. The expected cash inflow is given in the following table:
-\begin{center}\small\fittab{\begin{tabular}{lcccccc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{lcccccc}
 \toprule
  & Year 1 & Year 2 & Year 3 & Year 4 & Year 5 & Year 6\\
 \midrule
@@ -76965,7 +76989,7 @@ Substituting $PV = \$100$, $r = 0.05$, and $n = 5$:
 
 \subsection*{4. Year-by-Year Compounding Verification}
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}c r r r@{}}
 \toprule
 \textbf{Year ($t$)} & \textbf{Starting Value (\$)} & \textbf{Annual Return at 5\% (\$)} & \textbf{Ending Value (\$)} \\
@@ -77115,7 +77139,8 @@ The present value of $\$1{,}000$ received one year from now at a $10\%$ discount
 
 
 \item Consider the following cash flow description for an online auction management system which is ready to develop (amounts in dollars). Assuming an 11\% discount rate, what would be the payback period? Calculate the annual ROI. Would it be a good investment?
-\begin{center}\small\fittab{\begin{tabular}{cc}
+\begin{center}\scriptsize
+\fittab{\begin{tabular}{cc}
 \toprule
 Year & Development Cost\\
 \midrule
@@ -77316,7 +77341,7 @@ When selecting between two competing software development alternatives (e.g., cu
 Suppose an organization evaluates two development alternatives, \textbf{Alternative A} (off-the-shelf SaaS customization) and \textbf{Alternative B} (custom scalable platform), each requiring an initial investment of $\$100{,}000$ over a $4$-year lifespan at a $10\%$ discount rate:
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}l c c c@{}}
 \toprule
 \textbf{Evaluation Metric (at $r = 10\%$)} & \textbf{Alternative A} & \textbf{Alternative B} & \textbf{Preferred Under Metric} \\
@@ -77575,7 +77600,7 @@ To determine the best implementation strategy under uncertainty, we perform a \t
 \subsection*{4. Comparison and Recommended Strategy}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}l c c@{}}
 \toprule
 \textbf{Evaluation Metric} & \textbf{Alt.\ 1: Ready-Made Software} & \textbf{Alt.\ 2: Open-Source In-House} \\
@@ -77720,7 +77745,7 @@ where $P_i$ is the conditional probability of branch $i$ ($\sum_i P_i = 1$) and 
 \subsection*{3. Complete Path-by-Path Breakdown Table}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}l l c r r r@{}}
 \toprule
 \textbf{Strategy} & \textbf{Leaf Outcome Path} & \textbf{Joint Prob.} & \textbf{Outcome Cost} & \textbf{Weighted Cost} & \textbf{Total Expected Cost} \\
@@ -77931,7 +77956,7 @@ where $P_i$ is the probability of outcome $i$ ($\sum_i P_i = 1$) and $C_i$ is th
 \subsection*{4. Comparative Summary and Optimal Decision}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}l c c c c@{}}
 \toprule
 \textbf{Implementation Option} & \textbf{Best-Case Cost} & \textbf{Worst-Case Cost} & \textbf{Expected Cost (EMV)} & \textbf{Delivery Timeline} \\
@@ -78087,7 +78112,7 @@ Next, fold back to the main \textbf{Reuse} chance node:
 \subsection*{3. Comparative Summary}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}l c c c c@{}}
 \toprule
 \textbf{Option} & \textbf{Best-Case Cost} & \textbf{Worst-Case Cost} & \textbf{Expected Cost (EMV)} & \textbf{Rank} \\
@@ -78485,7 +78510,7 @@ where $P_i$ is the probability of outcome branch $i$ ($\sum_i P_i = 1$) and $C_i
 \subsection*{4. Strategy Comparison and Best Strategy}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}l c c c c@{}}
 \toprule
 \textbf{Strategy} & \textbf{Best-Case Cost} & \textbf{Worst-Case Cost} & \textbf{Expected Cost (EMV)} & \textbf{Rank} \\
@@ -79430,7 +79455,7 @@ where:
 \end{itemize}
 
 \begin{center}
-\small
+\scriptsize
 \fittab{\begin{tabular}{@{}l c l@{}}
 \toprule
 \textbf{Unified Process Phase} & \textbf{Errors Found} & \textbf{Role in Elaboration $\text{DRE}$ Calculation} \\
