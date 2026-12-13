@@ -1,7 +1,14 @@
 {
   "title": "CSE Term Final Question Bank",
   "subtitle": "BUET CSE",
-  "exclude": ["L2-T1/CT_Schedule.pdf", "L2-T1/avl_figures_preview.pdf"],
+  "exclude": [
+    "L2-T1/CT_Schedule.pdf",
+    "L2-T1/avl_figures_preview.pdf",
+    "L1-T1/OPamp.pdf",
+    "L1-T2/DSA.pdf",
+    "L1-T2/CHEM113Sorted.tex",
+    "L2-T1/Math241.tex"
+  ],
   "names": {
     "L1-T1/OPamp.pdf": "Operational Amplifier (notes)",
     "L1-T2/DSA.pdf": "Data Structures and Algorithms (DSA)"
