@@ -64,6 +64,13 @@ xelatex CSE209QBank_bookstyle.tex
 
 Question curation, organisation and LaTeX typesetting: **Md Ratul Hasan**. NotebookLM, Claude and Gemini were used for question extraction, typesetting help, diagram generation and drafting solutions.
 
+## Special thanks
+
+- **Dibya Saha** (2405049)
+- **Ibtasam Haider Riddho** (2505009)
+
+They worked with me on some of the courses in this question bank.
+
 ## Accuracy
 
 The question banks are work in progress, and the solutions are drafted with AI assistance, so mistakes are possible. Please check a solution against your own working and your course material before relying on it. If you find an error or a missing question, open an issue on this repository.
