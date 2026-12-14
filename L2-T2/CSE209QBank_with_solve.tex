@@ -26206,7 +26206,7 @@ To extend the single-cycle MIPS datapath of part (a) to support the unconditiona
 The diagram below includes \textbf{only the relevant components and control lines} required to execute the jump instruction. Newly added components and wiring are highlighted in \textbf{red/orange}, while relevant existing datapath units appear in \textbf{blue} (the interface from the existing branch logic is shown dashed solely to indicate how the new \texttt{Jump Mux} connects to the existing PC-selection path).
 
 \begin{center}
-\resizebox{\ifdim\width>\linewidth \linewidth\else\width\fi}{!}{{\qbfigfonts
+{\qbfigfonts
 \begin{tikzpicture}[x=1cm, y=1cm, >=stealth, font=\sffamily\large,
   blk/.style={draw=qbP, fill=qbP!8, line width=1.1pt, rounded corners=3pt, align=center, font=\sffamily\large\bfseries, text=qbP},
   add/.style={draw=qbS, fill=qbS!10, line width=1.1pt, rounded corners=3pt, align=center, font=\sffamily\large\bfseries, text=qbS},
@@ -26269,7 +26269,7 @@ The diagram below includes \textbf{only the relevant components and control line
 \node[lb, anchor=west] at (4.9,-1.3) {Added for \texttt{j} (Shift left 2, Concatenate, Jump mux, Jump signal)};
 \draw[draw=qbP, fill=qbP!8, line width=1.1pt, rounded corners=2pt] (16.5,-1.6) rectangle (17.2,-1.0);
 \node[lb, anchor=west] at (17.4,-1.3) {Existing datapath};
-\end{tikzpicture}}}
+\end{tikzpicture}}
 \end{center}
 
 \subsection*{3. Execution Trace of \texttt{j target} on the Modified Datapath}
@@ -29890,7 +29890,7 @@ Generated once in \textbf{ID} by decoding $\texttt{IF/ID.Instruction}[31\text{:}
 
 \begin{center}
 \scriptsize
-\fittab{\begin{tabularx}{\linewidth}{@{}l l c >{\hsize=1.000\hsize\linewidth=\hsize}X@{}}
+\fittab{\begin{tabular}{@{}l l c c@{}}
 \toprule
 \textbf{Category} & \textbf{Stored Field} & \textbf{Width} & \textbf{Consumer / Destination} \\
 \midrule
@@ -29909,7 +29909,7 @@ Generated once in \textbf{ID} by decoding $\texttt{IF/ID.Instruction}[31\text{:}
 \midrule
 \textbf{Total Width} & \multicolumn{3}{l}{$\mathbf{128\text{ bits}}$ (basic data only) $\;\longrightarrow\;$ $\mathbf{147\text{ bits}}$ (with control \& \texttt{Rt}/\texttt{Rd}) $\;\longrightarrow\;$ $\mathbf{152\text{ bits}}$ (with Forwarding \texttt{Rs}).} \\
 \bottomrule
-\end{tabularx}}
+\end{tabular}}
 \end{center}
 
 \section*{4. Internal Field Organization of \texttt{IF/ID} and \texttt{ID/EX}}
@@ -30259,7 +30259,7 @@ Placed in the \textbf{ID (Instruction Decode)} stage, the Hazard Detection Unit 
 
 \begin{center}
 \scriptsize
-\fittab{\begin{tabularx}{\linewidth}{@{}l l c l >{\hsize=1.000\hsize\linewidth=\hsize}X@{}}
+\fittab{\begin{tabular}{@{}l l c l c@{}}
 \toprule
 \textbf{Direction} & \textbf{Signal Name} & \textbf{Width} & \textbf{Source / Destination} & \textbf{Role in Load-Use Hazard Detection} \\
 \midrule
@@ -30272,7 +30272,7 @@ Placed in the \textbf{ID (Instruction Decode)} stage, the Hazard Detection Unit 
 \textbf{Output} & \texttt{IF/IDWrite} & $1\text{ bit}$ & \texttt{IF/ID} write enable & Set to \texttt{0} on a stall to freeze \texttt{IF/ID} so the consumer in \textbf{ID} re-decodes next cycle. \\
 \textbf{Output} & \texttt{Stall} (\texttt{CtrlMux}) & $1\text{ bit}$ & $2\times 1$ Control Mux (\textbf{ID}) & Set to \texttt{1} on a stall to force all \texttt{EX}, \texttt{M}, and \texttt{WB} control lines entering \texttt{ID/EX} to \texttt{0} (\texttt{nop} bubble). \\
 \bottomrule
-\end{tabularx}}
+\end{tabular}}
 \end{center}
 
 \section*{3. Complete Detection Conditions and Boolean Equations}
@@ -30531,7 +30531,7 @@ The program contains \textbf{three control-transfer instructions} that create co
 
 \begin{center}
 \scriptsize
-\fittab{\begin{tabularx}{\linewidth}{@{}c l l l >{\hsize=1.000\hsize\linewidth=\hsize}X@{}}
+\fittab{\begin{tabular}{@{}c l l l c@{}}
 \toprule
 \textbf{ID} & \textbf{Instruction} & \textbf{Type} & \textbf{Speculative Instr.\ in IF} & \textbf{Penalty Behavior (Resolved in ID)} \\
 \midrule
@@ -30541,7 +30541,7 @@ $I_5$ & \texttt{beq \$t2, \$zero, L2} & Conditional branch & $I_6$: \texttt{sw \
 \addlinespace[2pt]
 $I_7$ & \texttt{j L3}               & Unconditional jump & $I_8$: \texttt{add \$t2, \$t0, \$s3} & Always taken when executed $\implies$ \textbf{$1$-cycle flush} (fetches $I_{12}$ at \texttt{L3} next cycle). \\
 \bottomrule
-\end{tabularx}}
+\end{tabular}}
 \end{center}
 
 \section*{Part (iii): Cycle-by-Cycle Evaluation of All Three Execution Cases}
